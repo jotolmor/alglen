@@ -53,7 +53,7 @@ function Inline([string]$t) {
     return $t
 }
 
-$palabrasClave = 'Algoritmo|Si no, si|Si no|Si|Seg\wn|Cuando|En otro caso|Repetir|Para|Mientras|Hasta que|Definir funci\wn|Devolver|Llamar a|Crear la lista|Agregar|Quitar el elemento|Quitar|Poner|Calcular|Sumar|Restar|Multiplicar|Dividir|Incrementar|Disminuir|Mostrar|Escribir|Imprimir|Decir|Pedir|Leer|Preguntar|Guardar|Asignar|Terminar|Salir del bucle'
+$palabrasClave = 'Algoritmo|Si no, si|Si no|Si|Seg\wn|Cuando|En otro caso|Repetir|Para|Mientras|Hasta que|Definir funci\wn|Devolver|Llamar a|Crear la lista|Agregar|Quitar el elemento|Quitar|Poner|Calcular|Sumar|Restar|Multiplicar|Dividir|Incrementar|Disminuir|Mostrar|Escribir|Imprimir|Decir|Pedir|Leer|Preguntar|Guardar|Asignar|Terminar'
 
 function ResaltarAlg([string]$codigo) {
     $e = Esc $codigo

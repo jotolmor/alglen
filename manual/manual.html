@@ -57,7 +57,7 @@ blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid #e0a030;backgroun
 <li class="cap"><details><summary><a href="#capitulo-1-instalacion-y-primer-algoritmo">Capítulo 1. Instalación y primer algoritmo</a></summary><ul class="sub">
 <li><a href="#1-1-que-es-un-algoritmo">1.1 Qué es un algoritmo</a></li>
 <li><a href="#1-2-instalar-alglen">1.2 Instalar Alglen</a></li>
-<li><a href="#1-3-tu-primer-algoritmo">1.3 Tu primer algoritmo</a></li>
+<li><a href="#1-3-tu-primer-algoritmo-paso-a-paso">1.3 Tu primer algoritmo paso a paso</a></li>
 <li><a href="#1-4-las-reglas-del-juego">1.4 Las reglas del juego</a></li>
 <li><a href="#1-5-ahora-tu">1.5 Ahora tú</a></li>
 </ul></details></li>
@@ -65,8 +65,13 @@ blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid #e0a030;backgroun
 <li><a href="#2-1-la-ventana">2.1 La ventana</a></li>
 <li><a href="#2-2-los-menus">2.2 Los menús</a></li>
 <li><a href="#2-3-atajos-de-teclado">2.3 Atajos de teclado</a></li>
-<li><a href="#2-4-abrir-un-ejemplo">2.4 Abrir un ejemplo</a></li>
-<li><a href="#2-5-ahora-tu">2.5 Ahora tú</a></li>
+<li><a href="#2-4-escribir-comodamente-en-el-editor">2.4 Escribir cómodamente en el editor</a></li>
+<li><a href="#2-5-el-diagrama">2.5 El diagrama</a></li>
+<li><a href="#2-6-ejecutar-detener-y-reiniciar">2.6 Ejecutar, detener y reiniciar</a></li>
+<li><a href="#2-7-abrir-un-ejemplo">2.7 Abrir un ejemplo</a></li>
+<li><a href="#2-8-tema-claro-y-oscuro">2.8 Tema claro y oscuro</a></li>
+<li><a href="#2-9-limitaciones-conocidas">2.9 Limitaciones conocidas</a></li>
+<li><a href="#2-10-ahora-tu">2.10 Ahora tú</a></li>
 </ul></details></li>
 <li class="cap"><details><summary><a href="#capitulo-3-variables-y-tipos">Capítulo 3. Variables y tipos</a></summary><ul class="sub">
 <li><a href="#3-1-que-es-una-variable">3.1 Qué es una variable</a></li>
@@ -134,31 +139,43 @@ blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid #e0a030;backgroun
 <li><a href="#10-3-ejemplo-1-una-decision">10.3 Ejemplo 1: una decisión</a></li>
 <li><a href="#10-4-ejemplo-2-un-bucle">10.4 Ejemplo 2: un bucle</a></li>
 <li><a href="#10-5-como-se-dibuja-cada-estructura">10.5 Cómo se dibuja cada estructura</a></li>
-<li><a href="#10-6-controles-del-panel-de-diagrama">10.6 Controles del panel de diagrama</a></li>
-<li><a href="#10-7-ahora-tu">10.7 Ahora tú</a></li>
+<li><a href="#10-6-limitaciones-del-diagrama">10.6 Limitaciones del diagrama</a></li>
+<li><a href="#10-7-controles-del-panel-de-diagrama">10.7 Controles del panel de diagrama</a></li>
+<li><a href="#10-8-ahora-tu">10.8 Ahora tú</a></li>
 </ul></details></li>
 <li class="cap"><details><summary><a href="#capitulo-11-ejecucion-paso-a-paso-y-depuracion">Capítulo 11. Ejecución paso a paso y depuración</a></summary><ul class="sub">
 <li><a href="#11-1-dos-maneras-de-ejecutar">11.1 Dos maneras de ejecutar</a></li>
-<li><a href="#11-2-un-ejemplo-para-seguir">11.2 Un ejemplo para seguir</a></li>
-<li><a href="#11-3-que-es-depurar">11.3 Qué es depurar</a></li>
-<li><a href="#11-4-un-error-para-cazar">11.4 Un error para cazar</a></li>
-<li><a href="#11-5-trucos-para-depurar">11.5 Trucos para depurar</a></li>
-<li><a href="#11-6-ahora-tu">11.6 Ahora tú</a></li>
+<li><a href="#11-2-que-cuenta-como-un-paso">11.2 Qué cuenta como un paso</a></li>
+<li><a href="#11-3-un-ejemplo-para-seguir">11.3 Un ejemplo para seguir</a></li>
+<li><a href="#11-4-la-tabla-de-variables-marca-lo-que-cambia">11.4 La tabla de variables marca lo que cambia</a></li>
+<li><a href="#11-5-un-bucle-paso-a-paso">11.5 Un bucle, paso a paso</a></li>
+<li><a href="#11-6-las-funciones-paso-a-paso">11.6 Las funciones, paso a paso</a></li>
+<li><a href="#11-7-que-es-depurar">11.7 Qué es depurar</a></li>
+<li><a href="#11-8-trucos-para-depurar">11.8 Trucos para depurar</a></li>
+<li><a href="#11-9-ahora-tu">11.9 Ahora tú</a></li>
 </ul></details></li>
 <li class="cap"><details><summary><a href="#capitulo-12-exportar-a-c-y-python">Capítulo 12. Exportar a C++ y Python</a></summary><ul class="sub">
-<li><a href="#12-1-un-ejemplo">12.1 Un ejemplo</a></li>
-<li><a href="#12-2-como-usar-el-resultado">12.2 Cómo usar el resultado</a></li>
-<li><a href="#12-3-correspondencias-utiles">12.3 Correspondencias útiles</a></li>
-<li><a href="#12-4-ahora-tu">12.4 Ahora tú</a></li>
+<li><a href="#12-1-como-se-exporta">12.1 Cómo se exporta</a></li>
+<li><a href="#12-2-un-ejemplo-completo">12.2 Un ejemplo completo</a></li>
+<li><a href="#12-3-como-se-compila-y-se-ejecuta">12.3 Cómo se compila y se ejecuta</a></li>
+<li><a href="#12-4-como-se-traduce-cada-cosa">12.4 Cómo se traduce cada cosa</a></li>
+<li><a href="#12-5-el-criterio-de-tipos-c">12.5 El criterio de tipos (C++)</a></li>
+<li><a href="#12-6-las-listas-empiezan-en-0">12.6 Las listas empiezan en 0</a></li>
+<li><a href="#12-7-nombres-con-tildes-y-enes">12.7 Nombres con tildes y eñes</a></li>
+<li><a href="#12-8-diferencias-con-el-interprete-que-siguen-existiendo">12.8 Diferencias con el intérprete que siguen existiendo</a></li>
+<li><a href="#12-9-ahora-tu">12.9 Ahora tú</a></li>
 </ul></details></li>
 <li class="cap"><details><summary><a href="#capitulo-13-catalogo-de-frases">Capítulo 13. Catálogo de frases</a></summary><ul class="sub">
+<li><a href="#13-1-mas-formas-de-decir-lo-mismo">13.1 Más formas de decir lo mismo</a></li>
+<li><a href="#13-2-lo-que-no-existe">13.2 Lo que no existe</a></li>
 </ul></details></li>
 <li class="cap"><details><summary><a href="#capitulo-14-errores-comunes">Capítulo 14. Errores comunes</a></summary><ul class="sub">
-<li><a href="#14-1-errores-al-escribir-antes-de-ejecutar">14.1 Errores al escribir (antes de ejecutar)</a></li>
-<li><a href="#14-2-errores-al-ejecutar">14.2 Errores al ejecutar</a></li>
-<li><a href="#14-3-el-error-que-no-avisa-el-resultado-incorrecto">14.3 El error que no avisa: el resultado incorrecto</a></li>
-<li><a href="#14-4-lista-rapida-de-comprobacion">14.4 Lista rápida de comprobación</a></li>
-<li><a href="#14-5-ahora-tu">14.5 Ahora tú</a></li>
+<li><a href="#14-1-los-tres-tipos-de-aviso">14.1 Los tres tipos de aviso</a></li>
+<li><a href="#14-2-errores-al-escribir-antes-de-ejecutar">14.2 Errores al escribir (antes de ejecutar)</a></li>
+<li><a href="#14-3-errores-al-ejecutar">14.3 Errores al ejecutar</a></li>
+<li><a href="#14-4-el-error-que-no-avisa-el-resultado-incorrecto">14.4 El error que no avisa: el resultado incorrecto</a></li>
+<li><a href="#14-5-lista-rapida-de-comprobacion">14.5 Lista rápida de comprobación</a></li>
+<li><a href="#14-6-ahora-tu">14.6 Ahora tú</a></li>
 </ul></details></li>
 <li class="cap"><details><summary><a href="#capitulo-15-ejercicios-resueltos">Capítulo 15. Ejercicios resueltos</a></summary><ul class="sub">
 <li><a href="#ejercicio-1-hola-con-tu-nombre">Ejercicio 1. Hola con tu nombre</a></li>
@@ -172,6 +189,8 @@ blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid #e0a030;backgroun
 <li><a href="#ejercicio-9-maximo-comun-divisor">Ejercicio 9. Máximo común divisor</a></li>
 <li><a href="#ejercicio-10-torres-de-hanoi-cuantos-movimientos">Ejercicio 10. Torres de Hanoi: cuántos movimientos</a></li>
 <li><a href="#para-seguir-practicando">Para seguir practicando</a></li>
+</ul></details></li>
+<li class="cap"><details><summary><a href="#apendice-a-novedades-de-la-version-0-1">Apéndice A. Novedades de la versión 0.1</a></summary><ul class="sub">
 </ul></details></li>
 <li class="cap"><details><summary><a href="#glosario">Glosario</a></summary><ul class="sub">
 </ul></details></li>
@@ -188,9 +207,9 @@ blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid #e0a030;backgroun
 <tr><td>Empezar</td><td>1 y 2</td><td>Instalar, escribir tu primer algoritmo y conocer la ventana</td></tr>
 <tr><td>El lenguaje</td><td>3 al 9</td><td>Variables, entrada y salida, operaciones, decisiones, bucles, listas y funciones</td></tr>
 <tr><td>Las herramientas</td><td>10 al 12</td><td>Diagramas de flujo, ejecución paso a paso y exportación a C++ y Python</td></tr>
-<tr><td>Consulta</td><td>13 al 15 y glosario</td><td>Catálogo de frases, errores comunes, ejercicios resueltos</td></tr>
+<tr><td>Consulta</td><td>13 al 15, apéndice y glosario</td><td>Catálogo de frases, errores comunes, ejercicios resueltos</td></tr>
 </tbody></table></div>
-<p><strong>Contenido:</strong> 1 Instalación y primer algoritmo · 2 Recorrido del IDE · 3 Variables y tipos · 4 Entrada y salida · 5 Operaciones y expresiones · 6 Decisiones · 7 Bucles · 8 Listas · 9 Funciones y recursión · 10 Diagramas de flujo · 11 Ejecución paso a paso y depuración · 12 Exportar a C++ y Python · 13 Catálogo de frases · 14 Errores comunes · 15 Ejercicios resueltos · Glosario.</p>
+<p><strong>Contenido:</strong> 1 Instalación y primer algoritmo · 2 Recorrido del IDE · 3 Variables y tipos · 4 Entrada y salida · 5 Operaciones y expresiones · 6 Decisiones · 7 Bucles · 8 Listas · 9 Funciones y recursión · 10 Diagramas de flujo · 11 Ejecución paso a paso y depuración · 12 Exportar a C++ y Python · 13 Catálogo de frases · 14 Errores comunes · 15 Ejercicios resueltos · Apéndice A Novedades de la versión 0.1 · Glosario.</p>
 <p><strong>Cómo leer los ejemplos.</strong> Los bloques de código con este aspecto son algoritmos de Alglen que puedes copiar y pegar en el editor:</p>
 <pre class="bloque alg" data-etiqueta="Alglen"><code><span class="k">Mostrar</span> <span class="s">"Esto es un algoritmo"</span>.</code></pre>
 <p>Y los bloques de "Resultado" muestran lo que aparecería en la consola:</p>
@@ -205,20 +224,57 @@ blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid #e0a030;backgroun
 <pre class="bloque alg" data-etiqueta="Alglen"><code><span class="k">Pedir</span> al usuario <span class="s">"¿Cómo te llamas?"</span> y guardarlo en nombre.
 <span class="k">Mostrar</span> <span class="s">"Encantado de conocerte,"</span>, nombre.</code></pre>
 <h2 id="1-2-instalar-alglen">1.2 Instalar Alglen<a class="ancla" href="#1-2-instalar-alglen" aria-label="Enlace a esta seccion">#</a></h2>
-<p>Alglen es un único archivo, <code>alglen.exe</code>, para Windows 11. No necesita instalador ni internet:</p>
+<p>Alglen es un <strong>programa portátil</strong>: no tiene instalador ni necesita internet ni instalar nada más (ni Java, ni Python, ni compiladores). Todo el programa es un único archivo, <code>alglen.exe</code>, que funciona en Windows 11.</p>
+<p>Tu copia de Alglen vive en la carpeta <strong>Documentos\Alglen</strong> (en inglés, <code>Documents\Alglen</code>). Dentro encontrarás:</p>
+<div class="tabla"><table>
+<thead><tr><th>Elemento</th><th>Para qué sirve</th></tr></thead><tbody>
+<tr><td><code>alglen.exe</code></td><td>El programa. Un solo archivo, sin dependencias.</td></tr>
+<tr><td><code>ejemplos</code></td><td>43 algoritmos de ejemplo (archivos <code>.alg</code>) que se citan a lo largo de este manual.</td></tr>
+<tr><td><code>manual</code></td><td>Este manual (<code>manual.html</code> para leerlo en el navegador y <code>manual.md</code>).</td></tr>
+<tr><td><code>asociar_alg.ps1</code></td><td>Un pequeño script que hace que los archivos <code>.alg</code> se abran con Alglen (ver más abajo).</td></tr>
+</tbody></table></div>
+<p>Además, en el <strong>Escritorio</strong> hay un acceso directo llamado <strong>Alglen</strong>.</p>
+<p><strong>Para abrir Alglen:</strong> haz doble clic en el acceso directo <strong>Alglen</strong> del Escritorio o directamente en <code>alglen.exe</code>. Se abre la ventana del programa.</p>
+<p><strong>Para abrir un algoritmo ya guardado</strong> tienes tres caminos:</p>
 <ol>
-<li>Copia la carpeta de Alglen donde quieras (por ejemplo, en Documentos). Dentro hay <code>alglen.exe</code>, la carpeta <code>ejemplos</code> y la carpeta <code>manual</code>.</li>
-<li>Haz doble clic en <code>alglen.exe</code>. Se abre la ventana del programa.</li>
-<li>Para ver este manual dentro del programa, pulsa <strong>F1</strong>.</li>
+<li><strong>Doble clic en un archivo <code>.alg</code>.</strong> Se abre en Alglen (explicamos enseguida cómo se configura esto).</li>
+<li><strong>Menú Archivo &gt; Abrir</strong> (o <strong>Ctrl+O</strong>) dentro del programa, y eliges el archivo.</li>
+<li><strong>Arrastrar el archivo <code>.alg</code> encima del icono</strong> de <code>alglen.exe</code> (o del acceso directo del Escritorio). Ojo: esto funciona sobre el icono, no soltándolo dentro de una ventana de Alglen que ya está abierta.</li>
 </ol>
+<p><strong>Para leer este manual dentro del programa</strong>, pulsa <strong>F1</strong> (o el menú <strong>Ayuda &gt; Manual</strong>). Se abre <code>manual.html</code> en tu navegador; Alglen lo busca en la carpeta <code>manual</code> que está junto a <code>alglen.exe</code>.</p>
+<h3 id="asociar-los-archivos-alg-doble-clic">Asociar los archivos .alg (doble clic)<a class="ancla" href="#asociar-los-archivos-alg-doble-clic" aria-label="Enlace a esta seccion">#</a></h3>
+<p>Para que el doble clic en un <code>.alg</code> abra Alglen, Windows necesita saberlo. Esa "asociación" se hace con el script <code>asociar_alg.ps1</code>, que viene en la carpeta de Alglen. Se aplica solo a <strong>tu usuario</strong> (no pide permisos de administrador) y no toca nada más del sistema.</p>
+<p>Si no estuviera hecha, o si <strong>mueves la carpeta de Alglen a otro sitio</strong> (por ejemplo, a un pendrive o a otra ubicación), hay que ejecutar el script otra vez desde la nueva carpeta. Abre una ventana de PowerShell en la carpeta de Alglen (en el Explorador, clic derecho en un hueco de la carpeta y <strong>Abrir en Terminal</strong>) y escribe:</p>
+<pre class="bloque text" data-etiqueta="Resultado"><code>powershell -ExecutionPolicy Bypass -File asociar_alg.ps1</code></pre>
+<p>Si todo va bien, el script termina con el mensaje <code>Listo: los archivos .alg ahora se abren con Alglen.</code></p>
+<p>Si mueves la carpeta, recuerda también que el acceso directo del Escritorio sigue apuntando al lugar antiguo: crea uno nuevo (clic derecho sobre <code>alglen.exe</code>, <strong>Mostrar más opciones &gt; Enviar a &gt; Escritorio</strong>).</p>
 <blockquote><p>Si eres de los que compilan el programa tú mismo, el comando es <code>mingw32-make alglen</code>, con el compilador MinGW-w64 instalado. Para usar Alglen no hace falta.</p></blockquote>
-<h2 id="1-3-tu-primer-algoritmo">1.3 Tu primer algoritmo<a class="ancla" href="#1-3-tu-primer-algoritmo" aria-label="Enlace a esta seccion">#</a></h2>
-<p>Abre Alglen. En el editor (la zona grande de la izquierda) escribe:</p>
+<h2 id="1-3-tu-primer-algoritmo-paso-a-paso">1.3 Tu primer algoritmo paso a paso<a class="ancla" href="#1-3-tu-primer-algoritmo-paso-a-paso" aria-label="Enlace a esta seccion">#</a></h2>
+<p>Vamos a ejecutar un algoritmo completo en cinco pasos.</p>
+<p><strong>Paso 1. Abre Alglen.</strong> El editor (la zona grande de arriba a la izquierda) ya contiene un algoritmo de muestra, para que puedas probar enseguida:</p>
+<pre class="bloque alg" data-etiqueta="Alglen"><code><span class="k">Algoritmo</span>: Mi primer algoritmo
+<span class="c">// Escribe una frase por línea. Pulsa F5 para ejecutar o F10 para ir paso a paso.</span>
+<span class="k">Pedir</span> al usuario <span class="s">"¿Cómo te llamas?"</span> y guardarlo en nombre.
+<span class="k">Mostrar</span> <span class="s">"Hola,"</span>, nombre.</code></pre>
+<p><strong>Paso 2. Pulsa F5</strong> (o el botón <strong>▶ Ejecutar</strong>, o el menú <strong>Ejecutar &gt; Ejecutar</strong>). Alglen analiza el texto y empieza a ejecutarlo.</p>
+<p><strong>Paso 3. Responde en la consola.</strong> La consola (abajo a la izquierda) muestra la pregunta <code>¿Cómo te llamas?</code> y aparece una casilla para escribir. Teclea tu nombre, por ejemplo <code>Marta</code>, y pulsa <strong>Intro</strong>.</p>
+<p><strong>Paso 4. Mira el resultado.</strong> Lo que escribiste queda en la consola precedido de <code>&gt;</code>, y debajo aparece la salida del algoritmo. Al final, Alglen avisa de que ha acabado:</p>
+<pre class="bloque text" data-etiqueta="Resultado"><code>¿Cómo te llamas?
+&gt; Marta
+Hola, Marta
+— El programa terminó —</code></pre>
+<p><strong>Paso 5. Mira el resto de la ventana.</strong> En la tabla <strong>Variables</strong> (abajo a la derecha) aparece <code>nombre</code>, de tipo <code>texto</code>, con el valor <code>"Marta"</code>. Y en el <strong>diagrama</strong> (arriba a la derecha) tienes el dibujo del algoritmo: un óvalo de inicio, un paralelogramo <code>Leer nombre</code>, otro con <code>Mostrar "Hola,", nombre</code> y un óvalo de fin. En el capítulo 10 aprenderás a leerlo. La barra de estado, abajo del todo, dice <code>Terminó correctamente</code>.</p>
+<p>Ahora escribe tu propio algoritmo. Pulsa <strong>Ctrl+A</strong> (seleccionar todo), escribe esto encima y vuelve a pulsar <strong>F5</strong>:</p>
 <pre class="bloque alg" data-etiqueta="Alglen"><code><span class="k">Mostrar</span> <span class="s">"¡Hola mundo!"</span>.</code></pre>
-<p>Pulsa <strong>F5</strong> (o el menú <strong>Ejecutar</strong>). En la consola de abajo aparece:</p>
-<pre class="bloque text" data-etiqueta="Resultado"><code>¡Hola mundo!</code></pre>
+<p>En la consola aparece:</p>
+<pre class="bloque text" data-etiqueta="Resultado"><code>¡Hola mundo!
+— El programa terminó —</code></pre>
 <p>¡Ya programaste! La palabra <code>Mostrar</code> es una <strong>instrucción</strong>: le dice al ordenador que escriba algo. Lo que va entre comillas es un <strong>texto</strong> y se muestra tal cual.</p>
-<p>Mira el diagrama de la derecha: Alglen ha dibujado un óvalo de inicio, un paralelogramo con tu mensaje y un óvalo de fin. En el capítulo 10 aprenderás a leerlo.</p>
+<p>Dos cosas más que conviene saber desde el principio:</p>
+<ul>
+<li>Si Alglen no entiende una línea, no ejecuta nada: la subraya en rojo, pone un punto rojo junto al número de línea y escribe el motivo en la consola. Lo verás con detalle en el capítulo 14.</li>
+<li>Si quieres ir más despacio, pulsa <strong>F10</strong> en lugar de F5: ejecutarás <strong>una instrucción cada vez</strong>. Es el tema del capítulo 11.</li>
+</ul>
 <h2 id="1-4-las-reglas-del-juego">1.4 Las reglas del juego<a class="ancla" href="#1-4-las-reglas-del-juego" aria-label="Enlace a esta seccion">#</a></h2>
 <p>Estas pocas reglas valen para todo el lenguaje:</p>
 <ul>
@@ -226,8 +282,8 @@ blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid #e0a030;backgroun
 <li><strong>Mayúsculas y tildes no importan.</strong> <code>Según</code>, <code>segun</code> y <code>SEGUN</code> significan lo mismo.</li>
 <li><strong>Los bloques terminan con dos puntos</strong> (<code>:</code>) y su contenido va con <strong>sangría</strong>: 4 espacios o una tecla Tab. Lo verás en cuanto lleguemos a las decisiones.</li>
 <li><strong>Comentarios</strong> con <code>//</code>: lo que va detrás, hasta el final de la línea, se ignora. Sirven para explicarte las cosas a ti mismo.</li>
-<li><strong>Título opcional.</strong> La primera línea puede ser <code>Algoritmo: título libre</code>.</li>
-<li>Los <strong>textos</strong> van entre comillas dobles: <code>"así"</code>. Los <strong>números</strong> decimales usan punto: <code>2.5</code>.</li>
+<li><strong>Título opcional.</strong> La primera línea puede ser <code>Algoritmo: título libre</code>. Ese título aparece sobre el diagrama.</li>
+<li>Los <strong>textos</strong> van entre comillas dobles: <code>"así"</code> (también valen las comillas curvas “así”). Los <strong>números</strong> decimales usan punto: <code>2.5</code>.</li>
 </ul>
 <pre class="bloque alg" data-etiqueta="Alglen"><code><span class="k">Algoritmo</span>: saludo con comentarios
 <span class="c">// Esto es un comentario: el ordenador lo salta.</span>
@@ -245,59 +301,134 @@ Segunda línea</code></pre>
 <h1 id="capitulo-2-recorrido-del-ide">Capítulo 2. Recorrido del IDE<a class="ancla" href="#capitulo-2-recorrido-del-ide" aria-label="Enlace a esta seccion">#</a></h1>
 <p>El <strong>IDE</strong> (entorno de desarrollo) es la ventana donde escribes, ejecutas y depuras. Piensa en él como la cocina completa: la encimera para preparar (el editor), el horno (el intérprete), una pizarra con el esquema de la receta (el diagrama) y las ventanillas para ver qué pasa (consola y variables).</p>
 <h2 id="2-1-la-ventana">2.1 La ventana<a class="ancla" href="#2-1-la-ventana" aria-label="Enlace a esta seccion">#</a></h2>
-<pre class="bloque text" data-etiqueta="Resultado"><code>+--------------------------------------------------------------+
-| Archivo  Editar  Ejecutar  Diagrama  Exportar  Ayuda         |
-| [Nuevo] [Abrir] [Guardar] [Ejecutar] [Paso] [Detener] [Exp.] |
-+-----------------------------+--------------------------------+
-|                             |                                |
-|   EDITOR                    |   DIAGRAMA DE FLUJO            |
-|   (aquí escribes)           |   (se dibuja solo)             |
-|                             |                                |
-+-----------------------------+--------------------------------+
-|   CONSOLA                   |   VARIABLES                    |
-|   (entrada y salida)        |   (nombre y valor actual)      |
-+-----------------------------+--------------------------------+
-| Barra de estado: línea, columna, mensajes                    |
-+--------------------------------------------------------------+</code></pre>
+<pre class="bloque text" data-etiqueta="Resultado"><code>+---------------------------------------------------------------------------+
+| Archivo  Editar  Ejecutar  Diagrama  Exportar  Ver  Ayuda                 |
+| Nuevo Abrir Guardar | &gt; Ejecutar  Paso a paso  Detener  Reiniciar |       |
+|   Acercar Alejar Ajustar | PNG SVG C++ Python | Manual                    |
++--------------------------------+------------------------------------------+
+|  1  Algoritmo: ...             |                                          |
+|  2  Pedir al usuario ...       |   DIAGRAMA DE FLUJO                      |
+|  3  Mostrar ...                |   (se dibuja solo)                       |
+|     EDITOR                     |                                          |
++--------------------------------+------------------------------------------+
+|  CONSOLA                       |  VARIABLES                               |
+|  (entrada y salida)            |  Nombre | Tipo | Valor                   |
++--------------------------------+------------------------------------------+
+| Estado | Línea 3, Col 1 | Zoom 100% | UTF-8                               |
++---------------------------------------------------------------------------+</code></pre>
+<p>(La barra de botones real es una sola fila; aquí se ha partido para que quepa.)</p>
 <ul>
-<li><strong>Editor (izquierda).</strong> Es donde escribes. Tiene numeración de líneas, colores para distinguir las frases (resaltado) y un <strong>autocompletado</strong> que te propone frases mientras tecleas. Si una línea no se entiende, la verás <strong>subrayada</strong> y, al pasar el ratón, aparece el motivo.</li>
-<li><strong>Diagrama (derecha).</strong> Se genera a partir de tu texto cada vez que cambias algo. Puedes acercarlo, alejarlo y desplazarlo. Mientras el algoritmo se ejecuta, la figura que se está ejecutando se <strong>ilumina</strong>.</li>
-<li><strong>Consola (abajo).</strong> Aquí aparece lo que muestra tu algoritmo. Cuando el algoritmo te pide un dato, la consola te hace la pregunta y espera a que escribas la respuesta y pulses Intro.</li>
-<li><strong>Variables (abajo).</strong> Una tabla con cada variable y su valor actual. Se actualiza al ejecutar, y es especialísima en el paso a paso.</li>
-<li><strong>Barra de estado.</strong> Muestra la línea en la que estás y los mensajes del programa.</li>
-<li><strong>Tema claro y oscuro.</strong> Puedes elegir el que cansa menos tus ojos.</li>
+<li><strong>Editor (arriba a la izquierda).</strong> Es donde escribes. Tiene numeración de líneas, colores para distinguir las frases (resaltado) y un <strong>autocompletado</strong> que te propone frases (lo verás en 2.5). Si una línea no se entiende, la verás <strong>subrayada con una línea ondulada roja</strong> y con un punto rojo junto a su número.</li>
+<li><strong>Diagrama (arriba a la derecha).</strong> Se genera a partir de tu texto: se redibuja una fracción de segundo (0,4 s) después de que dejas de teclear. En el paso a paso, la figura de la instrucción que toca se <strong>ilumina</strong>.</li>
+<li><strong>Consola (abajo a la izquierda).</strong> Aquí aparece lo que muestra tu algoritmo. Cuando el algoritmo te pide un dato, la consola escribe la pregunta y te da una casilla para la respuesta; al pulsar Intro, tu respuesta queda escrita con un <code>&gt;</code> delante. Los errores salen en rojo.</li>
+<li><strong>Variables (abajo a la derecha).</strong> Una tabla con tres columnas: <strong>Nombre</strong>, <strong>Tipo</strong> (número, texto, lógico o lista) y <strong>Valor</strong>. Es especialísima en el paso a paso, porque marca en amarillo lo que acaba de cambiar.</li>
+<li><strong>Barra de estado (abajo del todo).</strong> Tiene cuatro zonas: un mensaje (<code>Listo</code>, <code>Ejecutando...</code>, <code>Terminó correctamente</code>...), la posición del cursor (<code>Línea 3, Col 1</code>), el zoom del diagrama (<code>Zoom 100%</code>) y la codificación de los archivos (<code>UTF-8</code>).</li>
+<li><strong>Los separadores se arrastran.</strong> Hay tres líneas de separación (entre editor y diagrama, entre editor y consola, entre diagrama y variables). Arrástralas con el ratón para dar más sitio a lo que más uses. Ojo: Alglen no recuerda la disposición al cerrarlo.</li>
 </ul>
+<p>El título de la ventana muestra el nombre del archivo y, si has cambiado algo sin guardar, un asterisco: <code>ejemplo.alg * — Alglen</code>. Un algoritmo nuevo se llama <code>Sin título</code>.</p>
 <h2 id="2-2-los-menus">2.2 Los menús<a class="ancla" href="#2-2-los-menus" aria-label="Enlace a esta seccion">#</a></h2>
 <div class="tabla"><table>
-<thead><tr><th>Menú</th><th>Para qué sirve</th></tr></thead><tbody>
-<tr><td><strong>Archivo</strong></td><td>Nuevo, Abrir, Guardar, Guardar como y Salir. Los algoritmos se guardan con la extensión <code>.alg</code>.</td></tr>
-<tr><td><strong>Editar</strong></td><td>Deshacer, Rehacer, Cortar, Copiar, Pegar y Buscar.</td></tr>
-<tr><td><strong>Ejecutar</strong></td><td>Ejecutar (F5), Paso a paso (F10) y Detener.</td></tr>
-<tr><td><strong>Diagrama</strong></td><td>Acercar, alejar, ajustar a la ventana y exportar el diagrama como imagen PNG o como SVG.</td></tr>
-<tr><td><strong>Exportar</strong></td><td>Convertir tu algoritmo a código C++ o a Python.</td></tr>
-<tr><td><strong>Ayuda</strong></td><td>Este manual (F1), el catálogo de frases y la información del programa.</td></tr>
+<thead><tr><th>Menú</th><th>Opciones</th></tr></thead><tbody>
+<tr><td><strong>Archivo</strong></td><td>Nuevo (Ctrl+N), Abrir... (Ctrl+O), Guardar (Ctrl+S), Guardar como... (Ctrl+Mayús+S) y Salir (Alt+F4). Los algoritmos se guardan con extensión <code>.alg</code>.</td></tr>
+<tr><td><strong>Editar</strong></td><td>Deshacer (Ctrl+Z), Rehacer (Ctrl+Y), Cortar (Ctrl+X), Copiar (Ctrl+C), Pegar (Ctrl+V), Seleccionar todo (Ctrl+A) y Autocompletar (Ctrl+Espacio).</td></tr>
+<tr><td><strong>Ejecutar</strong></td><td>Ejecutar (F5), Paso a paso (F10), Detener (Mayús+F5) y Reiniciar (Ctrl+F5).</td></tr>
+<tr><td><strong>Diagrama</strong></td><td>Acercar (Ctrl++), Alejar (Ctrl+-), Ajustar a la ventana (Ctrl+0), Exportar como PNG... y Exportar como SVG...</td></tr>
+<tr><td><strong>Exportar</strong></td><td>Exportar a C++... y Exportar a Python... (muestran el código en una ventana; ver capítulo 12).</td></tr>
+<tr><td><strong>Ver</strong></td><td>Tema oscuro (activa o desactiva el tema oscuro).</td></tr>
+<tr><td><strong>Ayuda</strong></td><td>Manual (F1), Frases disponibles y Acerca de Alglen.</td></tr>
 </tbody></table></div>
-<blockquote><p>Los nombres exactos de algunas opciones pueden cambiar un poco entre versiones del programa, pero cada menú contiene lo que se describe aquí.</p></blockquote>
 <h2 id="2-3-atajos-de-teclado">2.3 Atajos de teclado<a class="ancla" href="#2-3-atajos-de-teclado" aria-label="Enlace a esta seccion">#</a></h2>
 <div class="tabla"><table>
 <thead><tr><th>Tecla</th><th>Acción</th></tr></thead><tbody>
-<tr><td><strong>F5</strong></td><td>Ejecutar el algoritmo completo</td></tr>
-<tr><td><strong>F10</strong></td><td>Ejecutar paso a paso (una instrucción cada vez)</td></tr>
-<tr><td><strong>F1</strong></td><td>Abrir la ayuda (este manual)</td></tr>
-<tr><td><strong>Ctrl+S</strong></td><td>Guardar</td></tr>
-<tr><td><strong>Ctrl+O</strong></td><td>Abrir un archivo</td></tr>
+<tr><td><strong>F5</strong></td><td>Ejecutar el algoritmo completo. Si estás en pleno paso a paso, continúa hasta el final.</td></tr>
+<tr><td><strong>F10</strong></td><td>Paso a paso: ejecuta <strong>una instrucción</strong> cada vez. Si pulsas F10 mientras corre un F5, lo pausa.</td></tr>
+<tr><td><strong>Mayús+F5</strong></td><td>Detener la ejecución (también cuando está esperando un dato).</td></tr>
+<tr><td><strong>Ctrl+F5</strong></td><td>Reiniciar: vuelve al principio y se queda parado en la primera instrucción, listo para F10.</td></tr>
+<tr><td><strong>F1</strong></td><td>Abrir el manual (este documento) en el navegador.</td></tr>
+<tr><td><strong>Ctrl+N</strong> / <strong>Ctrl+O</strong> / <strong>Ctrl+S</strong></td><td>Nuevo / Abrir / Guardar.</td></tr>
+<tr><td><strong>Ctrl+Mayús+S</strong></td><td>Guardar como...</td></tr>
+<tr><td><strong>Ctrl+Espacio</strong></td><td>Autocompletar una frase.</td></tr>
+<tr><td><strong>Ctrl++</strong>, <strong>Ctrl+-</strong>, <strong>Ctrl+0</strong></td><td>Acercar, alejar y ajustar el diagrama a la ventana.</td></tr>
+<tr><td><strong>Tab</strong> / <strong>Mayús+Tab</strong></td><td>Sangrar / quitar sangría (también con varias líneas seleccionadas).</td></tr>
+<tr><td><strong>Alt+F4</strong></td><td>Salir.</td></tr>
 </tbody></table></div>
-<p>Las mismas acciones están en los botones de la barra de herramientas: <strong>Nuevo, Abrir, Guardar, Ejecutar, Paso, Detener y Exportar</strong>.</p>
-<h2 id="2-4-abrir-un-ejemplo">2.4 Abrir un ejemplo<a class="ancla" href="#2-4-abrir-un-ejemplo" aria-label="Enlace a esta seccion">#</a></h2>
+<p>Los botones de la barra de herramientas hacen lo mismo que los menús, y al dejar el ratón encima de uno aparece una ayuda con su atajo. De izquierda a derecha son:</p>
+<div class="tabla"><table>
+<thead><tr><th>Grupo</th><th>Botones</th></tr></thead><tbody>
+<tr><td>Archivo</td><td><strong>Nuevo</strong>, <strong>Abrir</strong>, <strong>Guardar</strong></td></tr>
+<tr><td>Ejecución</td><td><strong>▶ Ejecutar</strong>, <strong>Paso a paso</strong>, <strong>■ Detener</strong>, <strong>Reiniciar</strong></td></tr>
+<tr><td>Diagrama</td><td><strong>Acercar</strong>, <strong>Alejar</strong>, <strong>Ajustar</strong></td></tr>
+<tr><td>Exportar</td><td><strong>PNG</strong>, <strong>SVG</strong>, <strong>C++</strong>, <strong>Python</strong></td></tr>
+<tr><td>Ayuda</td><td><strong>Manual</strong></td></tr>
+</tbody></table></div>
+<p>El botón <strong>Detener</strong> está apagado (gris) cuando no hay nada ejecutándose.</p>
+<h2 id="2-4-escribir-comodamente-en-el-editor">2.4 Escribir cómodamente en el editor<a class="ancla" href="#2-4-escribir-comodamente-en-el-editor" aria-label="Enlace a esta seccion">#</a></h2>
+<ul>
+<li><strong>Sangría automática.</strong> Al pulsar <strong>Intro</strong>, la nueva línea empieza con la misma sangría que la anterior; y si la línea anterior acababa en <code>:</code> o en <code>entonces</code>, añade 4 espacios más.</li>
+<li><strong>Tab</strong> inserta 4 espacios. Con varias líneas seleccionadas, las sangra todas; <strong>Mayús+Tab</strong> quita la sangría.</li>
+<li><strong>Pegar</strong> siempre pega como texto plano (sin formatos de Word ni de la web).</li>
+<li><strong>Ir a una línea.</strong> Haz clic sobre un número de la columna de numeración (a la izquierda del editor) y el cursor salta al principio de esa línea. Es muy útil con los mensajes de error, que siempre te dicen la línea.</li>
+<li><strong>Colores.</strong> Los verbos (<code>Mostrar</code>, <code>Poner</code>, <code>Si</code>...) salen en negrita azul, los conectores (<code>en</code>, <code>y</code>, <code>como</code>...) en otro color, los textos entre comillas en naranja, los números en verde y los comentarios en gris.</li>
+<li><strong>Errores.</strong> Una línea con problemas lleva un subrayado ondulado rojo y un punto rojo junto a su número. Si colocas el cursor en ella, la barra de estado dice <code>Error en la línea N:</code> seguido del motivo (y la frase parecida que Alglen te sugiere, si la encuentra).</li>
+<li><strong>Deshacer y rehacer</strong> (Ctrl+Z, Ctrl+Y) funcionan con normalidad: el coloreado no ensucia el historial.</li>
+</ul>
+<h3 id="el-autocompletado">El autocompletado<a class="ancla" href="#el-autocompletado" aria-label="Enlace a esta seccion">#</a></h3>
+<p>Escribe el principio de una frase en una línea, por ejemplo <code>Mos</code>, y pulsa <strong>Ctrl+Espacio</strong> (o el menú <strong>Editar &gt; Autocompletar</strong>). Se abre una lista con las frases del catálogo que empiezan así, cada una con una breve explicación. Si lo que escribiste no está al principio de ninguna frase, la lista muestra las que lo contienen; y si no coincide ninguna, suena un pitido.</p>
+<ul>
+<li>Con <strong>↑ y ↓</strong> (o <strong>RePág y AvPág</strong>) te mueves por la lista, y la lista se va filtrando mientras sigues escribiendo.</li>
+<li><strong>Intro</strong>, <strong>Tab</strong> o un <strong>doble clic</strong> insertan la frase elegida, <strong>sustituyendo lo que habías escrito en esa línea</strong>.</li>
+<li><strong>Esc</strong> cierra la lista sin insertar nada.</li>
+</ul>
+<p>La frase insertada es un ejemplo completo (por ejemplo <code>Poner suma en 0</code>): cambia los nombres y los valores por los tuyos.</p>
+<p>La lista aparece <strong>solo cuando la pides</strong> con Ctrl+Espacio; no salta sola mientras escribes.</p>
+<h3 id="ver-todas-las-frases">Ver todas las frases<a class="ancla" href="#ver-todas-las-frases" aria-label="Enlace a esta seccion">#</a></h3>
+<p>El menú <strong>Ayuda &gt; Frases disponibles</strong> abre una ventana con todo el catálogo: tres columnas (<strong>Categoría</strong>, <strong>Ejemplo</strong> y <strong>Qué hace</strong>), un buscador arriba (<code>Buscar una frase...</code>) y un contador (<code>153 frases</code>, o las que coincidan con tu búsqueda). Selecciona una y pulsa <strong>Insertar en el editor</strong> para escribirla en tu algoritmo.</p>
+<h2 id="2-5-el-diagrama">2.5 El diagrama<a class="ancla" href="#2-5-el-diagrama" aria-label="Enlace a esta seccion">#</a></h2>
+<ul>
+<li><strong>Zoom:</strong> con <strong>Ctrl+rueda del ratón</strong> sobre el diagrama, con los botones <strong>Acercar</strong> y <strong>Alejar</strong> o con <strong>Ctrl++</strong> y <strong>Ctrl+-</strong>. El zoom va del 10 % al 400 % y se ve en la barra de estado.</li>
+<li><strong>Mover:</strong> <strong>arrastra</strong> el diagrama con el ratón. También sirven la rueda (arriba y abajo) y <strong>Mayús+rueda</strong> (izquierda y derecha).</li>
+<li><strong>Ajustar:</strong> <strong>doble clic</strong> en el diagrama, el botón <strong>Ajustar</strong> o <strong>Ctrl+0</strong> encajan el dibujo entero en el panel.</li>
+<li><strong>Exportar:</strong> <strong>PNG</strong> (imagen) o <strong>SVG</strong> (dibujo vectorial) desde el menú <strong>Diagrama</strong> o desde los botones de la barra. Lo vemos en el capítulo 10.</li>
+</ul>
+<p>El diagrama es solo para mirar: no se puede editar ni seleccionar figuras con el ratón. Para cambiarlo, cambia el texto.</p>
+<h2 id="2-6-ejecutar-detener-y-reiniciar">2.6 Ejecutar, detener y reiniciar<a class="ancla" href="#2-6-ejecutar-detener-y-reiniciar" aria-label="Enlace a esta seccion">#</a></h2>
+<ul>
+<li><strong>F5</strong> ejecuta de una vez. El algoritmo corre en segundo plano, así que la ventana no se congela; en la tabla de variables ves los valores. Si pide un dato, la consola muestra la pregunta y la casilla de entrada.</li>
+<li><strong>F10</strong> ejecuta una sola instrucción por pulsación. La primera vez deja el programa <strong>parado en la primera instrucción sin ejecutarla</strong>. A partir de ahí cada F10 ejecuta una. La línea que se va a ejecutar a continuación se marca en el editor con un <strong>fondo amarillo y una flecha naranja</strong>, y su figura se ilumina en el diagrama.</li>
+<li><strong>Mayús+F5</strong> detiene todo en cualquier momento. Escribe en la consola <code>Ejecución detenida.</code></li>
+<li><strong>Ctrl+F5</strong> empieza de nuevo, en modo paso a paso.</li>
+<li>Si <strong>cambias el texto</strong> mientras hay una ejecución en marcha, se detiene.</li>
+</ul>
+<p>Antes de ejecutar, Alglen <strong>analiza</strong> el algoritmo. Si hay errores, no ejecuta nada: los lista en la consola (en rojo) y termina con <code>No se puede ejecutar: corrige los errores marcados en el editor.</code> Los <strong>avisos</strong> (por ejemplo, un bloque vacío) salen en la consola pero no impiden ejecutar.</p>
+<p>Cuando termina bien, la consola escribe <code>— El programa terminó —</code>. Si hay un error mientras se ejecuta, escribe <code>Error en la línea N:</code> y el motivo en rojo, y marca esa línea en el editor. Todos los mensajes están en el capítulo 14.</p>
+<h2 id="2-7-abrir-un-ejemplo">2.7 Abrir un ejemplo<a class="ancla" href="#2-7-abrir-un-ejemplo" aria-label="Enlace a esta seccion">#</a></h2>
 <ol>
 <li>Pulsa <strong>Ctrl+O</strong>.</li>
 <li>Entra en la carpeta <code>ejemplos</code> y elige, por ejemplo, <code>05_promedio_notas.alg</code>.</li>
-<li>Pulsa <strong>F5</strong>. La consola te preguntará "¿Cuántas notas?". Escribe <code>3</code> y pulsa Intro; luego las tres notas.</li>
+<li>Pulsa <strong>F5</strong>. La consola te preguntará <code>¿Cuántas notas?</code>. Escribe <code>3</code> y pulsa Intro; luego las tres notas.</li>
 <li>Fíjate cómo el diagrama de la derecha se corresponde con el texto de la izquierda.</li>
 </ol>
-<h2 id="2-5-ahora-tu">2.5 Ahora tú<a class="ancla" href="#2-5-ahora-tu" aria-label="Enlace a esta seccion">#</a></h2>
+<p>Si prefieres que el programa avance despacio, abre el mismo ejemplo y pulsa <strong>F10</strong> varias veces (capítulo 11).</p>
+<h2 id="2-8-tema-claro-y-oscuro">2.8 Tema claro y oscuro<a class="ancla" href="#2-8-tema-claro-y-oscuro" aria-label="Enlace a esta seccion">#</a></h2>
+<p>El menú <strong>Ver &gt; Tema oscuro</strong> cambia los colores del editor, la consola, la tabla de variables y el diagrama a una paleta oscura, que cansa menos la vista de noche. El menú, la barra de botones y la barra de título conservan el aspecto claro de Windows. Al exportar el diagrama como PNG se usa siempre la paleta clara con fondo blanco, para que se vea bien en un documento.</p>
+<h2 id="2-9-limitaciones-conocidas">2.9 Limitaciones conocidas<a class="ancla" href="#2-9-limitaciones-conocidas" aria-label="Enlace a esta seccion">#</a></h2>
+<p>Para que no busques lo que no existe, estas son las cosas que Alglen <strong>no</strong> hace en esta versión:</p>
+<ul>
+<li><strong>No hay buscar ni reemplazar</strong> texto en el editor.</li>
+<li><strong>No hay pestañas</strong>: cada ventana trabaja con un solo algoritmo. Para tener dos a la vez, abre el segundo desde el Explorador con doble clic (se abre en otra ventana de Alglen).</li>
+<li><strong>No se puede soltar un archivo <code>.alg</code> sobre una ventana ya abierta</strong> (sí sobre el icono del programa, ver capítulo 1).</li>
+<li><strong>Con F5 no se resalta la línea actual</strong>: durante una ejecución normal solo se actualiza la tabla de variables. La línea y la figura se resaltan con <strong>F10</strong> o cuando la ejecución está en pausa.</li>
+<li><strong>El diagrama no se puede editar</strong>, ni se pueden seleccionar figuras con el ratón (solo zoom y desplazamiento).</li>
+<li><strong>El tema oscuro</strong> no cambia el menú, la barra de botones ni la barra de título.</li>
+<li><strong>Exportar SVG</strong> guarda solo el diagrama del programa principal, sin los de las funciones; <strong>PNG</strong> sí incluye todos.</li>
+<li><strong>Ctrl+rueda en el editor</strong> está desactivado a propósito (cambiar el tamaño de la letra descuadraría la numeración).</li>
+<li><strong>No se guarda la disposición</strong> de los paneles al cerrar.</li>
+<li>La pantalla se ajusta a la escala de Windows (DPI), pero solo se ha comprobado con la escala del 100 %.</li>
+</ul>
+<h2 id="2-10-ahora-tu">2.10 Ahora tú<a class="ancla" href="#2-10-ahora-tu" aria-label="Enlace a esta seccion">#</a></h2>
 <p>Abre <code>08_tabla_multiplicar.alg</code>, ejecútalo con F5 y escribe <code>9</code> cuando pregunte. Luego cambia en el editor <code>hasta 10</code> por <code>hasta 12</code> y vuelve a ejecutar. ¿Cuántas líneas muestra ahora?</p>
 <p><strong>Solución:</strong> doce líneas, de <code>9 x 1 = 9</code> a <code>9 x 12 = 108</code>.</p>
+<p>Y para practicar con el editor: escribe <code>Mos</code> en una línea nueva, pulsa Ctrl+Espacio y elige <code>Mostrar "Hola mundo"</code> con Intro.</p>
 <hr>
 <h1 id="capitulo-3-variables-y-tipos">Capítulo 3. Variables y tipos<a class="ancla" href="#capitulo-3-variables-y-tipos" aria-label="Enlace a esta seccion">#</a></h1>
 <h2 id="3-1-que-es-una-variable">3.1 Qué es una variable<a class="ancla" href="#3-1-que-es-una-variable" aria-label="Enlace a esta seccion">#</a></h2>
@@ -358,8 +489,8 @@ precio vale 2.5.
 </ul>
 <h2 id="3-6-usar-una-variable-que-no-existe">3.6 Usar una variable que no existe<a class="ancla" href="#3-6-usar-una-variable-que-no-existe" aria-label="Enlace a esta seccion">#</a></h2>
 <p>Si usas una variable antes de darle un valor, Alglen se detiene y te lo explica:</p>
-<pre class="bloque text" data-etiqueta="Resultado"><code>Línea 2: La variable "total" todavía no tiene valor. Dale un valor antes de usarla (por ejemplo: Poner total en 0).</code></pre>
-<p>Ocurre casi siempre por un despiste o una errata en el nombre (<code>totl</code> en vez de <code>total</code>). Lo verás con más detalle en el capítulo 14.</p>
+<pre class="bloque text" data-etiqueta="Resultado"><code>Error en la línea 2: La variable 'total' no tiene valor todavía</code></pre>
+<p>Ocurre casi siempre por un despiste o una errata en el nombre (<code>totl</code> en vez de <code>total</code>), o por olvidar un <code>Poner total en 0.</code> antes de usar la variable. Lo verás con más detalle en el capítulo 14.</p>
 <h2 id="3-7-ahora-tu">3.7 Ahora tú<a class="ancla" href="#3-7-ahora-tu" aria-label="Enlace a esta seccion">#</a></h2>
 <p>Guarda tu nombre en una variable y tu año de nacimiento en otra. Calcula tu edad aproximada en 2026 y muéstrala.</p>
 <p><strong>Solución:</strong></p>
@@ -550,7 +681,8 @@ falso</code></pre>
 <h2 id="5-7-dos-trampas-habituales">5.7 Dos trampas habituales<a class="ancla" href="#5-7-dos-trampas-habituales" aria-label="Enlace a esta seccion">#</a></h2>
 <ul>
 <li><strong>Dividir</strong> da decimales: <code>7 / 2</code> es <code>3.5</code>. Si solo quieres la parte entera, usa <code>entero(7 / 2)</code>, que da <code>3</code>.</li>
-<li><strong>Texto no es número</strong>: <code>"5" + 1</code> no tiene sentido. Convierte con <code>número("5")</code>.</li>
+<li><strong>Texto no es número</strong>: <code>"5" + 1</code> <strong>no suma</strong>: como uno de los lados es un texto, Alglen los pega y da el texto <code>51</code>. Y <code>"5" * 2</code> da un error (<code>Se esperaba un número pero se encontró el texto "5"</code>). Convierte con <code>número("5")</code> antes de calcular.</li>
+<li><strong>Otras formas de escribirlo</strong>: <code>resto(17, 5)</code> es lo mismo que <code>resto de 17 entre 5</code> (da <code>2</code>) y <code>potencia(2, 10)</code> lo mismo que <code>2 elevado a 10</code> (da <code>1024</code>).</li>
 </ul>
 <h2 id="5-8-ahora-tu">5.8 Ahora tú<a class="ancla" href="#5-8-ahora-tu" aria-label="Enlace a esta seccion">#</a></h2>
 <p>Pide un número de segundos y muestra cuántos minutos completos son y cuántos segundos sobran.</p>
@@ -630,7 +762,7 @@ falso</code></pre>
 <p>Ejemplo completo: <a href="../ejemplos/21_calculadora_segun.alg">21_calculadora_segun.alg</a>.</p>
 <h2 id="6-6-errores-tipicos-con-las-decisiones">6.6 Errores típicos con las decisiones<a class="ancla" href="#6-6-errores-tipicos-con-las-decisiones" aria-label="Enlace a esta seccion">#</a></h2>
 <ul>
-<li><strong>Olvidar el <code>entonces:</code> o los dos puntos</strong> al final de un bloque.</li>
+<li><strong>Olvidar el <code>entonces:</code> o los dos puntos</strong> al final de un bloque. Alglen perdona los dos puntos si la línea siguiente tiene sangría, pero si no hay ni dos puntos ni sangría da el error <code>Esta frase abre un bloque, pero falta «:» al final de la línea.</code></li>
 <li><strong>Olvidar la sangría</strong> de las líneas del bloque.</li>
 <li><strong>Poner un <code>Si no</code> suelto</strong>, sin un <code>Si</code> justo antes y al mismo nivel de sangría.</li>
 <li><strong>Condiciones imposibles</strong>: <code>Si n es mayor que 5 y n es menor que 3</code> nunca será verdadera.</li>
@@ -726,7 +858,7 @@ Vuelta 5</code></pre>
         <span class="k">Terminar</span>.
     <span class="k">Sumar</span> gasto a total.</code></pre>
 <p>Un <code>Mientras verdadero</code> nunca acabaría solo; por eso necesita el <code>Terminar.</code> Ejemplo completo: <a href="../ejemplos/40_terminar_programa.alg">40_terminar_programa.alg</a>.</p>
-<blockquote><p>Nota: la frase <code>Salir del bucle.</code> (salir de un bucle sin terminar el programa) es opcional y puede no estar disponible en tu versión. Si no la tienes, ajusta la condición del bucle para que termine.</p></blockquote>
+<blockquote><p>Nota: en Alglen no existe «Salir del bucle» (si lo escribes, da un error). Para terminar un bucle, haz que su condición deje de cumplirse; el capítulo 13 y el capítulo 14 lo explican.</p></blockquote>
 <h2 id="7-6-bucles-dentro-de-bucles">7.6 Bucles dentro de bucles<a class="ancla" href="#7-6-bucles-dentro-de-bucles" aria-label="Enlace a esta seccion">#</a></h2>
 <p>Un bucle puede contener otro. Por cada vuelta del exterior, el interior da todas sus vueltas, como las horas y los minutos de un reloj:</p>
 <pre class="bloque alg" data-etiqueta="Alglen"><code><span class="k">Para</span> fila desde 1 hasta 3:
@@ -796,6 +928,13 @@ Y el último, otra vez: 9</code></pre>
     <span class="k">Sumar</span> elemento i de precios a total.
 <span class="k">Mostrar</span> <span class="s">"Total:"</span>, total.</code></pre>
 <pre class="bloque text" data-etiqueta="Resultado"><code>Total: 40</code></pre>
+<p>Si no necesitas la posición, hay una forma más corta, <code>Para cada</code>, que toma uno a uno los elementos:</p>
+<pre class="bloque alg" data-etiqueta="Alglen"><code><span class="k">Crear la lista</span> precios con 10, 25, 5.
+<span class="k">Poner</span> total en 0.
+<span class="k">Para</span> cada precio en precios:
+    <span class="k">Sumar</span> precio a total.
+<span class="k">Mostrar</span> <span class="s">"Total:"</span>, total.</code></pre>
+<pre class="bloque text" data-etiqueta="Resultado"><code>Total: 40</code></pre>
 <p>El patrón del <strong>máximo</strong>: empieza suponiendo que el primero es el mayor y compara con los demás:</p>
 <pre class="bloque alg" data-etiqueta="Alglen"><code><span class="k">Crear la lista</span> datos con 8, 3, 15, 4.
 <span class="k">Calcular</span> maximo como elemento 1 de datos.
@@ -859,13 +998,13 @@ Y el último, otra vez: 9</code></pre>
 Hola Luis</code></pre>
 <h2 id="9-4-cada-funcion-tiene-sus-propias-variables">9.4 Cada función tiene sus propias variables<a class="ancla" href="#9-4-cada-funcion-tiene-sus-propias-variables" aria-label="Enlace a esta seccion">#</a></h2>
 <p>Las variables creadas <strong>dentro</strong> de una función son privadas de esa función: viven solo mientras se ejecuta y no se mezclan con las de fuera. Es como una cocina ajena: lo que cocinas allí no sale de allí, salvo lo que entregues con <code>Devolver</code>. Por eso, pasa a la función todo lo que necesite como <strong>parámetro</strong>.</p>
-<pre class="bloque alg" data-etiqueta="Alglen"><code><span class="k">Definir función</span> potencia que recibe base, exponente:
+<pre class="bloque alg" data-etiqueta="Alglen"><code><span class="k">Definir función</span> potencia_de que recibe base, exponente:
     <span class="k">Poner</span> res en 1.
     <span class="k">Repetir</span> exponente veces:
         <span class="k">Multiplicar</span> res por base.
     <span class="k">Devolver</span> res.
 
-<span class="k">Llamar a</span> potencia con 2, 10 y guardar el resultado en r.
+<span class="k">Llamar a</span> potencia_de con 2, 10 y guardar el resultado en r.
 <span class="k">Mostrar</span> <span class="s">"2 elevado a 10 es"</span>, r.</code></pre>
 <pre class="bloque text" data-etiqueta="Resultado"><code>2 elevado a 10 es 1024</code></pre>
 <p>Ejemplos: <a href="../ejemplos/24_potencia_con_funcion.alg">24_potencia_con_funcion.alg</a> y <a href="../ejemplos/42_funcion_promedio.alg">42_funcion_promedio.alg</a>.</p>
@@ -927,18 +1066,43 @@ Mover disco 1 de B a C</code></pre>
 <hr>
 <h1 id="capitulo-10-diagramas-de-flujo">Capítulo 10. Diagramas de flujo<a class="ancla" href="#capitulo-10-diagramas-de-flujo" aria-label="Enlace a esta seccion">#</a></h1>
 <p>Un <strong>diagrama de flujo</strong> es el dibujo de un algoritmo: figuras unidas por flechas que indican el orden de los pasos. Es como el plano de un metro: no te dice cómo es cada estación por dentro, pero te enseña por dónde puedes ir y dónde hay bifurcaciones.</p>
-<p>En Alglen <strong>no tienes que dibujarlo</strong>: el panel de la derecha lo genera solo a partir del texto, y siempre corresponde con tu código.</p>
+<p>En Alglen <strong>no tienes que dibujarlo</strong>: el panel de la derecha lo genera solo a partir del texto, y siempre corresponde con tu código. Se actualiza unas décimas de segundo después de que dejas de teclear.</p>
 <h2 id="10-1-los-simbolos">10.1 Los símbolos<a class="ancla" href="#10-1-los-simbolos" aria-label="Enlace a esta seccion">#</a></h2>
 <div class="tabla"><table>
-<thead><tr><th>Figura</th><th>Nombre</th><th>Qué significa</th><th>Ejemplo de texto</th></tr></thead><tbody>
-<tr><td>Óvalo</td><td><strong>Inicio / Fin</strong></td><td>Dónde empieza y dónde termina el algoritmo</td><td><code>Inicio</code>, <code>Fin</code></td></tr>
-<tr><td>Rectángulo</td><td><strong>Proceso</strong></td><td>Una acción o un cálculo</td><td><code>suma = suma + i</code></td></tr>
-<tr><td>Paralelogramo</td><td><strong>Entrada / Salida</strong></td><td>Se lee o se muestra un dato</td><td><code>Leer edad</code>, <code>Mostrar suma</code></td></tr>
-<tr><td>Rombo</td><td><strong>Decisión</strong></td><td>Una pregunta con dos salidas: <strong>Sí</strong> y <strong>No</strong></td><td><code>edad &gt;= 18</code></td></tr>
-<tr><td>Rectángulo con barras laterales</td><td><strong>Subproceso</strong></td><td>Una llamada a una función</td><td><code>factorial(5)</code></td></tr>
-<tr><td>Círculo pequeño</td><td><strong>Conector</strong></td><td>Un punto donde se juntan caminos</td><td>(sin texto)</td></tr>
-<tr><td>Flecha</td><td><strong>Flujo</strong></td><td>Indica la dirección: de una figura a la siguiente</td><td></td></tr>
+<thead><tr><th>Figura</th><th>Nombre</th><th>Color</th><th>Qué significa</th><th>Texto de ejemplo</th></tr></thead><tbody>
+<tr><td>Óvalo</td><td><strong>Inicio / Fin</strong></td><td>Verde</td><td>Dónde empieza y dónde termina el algoritmo</td><td><code>Inicio</code>, <code>Fin</code></td></tr>
+<tr><td>Rectángulo</td><td><strong>Proceso</strong></td><td>Azul</td><td>Una acción o un cálculo</td><td><code>suma ← suma + i</code></td></tr>
+<tr><td>Paralelogramo</td><td><strong>Entrada / Salida</strong></td><td>Naranja claro</td><td>Se lee o se muestra un dato</td><td><code>Leer edad</code>, <code>Mostrar suma</code></td></tr>
+<tr><td>Rombo</td><td><strong>Decisión</strong></td><td>Amarillo</td><td>Una pregunta con dos salidas: <strong>Sí</strong> y <strong>No</strong></td><td><code>¿edad ≥ 18?</code></td></tr>
+<tr><td>Rectángulo con barras laterales</td><td><strong>Subproceso</strong></td><td>Lila</td><td>Una llamada a una función</td><td><code>d ← doble(4)</code></td></tr>
+<tr><td>Círculo pequeño</td><td><strong>Conector</strong></td><td>Gris</td><td>Un punto donde se juntan caminos</td><td>(sin texto)</td></tr>
+<tr><td>Flecha</td><td><strong>Flujo</strong></td><td></td><td>Indica la dirección: de una figura a la siguiente</td><td></td></tr>
 </tbody></table></div>
+<h3 id="como-escribe-alglen-el-texto-de-las-figuras">Cómo escribe Alglen el texto de las figuras<a class="ancla" href="#como-escribe-alglen-el-texto-de-las-figuras" aria-label="Enlace a esta seccion">#</a></h3>
+<p>El diagrama no copia tus frases: las traduce a una notación corta, la misma de siempre en los diagramas de flujo.</p>
+<div class="tabla"><table>
+<thead><tr><th>Tú escribes</th><th>La figura dice</th></tr></thead><tbody>
+<tr><td><code>Poner suma en 0.</code> / <code>Calcular suma como suma + nota.</code></td><td><code>suma ← 0</code> / <code>suma ← suma + nota</code> (la flecha <code>←</code> significa "guarda en")</td></tr>
+<tr><td><code>Sumar nota a suma.</code>, <code>Incrementar i.</code></td><td><code>suma ← suma + nota</code>, <code>i ← i + 1</code></td></tr>
+<tr><td><code>Leer edad.</code> / <code>Pedir al usuario "Edad:" y guardarla en edad.</code></td><td><code>Leer edad</code></td></tr>
+<tr><td><code>Mostrar "Hola", nombre.</code></td><td><code>Mostrar "Hola", nombre</code></td></tr>
+<tr><td><code>Si edad es mayor o igual que 18</code></td><td><code>¿edad ≥ 18?</code></td></tr>
+<tr><td><code>Mientras n es mayor que 0:</code></td><td><code>¿n &gt; 0?</code></td></tr>
+<tr><td><code>Si n es igual a 0</code> / <code>es distinto de</code></td><td><code>¿n = 0?</code> / <code>¿n ≠ 0?</code></td></tr>
+<tr><td><code>a por b</code>, <code>a entre b</code></td><td><code>a × b</code>, <code>a ÷ b</code></td></tr>
+<tr><td><code>resto de 17 entre 5</code></td><td><code>17 mod 5</code></td></tr>
+<tr><td><code>2 elevado a 3</code></td><td><code>2 ^ 3</code></td></tr>
+<tr><td><code>Crear la lista notas con 5, 7.</code></td><td><code>notas ← [5, 7]</code></td></tr>
+<tr><td><code>Agregar 3 a notas.</code></td><td><code>Agregar 3 a notas</code></td></tr>
+<tr><td><code>Quitar el elemento 2 de notas.</code></td><td><code>Quitar elemento 2 de notas</code></td></tr>
+<tr><td><code>Poner en el elemento 1 de notas el valor 9.</code></td><td><code>notas[1] ← 9</code></td></tr>
+<tr><td><code>elemento 1 de notas</code></td><td><code>notas[1]</code></td></tr>
+<tr><td><code>Llamar a doble con 4 y guardar el resultado en d.</code></td><td><code>d ← doble(4)</code></td></tr>
+<tr><td><code>Llamar a saludar con "Ana".</code></td><td><code>Llamar saludar("Ana")</code></td></tr>
+<tr><td><code>Devolver n * 2.</code></td><td><code>Devolver n × 2</code></td></tr>
+<tr><td><code>Terminar.</code></td><td><code>Detener</code> (en un óvalo verde)</td></tr>
+</tbody></table></div>
+<p>Los símbolos de comparación son <code>=</code>, <code>≠</code>, <code>&lt;</code>, <code>&gt;</code>, <code>≤</code> y <code>≥</code>. Las condiciones con <code>y</code>, <code>o</code> y <code>no</code> se escriben tal cual: <code>¿r ≠ 0 y no (p mod 2 = 0)?</code>. Fíjate también en que los nombres de funciones predefinidas salen sin tilde (<code>raiz(9)</code>).</p>
 <h2 id="10-2-como-leer-un-diagrama">10.2 Cómo leer un diagrama<a class="ancla" href="#10-2-como-leer-un-diagrama" aria-label="Enlace a esta seccion">#</a></h2>
 <ol>
 <li>Empieza en el óvalo de <strong>Inicio</strong> y sigue las flechas <strong>de arriba abajo</strong>.</li>
@@ -947,17 +1111,18 @@ Mover disco 1 de B a C</code></pre>
 <li>Si una flecha <strong>vuelve hacia arriba</strong>, es un bucle: estás repitiendo pasos.</li>
 <li>Termina al llegar al óvalo de <strong>Fin</strong>.</li>
 </ol>
+<p>Si la primera línea de tu algoritmo es <code>Algoritmo: título</code>, ese título aparece escrito encima del diagrama.</p>
 <h2 id="10-3-ejemplo-1-una-decision">10.3 Ejemplo 1: una decisión<a class="ancla" href="#10-3-ejemplo-1-una-decision" aria-label="Enlace a esta seccion">#</a></h2>
 <p>Este es el código:</p>
 <pre class="bloque alg" data-etiqueta="Alglen"><code><span class="k">Pedir</span> al usuario <span class="s">"Edad:"</span> y guardarla en edad.
 <span class="k">Si</span> edad es mayor o igual que 18, mostrar <span class="s">"Mayor de edad"</span>.
 <span class="k">Si no</span>, mostrar <span class="s">"Menor de edad"</span>.</code></pre>
-<p>Y este es su diagrama (en el IDE tiene colores y figuras de verdad; aquí lo dibujamos con texto):</p>
+<p>Estas son las figuras que genera Alglen, en este orden: <code>Inicio</code>, <code>Leer edad</code>, <code>¿edad ≥ 18?</code>, <code>Mostrar "Mayor de edad"</code> (salida <strong>Sí</strong>), <code>Mostrar "Menor de edad"</code> (salida <strong>No</strong>), un conector y <code>Fin</code>. En el IDE tiene colores y figuras de verdad; aquí lo dibujamos con texto:</p>
 <pre class="bloque text" data-etiqueta="Resultado"><code>              (  Inicio  )
                    |
              / Leer edad /
                    |
-            &lt; edad &gt;= 18 ? &gt;
+            &lt; ¿edad ≥ 18? &gt;
              Sí /      \ No
                /        \
  / Mostrar "Mayor     / Mostrar "Menor
@@ -970,8 +1135,8 @@ Mover disco 1 de B a C</code></pre>
 <p>Paso a paso:</p>
 <ol>
 <li><strong>Inicio:</strong> el algoritmo arranca.</li>
-<li><strong>Paralelogramo "Leer edad":</strong> la consola pregunta "Edad:" y guarda lo que escribas.</li>
-<li><strong>Rombo "edad &gt;= 18":</strong> el programa responde la pregunta. Con 20 sale por <strong>Sí</strong>; con 15, por <strong>No</strong>.</li>
+<li><strong>Paralelogramo <code>Leer edad</code>:</strong> la consola pregunta "Edad:" y guarda lo que escribas.</li>
+<li><strong>Rombo <code>¿edad ≥ 18?</code>:</strong> el programa responde la pregunta. Con 20 sale por <strong>Sí</strong>; con 15, por <strong>No</strong>.</li>
 <li><strong>Un paralelogramo de salida</strong> en cada rama: solo se recorre una de las dos.</li>
 <li>Las ramas se juntan en el <strong>conector</strong> y se llega a <strong>Fin</strong>.</li>
 </ol>
@@ -980,57 +1145,77 @@ Mover disco 1 de B a C</code></pre>
 <span class="k">Para</span> i desde 1 hasta 3:
     <span class="k">Sumar</span> i a suma.
 <span class="k">Mostrar</span> suma.</code></pre>
+<p>Al ejecutarlo muestra <code>6</code>. Y este es su diagrama, con las figuras tal como las genera Alglen:</p>
 <pre class="bloque text" data-etiqueta="Resultado"><code>          (  Inicio  )
                |
-         [ suma = 0 ]
+         [ suma ← 0 ]
                |
-          [ i = 1 ]
+          [ i ← 1 ]
                |
                v
-        &lt;  i &lt;= 3 ?  &gt;-------- No --------+
-               | Sí                       |
-               v                          v
-      [ suma = suma + i ]          / Mostrar suma /
-               |                          |
-          [ i = i + 1 ]               (   Fin   )
-               |
-               +----&gt; (vuelve al rombo)</code></pre>
-<p>El rombo es el "guardia" del bucle: mientras la respuesta sea <strong>Sí</strong>, entra al cuerpo; cuando es <strong>No</strong>, sale hacia abajo. La flecha que vuelve arriba es lo que hace que se repita. Si ejecutas el algoritmo con F10, verás cómo la figura iluminada recorre el dibujo:</p>
+  +------&gt; &lt; ¿i ≤ 3? &gt; ----- No ------+
+  |            | Sí                    |
+  |            v                       v
+  |   [ suma ← suma + i ]      / Mostrar suma /
+  |            |                       |
+  |     [ i ← i + 1 ]              (  Fin  )
+  |            |
+  +------------+</code></pre>
+<p>El rombo es el "guardia" del bucle: mientras la respuesta sea <strong>Sí</strong>, entra al cuerpo; cuando es <strong>No</strong>, sale hacia abajo. La flecha que vuelve arriba es lo que hace que se repita. Si sigues el dibujo con el dedo, pasas por las figuras en este orden:</p>
 <div class="tabla"><table>
-<thead><tr><th>Paso</th><th>Figura</th><th><code>i</code></th><th><code>suma</code></th></tr></thead><tbody>
-<tr><td>1</td><td><code>suma = 0</code></td><td></td><td>0</td></tr>
-<tr><td>2</td><td><code>i = 1</code></td><td>1</td><td>0</td></tr>
-<tr><td>3</td><td><code>i &lt;= 3 ?</code> → Sí</td><td>1</td><td>0</td></tr>
-<tr><td>4</td><td><code>suma = suma + i</code></td><td>1</td><td>1</td></tr>
-<tr><td>5</td><td><code>i &lt;= 3 ?</code> → Sí</td><td>2</td><td>1</td></tr>
-<tr><td>6</td><td><code>suma = suma + i</code></td><td>2</td><td>3</td></tr>
-<tr><td>7</td><td><code>i &lt;= 3 ?</code> → Sí</td><td>3</td><td>3</td></tr>
-<tr><td>8</td><td><code>suma = suma + i</code></td><td>3</td><td>6</td></tr>
-<tr><td>9</td><td><code>i &lt;= 3 ?</code> → No</td><td>4</td><td>6</td></tr>
-<tr><td>10</td><td><code>Mostrar suma</code> (muestra 6)</td><td>4</td><td>6</td></tr>
+<thead><tr><th>Figura</th><th><code>i</code></th><th><code>suma</code></th></tr></thead><tbody>
+<tr><td><code>suma ← 0</code></td><td></td><td>0</td></tr>
+<tr><td><code>i ← 1</code></td><td>1</td><td>0</td></tr>
+<tr><td><code>¿i ≤ 3?</code> → Sí</td><td>1</td><td>0</td></tr>
+<tr><td><code>suma ← suma + i</code></td><td>1</td><td>1</td></tr>
+<tr><td><code>i ← i + 1</code></td><td>2</td><td>1</td></tr>
+<tr><td><code>¿i ≤ 3?</code> → Sí</td><td>2</td><td>1</td></tr>
+<tr><td><code>suma ← suma + i</code></td><td>2</td><td>3</td></tr>
+<tr><td><code>i ← i + 1</code></td><td>3</td><td>3</td></tr>
+<tr><td><code>¿i ≤ 3?</code> → Sí</td><td>3</td><td>3</td></tr>
+<tr><td><code>suma ← suma + i</code></td><td>3</td><td>6</td></tr>
+<tr><td><code>i ← i + 1</code></td><td>4</td><td>6</td></tr>
+<tr><td><code>¿i ≤ 3?</code> → No</td><td>4</td><td>6</td></tr>
+<tr><td><code>Mostrar suma</code> (muestra 6)</td><td>4</td><td>6</td></tr>
 </tbody></table></div>
+<p>Ojo: este recorrido es más detallado que el del paso a paso. En el diagrama, la preparación del contador (<code>i ← 1</code>), la pregunta (<code>¿i ≤ 3?</code>) y el avance (<code>i ← i + 1</code>) son figuras separadas, mientras que el intérprete las junta en un único paso del <code>Para</code> (capítulo 11).</p>
 <h2 id="10-5-como-se-dibuja-cada-estructura">10.5 Cómo se dibuja cada estructura<a class="ancla" href="#10-5-como-se-dibuja-cada-estructura" aria-label="Enlace a esta seccion">#</a></h2>
 <ul>
-<li><strong>Decisión <code>Si</code>:</strong> un rombo con dos ramas que se unen después.</li>
+<li><strong>Decisión <code>Si</code>:</strong> un rombo <code>¿condición?</code> con dos ramas, <strong>Sí</strong> y <strong>No</strong>, que se unen después en un conector. Si no hay <code>Si no</code>, la rama <strong>No</strong> va directa al conector.</li>
 <li><strong><code>Si no, si</code>:</strong> rombos encadenados, uno en la salida <strong>No</strong> del anterior.</li>
-<li><strong><code>Según</code>:</strong> una sucesión de rombos, uno por cada caso, más la salida <code>En otro caso</code>.</li>
-<li><strong><code>Para</code>, <code>Mientras</code>, <code>Repetir N veces</code>:</strong> un rombo antes del cuerpo, con una flecha que regresa a él.</li>
-<li><strong><code>Repetir ... Hasta que</code>:</strong> el cuerpo va primero y el rombo después, con la flecha de vuelta hacia arriba si la condición aún no se cumple.</li>
-<li><strong>Funciones:</strong> cada función tiene su propio diagrama, con su Inicio y Fin; las llamadas se ven como subproceso.</li>
+<li><strong><code>Según</code>:</strong> una cadena de rombos, uno por cada caso, con el texto <code>¿valor = caso?</code> (por ejemplo <code>¿op = 1?</code>, <code>¿op = 2?</code>). Si ninguno se cumple, se sigue por el último <strong>No</strong>, que es el <code>En otro caso</code>.</li>
+<li><strong><code>Para i desde A hasta B</code>:</strong> primero un rectángulo <code>i ← A</code>; luego un rombo <code>¿i ≤ B?</code> (si el paso es negativo, <code>¿i ≥ B?</code>); en la salida <strong>Sí</strong>, el cuerpo y un rectángulo final <code>i ← i + 1</code> (o <code>i ← i - 3</code> si el paso es -3) con una flecha que <strong>vuelve al rombo</strong>; en la salida <strong>No</strong>, el resto del programa.</li>
+<li><strong><code>Para cada X en L</code>:</strong> se dibuja como un <code>Para</code> sobre una posición oculta: <code>_posicion_x ← 1</code>, el rombo <code>¿_posicion_x ≤ longitud(L)?</code>, la asignación <code>x ← L[_posicion_x]</code>, el cuerpo y <code>_posicion_x ← _posicion_x + 1</code>. (Esa variable <code>_posicion_x</code> solo existe en el dibujo.)</li>
+<li><strong><code>Repetir N veces</code>:</strong> igual que un <code>Para</code>, pero con un contador ficticio llamado <code>contador</code>: <code>contador ← 1</code>, <code>¿contador ≤ N?</code>, el cuerpo y <code>contador ← contador + 1</code>.</li>
+<li><strong><code>Mientras</code>:</strong> un rombo antes del cuerpo y, al final del cuerpo, una flecha que regresa a él.</li>
+<li><strong><code>Repetir ... Hasta que</code>:</strong> el cuerpo va primero y el rombo después. En el rombo, la salida <strong>Sí</strong> (la condición ya se cumple) sigue adelante y la salida <strong>No</strong> vuelve hacia arriba, al principio del cuerpo.</li>
+<li><strong><code>Llamar a</code> y llamadas con resultado:</strong> <code>Llamar a doble con 4 y guardar el resultado en d</code> es un <strong>subproceso</strong> <code>d ← doble(4)</code>; <code>Llamar a saludar con "Ana"</code> es el subproceso <code>Llamar saludar("Ana")</code>. En cambio, una función usada dentro de una cuenta (<code>Calcular e como doble(5)</code>) sale como un rectángulo normal, <code>e ← doble(5)</code>.</li>
+<li><strong>Funciones:</strong> cada función tiene <strong>su propio diagrama</strong>, con su propio inicio (<code>Función doble(n)</code>) y su fin. Aparecen debajo del diagrama principal, cada uno con su título (<code>Programa principal</code>, <code>Función: doble</code>).</li>
+<li><strong><code>Terminar</code>:</strong> un óvalo verde con el texto <code>Detener</code>.</li>
 </ul>
-<h2 id="10-6-controles-del-panel-de-diagrama">10.6 Controles del panel de diagrama<a class="ancla" href="#10-6-controles-del-panel-de-diagrama" aria-label="Enlace a esta seccion">#</a></h2>
+<h2 id="10-6-limitaciones-del-diagrama">10.6 Limitaciones del diagrama<a class="ancla" href="#10-6-limitaciones-del-diagrama" aria-label="Enlace a esta seccion">#</a></h2>
+<p>El diagrama es una ayuda visual, y tiene algunas simplificaciones que conviene conocer:</p>
 <ul>
-<li><strong>Acercar y alejar</strong> con el menú <strong>Diagrama</strong> o con la rueda del ratón.</li>
-<li><strong>Desplazar</strong> arrastrando.</li>
-<li><strong>Figura en ejecución resaltada</strong> cuando ejecutas (F5) o avanzas con F10.</li>
-<li><strong>Exportar</strong> el diagrama como imagen <strong>PNG</strong> o como dibujo vectorial <strong>SVG</strong> (menú <strong>Diagrama</strong>), para ponerlo en un documento o presentación.</li>
+<li><strong><code>Terminar</code> corta solo esa rama.</strong> Se dibuja un óvalo <code>Detener</code> sin flecha de salida; lo que va después de él en esa rama no se dibuja. Las demás ramas siguen hasta el <code>Fin</code> normal.</li>
+<li><strong><code>Devolver</code> no corta el flujo en el dibujo.</strong> Dentro de una función, <code>Devolver 1</code> es un rectángulo y el dibujo <strong>continúa</strong> con lo siguiente, aunque en la ejecución real la función termina ahí. Es solo una simplificación del dibujo; el programa se comporta bien.</li>
+<li><strong>Los algoritmos con muchas estructuras anidadas salen anchos y altos</strong> (un <code>Para</code> dentro de otro <code>Para</code> con un <code>Si</code> dentro, por ejemplo). Usa <strong>Ajustar</strong> (doble clic en el diagrama) o el zoom para verlos enteros, o exporta la imagen y ábrela en otro programa.</li>
+<li><strong>No se puede editar</strong> ni seleccionar figuras con el ratón: para cambiar el dibujo, cambia el texto.</li>
+<li><strong>Si el algoritmo tiene errores de escritura</strong>, el diagrama se dibuja con lo que Alglen ha podido entender.</li>
 </ul>
-<h2 id="10-7-ahora-tu">10.7 Ahora tú<a class="ancla" href="#10-7-ahora-tu" aria-label="Enlace a esta seccion">#</a></h2>
+<h2 id="10-7-controles-del-panel-de-diagrama">10.7 Controles del panel de diagrama<a class="ancla" href="#10-7-controles-del-panel-de-diagrama" aria-label="Enlace a esta seccion">#</a></h2>
+<ul>
+<li><strong>Acercar y alejar</strong> con <strong>Ctrl+rueda del ratón</strong>, los botones <strong>Acercar</strong> y <strong>Alejar</strong> o los atajos <strong>Ctrl++</strong> y <strong>Ctrl+-</strong>.</li>
+<li><strong>Desplazar</strong> arrastrando con el ratón (también con la rueda y con Mayús+rueda).</li>
+<li><strong>Ajustar a la ventana:</strong> doble clic en el diagrama, el botón <strong>Ajustar</strong> o <strong>Ctrl+0</strong>.</li>
+<li><strong>Figura resaltada</strong> cuando avanzas con <strong>F10</strong> o cuando la ejecución está en pausa: la figura de la instrucción que toca se rellena de amarillo con borde naranja. Con <strong>F5</strong> no se resalta.</li>
+<li><strong>Exportar</strong> el diagrama como imagen <strong>PNG</strong> o como dibujo vectorial <strong>SVG</strong> (menú <strong>Diagrama</strong> o botones <strong>PNG</strong> y <strong>SVG</strong>), para ponerlo en un documento o presentación. El <strong>PNG</strong> incluye todos los diagramas (el principal y los de las funciones), a doble resolución y con fondo blanco. El <strong>SVG</strong> guarda solo el diagrama del programa principal.</li>
+</ul>
+<h2 id="10-8-ahora-tu">10.8 Ahora tú<a class="ancla" href="#10-8-ahora-tu" aria-label="Enlace a esta seccion">#</a></h2>
 <p>Dibuja en papel el diagrama de este algoritmo y luego compáralo con el que genera Alglen:</p>
 <pre class="bloque alg" data-etiqueta="Alglen"><code><span class="k">Pedir</span> al usuario <span class="s">"Número:"</span> y guardarlo en n.
 <span class="k">Si</span> n es par, mostrar <span class="s">"Par"</span>.
 <span class="k">Si no</span>, mostrar <span class="s">"Impar"</span>.</code></pre>
-<p><strong>Solución:</strong> Inicio, un paralelogramo <code>Leer n</code>, un rombo <code>n es par ?</code>, un paralelogramo <code>Mostrar "Par"</code> en la rama <strong>Sí</strong>, otro <code>Mostrar "Impar"</code> en la rama <strong>No</strong>, las dos ramas se unen y terminan en Fin.</p>
+<p><strong>Solución:</strong> Inicio, un paralelogramo <code>Leer n</code>, un rombo <code>¿n mod 2 = 0?</code>, un paralelogramo <code>Mostrar "Par"</code> en la rama <strong>Sí</strong>, otro <code>Mostrar "Impar"</code> en la rama <strong>No</strong>, un conector donde se unen las dos ramas, y Fin.</p>
 <hr>
 <h1 id="capitulo-11-ejecucion-paso-a-paso-y-depuracion">Capítulo 11. Ejecución paso a paso y depuración<a class="ancla" href="#capitulo-11-ejecucion-paso-a-paso-y-depuracion" aria-label="Enlace a esta seccion">#</a></h1>
 <h2 id="11-1-dos-maneras-de-ejecutar">11.1 Dos maneras de ejecutar<a class="ancla" href="#11-1-dos-maneras-de-ejecutar" aria-label="Enlace a esta seccion">#</a></h2>
@@ -1038,28 +1223,106 @@ Mover disco 1 de B a C</code></pre>
 <li><strong>F5, Ejecutar:</strong> corre el algoritmo de una vez hasta el final.</li>
 <li><strong>F10, Paso a paso:</strong> ejecuta <strong>una sola instrucción</strong> cada vez que lo pulsas. Es como ver una película fotograma a fotograma.</li>
 </ul>
+<p>Los dos modos se pueden mezclar: en pleno paso a paso, <strong>F5</strong> continúa a toda velocidad hasta el final; y si pulsas <strong>F10</strong> mientras un F5 está corriendo, la ejecución <strong>se pausa</strong> y a partir de ahí avanzas de una en una.</p>
+<p>La primera vez que pulsas F10, el programa <strong>arranca y se queda parado en la primera instrucción, sin ejecutarla</strong>. Esa instrucción queda marcada. Cada F10 siguiente ejecuta la instrucción marcada y marca la siguiente.</p>
 <p>Con el paso a paso verás a la vez:</p>
 <ul>
-<li><strong>El editor:</strong> la línea que se va a ejecutar a continuación.</li>
-<li><strong>El diagrama:</strong> la figura correspondiente, iluminada.</li>
-<li><strong>La tabla de variables:</strong> el valor de cada variable justo en ese instante.</li>
+<li><strong>El editor:</strong> la línea que se va a ejecutar <strong>a continuación</strong> (no la que acaba de ejecutarse), con fondo amarillo y una flecha naranja junto al número.</li>
+<li><strong>El diagrama:</strong> la figura correspondiente a esa línea, iluminada (relleno amarillo y borde naranja).</li>
+<li><strong>La tabla de variables:</strong> el valor de cada variable justo en ese instante, con lo que ha cambiado marcado en amarillo (ver 11.4).</li>
 <li><strong>La consola:</strong> lo que se ha mostrado hasta ahora (y las preguntas pendientes).</li>
+<li><strong>La barra de estado:</strong> el mensaje <code>Paso a paso: próxima instrucción en la línea 3 (F10 avanza, F5 continúa)</code>.</li>
 </ul>
-<p>El botón <strong>Detener</strong> (menú <strong>Ejecutar</strong>) interrumpe la ejecución en cualquier momento.</p>
-<h2 id="11-2-un-ejemplo-para-seguir">11.2 Un ejemplo para seguir<a class="ancla" href="#11-2-un-ejemplo-para-seguir" aria-label="Enlace a esta seccion">#</a></h2>
+<p>Otros controles: <strong>Mayús+F5</strong> (o el botón <strong>■ Detener</strong>) interrumpe la ejecución en cualquier momento, y <strong>Ctrl+F5</strong> (botón <strong>Reiniciar</strong>) vuelve al principio y se queda parado en la primera instrucción, listo para otra tanda de F10.</p>
+<h2 id="11-2-que-cuenta-como-un-paso">11.2 Qué cuenta como un paso<a class="ancla" href="#11-2-que-cuenta-como-un-paso" aria-label="Enlace a esta seccion">#</a></h2>
+<p>Un <strong>paso</strong> es lo que se ejecuta con una pulsación de F10. No siempre coincide con "una línea": depende de lo que haga la instrucción. Esta es la regla exacta que sigue el intérprete de Alglen:</p>
+<div class="tabla"><table>
+<thead><tr><th>Instrucción</th><th>Cuántos pasos cuesta</th></tr></thead><tbody>
+<tr><td><code>Poner</code>, <code>Calcular</code>, <code>Sumar</code>, <code>Restar</code>, <code>Incrementar</code>, <code>Mostrar</code>, <code>Pedir</code>, <code>Leer</code>, <code>Agregar</code>, <code>Quitar</code>, <code>Crear la lista</code>, <code>Terminar</code>...</td><td><strong>1 paso</strong> cada una. (<code>Pedir</code> y <code>Leer</code> esperan a que escribas la respuesta en la consola.)</td></tr>
+<tr><td><code>Si condición:</code></td><td><strong>1 paso</strong>: se evalúa la condición y se entra en el bloque que toque (o se salta). <code>Si no:</code> no tiene paso propio.</td></tr>
+<tr><td><code>Si no, si condición:</code></td><td><strong>1 paso más</strong>, pero solo si hay que evaluarla (es decir, si las condiciones anteriores han sido falsas).</td></tr>
+<tr><td><code>Según valor:</code></td><td><strong>1 paso</strong>: se compara con los casos y se entra en el que coincide.</td></tr>
+<tr><td><code>Mientras condición:</code></td><td><strong>1 paso por cada comprobación de la condición</strong>, incluida la última, la que sale del bucle. Un bucle de N vueltas son <strong>N + 1</strong> pasos de la línea <code>Mientras</code>.</td></tr>
+<tr><td><code>Para i desde A hasta B:</code></td><td>Igual: <strong>1 paso por cada comprobación</strong> (en ese mismo paso se le da su valor a <code>i</code>). N vueltas son <strong>N + 1</strong> pasos de la línea <code>Para</code>.</td></tr>
+<tr><td><code>Repetir N veces:</code></td><td>Igual: N vueltas son <strong>N + 1</strong> pasos de la línea <code>Repetir</code>; el último decide que ya no hay más vueltas.</td></tr>
+<tr><td><code>Repetir:</code> ... <code>Hasta que condición</code></td><td><strong>1 paso</strong> para entrar y <strong>1 paso por cada comprobación</strong> de <code>Hasta que</code>. Esa comprobación aparece marcada en la línea de <code>Repetir:</code>.</td></tr>
+<tr><td><code>Definir función</code></td><td><strong>0 pasos</strong>: una definición no se ejecuta; solo se ejecuta cuando alguien la llama.</td></tr>
+<tr><td><code>Llamar a f ...</code></td><td><strong>1 paso</strong> para entrar en la función. Después, cada instrucción de dentro cuenta como cualquier otra. <code>Devolver</code> cuenta como 1 paso. Si el cuerpo de la función termina sin <code>Devolver</code>, se vuelve al sitio de la llamada <strong>sin gastar ningún paso</strong>.</td></tr>
+<tr><td>Función dentro de una cuenta (<code>Calcular y como doble(x)</code>)</td><td>La línea se visita <strong>dos veces</strong>: la primera entra en la función; cuando la función devuelve su valor, se vuelve a la misma línea para terminar la cuenta y guardar el resultado.</td></tr>
+<tr><td>Comentarios y líneas en blanco</td><td><strong>0 pasos</strong>: no son instrucciones.</td></tr>
+</tbody></table></div>
+<p>Y dos detalles más:</p>
+<ul>
+<li><strong>Cada comprobación de una condición es un paso.</strong> Por eso, en un bucle verás que la flecha del editor vuelve a la línea del <code>Mientras</code> o del <code>Para</code> antes de cada vuelta. Es normal: es el momento en que el programa decide si da otra vuelta.</li>
+<li><strong>Hay un tope de 1 000 000 de pasos.</strong> Si un algoritmo lo supera, Alglen lo detiene diciendo que parece un bucle infinito (capítulo 14).</li>
+</ul>
+<p>El diagrama de flujo (capítulo 10) es más detallado que esto: dibuja el avance del contador de un <code>Para</code> como una figura aparte. El intérprete, en cambio, lo hace dentro del paso del propio <code>Para</code>.</p>
+<h2 id="11-3-un-ejemplo-para-seguir">11.3 Un ejemplo para seguir<a class="ancla" href="#11-3-un-ejemplo-para-seguir" aria-label="Enlace a esta seccion">#</a></h2>
 <p>Abre este algoritmo y pulsa <strong>F10</strong> repetidas veces, mirando la tabla de variables:</p>
 <pre class="bloque alg" data-etiqueta="Alglen"><code><span class="k">Poner</span> a_pagar en 100.
 <span class="k">Poner</span> descuento en 10.
 <span class="k">Calcular</span> a_pagar como a_pagar - a_pagar * descuento / 100.
 <span class="k">Mostrar</span> <span class="s">"Pagas"</span>, a_pagar.</code></pre>
 <div class="tabla"><table>
-<thead><tr><th>Tras la línea</th><th><code>a_pagar</code></th><th><code>descuento</code></th></tr></thead><tbody>
-<tr><td>1</td><td>100</td><td></td></tr>
-<tr><td>2</td><td>100</td><td>10</td></tr>
-<tr><td>3</td><td>90</td><td>10</td></tr>
-<tr><td>4 (muestra <code>Pagas 90</code>)</td><td>90</td><td>10</td></tr>
+<thead><tr><th>Pulsación</th><th>Línea ejecutada</th><th><code>a_pagar</code></th><th><code>descuento</code></th><th>Consola</th></tr></thead><tbody>
+<tr><td>1</td><td>(arranca y marca la línea 1)</td><td></td><td></td><td></td></tr>
+<tr><td>2</td><td>1</td><td><strong>100</strong></td><td></td><td></td></tr>
+<tr><td>3</td><td>2</td><td>100</td><td><strong>10</strong></td><td></td></tr>
+<tr><td>4</td><td>3</td><td><strong>90</strong></td><td>10</td><td></td></tr>
+<tr><td>5</td><td>4</td><td>90</td><td>10</td><td><code>Pagas 90</code></td></tr>
 </tbody></table></div>
-<h2 id="11-3-que-es-depurar">11.3 Qué es depurar<a class="ancla" href="#11-3-que-es-depurar" aria-label="Enlace a esta seccion">#</a></h2>
+<p>En negrita está lo que la tabla de variables marca en amarillo en cada pulsación. Tras la quinta pulsación el algoritmo ha terminado y la consola escribe <code>— El programa terminó —</code>.</p>
+<h2 id="11-4-la-tabla-de-variables-marca-lo-que-cambia">11.4 La tabla de variables marca lo que cambia<a class="ancla" href="#11-4-la-tabla-de-variables-marca-lo-que-cambia" aria-label="Enlace a esta seccion">#</a></h2>
+<p>En la tabla de variables (columnas <strong>Nombre</strong>, <strong>Tipo</strong> y <strong>Valor</strong>), cada vez que avanzas <strong>se marca en amarillo</strong> la fila de toda variable cuyo valor ha cambiado desde la pulsación anterior, y también la de las variables que acaban de nacer. Así no tienes que comparar números de memoria: tus ojos van directamente a lo que ha hecho la última instrucción.</p>
+<p>Algunos detalles:</p>
+<ul>
+<li>Si una instrucción <strong>no cambia</strong> ninguna variable (un <code>Mostrar</code>, por ejemplo), no hay nada en amarillo.</li>
+<li>Si una variable recibe <strong>el mismo valor que ya tenía</strong>, no se marca, porque no ha cambiado.</li>
+<li>Los textos se ven entre comillas (<code>"Marta"</code>) y las listas entre corchetes (<code>[7, 5, 9]</code>); si un valor es larguísimo, se recorta con puntos suspensivos.</li>
+<li>La tabla muestra siempre las variables <strong>de la función en la que estás</strong>. Si el programa entra en una función, la tabla cambia a las variables de esa función (empezando por sus parámetros) y, al salir, vuelve a las de fuera. Lo vemos en 11.6.</li>
+</ul>
+<h2 id="11-5-un-bucle-paso-a-paso">11.5 Un bucle, paso a paso<a class="ancla" href="#11-5-un-bucle-paso-a-paso" aria-label="Enlace a esta seccion">#</a></h2>
+<p>Este algoritmo quiere sumar los números del 1 al 5, pero muestra 10 en vez de 15:</p>
+<pre class="bloque alg" data-etiqueta="Alglen"><code><span class="k">Poner</span> suma en 0.
+<span class="k">Para</span> i desde 1 hasta 4:
+    <span class="k">Sumar</span> i a suma.
+<span class="k">Mostrar</span> suma.</code></pre>
+<pre class="bloque text" data-etiqueta="Resultado"><code>10</code></pre>
+<p>Pulsa F10 y sigue la tabla. Observa que la flecha del editor sube y baja entre la línea 2 (el <code>Para</code>) y la línea 3 (el cuerpo). Estos son los once pasos:</p>
+<div class="tabla"><table>
+<thead><tr><th>Paso</th><th>Línea ejecutada</th><th>Qué ocurre</th><th><code>i</code></th><th><code>suma</code></th></tr></thead><tbody>
+<tr><td>1</td><td>1</td><td><code>suma</code> nace con 0</td><td></td><td>0</td></tr>
+<tr><td>2</td><td>2</td><td>1.ª comprobación: <code>i</code> vale 1, entra</td><td>1</td><td>0</td></tr>
+<tr><td>3</td><td>3</td><td>suma 1</td><td>1</td><td>1</td></tr>
+<tr><td>4</td><td>2</td><td>2.ª comprobación: <code>i</code> vale 2, entra</td><td>2</td><td>1</td></tr>
+<tr><td>5</td><td>3</td><td>suma 2</td><td>2</td><td>3</td></tr>
+<tr><td>6</td><td>2</td><td>3.ª comprobación: <code>i</code> vale 3, entra</td><td>3</td><td>3</td></tr>
+<tr><td>7</td><td>3</td><td>suma 3</td><td>3</td><td>6</td></tr>
+<tr><td>8</td><td>2</td><td>4.ª comprobación: <code>i</code> vale 4, entra</td><td>4</td><td>6</td></tr>
+<tr><td>9</td><td>3</td><td>suma 4</td><td>4</td><td>10</td></tr>
+<tr><td>10</td><td>2</td><td>5.ª comprobación: el siguiente valor, 5, ya pasa de 4: el bucle termina</td><td>4</td><td>10</td></tr>
+<tr><td>11</td><td>4</td><td><code>Mostrar suma</code> escribe <code>10</code></td><td>4</td><td>10</td></tr>
+</tbody></table></div>
+<p>Aquí se ve la regla de la sección 11.2: cuatro vueltas son <strong>cinco</strong> pasos del <code>Para</code>. Y se ve el fallo: la última comprobación saca al programa del bucle <strong>sin haber sumado el 5</strong>. El <code>hasta</code> debería ser 5. Es un fallo típico, <strong>de uno de menos</strong> (en inglés, <em>off-by-one</em>), uno de los más frecuentes en programación.</p>
+<h2 id="11-6-las-funciones-paso-a-paso">11.6 Las funciones, paso a paso<a class="ancla" href="#11-6-las-funciones-paso-a-paso" aria-label="Enlace a esta seccion">#</a></h2>
+<p>Cuando el programa entra en una función, la tabla de variables cambia:</p>
+<pre class="bloque alg" data-etiqueta="Alglen"><code><span class="k">Definir función</span> doble que recibe n:
+    <span class="k">Devolver</span> n * 2.
+
+<span class="k">Poner</span> x en 5.
+<span class="k">Calcular</span> y como doble(x).
+<span class="k">Mostrar</span> y.</code></pre>
+<pre class="bloque text" data-etiqueta="Resultado"><code>10</code></pre>
+<div class="tabla"><table>
+<thead><tr><th>Paso</th><th>Línea ejecutada</th><th>Qué ocurre</th><th>La tabla muestra</th></tr></thead><tbody>
+<tr><td>1</td><td>4</td><td><code>x</code> nace con 5</td><td><code>x</code> = 5</td></tr>
+<tr><td>2</td><td>5</td><td>Entra en <code>doble</code>: llama con el valor de <code>x</code></td><td><code>n</code> = 5 (las variables de la función)</td></tr>
+<tr><td>3</td><td>2</td><td><code>Devolver n * 2</code>: la función termina y entrega 10</td><td><code>x</code> = 5</td></tr>
+<tr><td>4</td><td>5</td><td>Vuelve a la línea del <code>Calcular</code> y termina la cuenta</td><td><code>x</code> = 5, <code>y</code> = 10</td></tr>
+<tr><td>5</td><td>6</td><td><code>Mostrar y</code> escribe <code>10</code></td><td><code>x</code> = 5, <code>y</code> = 10</td></tr>
+</tbody></table></div>
+<p>Las líneas 1 a 3 (la definición de la función y la línea en blanco) no son pasos. Y fíjate en que la línea 5 se visita dos veces, como explica la tabla de la sección 11.2. Con una función recursiva, cada llamada tiene su propia tabla de variables, y verás cómo la ejecución "baja" llamada a llamada y luego "sube" devolviendo los resultados.</p>
+<h2 id="11-7-que-es-depurar">11.7 Qué es depurar<a class="ancla" href="#11-7-que-es-depurar" aria-label="Enlace a esta seccion">#</a></h2>
 <p><strong>Depurar</strong> es encontrar y arreglar los errores de un algoritmo (en inglés <em>bugs</em>, "bichos"). La técnica más fiable tiene tres pasos:</p>
 <ol>
 <li><strong>Predice.</strong> Antes de pulsar F10, piensa qué valor deberían tener las variables después de la línea.</li>
@@ -1067,77 +1330,247 @@ Mover disco 1 de B a C</code></pre>
 <li><strong>Compara.</strong> Si coinciden, sigue. Si no, <strong>ahí está el error</strong>: justo en la línea que acabas de ejecutar.</li>
 </ol>
 <p>Es el método del detective: no mires todo el código a ver si algo salta a la vista; avanza hasta que lo observado deje de coincidir con lo esperado.</p>
-<h2 id="11-4-un-error-para-cazar">11.4 Un error para cazar<a class="ancla" href="#11-4-un-error-para-cazar" aria-label="Enlace a esta seccion">#</a></h2>
-<p>Este algoritmo quiere sumar los números del 1 al 5, pero muestra 10 en vez de 15:</p>
-<pre class="bloque alg" data-etiqueta="Alglen"><code><span class="k">Poner</span> suma en 0.
-<span class="k">Para</span> i desde 1 hasta 4:
-    <span class="k">Sumar</span> i a suma.
-<span class="k">Mostrar</span> suma.</code></pre>
-<p>Con F10 verás que el bucle sale cuando <code>i</code> vale 5, sin haber sumado el 5: el <code>hasta</code> debería ser 5. Es un fallo típico, <strong>de uno de menos</strong> (en inglés, <em>off-by-one</em>), uno de los más frecuentes en programación.</p>
-<h2 id="11-5-trucos-para-depurar">11.5 Trucos para depurar<a class="ancla" href="#11-5-trucos-para-depurar" aria-label="Enlace a esta seccion">#</a></h2>
+<h2 id="11-8-trucos-para-depurar">11.8 Trucos para depurar<a class="ancla" href="#11-8-trucos-para-depurar" aria-label="Enlace a esta seccion">#</a></h2>
 <ul>
 <li><strong>Mostrar a mano.</strong> Añade <code>Mostrar "aquí, i vale", i.</code> dentro del bucle para ver qué ocurre. Cuando lo arregles, bórralo.</li>
 <li><strong>Reducir el problema.</strong> Prueba primero con datos pequeños (3 notas, no 300).</li>
 <li><strong>Un cambio a la vez.</strong> Cambia una cosa, ejecuta y comprueba.</li>
 <li><strong>Cuando hay un error,</strong> mira la línea que indica el mensaje y también <strong>la anterior</strong>: a veces el fallo nace antes.</li>
-<li><strong>Sigue el diagrama.</strong> Si el camino iluminado no es el que esperabas, la condición de un rombo no dice lo que crees.</li>
+<li><strong>Sigue el diagrama.</strong> Si la figura iluminada no es la que esperabas, la condición de un rombo no dice lo que crees.</li>
+<li><strong>Fíjate en el amarillo.</strong> Si tras una instrucción no se pone nada en amarillo y esperabas un cambio, esa instrucción no ha hecho lo que crees.</li>
+<li><strong>Usa F5 para llegar y F10 para mirar.</strong> Pulsa F10 para pausar justo antes de la parte sospechosa, o pon un <code>Pedir</code> antes de ella para que el programa se detenga a esperar.</li>
 </ul>
-<h2 id="11-6-ahora-tu">11.6 Ahora tú<a class="ancla" href="#11-6-ahora-tu" aria-label="Enlace a esta seccion">#</a></h2>
-<p>Abre <code>12_numero_primo.alg</code>, ejecútalo con F10 y escribe 15. ¿Qué valor tiene <code>esprimo</code> al final y qué divisor lo ha cambiado?</p>
-<p><strong>Solución:</strong> <code>esprimo</code> pasa a <code>falso</code> cuando <code>divisor</code> vale 3 (porque 15 es múltiplo de 3); el bucle termina a continuación y se muestra <code>15 no es primo</code>.</p>
+<h2 id="11-9-ahora-tu">11.9 Ahora tú<a class="ancla" href="#11-9-ahora-tu" aria-label="Enlace a esta seccion">#</a></h2>
+<p>Este algoritmo comprueba si un número es primo. Ejecútalo con <strong>F10</strong> y escribe 15. ¿Qué valor tiene <code>esprimo</code> al final y qué valor tenía <code>divisor</code> cuando cambió?</p>
+<pre class="bloque alg" data-etiqueta="Alglen"><code><span class="k">Pedir</span> al usuario <span class="s">"Número a revisar:"</span> y guardarlo en n.
+<span class="k">Poner</span> esprimo en verdadero.
+<span class="k">Poner</span> divisor en 2.
+<span class="k">Mientras</span> divisor * divisor &lt;= n y esprimo:
+    <span class="k">Si</span> n es múltiplo de divisor, poner esprimo en falso.
+    <span class="k">Incrementar</span> divisor.
+<span class="k">Si</span> esprimo, mostrar n, <span class="s">"es primo"</span>.
+<span class="k">Si no</span>, mostrar n, <span class="s">"no es primo"</span>.</code></pre>
+<pre class="bloque text" data-etiqueta="Resultado"><code>15 no es primo</code></pre>
+<p><strong>Solución:</strong> <code>esprimo</code> pasa a <code>falso</code> cuando <code>divisor</code> vale 3 (porque 15 es múltiplo de 3). A continuación <code>divisor</code> sube a 4, la condición del <code>Mientras</code> deja de cumplirse y el bucle termina; se muestra <code>15 no es primo</code>. (Con 2 no cambia nada: 15 no es múltiplo de 2.)</p>
+<p>El ejemplo <a href="../ejemplos/12_numero_primo.alg">12_numero_primo.alg</a> hace lo mismo tres veces seguidas con tres datos (29, 15 y 1).</p>
 <hr>
 <h1 id="capitulo-12-exportar-a-c-y-python">Capítulo 12. Exportar a C++ y Python<a class="ancla" href="#capitulo-12-exportar-a-c-y-python" aria-label="Enlace a esta seccion">#</a></h1>
 <p>Cuando tu algoritmo funciona, puedes <strong>traducirlo</strong> a un lenguaje de programación profesional con el menú <strong>Exportar</strong>:</p>
 <ul>
-<li><strong>Exportar a C++...</strong> genera un archivo <code>.cpp</code>.</li>
-<li><strong>Exportar a Python...</strong> genera un archivo <code>.py</code>.</li>
+<li><strong>Exportar &gt; Exportar a C++...</strong> (o el botón <strong>C++</strong>) genera código C++17.</li>
+<li><strong>Exportar &gt; Exportar a Python...</strong> (o el botón <strong>Python</strong>) genera código Python 3.</li>
 </ul>
-<p>Es como pasar tu receta a otro idioma: el plato es el mismo y por eso es una buena forma de <strong>empezar a leer código real</strong>: compara tu texto en español con el resultado.</p>
-<h2 id="12-1-un-ejemplo">12.1 Un ejemplo<a class="ancla" href="#12-1-un-ejemplo" aria-label="Enlace a esta seccion">#</a></h2>
-<p>Este es tu algoritmo:</p>
-<pre class="bloque alg" data-etiqueta="Alglen"><code><span class="k">Pedir</span> al usuario <span class="s">"Primer número:"</span> y guardarlo en n1.
-<span class="k">Pedir</span> al usuario <span class="s">"Segundo número:"</span> y guardarlo en n2.
-<span class="k">Calcular</span> suma como n1 + n2.
-<span class="k">Mostrar</span> <span class="s">"La suma es"</span>, suma.</code></pre>
-<p>Y esto es, aproximadamente, lo que obtendrás en <strong>Python</strong>:</p>
-<pre class="bloque python" data-etiqueta="Python"><code>n1 = float(input("Primer número:"))
-n2 = float(input("Segundo número:"))
-suma = n1 + n2
-print("La suma es", suma)</code></pre>
-<p>Y en <strong>C++</strong>:</p>
-<pre class="bloque cpp" data-etiqueta="C++"><code>#include &lt;iostream&gt;
+<p>Es como pasar tu receta a otro idioma: el plato es el mismo, y por eso es una buena forma de <strong>empezar a leer código real</strong>: compara tu texto en español con el resultado.</p>
+<h2 id="12-1-como-se-exporta">12.1 Cómo se exporta<a class="ancla" href="#12-1-como-se-exporta" aria-label="Enlace a esta seccion">#</a></h2>
+<ol>
+<li>Escribe tu algoritmo y comprueba que no tiene errores (nada subrayado en rojo). Los <em>avisos</em> no impiden exportar; los <em>errores</em> sí: si los hay, Alglen te dice <code>Corrige primero los errores del algoritmo (marcados en rojo en el editor).</code></li>
+<li>Elige <strong>Exportar a C++...</strong> o <strong>Exportar a Python...</strong>.</li>
+<li>Se abre una ventana (<code>Código C++</code> o <code>Código Python</code>) con el programa completo. Tiene tres botones: <strong>Copiar</strong> (lo manda al portapapeles; el botón dice <code>¡Copiado!</code> un momento), <strong>Guardar como...</strong> (te propone el nombre de tu archivo con la extensión <code>.cpp</code> o <code>.py</code>, o <code>algoritmo</code> si aún no lo has guardado) y <strong>Cerrar</strong> (también vale la tecla Esc).</li>
+</ol>
+<p>El código generado es <strong>completo</strong>: compila o se ejecuta tal cual. Y cada instrucción de tu algoritmo aparece como un <strong>comentario</strong> justo encima del código que la traduce, para que veas qué línea de Alglen corresponde a cuál.</p>
+<h2 id="12-2-un-ejemplo-completo">12.2 Un ejemplo completo<a class="ancla" href="#12-2-un-ejemplo-completo" aria-label="Enlace a esta seccion">#</a></h2>
+<p>Este es el algoritmo (el factorial recursivo del capítulo 9):</p>
+<pre class="bloque alg" data-etiqueta="Alglen"><code><span class="k">Algoritmo</span>: factorial recursivo
+<span class="k">Definir función</span> factorial que recibe n:
+    <span class="k">Si</span> n es menor o igual que 1 entonces:
+        <span class="k">Devolver</span> 1.
+    <span class="k">Devolver</span> n * factorial(n - 1).
+
+<span class="k">Mostrar</span> <span class="s">"5! ="</span>, factorial(5).</code></pre>
+<p>Al ejecutarlo muestra <code>5! = 120</code>. Esto es <strong>exactamente</strong> lo que genera Alglen en <strong>C++</strong>:</p>
+<pre class="bloque cpp" data-etiqueta="C++"><code>// Programa generado por Alglen (C++17)
+// Algoritmo: factorial recursivo
+// Compilar:  g++ -std=c++17 -o programa programa.cpp
+#include &lt;cmath&gt;
+#include &lt;cstdio&gt;
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+
+// Muestra un numero como Alglen: enteros sin decimales
+inline std::string al_fmt(double x) {
+    char buf[64];
+    if (std::floor(x) == x &amp;&amp; std::fabs(x) &lt; 1e15)
+        std::snprintf(buf, sizeof buf, "%.0f", x);
+    else
+        std::snprintf(buf, sizeof buf, "%.10g", x);
+    return buf;
+}
+inline std::string al_fmt(bool b) { return b ? "verdadero" : "falso"; }
+inline std::string al_fmt(const std::string&amp; s) { return s; }
+template &lt;class X&gt;
+std::string al_fmt(const std::vector&lt;X&gt;&amp; v) {
+    std::string s = "[";
+    for (size_t i = 0; i &lt; v.size(); ++i) {
+        if (i) s += ", ";
+        s += al_fmt(static_cast&lt;X&gt;(v[i]));
+    }
+    return s + "]";
+}
+
+double factorial(double n);
+
+// Definir función factorial que recibe n:
+double factorial(double n) {
+    // Si n es menor o igual que 1 entonces:
+    if (n &lt;= 1) {
+        // Devolver 1
+        return 1;
+    }
+    // Devolver n * factorial(n - 1)
+    return n * factorial(n - 1);
+}
 
 int main() {
-    double n1, n2, suma;
-    std::cout &lt;&lt; "Primer número:";
-    std::cin &gt;&gt; n1;
-    std::cout &lt;&lt; "Segundo número:";
-    std::cin &gt;&gt; n2;
-    suma = n1 + n2;
-    std::cout &lt;&lt; "La suma es" &lt;&lt; " " &lt;&lt; suma &lt;&lt; std::endl;
+    // Mostrar "5! =", factorial(5)
+    std::cout &lt;&lt; "5! = " &lt;&lt; al_fmt(factorial(5)) &lt;&lt; "\n";
     return 0;
 }</code></pre>
-<blockquote><p>El código exacto que genera Alglen puede diferir en detalles (nombres, espacios, comentarios), pero tiene el mismo significado.</p></blockquote>
-<h2 id="12-2-como-usar-el-resultado">12.2 Cómo usar el resultado<a class="ancla" href="#12-2-como-usar-el-resultado" aria-label="Enlace a esta seccion">#</a></h2>
+<p>Y esto es lo que genera en <strong>Python</strong>:</p>
+<pre class="bloque python" data-etiqueta="Python"><code># Programa generado por Alglen (Python 3)
+# Algoritmo: factorial recursivo
+
+import math
+
+
+def _t(x):
+    """Convierte un valor a texto como lo hace Alglen."""
+    if isinstance(x, bool):
+        return "verdadero" if x else "falso"
+    if isinstance(x, (int, float)):
+        x = float(x)
+        if math.isfinite(x) and x == math.floor(x) and abs(x) &lt; 1e15:
+            return "%.0f" % x
+        return "%.10g" % x
+    if isinstance(x, list):
+        return "[" + ", ".join(_t(e) for e in x) + "]"
+    if x is None:
+        return ""
+    return str(x)
+
+
+
+# Definir función factorial que recibe n:
+def factorial(n):
+    # Si n es menor o igual que 1 entonces:
+    if n &lt;= 1:
+        # Devolver 1
+        return 1
+    # Devolver n * factorial(n - 1)
+    return n * factorial(n - 1)
+
+
+def principal():
+    # Mostrar "5! =", factorial(5)
+    print("5! =", _t(factorial(5)))
+
+
+if __name__ == "__main__":
+    principal()</code></pre>
+<p>Cómo leerlo:</p>
 <ul>
-<li><strong>Python:</strong> guarda el archivo como <code>suma.py</code> y ejecútalo con <code>python suma.py</code> (necesitas tener Python instalado).</li>
-<li><strong>C++:</strong> guarda como <code>suma.cpp</code> y compila con <code>g++ -std=c++17 suma.cpp -o suma</code>; luego ejecuta <code>suma</code>.</li>
+<li><strong>Arriba</strong> hay unas líneas de ayuda (<code>al_fmt</code> en C++, <code>_t</code> en Python) que se encargan de <strong>escribir los números como lo hace Alglen</strong>: los enteros sin decimales (<code>120</code>, no <code>120.0</code>) y los lógicos como <code>verdadero</code> y <code>falso</code>. Solo se incluyen las ayudas que tu programa necesita: un algoritmo sencillo lleva muy pocas.</li>
+<li>Tu función <code>factorial</code> se convierte en una función normal de C++ (con su declaración previa) o en un <code>def</code> de Python. Fíjate en la sangría y en las llaves <code>{ }</code>: en C++ los bloques se delimitan con llaves; en Python, con <code>:</code> y la sangría, igual que en Alglen.</li>
+<li>El programa principal es <code>main</code> en C++ y <code>principal()</code> en Python.</li>
+<li>Mostrar <code>"5! =", factorial(5)</code> se convierte en <code>std::cout &lt;&lt; ... &lt;&lt; "\n"</code> o en <code>print(...)</code>; los elementos van separados por un espacio, como en Alglen.</li>
 </ul>
-<h2 id="12-3-correspondencias-utiles">12.3 Correspondencias útiles<a class="ancla" href="#12-3-correspondencias-utiles" aria-label="Enlace a esta seccion">#</a></h2>
+<h2 id="12-3-como-se-compila-y-se-ejecuta">12.3 Cómo se compila y se ejecuta<a class="ancla" href="#12-3-como-se-compila-y-se-ejecuta" aria-label="Enlace a esta seccion">#</a></h2>
+<ul>
+<li><strong>C++:</strong> guarda el archivo como <code>factorial.cpp</code> y compila con <code>g++ -std=c++17 -o factorial factorial.cpp</code>; luego ejecuta <code>factorial</code>. (Necesitas un compilador, como MinGW-w64; la línea <code>Compilar:</code> del encabezado del archivo te recuerda el comando.)</li>
+<li><strong>Python:</strong> guarda el archivo como <code>factorial.py</code> y ejecútalo con <code>python factorial.py</code> (necesitas tener Python 3 instalado).</li>
+</ul>
+<p>Si el programa pide datos, los lees del teclado igual que en Alglen. Los dos programas generados se han comprobado con los ejemplos del curso: dan la misma salida que el intérprete de Alglen.</p>
+<h2 id="12-4-como-se-traduce-cada-cosa">12.4 Cómo se traduce cada cosa<a class="ancla" href="#12-4-como-se-traduce-cada-cosa" aria-label="Enlace a esta seccion">#</a></h2>
 <div class="tabla"><table>
 <thead><tr><th>En Alglen</th><th>En C++</th><th>En Python</th></tr></thead><tbody>
-<tr><td><code>Mostrar</code></td><td><code>std::cout &lt;&lt;</code></td><td><code>print(...)</code></td></tr>
-<tr><td><code>Pedir al usuario</code></td><td><code>std::cin &gt;&gt;</code></td><td><code>input(...)</code></td></tr>
-<tr><td><code>Si ... entonces:</code></td><td><code>if (...) { }</code></td><td><code>if ...:</code></td></tr>
-<tr><td><code>Para i desde 1 hasta 5:</code></td><td><code>for (int i = 1; i &lt;= 5; ++i)</code></td><td><code>for i in range(1, 6):</code></td></tr>
-<tr><td><code>Mientras ...:</code></td><td><code>while (...) { }</code></td><td><code>while ...:</code></td></tr>
-<tr><td><code>Crear la lista L</code></td><td><code>std::vector&lt;...&gt;</code></td><td><code>L = []</code></td></tr>
-<tr><td><code>Definir función</code></td><td>una función de C++</td><td><code>def</code></td></tr>
+<tr><td><code>Mostrar a, b</code></td><td><code>std::cout &lt;&lt; ... &lt;&lt; "\n"</code></td><td><code>print(..., ...)</code></td></tr>
+<tr><td><code>Pedir ... y guardarlo en n</code></td><td><code>std::cout &lt;&lt; "pregunta" &lt;&lt; " "; n = al_numero(al_leer());</code></td><td><code>n = _leer("pregunta")</code></td></tr>
+<tr><td><code>Si ... entonces:</code> / <code>Si no:</code></td><td><code>if (...) { } else { }</code></td><td><code>if ...:</code> / <code>else:</code></td></tr>
+<tr><td><code>Mientras c:</code></td><td><code>while (c) { }</code></td><td><code>while c:</code></td></tr>
+<tr><td><code>Repetir:</code> ... <code>Hasta que c</code></td><td><code>do { } while (!(c));</code></td><td><code>while True:</code> con <code>if c: break</code> al final</td></tr>
+<tr><td><code>Repetir 2 veces:</code></td><td><code>for (int al_rep1 = 0; al_rep1 &lt; 2; ++al_rep1)</code></td><td><code>for _ in range(2):</code></td></tr>
+<tr><td><code>Para i desde 1 hasta 5:</code></td><td>un bloque con un <code>for</code> sobre un contador auxiliar (<code>al_k1</code>) que calcula <code>i</code> en cada vuelta</td><td><code>for i in _rango(1, 5):</code></td></tr>
+<tr><td><code>Para cada x en L:</code></td><td>igual que un <code>Para</code> sobre una posición oculta (<code>v_posicion_x</code>)</td><td><code>for v_posicion_x in _rango(1, len(L)):</code> y <code>x = L[...]</code></td></tr>
+<tr><td><code>Según n:</code> y sus casos</td><td><code>const double al_valor2 = n;</code> y <code>if ... else if ... else</code></td><td><code>_s1 = n</code> y <code>if ... elif ... else</code></td></tr>
+<tr><td><code>Crear la lista L con 1, 2</code></td><td><code>std::vector&lt;double&gt; L; L = {1, 2};</code></td><td><code>L = [1, 2]</code></td></tr>
+<tr><td><code>Definir función f que recibe a</code></td><td><code>double f(double a)</code> (con declaración previa)</td><td><code>def f(a):</code></td></tr>
+<tr><td><code>Terminar</code></td><td><code>return 0;</code></td><td><code>return</code></td></tr>
 </tbody></table></div>
-<p>Dos diferencias a recordar: en Alglen las listas empiezan en la posición <strong>1</strong>, y en C++ y Python en la <strong>0</strong>; el exportador ya se ocupa de ajustarlo. Y en Python y C++ los bloques se delimitan con <code>:</code> y llaves, no con la palabra <code>entonces</code>.</p>
-<h2 id="12-4-ahora-tu">12.4 Ahora tú<a class="ancla" href="#12-4-ahora-tu" aria-label="Enlace a esta seccion">#</a></h2>
+<p>El <code>Para</code> es más largo que un <code>for</code> típico de C++ a propósito: así copia exactamente lo que hace Alglen (calcular <code>i</code> desde el principio en cada vuelta, sin acumular errores de decimales, y sin que cambiar <code>i</code> dentro del cuerpo altere el número de vueltas).</p>
+<h2 id="12-5-el-criterio-de-tipos-c">12.5 El criterio de tipos (C++)<a class="ancla" href="#12-5-el-criterio-de-tipos-c" aria-label="Enlace a esta seccion">#</a></h2>
+<p>Alglen no pide que declares los tipos de las variables; C++ sí. Por eso, antes de generar el código, el exportador <strong>averigua el tipo de cada variable</strong> mirando cómo la usas:</p>
+<ul>
+<li>Un <strong>número</strong> (entero o decimal) se guarda siempre como <strong><code>double</code></strong>: <code>double suma = 0;</code>. Así <code>7 / 2</code> da <code>3.5</code> igual que en Alglen.</li>
+<li>Un <strong>texto</strong> es <code>std::string</code>, un <strong>lógico</strong> es <code>bool</code>, y una lista es <code>std::vector&lt;double&gt;</code> (o de <code>std::string</code>, o de <code>bool</code>).</li>
+<li>Las variables que solo reciben un <code>Pedir</code> se tipan <strong>por cómo se usan</strong>: si entran en una cuenta o se comparan con números, son <code>double</code>; si solo se muestran o se pegan a otros textos, son texto.</li>
+<li>Todas las variables se declaran juntas al principio de <code>main</code>, en el apartado <code>// Variables</code>.</li>
+</ul>
+<p>Solo si <strong>una misma variable mezcla tipos</strong> (por ejemplo, primero guarda un número y luego un texto), esa variable, y solo esa, pasa a ser de un tipo especial llamado <strong><code>Val</code></strong>, que puede guardar un número, un texto, un lógico o una lista. <code>Val</code> está definido dentro del propio archivo generado, así que el código sigue compilando sin nada extra. Un ejemplo real:</p>
+<pre class="bloque alg" data-etiqueta="Alglen"><code><span class="k">Poner</span> x en 5.
+<span class="k">Mostrar</span> x.
+<span class="k">Poner</span> x en <span class="s">"cinco"</span>.
+<span class="k">Mostrar</span> x, longitud de x.</code></pre>
+<p>El exportador ve que <code>x</code> es número y texto a la vez, y genera:</p>
+<pre class="bloque cpp" data-etiqueta="C++"><code>    Val x;
+    // Poner x en 5
+    x = 5;
+    // Mostrar x
+    std::cout &lt;&lt; x.str() &lt;&lt; "\n";
+    // Poner x en "cinco"
+    x = "cinco";
+    // Mostrar x, longitud de x
+    std::cout &lt;&lt; x.str() &lt;&lt; " " &lt;&lt; al_fmt(x.longitud()) &lt;&lt; "\n";</code></pre>
+<p>Es poco habitual (casi siempre es mejor que una variable guarde un solo tipo de dato), pero está ahí para que cualquier algoritmo que funcione en Alglen compile en C++. Python no necesita nada de esto: es dinámico igual que Alglen.</p>
+<h2 id="12-6-las-listas-empiezan-en-0">12.6 Las listas empiezan en 0<a class="ancla" href="#12-6-las-listas-empiezan-en-0" aria-label="Enlace a esta seccion">#</a></h2>
+<p>En Alglen el primer elemento de una lista es el <strong>1</strong>; en C++ y en Python es el <strong>0</strong>. El exportador lo ajusta por ti restando 1 a cada posición:</p>
+<pre class="bloque alg" data-etiqueta="Alglen"><code><span class="k">Crear la lista</span> notas con 7, 5, 9.
+<span class="k">Mostrar</span> <span class="s">"Primero:"</span>, elemento 1 de notas.
+<span class="k">Poner</span> en el elemento 2 de notas el valor 8.</code></pre>
+<pre class="bloque cpp" data-etiqueta="C++"><code>        // Crear la lista notas con 7, 5, 9
+        notas = {7, 5, 9};
+        // Mostrar "Primero:", elemento 1 de notas
+        std::cout &lt;&lt; "Primero: " &lt;&lt; al_fmt(notas.at(0)) &lt;&lt; "\n";
+        // Poner en el elemento 2 de notas el valor 8
+        notas.at(1) = 8;</code></pre>
+<pre class="bloque python" data-etiqueta="Python"><code>    # Crear la lista notas con 7, 5, 9
+    notas = [7, 5, 9]
+    # Mostrar "Primero:", elemento 1 de notas
+    print("Primero:", _t(notas[0]))
+    # Poner en el elemento 2 de notas el valor 8
+    notas[1] = 8</code></pre>
+<p>Cuando la posición es una variable (<code>elemento i de notas</code>), el código generado hace la resta por ti (<code>notas.at(static_cast&lt;size_t&gt;(i) - 1)</code> en C++). Y si te sales de la lista, los dos programas se detienen con un error. Si luego <strong>retocas a mano</strong> el código exportado, recuerda que ahí las listas ya cuentan desde 0.</p>
+<h2 id="12-7-nombres-con-tildes-y-enes">12.7 Nombres con tildes y eñes<a class="ancla" href="#12-7-nombres-con-tildes-y-enes" aria-label="Enlace a esta seccion">#</a></h2>
+<p>Los nombres de variables y funciones pueden llevar tildes y ñ en Alglen, pero en el código exportado se <strong>convierten</strong> a letras sin tilde, para que cualquier compilador los acepte:</p>
+<div class="tabla"><table>
+<thead><tr><th>En Alglen</th><th>En el código exportado</th></tr></thead><tbody>
+<tr><td><code>año</code></td><td><code>anyo</code></td></tr>
+<tr><td><code>niño</code></td><td><code>ninyo</code></td></tr>
+<tr><td><code>canción</code></td><td><code>cancion</code></td></tr>
+<tr><td>á é í ó ú ü</td><td>a e i o u u</td></tr>
+<tr><td>ñ</td><td>ny</td></tr>
+<tr><td>ç</td><td>c</td></tr>
+</tbody></table></div>
+<p>Además, si el nombre coincide con una palabra reservada del lenguaje de destino, se le añade un guion bajo al final: una variable llamada <code>class</code> pasa a ser <code>class_</code>, <code>int</code> a <code>int_</code> y, en Python, <code>print</code> a <code>print_</code>. Los textos que muestras (<code>"canción"</code>) <strong>no</strong> se tocan: salen con sus tildes.</p>
+<h2 id="12-8-diferencias-con-el-interprete-que-siguen-existiendo">12.8 Diferencias con el intérprete que siguen existiendo<a class="ancla" href="#12-8-diferencias-con-el-interprete-que-siguen-existiendo" aria-label="Enlace a esta seccion">#</a></h2>
+<p>El código exportado hace lo mismo que el intérprete de Alglen en los programas normales: la misma salida, los mismos números con el mismo formato y las listas con el mismo contenido. Pero no es idéntico en las <strong>situaciones de error</strong>, porque el intérprete de Alglen detecta los problemas y los explica en español, y C++ y Python no. Estas son las diferencias que conviene conocer:</p>
+<div class="tabla"><table>
+<thead><tr><th>Situación</th><th>Intérprete de Alglen</th><th>C++ exportado</th><th>Python exportado</th></tr></thead><tbody>
+<tr><td><strong>Dividir entre cero</strong> (<code>1 / n</code> con <code>n</code> = 0)</td><td>Se detiene: <code>No se puede dividir entre cero</code></td><td>No falla: da <code>inf</code> (infinito) y sigue</td><td>Se detiene con <code>ZeroDivisionError: division by zero</code></td></tr>
+<tr><td><strong>Raíz de un número negativo</strong></td><td>Se detiene con un mensaje en español</td><td>Da <code>nan</code> ("no es un número") y sigue</td><td>Se detiene con <code>ValueError</code></td></tr>
+<tr><td><strong>Posición fuera de la lista</strong></td><td>Se detiene: <code>El elemento 4 no existe: la lista 'datos' tiene 3 elementos</code></td><td>Se detiene con <code>Error: vector::_M_range_check ...</code> (en inglés)</td><td>Se detiene con <code>IndexError: list index out of range</code></td></tr>
+<tr><td><strong>El usuario escribe un texto donde se espera un número</strong> (<code>abc</code>)</td><td>Se detiene: <code>Se esperaba un número pero se encontró el texto "abc"</code></td><td>Lo toma como <strong>0</strong> y sigue</td><td>Lo guarda como texto: <code>"abc" * 2</code> daría <code>abcabc</code> y <code>"abc" + 1</code> daría un error</td></tr>
+<tr><td><strong>Se acaban los datos</strong> (no hay más que leer)</td><td>Se detiene: <code>No hay más datos para leer</code></td><td>Lee un texto vacío (o un 0) y sigue</td><td>Lee un texto vacío y sigue</td></tr>
+<tr><td><strong>Sumar un texto y un número con <code>+</code></strong> (<code>"n=" + 3</code>)</td><td>Pega los dos como texto: <code>n=3</code></td><td>Pega los dos como texto</td><td>Se detiene con <code>TypeError</code> (usa <code>unido con</code>, que sí funciona en los tres)</td></tr>
+<tr><td><strong>Bucle infinito</strong></td><td>A 1 000 000 de pasos se detiene y avisa</td><td>No hay tope: sigue hasta que lo pares tú</td><td>No hay tope: sigue hasta que lo pares tú</td></tr>
+<tr><td><strong>Recursión sin caso base</strong></td><td>A 1000 llamadas se detiene y avisa</td><td>El programa se cierra de golpe (desbordamiento de pila)</td><td><code>RecursionError</code> hacia las 1000 llamadas</td></tr>
+<tr><td><strong>Un error cualquiera</strong></td><td><code>Error en la línea N: ...</code> en la consola</td><td>Escribe <code>Error: ...</code> y termina con código 1</td><td>Muestra el error de Python (<em>traceback</em>) y termina con código 1</td></tr>
+</tbody></table></div>
+<p>La moraleja: <strong>depura en Alglen</strong> (donde los errores salen claros, con su línea) y exporta cuando el algoritmo ya funciona. Si en el programa exportado necesitas protegerte, usa una decisión (<code>Si n es distinto de 0 ...</code>) como en el capítulo 14: así el algoritmo es correcto en los tres sitios.</p>
+<p>Otras diferencias menores: <code>aleatorio</code> da números distintos en cada ejecución, claro; y el programa exportado no tiene el tope de 1 000 000 de pasos ni muestra la tabla de variables.</p>
+<p>Cosas que <strong>antes</strong> eran diferencias y ya no lo son: la longitud de un texto con tildes cuenta caracteres (no bytes) en los tres; cambiar el contador de un <code>Para</code> dentro del cuerpo no altera las vueltas en ninguno; y el resto (<code>resto de a entre b</code>) y el redondeo (<code>redondear</code>) dan lo mismo.</p>
+<h2 id="12-9-ahora-tu">12.9 Ahora tú<a class="ancla" href="#12-9-ahora-tu" aria-label="Enlace a esta seccion">#</a></h2>
 <p>Exporta <code>10_factorial.alg</code> a Python y localiza en el archivo generado el bucle <code>for</code>. ¿Con qué número empieza y en cuál termina el contador?</p>
-<p><strong>Solución:</strong> empieza en 2 y, como <code>range</code> no incluye el último valor, termina en <code>n + 1</code> (se ejecuta hasta <code>n</code>).</p>
+<p><strong>Solución:</strong> el bucle es <code>for i in _rango(2, n):</code>. Empieza en 2 y termina en <code>n</code>, <strong>incluido</strong> (<code>_rango</code> es una pequeña función del propio archivo que, a diferencia de <code>range</code>, incluye el último valor, igual que <code>hasta</code> en Alglen).</p>
 <hr>
 <h1 id="capitulo-13-catalogo-de-frases">Capítulo 13. Catálogo de frases<a class="ancla" href="#capitulo-13-catalogo-de-frases" aria-label="Enlace a esta seccion">#</a></h1>
 <p>Esta es la lista completa de frases que entiende Alglen, por categorías. Las reglas para leerla:</p>
@@ -1148,141 +1581,361 @@ int main() {
 <li><code>{bloque}</code> indica que debajo va un bloque de instrucciones con sangría.</li>
 <li>El punto final de cada frase es opcional.</li>
 </ul>
-<p>El catálogo se puede <strong>regenerar automáticamente</strong> desde el propio programa ejecutando <code>manual/generar_catalogo.ps1</code>. Lo que sigue es la versión escrita a mano a partir de la especificación del lenguaje.</p>
+<p>La tabla de abajo tiene las <strong>153 frases</strong> (plantillas) que Alglen trae de serie, agrupadas en 8 categorías. No está escrita a mano: se genera a partir del propio programa con el script <code>manual/generar_catalogo.ps1</code>, así que siempre coincide con lo que de verdad entiende. Las mismas frases, con un buscador, están en el menú <strong>Ayuda &gt; Frases disponibles</strong>. Después de la tabla verás otras formas de escribir lo mismo (13.1) y lo que no existe (13.2).</p>
 <h3 id="entrada-y-salida">Entrada y salida<a class="ancla" href="#entrada-y-salida" aria-label="Enlace a esta seccion">#</a></h3>
 <div class="tabla"><table>
 <thead><tr><th>Frase</th><th>Qué hace</th><th>Ejemplo</th></tr></thead><tbody>
-<tr><td><code>(Leer|Pedir|Preguntar) {variable}</code></td><td>Pide un dato al usuario y lo guarda</td><td><code>Leer edad.</code></td></tr>
-<tr><td><code>(Pedir [al usuario]|Preguntar|Leer) {texto} y (guardarlo|guardarla|guardar) en {variable}</code></td><td>Muestra una pregunta y guarda la respuesta</td><td><code>Pedir al usuario "¿Cuántas notas?" y guardarlo en cantidad.</code></td></tr>
-<tr><td><code>Pedir al usuario {palabras} y (guardarlo|guardarla) en {variable}</code></td><td>Igual, usando palabras como pregunta</td><td><code>Pedir al usuario la edad y guardarla en edad.</code></td></tr>
-<tr><td><code>(Mostrar|Escribir|Imprimir|Decir) {valor}, {valor} [y {valor}]</code></td><td>Muestra uno o varios elementos en una línea, separados por un espacio</td><td><code>Mostrar "Total:", total.</code></td></tr>
+<tr><td><code>leer {variable}</code></td><td>Pide un dato al usuario y lo guarda en una variable.</td><td><code>Leer edad</code></td></tr>
+<tr><td><code>pedir {variable}</code></td><td>Pide un dato al usuario y lo guarda en una variable.</td><td><code>Pedir nombre</code></td></tr>
+<tr><td><code>preguntar {variable}</code></td><td>Pregunta un dato al usuario y lo guarda en una variable.</td><td><code>Preguntar color</code></td></tr>
+<tr><td><code>(ingresar|solicitar|capturar) {variable}</code></td><td>Pide que se ingrese un dato y lo guarda.</td><td><code>Ingresar cantidad</code></td></tr>
+<tr><td><code>leer {variable}, {variable} y {variable}</code></td><td>Lee varios datos seguidos, uno por variable.</td><td><code>Leer a, b y c</code></td></tr>
+<tr><td><code>pedir al usuario {texto} y guardarlo en {variable}</code></td><td>Muestra una pregunta, espera la respuesta y la guarda.</td><td><code>Pedir al usuario "¿Cuántas notas?" y guardarlo en cantidad</code></td></tr>
+<tr><td><code>preguntar {texto} y guardarlo en {variable}</code></td><td>Hace una pregunta y guarda la respuesta.</td><td><code>Preguntar "¿Cómo te llamas?" y guardarlo en nombre</code></td></tr>
+<tr><td><code>leer {texto} y guardar en {variable}</code></td><td>Muestra un mensaje, lee la respuesta y la guarda.</td><td><code>Leer "Escribe un número:" y guardar en n</code></td></tr>
+<tr><td><code>pedir al usuario [la] {palabras} y guardarla en {variable}</code></td><td>Si en vez de comillas pones palabras, esas palabras son la pregunta.</td><td><code>Pedir al usuario la edad y guardarla en edad</code></td></tr>
+<tr><td><code>solicitar al usuario {texto} y guardarlo en {variable}</code></td><td>Solicita un dato con un mensaje y lo guarda.</td><td><code>Solicitar al usuario "Tu nombre:" y guardarlo en nombre</code></td></tr>
+<tr><td><code>pedir {texto} y guardar el resultado en {variable}</code></td><td>Pide un valor mostrando una pregunta y guarda el resultado.</td><td><code>Pedir "Dame un número" y guardar el resultado en x</code></td></tr>
+<tr><td><code>mostrar {valor}</code></td><td>Muestra un valor o un texto en pantalla.</td><td><code>Mostrar "Hola mundo"</code></td></tr>
+<tr><td><code>mostrar {valor}, {valor}[ y {valor}]</code></td><td>Muestra varios valores en una línea, separados por un espacio.</td><td><code>Mostrar "El promedio es", promedio</code></td></tr>
+<tr><td><code>mostrar {valor}, {valor} y {valor}</code></td><td>El último elemento puede ir precedido de «y».</td><td><code>Mostrar "Total:", a y b</code></td></tr>
+<tr><td><code>escribir {valor}</code></td><td>Igual que Mostrar: escribe un valor en pantalla.</td><td><code>Escribir "Hola"</code></td></tr>
+<tr><td><code>imprimir {valor}</code></td><td>Igual que Mostrar: imprime un valor.</td><td><code>Imprimir resultado</code></td></tr>
+<tr><td><code>decir {valor}</code></td><td>Igual que Mostrar: dice un mensaje.</td><td><code>Decir "Bienvenido"</code></td></tr>
+<tr><td><code>visualizar {valor}</code></td><td>Igual que Mostrar: visualiza un valor.</td><td><code>Visualizar total</code></td></tr>
+<tr><td><code>mostrar en pantalla {valor}</code></td><td>Muestra algo «en pantalla».</td><td><code>Mostrar en pantalla "Listo"</code></td></tr>
+<tr><td><code>mostrar {expresion}</code></td><td>Puedes mostrar directamente el resultado de una cuenta.</td><td><code>Mostrar 2 + 3 * 4</code></td></tr>
 </tbody></table></div>
 <h3 id="variables">Variables<a class="ancla" href="#variables" aria-label="Enlace a esta seccion">#</a></h3>
 <div class="tabla"><table>
 <thead><tr><th>Frase</th><th>Qué hace</th><th>Ejemplo</th></tr></thead><tbody>
-<tr><td><code>Poner {variable} en {valor}</code></td><td>Da un valor a una variable</td><td><code>Poner suma en 0.</code></td></tr>
-<tr><td><code>Guardar {valor} en {variable}</code></td><td>Igual</td><td><code>Guardar 5 en cantidad.</code></td></tr>
-<tr><td><code>Asignar {valor} a {variable}</code></td><td>Igual</td><td><code>Asignar verdadero a activo.</code></td></tr>
-<tr><td><code>{variable} vale {valor}</code></td><td>Igual</td><td><code>precio vale 2.5.</code></td></tr>
-<tr><td><code>Calcular {variable} como {valor}</code></td><td>Guarda el resultado de una fórmula</td><td><code>Calcular area como base * altura / 2.</code></td></tr>
-<tr><td><code>Sumar {valor} a {variable}</code></td><td>Aumenta la variable</td><td><code>Sumar nota a suma.</code></td></tr>
-<tr><td><code>Restar {valor} de {variable}</code></td><td>Disminuye la variable</td><td><code>Restar 30 de saldo.</code></td></tr>
-<tr><td><code>Multiplicar {variable} por {valor}</code></td><td>Multiplica la variable</td><td><code>Multiplicar fact por i.</code></td></tr>
-<tr><td><code>Dividir {variable} entre {valor}</code></td><td>Divide la variable</td><td><code>Dividir cuenta entre 4.</code></td></tr>
-<tr><td><code>Incrementar {variable} [en {valor}]</code></td><td>Suma 1 (o el valor dado)</td><td><code>Incrementar contador.</code></td></tr>
-<tr><td><code>Disminuir {variable} [en {valor}]</code></td><td>Resta 1 (o el valor dado)</td><td><code>Disminuir n en 3.</code></td></tr>
+<tr><td><code>poner {variable} en {valor}</code></td><td>Guarda un valor en una variable (se crea si no existe).</td><td><code>Poner suma en 0</code></td></tr>
+<tr><td><code>guardar {valor} en {variable}</code></td><td>Guarda un valor en una variable.</td><td><code>Guardar 10 en limite</code></td></tr>
+<tr><td><code>asignar {valor} a {variable}</code></td><td>Asigna un valor a una variable.</td><td><code>Asignar 5 a x</code></td></tr>
+<tr><td><code>asignar a {variable} el valor {valor}</code></td><td>Otra forma de asignar un valor.</td><td><code>Asignar a x el valor 5</code></td></tr>
+<tr><td><code>{variable} vale {valor}</code></td><td>La variable pasa a valer el valor indicado.</td><td><code>x vale 5</code></td></tr>
+<tr><td><code>{variable} = {valor}</code></td><td>Asignación con el símbolo igual.</td><td><code>x = 5</code></td></tr>
+<tr><td><code>{variable} toma el valor {valor}</code></td><td>La variable toma el valor indicado.</td><td><code>contador toma el valor 1</code></td></tr>
+<tr><td><code>establecer {variable} en {valor}</code></td><td>Establece el valor de una variable.</td><td><code>Establecer total en 100</code></td></tr>
+<tr><td><code>definir {variable} como {valor}</code></td><td>Define una variable con un valor inicial.</td><td><code>Definir limite como 10</code></td></tr>
+<tr><td><code>inicializar {variable} en {valor}</code></td><td>Da un valor inicial a una variable.</td><td><code>Inicializar suma en 0</code></td></tr>
+<tr><td><code>calcular {variable} como {expresion}</code></td><td>Calcula una expresión y guarda el resultado.</td><td><code>Calcular area como base * altura</code></td></tr>
+<tr><td><code>calcular {variable} como {valor} entre {valor}</code></td><td>Calcula una división con palabras.</td><td><code>Calcular promedio como suma entre cantidad</code></td></tr>
+<tr><td><code>calcular {variable} igual a {expresion}</code></td><td>Otra forma de escribir un cálculo.</td><td><code>Calcular doble igual a x * 2</code></td></tr>
 </tbody></table></div>
-<h3 id="operaciones-y-expresiones">Operaciones y expresiones<a class="ancla" href="#operaciones-y-expresiones" aria-label="Enlace a esta seccion">#</a></h3>
+<h3 id="operaciones">Operaciones<a class="ancla" href="#operaciones" aria-label="Enlace a esta seccion">#</a></h3>
 <div class="tabla"><table>
 <thead><tr><th>Frase</th><th>Qué hace</th><th>Ejemplo</th></tr></thead><tbody>
-<tr><td><code>{a} (+|más) {b}</code></td><td>Suma</td><td><code>3 más 4</code></td></tr>
-<tr><td><code>{a} (-|menos) {b}</code></td><td>Resta</td><td><code>10 - 3</code></td></tr>
-<tr><td><code>{a} (*|por) {b}</code></td><td>Multiplica</td><td><code>precio por cantidad</code></td></tr>
-<tr><td><code>{a} (/|entre) {b}</code></td><td>Divide</td><td><code>suma entre cantidad</code></td></tr>
-<tr><td><code>resto de {a} entre {b}</code></td><td>Resto de la división</td><td><code>resto de n entre 10</code></td></tr>
-<tr><td><code>{a} elevado a {b}</code></td><td>Potencia</td><td><code>2 elevado a 10</code></td></tr>
-<tr><td><code>raíz de {a}</code></td><td>Raíz cuadrada</td><td><code>raíz de 81</code></td></tr>
-<tr><td><code>valor absoluto de {a}</code></td><td>Valor sin signo</td><td><code>valor absoluto de t</code></td></tr>
-<tr><td><code>{a} unido con {b}</code></td><td>Pega dos textos</td><td><code>"Hola " unido con nombre</code></td></tr>
-<tr><td><code>longitud de {texto o lista}</code></td><td>Número de letras o de elementos</td><td><code>longitud de nombre</code></td></tr>
-<tr><td><code>mayúsculas de {texto}</code></td><td>Pasa a mayúsculas</td><td><code>mayúsculas de nombre</code></td></tr>
-<tr><td><code>minúsculas de {texto}</code></td><td>Pasa a minúsculas</td><td><code>minúsculas de nombre</code></td></tr>
-<tr><td><code>elemento {i} de {lista}</code></td><td>Lee una posición de una lista (1 = primero)</td><td><code>elemento 1 de datos</code></td></tr>
-<tr><td><code>{nombre}({a}, {b})</code> o <code>resultado de {nombre} con {a}, {b}</code></td><td>Llama a una función en una expresión</td><td><code>factorial(5)</code></td></tr>
-<tr><td><code>raíz(a)</code>, <code>abs(a)</code>, <code>redondear(a)</code>, <code>entero(a)</code>, <code>aleatorio(a, b)</code>, <code>texto(a)</code>, <code>número(a)</code></td><td>Funciones predefinidas</td><td><code>entero(7 / 2)</code></td></tr>
-<tr><td><code>{a} es igual a {b}</code> (o <code>==</code>)</td><td>Comparación de igualdad</td><td><code>n es igual a 0</code></td></tr>
-<tr><td><code>{a} es distinto de {b}</code> (o <code>!=</code>)</td><td>Comparación de desigualdad</td><td><code>q es distinto de 0</code></td></tr>
-<tr><td><code>{a} es mayor que {b}</code> (o <code>&gt;</code>)</td><td>Mayor que</td><td><code>edad es mayor que 17</code></td></tr>
-<tr><td><code>{a} es menor que {b}</code> (o <code>&lt;</code>)</td><td>Menor que</td><td><code>nota es menor que 5</code></td></tr>
-<tr><td><code>{a} es mayor o igual que {b}</code> (o <code>&gt;=</code>)</td><td>Mayor o igual</td><td><code>promedio es mayor o igual que 5</code></td></tr>
-<tr><td><code>{a} es menor o igual que {b}</code> (o <code>&lt;=</code>)</td><td>Menor o igual</td><td><code>i es menor o igual que 10</code></td></tr>
-<tr><td><code>{a} es múltiplo de {b}</code></td><td>Divisible exactamente</td><td><code>n es múltiplo de 3</code></td></tr>
-<tr><td><code>{a} es par</code> / <code>{a} es impar</code></td><td>Par o impar</td><td><code>n es par</code></td></tr>
-<tr><td><code>{a} está entre {b} y {c}</code></td><td>Está dentro de un rango</td><td><code>nota está entre 5 y 10</code></td></tr>
-<tr><td><code>{a} no es ...</code></td><td>Niega la comparación</td><td><code>n no es igual a 0</code></td></tr>
-<tr><td><code>{a} y {b}</code> / <code>{a} o {b}</code> / <code>no {a}</code></td><td>Lógica</td><td><code>edad es mayor que 17 y tiene_carnet</code></td></tr>
+<tr><td><code>sumar {valor} a {variable}</code></td><td>Suma un valor a una variable.</td><td><code>Sumar 5 a total</code></td></tr>
+<tr><td><code>acumular {valor} en {variable}</code></td><td>Acumula un valor en una variable (la suma).</td><td><code>Acumular nota en suma</code></td></tr>
+<tr><td><code>restar {valor} de {variable}</code></td><td>Resta un valor a una variable.</td><td><code>Restar 2 de vidas</code></td></tr>
+<tr><td><code>multiplicar {variable} por {valor}</code></td><td>Multiplica una variable por un valor.</td><td><code>Multiplicar factorial por i</code></td></tr>
+<tr><td><code>dividir {variable} entre {valor}</code></td><td>Divide una variable entre un valor.</td><td><code>Dividir total entre 2</code></td></tr>
+<tr><td><code>dividir {variable} por {valor}</code></td><td>Igual que dividir entre.</td><td><code>Dividir total por 2</code></td></tr>
+<tr><td><code>incrementar {variable}</code></td><td>Suma 1 a la variable.</td><td><code>Incrementar contador</code></td></tr>
+<tr><td><code>incrementar {variable} en {valor}</code></td><td>Suma un valor a la variable.</td><td><code>Incrementar contador en 5</code></td></tr>
+<tr><td><code>aumentar {variable}[ en {valor}]</code></td><td>Igual que Incrementar.</td><td><code>Aumentar edad en 1</code></td></tr>
+<tr><td><code>disminuir {variable}</code></td><td>Resta 1 a la variable.</td><td><code>Disminuir vidas</code></td></tr>
+<tr><td><code>disminuir {variable} en {valor}</code></td><td>Resta un valor a la variable.</td><td><code>Disminuir vidas en 2</code></td></tr>
+<tr><td><code>decrementar {variable}[ en {valor}]</code></td><td>Igual que Disminuir.</td><td><code>Decrementar n</code></td></tr>
+<tr><td><code>reducir {variable} en {valor}</code></td><td>Resta un valor a la variable.</td><td><code>Reducir stock en 3</code></td></tr>
+<tr><td><code>duplicar {variable}</code></td><td>Multiplica la variable por 2.</td><td><code>Duplicar x</code></td></tr>
+<tr><td><code>triplicar {variable}</code></td><td>Multiplica la variable por 3.</td><td><code>Triplicar x</code></td></tr>
+<tr><td><code>elevar {variable} a {valor}</code></td><td>Eleva la variable a una potencia.</td><td><code>Elevar x a 2</code></td></tr>
+<tr><td><code>resto de {valor} entre {valor}</code></td><td>Resto de una división entera.</td><td><code>Calcular r como resto de 17 entre 5</code></td></tr>
+<tr><td><code>{valor} elevado a {valor}</code></td><td>Potencia.</td><td><code>Calcular p como 2 elevado a 10</code></td></tr>
+<tr><td><code>{valor} elevado al cuadrado</code></td><td>Cuadrado de un valor.</td><td><code>Calcular c como x elevado al cuadrado</code></td></tr>
+<tr><td><code>raíz de {valor}</code></td><td>Raíz cuadrada.</td><td><code>Calcular r como raíz de 144</code></td></tr>
+<tr><td><code>valor absoluto de {valor}</code></td><td>Valor absoluto (sin signo).</td><td><code>Calcular d como valor absoluto de a - b</code></td></tr>
+<tr><td><code>redondear({valor})</code></td><td>Redondea al entero más cercano.</td><td><code>Calcular r como redondear(3.7)</code></td></tr>
+<tr><td><code>parte entera de {valor}</code></td><td>Parte entera de un número.</td><td><code>Calcular e como parte entera de 7.9</code></td></tr>
+<tr><td><code>aleatorio entre {valor} y {valor}</code></td><td>Número entero al azar en un rango.</td><td><code>Calcular dado como aleatorio entre 1 y 6</code></td></tr>
+<tr><td><code>texto({valor})</code></td><td>Convierte un valor en texto.</td><td><code>Calcular t como texto(5)</code></td></tr>
+<tr><td><code>número({valor})</code></td><td>Convierte un texto en número.</td><td><code>Calcular n como número("42")</code></td></tr>
+<tr><td><code>{valor} unido con {valor}</code></td><td>Une dos textos.</td><td><code>Calcular saludo como "Hola, " unido con nombre</code></td></tr>
+<tr><td><code>longitud de {valor}</code></td><td>Cantidad de caracteres de un texto o de elementos de una lista.</td><td><code>Mostrar longitud de nombre</code></td></tr>
+<tr><td><code>mayúsculas de {texto}</code></td><td>Convierte un texto a mayúsculas.</td><td><code>Calcular m como mayúsculas de nombre</code></td></tr>
+<tr><td><code>minúsculas de {texto}</code></td><td>Convierte un texto a minúsculas.</td><td><code>Calcular m como minúsculas de nombre</code></td></tr>
 </tbody></table></div>
 <h3 id="decisiones">Decisiones<a class="ancla" href="#decisiones" aria-label="Enlace a esta seccion">#</a></h3>
 <div class="tabla"><table>
 <thead><tr><th>Frase</th><th>Qué hace</th><th>Ejemplo</th></tr></thead><tbody>
-<tr><td><code>Si {condición}, {frase}</code></td><td>Decisión en una línea</td><td><code>Si n es par, mostrar "Par".</code></td></tr>
-<tr><td><code>Si no, {frase}</code></td><td>Alternativa en una línea</td><td><code>Si no, mostrar "Impar".</code></td></tr>
-<tr><td><code>Si {condición} entonces: {bloque}</code></td><td>Decisión en bloque</td><td><code>Si nota es mayor que 4 entonces:</code></td></tr>
-<tr><td><code>Si no, si {condición} entonces: {bloque}</code></td><td>Otra alternativa en bloque</td><td><code>Si no, si grados es mayor que 15 entonces:</code></td></tr>
-<tr><td><code>Si no: {bloque}</code></td><td>Lo que se hace si nada se cumplió</td><td><code>Si no:</code></td></tr>
-<tr><td><code>Según {valor}: {bloque}</code></td><td>Elige entre varios casos</td><td><code>Según opcion:</code></td></tr>
-<tr><td><code>(Si|Cuando) es {valor}: {bloque}</code></td><td>Un caso dentro de Según</td><td><code>Cuando es 2:</code></td></tr>
-<tr><td><code>En otro caso: {bloque}</code></td><td>Caso por defecto del Según</td><td><code>En otro caso:</code></td></tr>
+<tr><td><code>si {condicion}, {frase}</code></td><td>Si se cumple la condición, hace la frase.</td><td><code>Si edad es mayor o igual que 18, mostrar "Adulto"</code></td></tr>
+<tr><td><code>si {condicion} entonces {frase}</code></td><td>Igual que la anterior, con «entonces».</td><td><code>Si x &gt; 3 entonces mostrar "grande"</code></td></tr>
+<tr><td><code>si {condicion} entonces:{bloque}</code></td><td>Si se cumple la condición, ejecuta el bloque de abajo.</td><td><code>Si x &gt; 3 entonces:</code></td></tr>
+<tr><td><code>si {condicion}:{bloque}</code></td><td>Si se cumple la condición, ejecuta el bloque (sin «entonces»).</td><td><code>Si nota &lt; 5:</code></td></tr>
+<tr><td><code>si no, {frase}</code></td><td>Si no se cumplió el Si anterior, hace la frase.</td><td><code>Si no, mostrar "Reprobado"</code></td></tr>
+<tr><td><code>si no:{bloque}</code></td><td>Si no se cumplió el Si anterior, ejecuta el bloque.</td><td><code>Si no:</code></td></tr>
+<tr><td><code>si no, si {condicion} entonces:{bloque}</code></td><td>Otra condición si la anterior no se cumplió.</td><td><code>Si no, si x == 0 entonces:</code></td></tr>
+<tr><td><code>sino:{bloque}</code></td><td>Igual que «Si no:».</td><td><code>Sino:</code></td></tr>
+<tr><td><code>de lo contrario:{bloque}</code></td><td>Igual que «Si no:».</td><td><code>De lo contrario:</code></td></tr>
+<tr><td><code>en caso contrario, {frase}</code></td><td>Igual que «Si no,».</td><td><code>En caso contrario, mostrar "otro"</code></td></tr>
+<tr><td><code>según {valor}:{bloque}</code></td><td>Compara un valor con varios casos.</td><td><code>Según opcion:</code></td></tr>
+<tr><td><code>dependiendo de {valor}:{bloque}</code></td><td>Igual que «Según».</td><td><code>Dependiendo de opcion:</code></td></tr>
+<tr><td><code>si es {valor}:{bloque}</code></td><td>Un caso dentro de un «Según».</td><td><code>Si es 1:</code></td></tr>
+<tr><td><code>cuando es {valor}:{bloque}</code></td><td>Un caso dentro de un «Según».</td><td><code>Cuando es "a":</code></td></tr>
+<tr><td><code>caso {valor}:{bloque}</code></td><td>Un caso dentro de un «Según».</td><td><code>Caso 3:</code></td></tr>
+<tr><td><code>en otro caso:{bloque}</code></td><td>El caso por defecto de un «Según».</td><td><code>En otro caso:</code></td></tr>
+<tr><td><code>por defecto:{bloque}</code></td><td>El caso por defecto de un «Según».</td><td><code>Por defecto:</code></td></tr>
+<tr><td><code>{valor} es igual a {valor}</code></td><td>Comparación: son iguales.</td><td><code>Si clave es igual a "abc", mostrar "ok"</code></td></tr>
+<tr><td><code>{valor} es distinto de {valor}</code></td><td>Comparación: son diferentes.</td><td><code>Si x es distinto de 0, mostrar x</code></td></tr>
+<tr><td><code>{valor} es mayor que {valor}</code></td><td>Comparación: mayor.</td><td><code>Si x es mayor que 10, mostrar x</code></td></tr>
+<tr><td><code>{valor} es menor que {valor}</code></td><td>Comparación: menor.</td><td><code>Si x es menor que 10, mostrar x</code></td></tr>
+<tr><td><code>{valor} es mayor o igual que {valor}</code></td><td>Comparación: mayor o igual.</td><td><code>Si x es mayor o igual que 5, mostrar x</code></td></tr>
+<tr><td><code>{valor} es menor o igual que {valor}</code></td><td>Comparación: menor o igual.</td><td><code>Si x es menor o igual que 5, mostrar x</code></td></tr>
+<tr><td><code>{valor} es múltiplo de {valor}</code></td><td>Comparación: es divisible entre el otro.</td><td><code>Si n es múltiplo de 3, mostrar "tres"</code></td></tr>
+<tr><td><code>{valor} es par</code></td><td>Comparación: es un número par.</td><td><code>Si n es par, mostrar "par"</code></td></tr>
+<tr><td><code>{valor} es impar</code></td><td>Comparación: es un número impar.</td><td><code>Si n es impar, mostrar "impar"</code></td></tr>
+<tr><td><code>{valor} está entre {valor} y {valor}</code></td><td>Comparación: está dentro de un rango (incluye los extremos).</td><td><code>Si n está entre 1 y 10, mostrar "ok"</code></td></tr>
+<tr><td><code>{valor} (==|!=|&lt;|&lt;=|&gt;|&gt;=) {valor}</code></td><td>Comparación con símbolos.</td><td><code>Si a != b, mostrar "distintos"</code></td></tr>
+<tr><td><code>{valor} no es {comparacion}</code></td><td>Niega una comparación.</td><td><code>Si n no es par, mostrar "impar"</code></td></tr>
+<tr><td><code>{condicion} y {condicion}</code></td><td>Se cumplen las dos condiciones.</td><td><code>Si x &gt; 1 y x &lt; 10, mostrar "rango"</code></td></tr>
+<tr><td><code>{condicion} o {condicion}</code></td><td>Se cumple al menos una condición.</td><td><code>Si x &lt; 1 o x &gt; 10, mostrar "fuera"</code></td></tr>
+<tr><td><code>{valor} es mayor que {valor} y menor que {valor}</code></td><td>El sujeto se puede omitir en la segunda parte.</td><td><code>Si x es mayor que 1 y menor que 10, mostrar "dentro"</code></td></tr>
+<tr><td><code>{valor} es positivo|negativo</code></td><td>Comparación con cero.</td><td><code>Si x es positivo, mostrar "mayor que cero"</code></td></tr>
 </tbody></table></div>
 <h3 id="bucles">Bucles<a class="ancla" href="#bucles" aria-label="Enlace a esta seccion">#</a></h3>
 <div class="tabla"><table>
 <thead><tr><th>Frase</th><th>Qué hace</th><th>Ejemplo</th></tr></thead><tbody>
-<tr><td><code>Repetir {n} veces: {bloque}</code></td><td>Repite un número fijo de veces</td><td><code>Repetir 3 veces:</code></td></tr>
-<tr><td><code>Para {variable} desde {a} hasta {b}: {bloque}</code></td><td>Cuenta de a en 1</td><td><code>Para i desde 1 hasta 10:</code></td></tr>
-<tr><td><code>Para {variable} desde {a} hasta {b} de {p} en {p}: {bloque}</code></td><td>Cuenta con paso (puede ser negativo)</td><td><code>Para i desde 10 hasta 0 de -2 en -2:</code></td></tr>
-<tr><td><code>Mientras {condición}: {bloque}</code></td><td>Repite mientras se cumpla</td><td><code>Mientras n es mayor que 0:</code></td></tr>
-<tr><td><code>Repetir: {bloque}</code> y después <code>Hasta que {condición}</code></td><td>Repite al menos una vez, hasta que se cumpla</td><td><code>Hasta que intento es igual a secreto.</code></td></tr>
-<tr><td><code>Terminar</code></td><td>Detiene el algoritmo</td><td><code>Terminar.</code></td></tr>
-<tr><td><code>Salir del bucle</code></td><td>Sale del bucle actual (opcional, puede no estar disponible)</td><td><code>Salir del bucle.</code></td></tr>
+<tr><td><code>repetir {valor} veces:{bloque}</code></td><td>Repite el bloque una cantidad de veces.</td><td><code>Repetir 3 veces:</code></td></tr>
+<tr><td><code>repetir {valor} veces, {frase}</code></td><td>Repite una frase una cantidad de veces.</td><td><code>Repetir 3 veces, mostrar "hola"</code></td></tr>
+<tr><td><code>hacer {valor} veces:{bloque}</code></td><td>Igual que «Repetir N veces».</td><td><code>Hacer 3 veces:</code></td></tr>
+<tr><td><code>para {variable} desde {valor} hasta {valor}:{bloque}</code></td><td>Cuenta de uno en uno desde un valor hasta otro.</td><td><code>Para i desde 1 hasta 10:</code></td></tr>
+<tr><td><code>para {variable} desde {valor} hasta {valor} de {paso} en {paso}:{bloque}</code></td><td>Cuenta con un paso distinto de 1 (puede ser negativo).</td><td><code>Para i desde 10 hasta 0 de -2 en -2:</code></td></tr>
+<tr><td><code>para {variable} desde {valor} hasta {valor} con paso {valor}:{bloque}</code></td><td>Otra forma de indicar el paso.</td><td><code>Para i desde 1 hasta 10 con paso 2:</code></td></tr>
+<tr><td><code>para {variable} desde {valor} hasta {valor} bajando:{bloque}</code></td><td>Cuenta hacia atrás de uno en uno.</td><td><code>Para i desde 5 hasta 1 bajando:</code></td></tr>
+<tr><td><code>para cada {variable} en {lista}:{bloque}</code></td><td>Recorre todos los elementos de una lista.</td><td><code>Para cada nota en notas:</code></td></tr>
+<tr><td><code>mientras {condicion}:{bloque}</code></td><td>Repite el bloque mientras se cumpla la condición.</td><td><code>Mientras x &lt; 10:</code></td></tr>
+<tr><td><code>mientras que {condicion} hacer:{bloque}</code></td><td>Igual que Mientras.</td><td><code>Mientras que x &lt; 10 hacer:</code></td></tr>
+<tr><td><code>repetir:{bloque} + hasta que {condicion}</code></td><td>Repite el bloque al menos una vez, hasta que se cumpla la condición (la línea «Hasta que» va debajo, con la misma sangría que «Repetir:»).</td><td><code>Repetir:</code></td></tr>
+<tr><td><code>hasta que {condicion}</code></td><td>Cierra un bloque «Repetir:».</td><td><code>Hasta que x &gt;= 10</code></td></tr>
+<tr><td><code>repetir hasta que {condicion}:{bloque}</code></td><td>Repite el bloque hasta que se cumpla la condición.</td><td><code>Repetir hasta que x &gt; 5:</code></td></tr>
+<tr><td><code>terminar</code></td><td>Detiene el programa.</td><td><code>Terminar</code></td></tr>
+<tr><td><code>detener [el programa]</code></td><td>Detiene el programa.</td><td><code>Detener el programa</code></td></tr>
+<tr><td><code>parar</code></td><td>Detiene el programa.</td><td><code>Parar</code></td></tr>
+<tr><td><code>finalizar [el programa]</code></td><td>Detiene el programa.</td><td><code>Finalizar el programa</code></td></tr>
+<tr><td><code>salir del programa</code></td><td>Detiene el programa.</td><td><code>Salir del programa</code></td></tr>
 </tbody></table></div>
 <h3 id="listas">Listas<a class="ancla" href="#listas" aria-label="Enlace a esta seccion">#</a></h3>
 <div class="tabla"><table>
 <thead><tr><th>Frase</th><th>Qué hace</th><th>Ejemplo</th></tr></thead><tbody>
-<tr><td><code>Crear la lista {variable}</code></td><td>Crea una lista vacía</td><td><code>Crear la lista compras.</code></td></tr>
-<tr><td><code>Crear la lista {variable} con {valor}, {valor}, ...</code></td><td>Crea una lista con datos</td><td><code>Crear la lista datos con 1, 2, 3.</code></td></tr>
-<tr><td><code>Agregar {valor} a {lista}</code></td><td>Añade al final</td><td><code>Agregar "uva" a frutas.</code></td></tr>
-<tr><td><code>Quitar el elemento {i} de {lista}</code></td><td>Elimina una posición</td><td><code>Quitar el elemento 1 de frutas.</code></td></tr>
-<tr><td><code>Poner en el elemento {i} de {lista} el valor {valor}</code></td><td>Cambia una posición</td><td><code>Poner en el elemento 2 de datos el valor 9.</code></td></tr>
+<tr><td><code>crear la lista {variable}</code></td><td>Crea una lista vacía.</td><td><code>Crear la lista notas</code></td></tr>
+<tr><td><code>crear la lista {variable} con {valor}, {valor}, ...</code></td><td>Crea una lista con elementos iniciales.</td><td><code>Crear la lista notas con 5, 7, 9</code></td></tr>
+<tr><td><code>crear una lista vacía llamada {variable}</code></td><td>Otra forma de crear una lista vacía.</td><td><code>Crear una lista vacía llamada pila</code></td></tr>
+<tr><td><code>declarar la lista {variable}</code></td><td>Igual que Crear la lista.</td><td><code>Declarar la lista datos</code></td></tr>
+<tr><td><code>agregar {valor} a {variable}</code></td><td>Agrega un valor al final de la lista.</td><td><code>Agregar 5 a notas</code></td></tr>
+<tr><td><code>añadir {valor} a {variable}</code></td><td>Igual que Agregar.</td><td><code>Añadir 5 a notas</code></td></tr>
+<tr><td><code>agregar {valor} al final de la lista {variable}</code></td><td>Agrega un valor al final de la lista.</td><td><code>Agregar x al final de la lista notas</code></td></tr>
+<tr><td><code>insertar {valor} en {variable}</code></td><td>Igual que Agregar.</td><td><code>Insertar 3 en notas</code></td></tr>
+<tr><td><code>quitar el elemento {indice} de {variable}</code></td><td>Quita un elemento de la lista (1 = primero).</td><td><code>Quitar el elemento 2 de notas</code></td></tr>
+<tr><td><code>eliminar el elemento {indice} de {variable}</code></td><td>Igual que Quitar.</td><td><code>Eliminar el elemento i de notas</code></td></tr>
+<tr><td><code>borrar el elemento {indice} de {variable}</code></td><td>Igual que Quitar.</td><td><code>Borrar el elemento 1 de notas</code></td></tr>
+<tr><td><code>quitar el último elemento de {variable}</code></td><td>Quita el último elemento de la lista.</td><td><code>Quitar el último elemento de notas</code></td></tr>
+<tr><td><code>quitar el primer elemento de {variable}</code></td><td>Quita el primer elemento de la lista.</td><td><code>Quitar el primer elemento de notas</code></td></tr>
+<tr><td><code>poner en el elemento {indice} de {variable} el valor {valor}</code></td><td>Cambia el valor de un elemento de la lista.</td><td><code>Poner en el elemento 2 de notas el valor 8</code></td></tr>
+<tr><td><code>cambiar el elemento {indice} de {variable} por {valor}</code></td><td>Igual que la anterior.</td><td><code>Cambiar el elemento 1 de notas por 9</code></td></tr>
+<tr><td><code>asignar al elemento {indice} de {variable} el valor {valor}</code></td><td>Igual que la anterior.</td><td><code>Asignar al elemento 1 de notas el valor 4</code></td></tr>
+<tr><td><code>{variable}[{indice}] = {valor}</code></td><td>Cambia un elemento usando corchetes.</td><td><code>notas[1] = 5</code></td></tr>
+<tr><td><code>elemento {indice} de {lista}</code></td><td>Obtiene un elemento de la lista (1 = primero).</td><td><code>Mostrar elemento 1 de notas</code></td></tr>
+<tr><td><code>primer elemento de {lista}</code></td><td>Obtiene el primer elemento.</td><td><code>Mostrar primer elemento de notas</code></td></tr>
+<tr><td><code>último elemento de {lista}</code></td><td>Obtiene el último elemento.</td><td><code>Mostrar último elemento de notas</code></td></tr>
+<tr><td><code>cantidad de elementos de {lista}</code></td><td>Cantidad de elementos de la lista.</td><td><code>Mostrar cantidad de elementos de notas</code></td></tr>
 </tbody></table></div>
 <h3 id="funciones">Funciones<a class="ancla" href="#funciones" aria-label="Enlace a esta seccion">#</a></h3>
 <div class="tabla"><table>
 <thead><tr><th>Frase</th><th>Qué hace</th><th>Ejemplo</th></tr></thead><tbody>
-<tr><td><code>Definir función {nombre}: {bloque}</code></td><td>Crea una función sin datos de entrada</td><td><code>Definir función saludar:</code></td></tr>
-<tr><td><code>Definir función {nombre} que recibe {a}, {b}: {bloque}</code></td><td>Crea una función con parámetros</td><td><code>Definir función potencia que recibe base, exponente:</code></td></tr>
-<tr><td><code>Devolver {valor}</code></td><td>Entrega el resultado y sale de la función</td><td><code>Devolver res.</code></td></tr>
-<tr><td><code>Llamar a {nombre} con {a}, {b}</code></td><td>Usa la función</td><td><code>Llamar a mover con 3, "A", "C", "B".</code></td></tr>
-<tr><td><code>Llamar a {nombre} con {a}, {b} y guardar el resultado en {variable}</code></td><td>Usa la función y guarda lo que devuelve</td><td><code>Llamar a potencia con 2, 10 y guardar el resultado en r.</code></td></tr>
+<tr><td><code>definir función {nombre}:{bloque}</code></td><td>Define una función sin parámetros.</td><td><code>Definir función saludar:</code></td></tr>
+<tr><td><code>definir función {nombre} que recibe {variable}, {variable}:{bloque}</code></td><td>Define una función con parámetros.</td><td><code>Definir función sumar que recibe a, b:</code></td></tr>
+<tr><td><code>definir función {nombre}({variable}, ...):{bloque}</code></td><td>Define una función con paréntesis.</td><td><code>Definir función doble(x):</code></td></tr>
+<tr><td><code>crear función {nombre} que recibe {variable} y {variable}:{bloque}</code></td><td>Igual que Definir función.</td><td><code>Crear función area que recibe base y altura:</code></td></tr>
+<tr><td><code>función {nombre}({variable}):{bloque}</code></td><td>Forma corta de definir una función.</td><td><code>Función cubo(x):</code></td></tr>
+<tr><td><code>devolver {valor}</code></td><td>Termina la función y entrega un valor.</td><td><code>Devolver x * 2</code></td></tr>
+<tr><td><code>retornar {valor}</code></td><td>Igual que Devolver.</td><td><code>Retornar resultado</code></td></tr>
+<tr><td><code>devolver</code></td><td>Termina la función sin entregar valor.</td><td><code>Devolver</code></td></tr>
+<tr><td><code>llamar a {nombre}</code></td><td>Ejecuta una función.</td><td><code>Llamar a saludar</code></td></tr>
+<tr><td><code>llamar a {nombre} con {valor}, {valor}</code></td><td>Ejecuta una función con argumentos.</td><td><code>Llamar a sumar con 3, 4</code></td></tr>
+<tr><td><code>llamar a {nombre} con {valor}, {valor} y guardar el resultado en {variable}</code></td><td>Ejecuta una función y guarda lo que devuelve.</td><td><code>Llamar a sumar con 3, 4 y guardar el resultado en r</code></td></tr>
+<tr><td><code>llamar a {nombre} con {valor} guardando el resultado en {variable}</code></td><td>Igual que la anterior.</td><td><code>Llamar a doble con 5 guardando el resultado en d</code></td></tr>
+<tr><td><code>invocar a {nombre}</code></td><td>Igual que Llamar.</td><td><code>Invocar a saludar</code></td></tr>
+<tr><td><code>ejecutar {nombre}</code></td><td>Igual que Llamar.</td><td><code>Ejecutar saludar</code></td></tr>
+<tr><td><code>resultado de {nombre} con {valor}, {valor}</code></td><td>Usa lo que devuelve una función dentro de una expresión.</td><td><code>Poner r en resultado de doble con 5</code></td></tr>
+<tr><td><code>{nombre}({valor}, {valor})</code></td><td>Llamada a una función dentro de una expresión.</td><td><code>Poner r en doble(5)</code></td></tr>
 </tbody></table></div>
 <h3 id="otros">Otros<a class="ancla" href="#otros" aria-label="Enlace a esta seccion">#</a></h3>
 <div class="tabla"><table>
 <thead><tr><th>Frase</th><th>Qué hace</th><th>Ejemplo</th></tr></thead><tbody>
-<tr><td><code>Algoritmo: {título}</code></td><td>Título opcional (primera línea)</td><td><code>Algoritmo: promedio de notas</code></td></tr>
-<tr><td><code>// comentario</code></td><td>Comentario: se ignora hasta el final de la línea</td><td><code>// esto es una nota</code></td></tr>
+<tr><td><code>algoritmo: {título}</code></td><td>Título opcional del programa (primera línea).</td><td><code>Algoritmo: promedio de notas</code></td></tr>
+<tr><td><code>{frase} // {comentario}</code></td><td>Todo lo que va después de // se ignora.</td><td><code>Mostrar "hola" // saludo</code></td></tr>
 </tbody></table></div>
 <p>Reglas generales que se aplican a todo el catálogo: una instrucción por línea, el punto final es opcional, y las mayúsculas y las tildes no importan.</p>
+<h2 id="13-1-mas-formas-de-decir-lo-mismo">13.1 Más formas de decir lo mismo<a class="ancla" href="#13-1-mas-formas-de-decir-lo-mismo" aria-label="Enlace a esta seccion">#</a></h2>
+<p>La tabla de arriba recoge <strong>una forma</strong> de cada frase, la que se usa en los ejemplos. Pero Alglen entiende varias variantes más, para que escribas como te salga con naturalidad. Todas las que siguen están comprobadas con el programa real.</p>
+<div class="tabla"><table>
+<thead><tr><th>Puedes escribir</th><th>Equivale a</th></tr></thead><tbody>
+<tr><td><code>Para cada nota en notas:</code></td><td>Recorrer la lista <code>notas</code> poniendo cada elemento en <code>nota</code></td></tr>
+<tr><td><code>Si x es mayor que 1 y menor que 10, mostrar "dentro".</code></td><td>Una condición con <strong>sujeto omitido</strong>: el segundo <code>menor que 10</code> se entiende como <code>x es menor que 10</code></td></tr>
+<tr><td><code>resto(17, 5)</code> y <code>17 mod 5</code></td><td>El resto de dividir 17 entre 5 (da <code>2</code>)</td></tr>
+<tr><td><code>potencia(2, 10)</code> y <code>2 elevado a 10</code></td><td>2 elevado a 10 (da <code>1024</code>)</td></tr>
+<tr><td><code>len("hola")</code> y <code>largo(...)</code></td><td>La longitud de un texto o de una lista (en el ejemplo, <code>4</code>)</td></tr>
+<tr><td><code>primer elemento de notas</code>, <code>último elemento de notas</code></td><td>Los extremos de una lista</td></tr>
+<tr><td><code>cantidad de elementos de notas</code></td><td>La longitud de la lista</td></tr>
+<tr><td><code>elevado al cuadrado</code>, <code>parte entera de</code></td><td>Operaciones habituales con nombre propio</td></tr>
+<tr><td><code>Repetir 2 veces, mostrar "hola".</code></td><td>Una instrucción corta en una sola línea</td></tr>
+<tr><td><code>Para i desde 1 hasta 10 con paso 4:</code></td><td>Un <code>Para</code> que avanza de 4 en 4 (1, 5, 9)</td></tr>
+<tr><td><code>Para i desde 10 hasta 1 bajando:</code></td><td>Un <code>Para</code> que cuenta hacia atrás</td></tr>
+<tr><td><code>notas[1] = 10.</code></td><td>Cambiar el elemento 1 de la lista</td></tr>
+<tr><td><code>Aumentar x en 2.</code> y <code>Duplicar x.</code></td><td>Sumar 2 a <code>x</code> y multiplicar <code>x</code> por 2</td></tr>
+<tr><td><code>7 entre 2</code>, <code>7 más 2</code>, <code>7 menos 2</code>, <code>7 por 2</code></td><td>Las cuatro operaciones con palabras</td></tr>
+<tr><td><code>Mientras que x &gt; 100 hacer:</code></td><td>Un <code>Mientras</code> con palabras de relleno</td></tr>
+<tr><td><code>x es positivo</code>, <code>x no es igual a 3</code>, <code>x está entre 1 y 5</code></td><td>Condiciones con palabras</td></tr>
+</tbody></table></div>
+<p>Dos detalles más sobre cómo se escribe:</p>
+<ul>
+<li><strong>Comillas tipográficas.</strong> Las comillas curvas de los procesadores de texto (“así”) valen igual que las rectas (<code>"así"</code>), de modo que pegar un texto desde un documento no estropea nada.</li>
+<li><strong>Mayúsculas y tildes.</strong> Dan igual: <code>MOSTRAR "a"</code> y <code>mostrar "a"</code> son la misma frase, y <code>Según</code> se puede escribir <code>segun</code>. Los nombres de variables tampoco distinguen mayúsculas (<code>año</code> y <code>AÑO</code> son la misma variable).</li>
+</ul>
+<pre class="bloque alg" data-etiqueta="Alglen"><code><span class="k">Crear la lista</span> notas con 7, 9, 3.
+<span class="k">Para</span> cada nota en notas:
+    <span class="k">Mostrar</span> nota.
+<span class="k">Mostrar</span> resto(17, 5), potencia(2, 10), largo(<span class="s">"hola"</span>).</code></pre>
+<pre class="bloque text" data-etiqueta="Resultado"><code>7
+9
+3
+2 1024 4</code></pre>
+<h2 id="13-2-lo-que-no-existe">13.2 Lo que no existe<a class="ancla" href="#13-2-lo-que-no-existe" aria-label="Enlace a esta seccion">#</a></h2>
+<p>Alglen no tiene instrucciones para saltarse el flujo desde dentro de un bucle. En particular, <strong><code>Salir del bucle</code> no existe</strong>. Si lo escribes, el programa no lo ejecuta: lo marca como error con este mensaje:</p>
+<pre class="bloque text" data-etiqueta="Resultado"><code>«Salir del bucle» todavía no existe en Alglen. Usa una condición en «Mientras» o «Repetir … Hasta que».</code></pre>
+<p>Para terminar un bucle, haz que su condición deje de cumplirse. Para acabar el programa entero, usa <code>Terminar.</code> (el capítulo 14 lo explica con un ejemplo).</p>
 <hr>
 <h1 id="capitulo-14-errores-comunes">Capítulo 14. Errores comunes<a class="ancla" href="#capitulo-14-errores-comunes" aria-label="Enlace a esta seccion">#</a></h1>
-<p>Equivocarse es parte de programar; todo el mundo lo hace. Alglen intenta que cada error te diga <strong>en qué línea ocurre, qué ha pasado y cómo arreglarlo</strong>. Los textos exactos de los mensajes pueden variar un poco entre versiones, pero el sentido es el que sigue.</p>
-<h2 id="14-1-errores-al-escribir-antes-de-ejecutar">14.1 Errores al escribir (antes de ejecutar)<a class="ancla" href="#14-1-errores-al-escribir-antes-de-ejecutar" aria-label="Enlace a esta seccion">#</a></h2>
+<p>Equivocarse es parte de programar; todo el mundo lo hace. Alglen intenta que cada error te diga <strong>en qué línea ocurre, qué ha pasado y cómo arreglarlo</strong>. Los mensajes que verás en este capítulo están <strong>copiados tal cual</strong> de lo que escribe el programa.</p>
+<p>Los ejemplos con errores llevan en su primera línea el comentario <code>// INCORRECTO</code>. Si los copias en el editor, verás exactamente el mensaje que se muestra debajo. Los números de línea del mensaje cuentan ese comentario como línea 1.</p>
+<h2 id="14-1-los-tres-tipos-de-aviso">14.1 Los tres tipos de aviso<a class="ancla" href="#14-1-los-tres-tipos-de-aviso" aria-label="Enlace a esta seccion">#</a></h2>
+<ol>
+<li><strong>Errores al escribir.</strong> Alglen analiza el texto antes de ejecutarlo. Si una línea no se entiende, no ejecuta nada: subraya la línea en rojo, pone un punto rojo junto a su número y escribe en la consola, en rojo, <code>Línea N:</code> seguido del motivo. Si encuentra en el catálogo una frase parecida, añade debajo <code>¿Quisiste decir: «…»?</code>. Al final dice <code>No se puede ejecutar: corrige los errores marcados en el editor.</code></li>
+<li><strong>Avisos.</strong> Son problemas menos graves (un bloque vacío, una función que no existe...). Salen en la consola en color ámbar, también como <code>Línea N:</code>, pero <strong>no impiden ejecutar</strong>.</li>
+<li><strong>Errores al ejecutar.</strong> El algoritmo se entiende, pero a mitad de camino pasa algo imposible (dividir entre cero, usar una variable que no existe...). La ejecución se detiene, la consola escribe en rojo <code>Error en la línea N:</code> y el motivo, la línea queda marcada en el editor y la barra de estado dice <code>Error durante la ejecución</code>.</li>
+</ol>
+<p>La <strong>sugerencia</strong> (<code>¿Quisiste decir...?</code>) es la frase del catálogo que más se parece a la tuya. Es un <em>ejemplo</em> de cómo se escribe algo parecido, no tu línea corregida: sirve de pista, no hay que copiarla tal cual.</p>
+<h2 id="14-2-errores-al-escribir-antes-de-ejecutar">14.2 Errores al escribir (antes de ejecutar)<a class="ancla" href="#14-2-errores-al-escribir-antes-de-ejecutar" aria-label="Enlace a esta seccion">#</a></h2>
 <h3 id="frase-no-entendida">Frase no entendida<a class="ancla" href="#frase-no-entendida" aria-label="Enlace a esta seccion">#</a></h3>
-<pre class="bloque text" data-etiqueta="Resultado"><code>Mostar "hola".</code></pre>
-<p>Alglen no ha encontrado ninguna frase con ese aspecto y te lo dice, con la <strong>sugerencia</strong> más parecida:</p>
-<pre class="bloque text" data-etiqueta="Resultado"><code>Línea 1: No entiendo esta frase: Mostar "hola".
-¿Quisiste decir: Mostrar "hola"?</code></pre>
-<p><strong>Cómo arreglarlo:</strong> casi siempre es una errata. Mira la sugerencia o busca la frase en el catálogo (capítulo 13). Si lo que querías hacer no tiene frase, descomponlo en pasos más simples.</p>
+<pre class="bloque alg" data-etiqueta="Alglen"><code><span class="c">// INCORRECTO: "Mostar" tiene una errata</span>
+Mostar <span class="s">"hola"</span>.</code></pre>
+<pre class="bloque text" data-etiqueta="Resultado"><code>Línea 2: No entiendo la frase: «Mostar "hola"»
+    ¿Quisiste decir: «Mostrar "Hola mundo"»?
+No se puede ejecutar: corrige los errores marcados en el editor.</code></pre>
+<p>Alglen no ha encontrado ninguna frase con ese aspecto y te lo dice, con la sugerencia más parecida. <strong>Cómo arreglarlo:</strong> casi siempre es una errata. Mira la sugerencia o busca la frase en el catálogo (capítulo 13, o el menú <strong>Ayuda &gt; Frases disponibles</strong>). Si lo que querías hacer no tiene frase, descomponlo en pasos más simples.</p>
 <h3 id="bloque-sin-cerrar-o-con-mala-sangria">Bloque sin cerrar o con mala sangría<a class="ancla" href="#bloque-sin-cerrar-o-con-mala-sangria" aria-label="Enlace a esta seccion">#</a></h3>
-<pre class="bloque text" data-etiqueta="Resultado"><code>Si edad es mayor que 17 entonces
-Mostrar "Adulto".</code></pre>
+<pre class="bloque alg" data-etiqueta="Alglen"><code><span class="c">// INCORRECTO: falta el ":" y las líneas del bloque no tienen sangría</span>
+<span class="k">Si</span> edad es mayor que 17 entonces
+<span class="k">Mostrar</span> <span class="s">"Adulto"</span>.</code></pre>
+<pre class="bloque text" data-etiqueta="Resultado"><code>Línea 2: Esta frase abre un bloque, pero falta «:» al final de la línea.
+    ¿Quisiste decir: «Si x es mayor que 10, mostrar x»?
+No se puede ejecutar: corrige los errores marcados en el editor.</code></pre>
 <p><strong>Cómo arreglarlo:</strong> el <code>Si ... entonces</code> necesita <strong>dos puntos</strong> al final y las líneas de su bloque deben ir <strong>con sangría</strong> (4 espacios o Tab):</p>
 <pre class="bloque alg" data-etiqueta="Alglen"><code><span class="k">Poner</span> edad en 20.
 <span class="k">Si</span> edad es mayor que 17 entonces:
     <span class="k">Mostrar</span> <span class="s">"Adulto"</span>.</code></pre>
+<p>Un detalle: Alglen es tolerante con los dos puntos si la línea siguiente sí tiene sangría (entiende que abres un bloque), pero conviene escribirlos siempre. El error aparece cuando faltan los dos puntos <strong>y</strong> no hay sangría. Y si pones los dos puntos pero te olvidas de la sangría, no hay error, sino un <strong>aviso</strong> (el bloque queda vacío y la línea de abajo se ejecuta siempre):</p>
+<pre class="bloque alg" data-etiqueta="Alglen"><code><span class="c">// INCORRECTO: los dos puntos están, pero falta la sangría</span>
+<span class="k">Poner</span> edad en 10.
+<span class="k">Si</span> edad es mayor que 17 entonces:
+<span class="k">Mostrar</span> <span class="s">"Adulto"</span>.</code></pre>
+<pre class="bloque text" data-etiqueta="Resultado"><code>Línea 3: El bloque «Si» está vacío: escribe debajo, con sangría, lo que se debe hacer.</code></pre>
+<p>Otro aviso de sangría es <code>Esta línea tiene más sangría de la necesaria: no hay ningún bloque arriba que la use.</code>, que sale cuando sangras una línea sin que haya ningún bloque encima.</p>
 <h3 id="comillas-sin-cerrar">Comillas sin cerrar<a class="ancla" href="#comillas-sin-cerrar" aria-label="Enlace a esta seccion">#</a></h3>
-<pre class="bloque text" data-etiqueta="Resultado"><code>Mostrar "Hola.</code></pre>
+<pre class="bloque alg" data-etiqueta="Alglen"><code><span class="c">// INCORRECTO: falta cerrar las comillas</span>
+<span class="k">Mostrar</span> "Hola.</code></pre>
+<pre class="bloque text" data-etiqueta="Resultado"><code>Línea 2: Falta cerrar las comillas del texto.
+    ¿Quisiste decir: «Mostrar "Hola mundo"»?
+No se puede ejecutar: corrige los errores marcados en el editor.</code></pre>
 <p><strong>Cómo arreglarlo:</strong> todo texto abre y cierra con comillas dobles: <code>Mostrar "Hola".</code></p>
 <h3 id="un-si-no-huerfano">Un <code>Si no</code> huérfano<a class="ancla" href="#un-si-no-huerfano" aria-label="Enlace a esta seccion">#</a></h3>
+<pre class="bloque alg" data-etiqueta="Alglen"><code><span class="c">// INCORRECTO: este "Si no" no tiene un "Si" justo encima</span>
+<span class="k">Poner</span> a en 1.
+<span class="k">Mostrar</span> a.
+<span class="k">Si no</span>, mostrar <span class="s">"x"</span>.</code></pre>
+<pre class="bloque text" data-etiqueta="Resultado"><code>Línea 4: Hay un «Si no» sin un «Si» justo antes. Debe ir debajo de un «Si …» y con la misma sangría.
+    ¿Quisiste decir: «Si no, mostrar "Reprobado"»?
+No se puede ejecutar: corrige los errores marcados en el editor.</code></pre>
 <p>Un <code>Si no</code> debe ir justo después de un <code>Si</code> (o <code>Si no, si</code>) <strong>al mismo nivel de sangría</strong>. Si queda separado por otras instrucciones, no sabe a qué decisión pertenece.</p>
-<h2 id="14-2-errores-al-ejecutar">14.2 Errores al ejecutar<a class="ancla" href="#14-2-errores-al-ejecutar" aria-label="Enlace a esta seccion">#</a></h2>
+<h3 id="una-frase-a-medias">Una frase a medias<a class="ancla" href="#una-frase-a-medias" aria-label="Enlace a esta seccion">#</a></h3>
+<p>Cuando empiezas una frase conocida pero te falta una pieza, el mensaje te dice cuál. Estos son algunos de los más habituales:</p>
+<div class="tabla"><table>
+<thead><tr><th>Lo que escribes</th><th>Mensaje</th></tr></thead><tbody>
+<tr><td><code>Para i en 1 hasta 5:</code></td><td><code>En «Para» falta «desde». Ejemplo: Para i desde 1 hasta 10:</code></td></tr>
+<tr><td><code>Repetir 3:</code></td><td><code>En «Repetir» falta la palabra «veces». Ejemplo: Repetir 3 veces:</code></td></tr>
+<tr><td><code>Repetir:</code> sin <code>Hasta que</code></td><td><code>Falta «Hasta que …» para cerrar este «Repetir:». Va después del bloque, con la misma sangría que «Repetir:».</code></td></tr>
+<tr><td><code>Hasta que x &gt; 3.</code> suelto</td><td><code>«Hasta que» solo se usa al final de un bloque «Repetir:», con la misma sangría que «Repetir:».</code></td></tr>
+<tr><td><code>Mostrar.</code></td><td><code>Falta lo que se quiere mostrar.</code></td></tr>
+<tr><td><code>Mostrar (2 + 3.</code></td><td><code>Falta cerrar el paréntesis.</code></td></tr>
+<tr><td><code>Poner x en.</code></td><td><code>Falta un valor o una expresión.</code></td></tr>
+<tr><td><code>Poner nota 1 en 5.</code></td><td><code>En «Poner» falta «en» y el valor. Ejemplo: Poner suma en 0</code></td></tr>
+<tr><td><code>Quitar el elemento 1 notas.</code></td><td><code>Falta «de» y el nombre de la lista. Ejemplo: Quitar el elemento 2 de notas</code></td></tr>
+<tr><td><code>Llamar a.</code></td><td><code>Falta el nombre de la función. Ejemplo: Llamar a saludar</code></td></tr>
+<tr><td><code>Mostrar 5 $ 3.</code></td><td><code>Carácter no reconocido: $.</code></td></tr>
+<tr><td><code>Definir función f que recibe a, a:</code></td><td><code>El parámetro «a» está repetido.</code></td></tr>
+</tbody></table></div>
+<h3 id="salir-del-bucle-no-existe">Salir del bucle no existe<a class="ancla" href="#salir-del-bucle-no-existe" aria-label="Enlace a esta seccion">#</a></h3>
+<pre class="bloque alg" data-etiqueta="Alglen"><code><span class="c">// INCORRECTO: no existe "Salir del bucle"</span>
+<span class="k">Mientras</span> verdadero:
+    Salir del bucle.</code></pre>
+<pre class="bloque text" data-etiqueta="Resultado"><code>Línea 3: «Salir del bucle» todavía no existe en Alglen. Usa una condición en «Mientras» o «Repetir … Hasta que».
+    ¿Quisiste decir: «Salir del programa»?
+Línea 2: El bloque «Mientras» está vacío: escribe debajo, con sangría, lo que se debe hacer.
+No se puede ejecutar: corrige los errores marcados en el editor.</code></pre>
+<p>(El aviso del bloque vacío aparece porque la única línea del cuerpo es la que da error.)</p>
+<p><strong>Cómo arreglarlo:</strong> haz que la condición del bucle deje de cumplirse (<code>Mientras n es mayor que 0:</code>), usa <code>Repetir ... Hasta que</code>, o, si quieres acabar el programa entero, <code>Terminar.</code></p>
+<h3 id="la-expresion-es-demasiado-larga">La expresión es demasiado larga<a class="ancla" href="#la-expresion-es-demasiado-larga" aria-label="Enlace a esta seccion">#</a></h3>
+<p>Una sola línea admite como máximo <strong>300 operadores</strong> (sumas, restas, comparaciones, <code>y</code>, <code>o</code>...). Si una sola línea llega a 301 operadores, Alglen lo dice así:</p>
+<pre class="bloque text" data-etiqueta="Resultado"><code>Línea 2: La expresión es demasiado larga. Divídela en varios pasos con variables intermedias.</code></pre>
+<p><strong>Cómo arreglarlo:</strong> reparte la cuenta en varias líneas con variables intermedias:</p>
+<pre class="bloque alg" data-etiqueta="Alglen"><code><span class="k">Poner</span> a en 1.
+<span class="k">Poner</span> b en 2.
+<span class="k">Poner</span> c en 3.
+<span class="k">Calcular</span> parcial1 como a + b + c.
+<span class="k">Calcular</span> parcial2 como a * b * c.
+<span class="k">Calcular</span> total como parcial1 + parcial2.
+<span class="k">Mostrar</span> total.</code></pre>
+<pre class="bloque text" data-etiqueta="Resultado"><code>12</code></pre>
+<p>Es muy raro llegar a ese límite escribiendo a mano; sale sobre todo con textos generados por otros programas.</p>
+<h3 id="demasiados-si-no-si">Demasiados «Si no, si»<a class="ancla" href="#demasiados-si-no-si" aria-label="Enlace a esta seccion">#</a></h3>
+<p>Se admiten <strong>300</strong> <code>Si no, si</code> encadenados. El 301 da este error:</p>
+<pre class="bloque text" data-etiqueta="Resultado"><code>Línea 604: Hay demasiados «Si no, si» encadenados. Usa «Según» para elegir entre muchos casos.</code></pre>
+<p><strong>Cómo arreglarlo:</strong> cuando comparas <strong>una misma variable</strong> con muchos valores, usa <code>Según</code> (capítulo 6). Es más corto y más claro.</p>
+<h3 id="avisos-que-no-impiden-ejecutar">Avisos que no impiden ejecutar<a class="ancla" href="#avisos-que-no-impiden-ejecutar" aria-label="Enlace a esta seccion">#</a></h3>
+<div class="tabla"><table>
+<thead><tr><th>Aviso</th><th>Qué significa</th></tr></thead><tbody>
+<tr><td><code>El bloque «Si» está vacío: escribe debajo, con sangría, lo que se debe hacer.</code></td><td>Pusiste <code>Si ...:</code> (o <code>Mientras</code>, <code>Para</code>...) pero no hay nada con sangría debajo.</td></tr>
+<tr><td><code>La función «suma» no está definida en este programa.</code></td><td>Llamas a una función que no has definido (o con otro nombre). Al ejecutar, fallará (ver más abajo).</td></tr>
+<tr><td><code>El nombre 'len' coincide con una función predefinida; elige otro</code></td><td>Ver la sección siguiente.</td></tr>
+<tr><td><code>Esta línea tiene más sangría de la necesaria: no hay ningún bloque arriba que la use.</code></td><td>Una línea sangrada sin bloque.</td></tr>
+<tr><td><code>El «Según» no tiene casos: escribe debajo «Si es VALOR:» con sangría.</code></td><td>Un <code>Según</code> sin ningún caso debajo.</td></tr>
+</tbody></table></div>
+<h3 id="una-funcion-con-el-nombre-de-una-predefinida">Una función con el nombre de una predefinida<a class="ancla" href="#una-funcion-con-el-nombre-de-una-predefinida" aria-label="Enlace a esta seccion">#</a></h3>
+<pre class="bloque alg" data-etiqueta="Alglen"><code><span class="c">// INCORRECTO: "potencia" y "largo" ya existen como funciones predefinidas</span>
+<span class="k">Definir función</span> potencia que recibe base, exponente:
+    <span class="k">Devolver</span> 99.
+
+<span class="k">Mostrar</span> potencia(2, 3).</code></pre>
+<pre class="bloque text" data-etiqueta="Resultado"><code>Línea 2: El nombre 'potencia' coincide con una función predefinida; elige otro</code></pre>
+<p>Es un <strong>aviso</strong>: el algoritmo se ejecuta, pero <strong>no hace lo que crees</strong>. Los nombres <code>len</code>, <code>largo</code>, <code>tamaño</code>, <code>resto</code> y <code>potencia</code> se reconocen siempre como las operaciones incorporadas (longitud, resto y potencia), así que <code>potencia(2, 3)</code> calcula 2 elevado a 3 y muestra <code>8</code>, no <code>99</code>: tu función <strong>nunca se ejecuta</strong>. Algo parecido pasa con <code>raíz</code>, <code>abs</code>, <code>redondear</code>, <code>entero</code>, <code>aleatorio</code>, <code>texto</code>, <code>número</code> y <code>mayúsculas</code>: se reconocen como predefinidas y el aviso te pide que cambies el nombre para evitar confusiones.</p>
+<p><strong>Cómo arreglarlo:</strong> elige otro nombre, por ejemplo <code>potencia_entera</code> o <code>mi_potencia</code>.</p>
+<h2 id="14-3-errores-al-ejecutar">14.3 Errores al ejecutar<a class="ancla" href="#14-3-errores-al-ejecutar" aria-label="Enlace a esta seccion">#</a></h2>
+<p>En el IDE, estos errores salen en la consola con el formato <code>Error en la línea N: mensaje</code>. La línea queda marcada en el editor y en el diagrama.</p>
 <h3 id="la-variable-no-tiene-valor">La variable no tiene valor<a class="ancla" href="#la-variable-no-tiene-valor" aria-label="Enlace a esta seccion">#</a></h3>
-<pre class="bloque text" data-etiqueta="Resultado"><code>Poner suma en 0.
-Para i desde 1 hasta 3:
-    Sumar i a total.</code></pre>
-<pre class="bloque text" data-etiqueta="Resultado"><code>Línea 3: La variable "total" todavía no tiene valor.</code></pre>
+<pre class="bloque alg" data-etiqueta="Alglen"><code><span class="c">// INCORRECTO: "total" nunca recibió un valor</span>
+<span class="k">Poner</span> suma en 0.
+<span class="k">Para</span> i desde 1 hasta 3:
+    <span class="k">Sumar</span> i a total.</code></pre>
+<pre class="bloque text" data-etiqueta="Resultado"><code>Error en la línea 4: La variable 'total' no tiene valor todavía</code></pre>
 <p><strong>Cómo arreglarlo:</strong> la variable <code>total</code> no existe porque no se le dio valor antes. Casi siempre es un nombre mal escrito (<code>total</code> en vez de <code>suma</code>) o falta una línea como <code>Poner total en 0.</code> <strong>antes</strong> del bucle.</p>
 <h3 id="division-entre-cero">División entre cero<a class="ancla" href="#division-entre-cero" aria-label="Enlace a esta seccion">#</a></h3>
-<pre class="bloque text" data-etiqueta="Resultado"><code>Poner n en 0.
-Calcular inverso como 1 / n.</code></pre>
-<pre class="bloque text" data-etiqueta="Resultado"><code>Línea 2: No se puede dividir entre cero.</code></pre>
+<pre class="bloque alg" data-etiqueta="Alglen"><code><span class="c">// INCORRECTO: el divisor vale 0</span>
+<span class="k">Poner</span> n en 0.
+<span class="k">Calcular</span> inverso como 1 / n.</code></pre>
+<pre class="bloque text" data-etiqueta="Resultado"><code>Error en la línea 3: No se puede dividir entre cero</code></pre>
+<p>El resto también tiene su propio mensaje: <code>No se puede calcular el resto de una división entre cero</code>.</p>
 <p><strong>Cómo arreglarlo:</strong> comprueba antes que el divisor no sea cero:</p>
 <pre class="bloque alg" data-etiqueta="Alglen"><code><span class="k">Poner</span> n en 0.
 <span class="k">Si</span> n es distinto de 0 entonces:
@@ -1290,23 +1943,44 @@ Calcular inverso como 1 / n.</code></pre>
     <span class="k">Mostrar</span> inverso.
 <span class="k">Si no</span>:
     <span class="k">Mostrar</span> <span class="s">"No se puede dividir entre cero"</span>.</code></pre>
+<pre class="bloque text" data-etiqueta="Resultado"><code>No se puede dividir entre cero</code></pre>
+<h3 id="raiz-de-un-numero-negativo">Raíz de un número negativo<a class="ancla" href="#raiz-de-un-numero-negativo" aria-label="Enlace a esta seccion">#</a></h3>
+<pre class="bloque alg" data-etiqueta="Alglen"><code><span class="c">// INCORRECTO: no hay raíz cuadrada de un número negativo</span>
+<span class="k">Calcular</span> r como raíz de -4.</code></pre>
+<pre class="bloque text" data-etiqueta="Resultado"><code>Error en la línea 2: No se puede calcular la raíz de un número negativo (-4)</code></pre>
+<p><strong>Cómo arreglarlo:</strong> comprueba que el número no es negativo, o usa el valor absoluto si es lo que querías: <code>raíz de valor absoluto de n</code>.</p>
+<h3 id="posicion-fuera-de-la-lista">Posición fuera de la lista<a class="ancla" href="#posicion-fuera-de-la-lista" aria-label="Enlace a esta seccion">#</a></h3>
+<pre class="bloque alg" data-etiqueta="Alglen"><code><span class="c">// INCORRECTO: la lista tiene 3 elementos y se pide el 4</span>
+<span class="k">Crear la lista</span> datos con 5, 6, 7.
+<span class="k">Mostrar</span> elemento 4 de datos.</code></pre>
+<pre class="bloque text" data-etiqueta="Resultado"><code>Error en la línea 3: El elemento 4 no existe: la lista 'datos' tiene 3 elementos</code></pre>
+<p>Otros mensajes de la misma familia, según el caso: <code>El elemento 1 no existe: la lista 'datos' está vacía</code>, <code>Los elementos se cuentan desde 1; el índice 0 no es válido en la lista 'datos'</code> y <code>El índice debe ser un número entero, no 1.5</code>.</p>
+<p><strong>Cómo arreglarlo:</strong> las posiciones van de 1 a <code>longitud de</code> la lista. Revisa los límites del <code>Para</code> (lo más habitual es pasarse por uno: <code>hasta longitud de datos + 1</code>) y recuerda que en Alglen se empieza en 1, no en 0.</p>
 <h3 id="bucle-infinito">Bucle infinito<a class="ancla" href="#bucle-infinito" aria-label="Enlace a esta seccion">#</a></h3>
-<pre class="bloque text" data-etiqueta="Resultado"><code>Poner n en 10.
-Mientras n es mayor que 0:
-    Mostrar n.</code></pre>
-<p>Aquí <code>n</code> nunca cambia, así que la condición siempre es verdadera. Alglen cuenta los pasos y, al pasar de un millón, se detiene:</p>
-<pre class="bloque text" data-etiqueta="Resultado"><code>Línea 2: Parece un bucle infinito: el algoritmo ha dado más de 1000000 pasos y no termina.</code></pre>
+<pre class="bloque alg" data-etiqueta="Alglen"><code><span class="c">// INCORRECTO: n nunca cambia, así que la condición siempre es verdadera</span>
+<span class="k">Poner</span> n en 10.
+<span class="k">Mientras</span> n es mayor que 0:
+    <span class="k">Mostrar</span> n.</code></pre>
+<p>Aquí <code>n</code> nunca cambia y el bucle no acaba. Alglen cuenta los pasos y, al pasar de <strong>un millón</strong>, se detiene:</p>
+<pre class="bloque text" data-etiqueta="Resultado"><code>Error en la línea 4: Parece un bucle infinito (más de 1000000 pasos)</code></pre>
+<p>La línea que indica es la que estaba ejecutando cuando se acabó la paciencia (aquí, el <code>Mostrar</code> del cuerpo), no necesariamente la del fallo: <strong>el fallo está en lo que <em>no</em> cambia</strong> (aquí, falta modificar <code>n</code>). Mientras llegaba al millón, la consola se habrá llenado de <code>10</code>.</p>
 <p><strong>Cómo arreglarlo:</strong> asegúrate de que algo dentro del bucle cambia la condición. Aquí falta <code>Disminuir n.</code>:</p>
 <pre class="bloque alg" data-etiqueta="Alglen"><code><span class="k">Poner</span> n en 3.
 <span class="k">Mientras</span> n es mayor que 0:
     <span class="k">Mostrar</span> n.
     <span class="k">Disminuir</span> n.</code></pre>
-<p>También puedes pulsar <strong>Detener</strong> si ves que no acaba. Con <strong>F10</strong> descubrirás enseguida qué variable no cambia.</p>
+<pre class="bloque text" data-etiqueta="Resultado"><code>3
+2
+1</code></pre>
+<p>También puedes pulsar <strong>Detener</strong> (Mayús+F5) si ves que no acaba. Con <strong>F10</strong> descubrirás enseguida qué variable no cambia.</p>
 <h3 id="recursion-demasiado-profunda">Recursión demasiado profunda<a class="ancla" href="#recursion-demasiado-profunda" aria-label="Enlace a esta seccion">#</a></h3>
-<pre class="bloque text" data-etiqueta="Resultado"><code>Definir función contar que recibe n:
-    Devolver contar(n + 1).</code></pre>
-<p>La función se llama a sí misma sin caso base. Cada llamada queda "en espera", y al llegar a 1000 se detiene:</p>
-<pre class="bloque text" data-etiqueta="Resultado"><code>Línea 2: Recursión demasiado profunda: la función "contar" se ha llamado a sí misma más de 1000 veces. ¿Falta el caso base?</code></pre>
+<pre class="bloque alg" data-etiqueta="Alglen"><code><span class="c">// INCORRECTO: la función se llama a sí misma sin caso base</span>
+<span class="k">Definir función</span> contar que recibe n:
+    <span class="k">Devolver</span> contar(n + 1).
+
+<span class="k">Mostrar</span> contar(1).</code></pre>
+<p>La función se llama a sí misma sin parar. Cada llamada queda "en espera", y al llegar a <strong>1000</strong> llamadas anidadas se detiene:</p>
+<pre class="bloque text" data-etiqueta="Resultado"><code>Error en la línea 3: Recursión demasiado profunda (más de 1000 llamadas anidadas a 'contar')</code></pre>
 <p><strong>Cómo arreglarlo:</strong> añade un caso base que pare y comprueba que cada llamada se acerque a él:</p>
 <pre class="bloque alg" data-etiqueta="Alglen"><code><span class="k">Definir función</span> cuenta_atras que recibe n:
     <span class="k">Si</span> n es menor o igual que 0 entonces:
@@ -1315,16 +1989,76 @@ Mientras n es mayor que 0:
     <span class="k">Devolver</span> cuenta_atras(n - 1).
 
 <span class="k">Llamar a</span> cuenta_atras con 3.</code></pre>
-<h3 id="posicion-fuera-de-la-lista">Posición fuera de la lista<a class="ancla" href="#posicion-fuera-de-la-lista" aria-label="Enlace a esta seccion">#</a></h3>
-<pre class="bloque text" data-etiqueta="Resultado"><code>Crear la lista datos con 5, 6, 7.
-Mostrar elemento 4 de datos.</code></pre>
-<pre class="bloque text" data-etiqueta="Resultado"><code>Línea 2: La lista "datos" tiene 3 elementos; no existe el elemento 4.</code></pre>
-<p><strong>Cómo arreglarlo:</strong> las posiciones van de 1 a <code>longitud de</code> la lista. Revisa los límites del <code>Para</code>.</p>
+<pre class="bloque text" data-etiqueta="Resultado"><code>3
+2
+1</code></pre>
 <h3 id="mezclar-texto-y-numeros">Mezclar texto y números<a class="ancla" href="#mezclar-texto-y-numeros" aria-label="Enlace a esta seccion">#</a></h3>
-<p><code>"5" + 1</code> no tiene sentido. Convierte con <code>número("5")</code> si el texto contiene un número. Y al contrario: <code>texto(5)</code>.</p>
+<pre class="bloque alg" data-etiqueta="Alglen"><code><span class="c">// INCORRECTO: un texto no se puede multiplicar</span>
+<span class="k">Poner</span> a en <span class="s">"hola"</span>.
+<span class="k">Calcular</span> b como a * 2.</code></pre>
+<pre class="bloque text" data-etiqueta="Resultado"><code>Error en la línea 3: Se esperaba un número pero se encontró el texto "hola"</code></pre>
+<p>El caso más traicionero es el de un texto que <strong>parece</strong> un número, porque va entre comillas:</p>
+<pre class="bloque alg" data-etiqueta="Alglen"><code><span class="c">// INCORRECTO: "5" entre comillas es un texto, no un número</span>
+<span class="k">Poner</span> a en <span class="s">"5"</span>.
+<span class="k">Calcular</span> b como a * 2.</code></pre>
+<pre class="bloque text" data-etiqueta="Resultado"><code>Error en la línea 3: Se esperaba un número pero se encontró el texto "5" (usa numero(...) para convertirlo)</code></pre>
+<p>También ocurre cuando el usuario responde algo que no es un número a un <code>Pedir</code> y luego se hacen cuentas con ello. Los datos que el usuario escribe y que parecen números (<code>12</code>, <code>3.5</code>) se guardan ya como números; el resto, como texto.</p>
+<p><strong>Cómo arreglarlo:</strong> convierte el texto con <code>número(...)</code>, que da un número si el texto lo contiene:</p>
+<pre class="bloque alg" data-etiqueta="Alglen"><code><span class="k">Poner</span> a en <span class="s">"5"</span>.
+<span class="k">Calcular</span> b como número(a) * 2.
+<span class="k">Mostrar</span> b.</code></pre>
+<pre class="bloque text" data-etiqueta="Resultado"><code>10</code></pre>
+<p>Si el texto no contiene un número (<code>número("abc")</code>), Alglen dice <code>No puedo convertir el texto "abc" en un número</code>. Y al contrario, <code>texto(5)</code> convierte un número en texto. Ojo: el operador <code>+</code> sí admite mezclar: <code>"n=" + 3</code> da el texto <code>n=3</code> (el texto "se lo come" todo). Para pegar textos es más claro usar <code>unido con</code>.</p>
 <h3 id="se-acabaron-los-datos">Se acabaron los datos<a class="ancla" href="#se-acabaron-los-datos" aria-label="Enlace a esta seccion">#</a></h3>
-<p>Si tu algoritmo pide más datos de los que el usuario da (por ejemplo, al ejecutar con datos de prueba), se detiene al no haber más entrada. Cuenta cuántos <code>Pedir</code> se ejecutan realmente.</p>
-<h2 id="14-3-el-error-que-no-avisa-el-resultado-incorrecto">14.3 El error que no avisa: el resultado incorrecto<a class="ancla" href="#14-3-el-error-que-no-avisa-el-resultado-incorrecto" aria-label="Enlace a esta seccion">#</a></h2>
+<pre class="bloque alg" data-etiqueta="Alglen"><code><span class="c">// INCORRECTO: pide dos datos</span>
+<span class="k">Pedir</span> al usuario <span class="s">"Edad:"</span> y guardarla en edad.
+<span class="k">Pedir</span> al usuario <span class="s">"Nombre:"</span> y guardarlo en nombre.
+<span class="k">Mostrar</span> nombre, edad.</code></pre>
+<p>Si el programa se ejecuta con datos preparados de antemano y se queda sin ellos (por ejemplo, con un solo dato <code>15</code>), se detiene al pedir el segundo:</p>
+<pre class="bloque text" data-etiqueta="Resultado"><code>Error en la línea 3: No hay más datos para leer</code></pre>
+<p>En el IDE normal esto casi no ocurre, porque la consola se queda esperando a que escribas cada respuesta. Si lo ves, cuenta cuántos <code>Pedir</code> se ejecutan realmente y cuántos datos hay.</p>
+<h3 id="la-funcion-no-existe-o-recibe-otros-datos">La función no existe o recibe otros datos<a class="ancla" href="#la-funcion-no-existe-o-recibe-otros-datos" aria-label="Enlace a esta seccion">#</a></h3>
+<div class="tabla"><table>
+<thead><tr><th>Mensaje</th><th>Causa</th></tr></thead><tbody>
+<tr><td><code>La función 'suma' no existe</code></td><td>Llamas a una función que no definiste (el aviso <code>La función «suma» no está definida en este programa.</code> ya te lo decía antes de ejecutar).</td></tr>
+<tr><td><code>La función 'f' espera 2 valores pero recibió 1</code></td><td>Llamas a la función con un número de datos distinto al de sus parámetros.</td></tr>
+<tr><td><code>La función 'g' no devolvió ningún valor, pero se esperaba un resultado</code></td><td>Usas el resultado de una función (<code>Poner r en g(1)</code>) que nunca ejecuta un <code>Devolver</code>.</td></tr>
+</tbody></table></div>
+<h3 id="otros-errores-de-uso">Otros errores de uso<a class="ancla" href="#otros-errores-de-uso" aria-label="Enlace a esta seccion">#</a></h3>
+<div class="tabla"><table>
+<thead><tr><th>Mensaje</th><th>Causa</th></tr></thead><tbody>
+<tr><td><code>No se pueden comparar el texto "a" y el número 1: deben ser dos números o dos textos</code></td><td>Comparas con <code>&gt;</code> o <code>&lt;</code> un texto con un número. (<code>es igual a</code> sí admite cualquier mezcla: simplemente da falso.)</td></tr>
+<tr><td><code>Se esperaba un valor verdadero o falso pero se encontró el número 5</code></td><td>Una condición (<code>Si 5</code>, <code>Mientras n</code>) que no es una pregunta de sí o no.</td></tr>
+<tr><td><code>'n' no es una lista, es el número 5</code></td><td><code>Agregar 1 a n</code> cuando <code>n</code> no es una lista.</td></tr>
+<tr><td><code>No se puede elevar cero a una potencia negativa</code></td><td><code>0 elevado a -1</code>.</td></tr>
+<tr><td><code>No se puede elevar un número negativo a una potencia con decimales</code></td><td><code>(-8) elevado a 0.5</code>.</td></tr>
+<tr><td><code>El resultado es demasiado grande o no es un número válido</code></td><td><code>10 elevado a 400</code>: se sale del rango de los números.</td></tr>
+<tr><td><code>El paso del bucle 'Para' no puede ser cero (nunca terminaría)</code></td><td><code>Para i desde 1 hasta 5 de 0 en 0</code>.</td></tr>
+<tr><td><code>En aleatorio el primer límite no puede ser mayor que el segundo</code></td><td><code>aleatorio(5, 1)</code>.</td></tr>
+</tbody></table></div>
+<h3 id="se-lleno-la-memoria-textos-y-listas-demasiado-grandes">Se llenó la memoria: textos y listas demasiado grandes<a class="ancla" href="#se-lleno-la-memoria-textos-y-listas-demasiado-grandes" aria-label="Enlace a esta seccion">#</a></h3>
+<p>Alglen pone <strong>topes</strong> para que un algoritmo descontrolado no bloquee tu ordenador. Si un texto o una lista crece demasiado, se detiene con uno de estos mensajes:</p>
+<pre class="bloque alg" data-etiqueta="Alglen"><code><span class="c">// INCORRECTO: el texto se duplica en cada vuelta</span>
+<span class="k">Poner</span> t en <span class="s">"x"</span>.
+<span class="k">Repetir</span> 25 veces:
+    <span class="k">Poner</span> t en t unido con t.</code></pre>
+<pre class="bloque text" data-etiqueta="Resultado"><code>Error en la línea 4: El texto resultante es demasiado largo (más de 10 000 000 caracteres)</code></pre>
+<pre class="bloque alg" data-etiqueta="Alglen"><code><span class="c">// INCORRECTO: la lista se duplica en cada vuelta</span>
+<span class="k">Crear la lista</span> l con 1.
+<span class="k">Repetir</span> 30 veces:
+    <span class="k">Poner</span> l en l + l.</code></pre>
+<pre class="bloque text" data-etiqueta="Resultado"><code>Error en la línea 4: La lista es demasiado grande (más de 1 000 000 elementos)</code></pre>
+<pre class="bloque alg" data-etiqueta="Alglen"><code><span class="c">// INCORRECTO: listas dentro de listas dentro de listas...</span>
+<span class="k">Crear la lista</span> l.
+<span class="k">Repetir</span> 200 veces:
+    <span class="k">Crear la lista</span> m con l.
+    <span class="k">Poner</span> l en m.</code></pre>
+<pre class="bloque text" data-etiqueta="Resultado"><code>Error en la línea 4: Las listas están anidadas a demasiada profundidad (máximo 100 niveles)</code></pre>
+<p>Los topes son: <strong>10 000 000 de caracteres</strong> por texto, <strong>1 000 000 de elementos</strong> por lista, <strong>100 niveles</strong> de listas dentro de listas, y <strong>5 000 000 de valores</strong> en total dentro de una lista (con sus listas interiores), que da el mensaje <code>Las listas contienen demasiados valores en total (más de 5 000 000)</code>.</p>
+<p>Si aun así el ordenador se queda sin memoria, Alglen lo detecta y escribe <code>Memoria insuficiente: el algoritmo usa demasiados datos (textos o listas demasiado grandes)</code>. (Este último mensaje no se ha podido provocar en las pruebas sin saturar el ordenador, pero es el que escribe el programa.)</p>
+<p><strong>Cómo arreglarlo:</strong> casi siempre es un bucle que hace crecer algo sin control (como una variable que se pega a sí misma). Revisa qué crece dentro del bucle y cuántas vueltas da.</p>
+<p>Y un último tope de la ventana: si un algoritmo escribe más de 200 000 líneas, la consola se detiene con <code>(salida truncada: demasiadas lineas)</code> para no colgarse.</p>
+<h2 id="14-4-el-error-que-no-avisa-el-resultado-incorrecto">14.4 El error que no avisa: el resultado incorrecto<a class="ancla" href="#14-4-el-error-que-no-avisa-el-resultado-incorrecto" aria-label="Enlace a esta seccion">#</a></h2>
 <p>Lo más difícil no son los errores que Alglen detecta, sino los algoritmos que <strong>funcionan pero dan un resultado equivocado</strong>. Ejemplos:</p>
 <ul>
 <li>Un bucle que se queda <strong>uno corto</strong> (<code>hasta 4</code> en vez de <code>hasta 5</code>).</li>
@@ -1332,7 +2066,7 @@ Mostrar elemento 4 de datos.</code></pre>
 <li>Escribir <code>es mayor que</code> donde iba <code>es mayor o igual que</code>.</li>
 </ul>
 <p>La cura es el <strong>paso a paso</strong> (capítulo 11) y probar siempre con <strong>datos pequeños de los que ya conoces el resultado</strong>.</p>
-<h2 id="14-4-lista-rapida-de-comprobacion">14.4 Lista rápida de comprobación<a class="ancla" href="#14-4-lista-rapida-de-comprobacion" aria-label="Enlace a esta seccion">#</a></h2>
+<h2 id="14-5-lista-rapida-de-comprobacion">14.5 Lista rápida de comprobación<a class="ancla" href="#14-5-lista-rapida-de-comprobacion" aria-label="Enlace a esta seccion">#</a></h2>
 <ol>
 <li>¿Terminan los bloques con <code>:</code> y tienen sangría?</li>
 <li>¿Todas las variables tienen valor antes de usarse?</li>
@@ -1340,17 +2074,24 @@ Mostrar elemento 4 de datos.</code></pre>
 <li>¿Hay un caso base en la función recursiva?</li>
 <li>¿Empiezan las listas en 1, no en 0?</li>
 <li>¿Están todos los textos entre comillas?</li>
+<li>¿Los números que vienen de un texto se han convertido con <code>número(...)</code>?</li>
+<li>¿Ninguna de tus funciones se llama <code>len</code>, <code>largo</code>, <code>resto</code>, <code>potencia</code>, <code>raíz</code>...?</li>
 </ol>
-<h2 id="14-5-ahora-tu">14.5 Ahora tú<a class="ancla" href="#14-5-ahora-tu" aria-label="Enlace a esta seccion">#</a></h2>
+<h2 id="14-6-ahora-tu">14.6 Ahora tú<a class="ancla" href="#14-6-ahora-tu" aria-label="Enlace a esta seccion">#</a></h2>
 <p>Este algoritmo debería mostrar los números del 1 al 3, pero se queda colgado. ¿Por qué? Arréglalo.</p>
-<pre class="bloque text" data-etiqueta="Resultado"><code>Poner i en 1.
-Mientras i es menor o igual que 3:
-    Mostrar i.</code></pre>
-<p><strong>Solución:</strong> falta <code>Incrementar i.</code> dentro del bucle, así que <code>i</code> vale siempre 1.</p>
+<pre class="bloque alg" data-etiqueta="Alglen"><code><span class="c">// INCORRECTO: el algoritmo se queda colgado</span>
+<span class="k">Poner</span> i en 1.
+<span class="k">Mientras</span> i es menor o igual que 3:
+    <span class="k">Mostrar</span> i.</code></pre>
+<pre class="bloque text" data-etiqueta="Resultado"><code>Error en la línea 4: Parece un bucle infinito (más de 1000000 pasos)</code></pre>
+<p><strong>Solución:</strong> falta <code>Incrementar i.</code> dentro del bucle, así que <code>i</code> vale siempre 1 y Alglen acaba con <code>Parece un bucle infinito (más de 1000000 pasos)</code>.</p>
 <pre class="bloque alg" data-etiqueta="Alglen"><code><span class="k">Poner</span> i en 1.
 <span class="k">Mientras</span> i es menor o igual que 3:
     <span class="k">Mostrar</span> i.
     <span class="k">Incrementar</span> i.</code></pre>
+<pre class="bloque text" data-etiqueta="Resultado"><code>1
+2
+3</code></pre>
 <hr>
 <h1 id="capitulo-15-ejercicios-resueltos">Capítulo 15. Ejercicios resueltos<a class="ancla" href="#capitulo-15-ejercicios-resueltos" aria-label="Enlace a esta seccion">#</a></h1>
 <p>Diez ejercicios, de menor a mayor dificultad. Intenta cada uno por tu cuenta y mira después la solución comentada. Todos los archivos están en la carpeta <code>ejemplos</code>.</p>
@@ -1473,10 +2214,32 @@ Discos: 5 - movimientos: 31</code></pre>
 <li><a href="../ejemplos/41_interes_compuesto.alg">41_interes_compuesto.alg</a>: cómo crece el dinero en el banco.</li>
 </ul>
 <hr>
+<h1 id="apendice-a-novedades-de-la-version-0-1">Apéndice A. Novedades de la versión 0.1<a class="ancla" href="#apendice-a-novedades-de-la-version-0-1" aria-label="Enlace a esta seccion">#</a></h1>
+<p>Esta es la primera versión pública de Alglen. Esto es lo que incluye, para que sepas con qué cuentas:</p>
+<p><strong>El lenguaje</strong></p>
+<ul>
+<li>Frases en español natural: <strong>153 plantillas</strong> de frases repartidas en 8 categorías (entrada y salida, variables, operaciones, decisiones, bucles, listas, funciones y otros), con muchas variantes de escritura (capítulo 13).</li>
+<li>Tipos: números, textos, lógicos (verdadero y falso) y listas, incluso listas dentro de listas.</li>
+<li>Decisiones <code>Si</code>, <code>Si no, si</code>, <code>Si no</code> y <code>Según</code>; bucles <code>Mientras</code>, <code>Para</code>, <code>Para cada</code>, <code>Repetir N veces</code> y <code>Repetir ... Hasta que</code>; funciones propias con recursión.</li>
+<li>Mensajes de error en español, con la línea, la causa y, cuando es posible, la sugerencia <code>¿Quisiste decir...?</code>.</li>
+<li>Topes de seguridad: 1 000 000 de pasos, 1000 llamadas anidadas, 10 000 000 de caracteres por texto y 1 000 000 de elementos por lista.</li>
+</ul>
+<p><strong>El programa</strong></p>
+<ul>
+<li>Un solo archivo, <code>alglen.exe</code>, que no se instala y no necesita nada más (capítulo 1). Se puede asociar a los archivos <code>.alg</code> para abrirlos con doble clic.</li>
+<li>Editor con números de línea, errores subrayados en rojo, sangría automática y autocompletado con <strong>Ctrl+Espacio</strong>.</li>
+<li>Diagrama de flujo que se dibuja solo mientras escribes, con zoom y arrastre, y que se puede guardar como PNG o SVG (capítulo 10).</li>
+<li>Ejecución normal (F5) y <strong>paso a paso</strong> (F10) con tabla de variables que marca lo que cambia (capítulo 11).</li>
+<li>Exportación a <strong>C++ y Python</strong> (capítulo 12).</li>
+<li>Ventana de <strong>Frases disponibles</strong> con buscador, tema oscuro y manual integrado con <strong>F1</strong>.</li>
+</ul>
+<p><strong>Lo que todavía no tiene</strong></p>
+<p>Estas cosas no están en la versión 0.1 (capítulo 2, "Limitaciones conocidas"): buscar y reemplazar, varios archivos abiertos en pestañas, resaltado de la línea actual al ejecutar con F5 (solo con F10), un diagrama que se pueda editar con el ratón, exportar a SVG todos los diagramas de las funciones, y arrastrar un archivo sobre la ventana abierta.</p>
+<hr>
 <h1 id="glosario">Glosario<a class="ancla" href="#glosario" aria-label="Enlace a esta seccion">#</a></h1>
 <p><strong>Acumulador.</strong> Variable que va guardando un total vuelta tras vuelta en un bucle (una suma, un producto...).</p>
 <p><strong>Algoritmo.</strong> Lista ordenada y precisa de pasos para resolver un problema.</p>
-<p><strong>Argumento.</strong> El dato concreto que se entrega a una función al llamarla (<code>potencia con 2, 10</code>: los argumentos son 2 y 10).</p>
+<p><strong>Argumento.</strong> El dato concreto que se entrega a una función al llamarla (<code>potencia_de con 2, 10</code>: los argumentos son 2 y 10).</p>
 <p><strong>Bandera.</strong> Variable lógica (verdadero o falso) que recuerda si ha ocurrido algo.</p>
 <p><strong>Bloque.</strong> Grupo de instrucciones con sangría que pertenecen a una decisión, un bucle o una función.</p>
 <p><strong>Bucle.</strong> Estructura que repite instrucciones.</p>

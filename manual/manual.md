@@ -11,9 +11,9 @@ Cómo está organizado:
 | Empezar | 1 y 2 | Instalar, escribir tu primer algoritmo y conocer la ventana |
 | El lenguaje | 3 al 9 | Variables, entrada y salida, operaciones, decisiones, bucles, listas y funciones |
 | Las herramientas | 10 al 12 | Diagramas de flujo, ejecución paso a paso y exportación a C++ y Python |
-| Consulta | 13 al 15 y glosario | Catálogo de frases, errores comunes, ejercicios resueltos |
+| Consulta | 13 al 15, apéndice y glosario | Catálogo de frases, errores comunes, ejercicios resueltos |
 
-**Contenido:** 1 Instalación y primer algoritmo · 2 Recorrido del IDE · 3 Variables y tipos · 4 Entrada y salida · 5 Operaciones y expresiones · 6 Decisiones · 7 Bucles · 8 Listas · 9 Funciones y recursión · 10 Diagramas de flujo · 11 Ejecución paso a paso y depuración · 12 Exportar a C++ y Python · 13 Catálogo de frases · 14 Errores comunes · 15 Ejercicios resueltos · Glosario.
+**Contenido:** 1 Instalación y primer algoritmo · 2 Recorrido del IDE · 3 Variables y tipos · 4 Entrada y salida · 5 Operaciones y expresiones · 6 Decisiones · 7 Bucles · 8 Listas · 9 Funciones y recursión · 10 Diagramas de flujo · 11 Ejecución paso a paso y depuración · 12 Exportar a C++ y Python · 13 Catálogo de frases · 14 Errores comunes · 15 Ejercicios resueltos · Apéndice A Novedades de la versión 0.1 · Glosario.
 
 **Cómo leer los ejemplos.** Los bloques de código con este aspecto son algoritmos de Alglen que puedes copiar y pegar en el editor:
 
@@ -48,31 +48,93 @@ Mostrar "Encantado de conocerte,", nombre.
 
 ## 1.2 Instalar Alglen
 
-Alglen es un único archivo, `alglen.exe`, para Windows 11. No necesita instalador ni internet:
+Alglen es un **programa portátil**: no tiene instalador ni necesita internet ni instalar nada más (ni Java, ni Python, ni compiladores). Todo el programa es un único archivo, `alglen.exe`, que funciona en Windows 11.
 
-1. Copia la carpeta de Alglen donde quieras (por ejemplo, en Documentos). Dentro hay `alglen.exe`, la carpeta `ejemplos` y la carpeta `manual`.
-2. Haz doble clic en `alglen.exe`. Se abre la ventana del programa.
-3. Para ver este manual dentro del programa, pulsa **F1**.
+Tu copia de Alglen vive en la carpeta **Documentos\Alglen** (en inglés, `Documents\Alglen`). Dentro encontrarás:
+
+| Elemento | Para qué sirve |
+|---|---|
+| `alglen.exe` | El programa. Un solo archivo, sin dependencias. |
+| `ejemplos` | 43 algoritmos de ejemplo (archivos `.alg`) que se citan a lo largo de este manual. |
+| `manual` | Este manual (`manual.html` para leerlo en el navegador y `manual.md`). |
+| `asociar_alg.ps1` | Un pequeño script que hace que los archivos `.alg` se abran con Alglen (ver más abajo). |
+
+Además, en el **Escritorio** hay un acceso directo llamado **Alglen**.
+
+**Para abrir Alglen:** haz doble clic en el acceso directo **Alglen** del Escritorio o directamente en `alglen.exe`. Se abre la ventana del programa.
+
+**Para abrir un algoritmo ya guardado** tienes tres caminos:
+
+1. **Doble clic en un archivo `.alg`.** Se abre en Alglen (explicamos enseguida cómo se configura esto).
+2. **Menú Archivo > Abrir** (o **Ctrl+O**) dentro del programa, y eliges el archivo.
+3. **Arrastrar el archivo `.alg` encima del icono** de `alglen.exe` (o del acceso directo del Escritorio). Ojo: esto funciona sobre el icono, no soltándolo dentro de una ventana de Alglen que ya está abierta.
+
+**Para leer este manual dentro del programa**, pulsa **F1** (o el menú **Ayuda > Manual**). Se abre `manual.html` en tu navegador; Alglen lo busca en la carpeta `manual` que está junto a `alglen.exe`.
+
+### Asociar los archivos .alg (doble clic)
+
+Para que el doble clic en un `.alg` abra Alglen, Windows necesita saberlo. Esa "asociación" se hace con el script `asociar_alg.ps1`, que viene en la carpeta de Alglen. Se aplica solo a **tu usuario** (no pide permisos de administrador) y no toca nada más del sistema.
+
+Si no estuviera hecha, o si **mueves la carpeta de Alglen a otro sitio** (por ejemplo, a un pendrive o a otra ubicación), hay que ejecutar el script otra vez desde la nueva carpeta. Abre una ventana de PowerShell en la carpeta de Alglen (en el Explorador, clic derecho en un hueco de la carpeta y **Abrir en Terminal**) y escribe:
+
+```text
+powershell -ExecutionPolicy Bypass -File asociar_alg.ps1
+```
+
+Si todo va bien, el script termina con el mensaje `Listo: los archivos .alg ahora se abren con Alglen.`
+
+Si mueves la carpeta, recuerda también que el acceso directo del Escritorio sigue apuntando al lugar antiguo: crea uno nuevo (clic derecho sobre `alglen.exe`, **Mostrar más opciones > Enviar a > Escritorio**).
 
 > Si eres de los que compilan el programa tú mismo, el comando es `mingw32-make alglen`, con el compilador MinGW-w64 instalado. Para usar Alglen no hace falta.
 
-## 1.3 Tu primer algoritmo
+## 1.3 Tu primer algoritmo paso a paso
 
-Abre Alglen. En el editor (la zona grande de la izquierda) escribe:
+Vamos a ejecutar un algoritmo completo en cinco pasos.
+
+**Paso 1. Abre Alglen.** El editor (la zona grande de arriba a la izquierda) ya contiene un algoritmo de muestra, para que puedas probar enseguida:
+
+```alg
+Algoritmo: Mi primer algoritmo
+// Escribe una frase por línea. Pulsa F5 para ejecutar o F10 para ir paso a paso.
+Pedir al usuario "¿Cómo te llamas?" y guardarlo en nombre.
+Mostrar "Hola,", nombre.
+```
+
+**Paso 2. Pulsa F5** (o el botón **▶ Ejecutar**, o el menú **Ejecutar > Ejecutar**). Alglen analiza el texto y empieza a ejecutarlo.
+
+**Paso 3. Responde en la consola.** La consola (abajo a la izquierda) muestra la pregunta `¿Cómo te llamas?` y aparece una casilla para escribir. Teclea tu nombre, por ejemplo `Marta`, y pulsa **Intro**.
+
+**Paso 4. Mira el resultado.** Lo que escribiste queda en la consola precedido de `>`, y debajo aparece la salida del algoritmo. Al final, Alglen avisa de que ha acabado:
+
+```text
+¿Cómo te llamas?
+> Marta
+Hola, Marta
+— El programa terminó —
+```
+
+**Paso 5. Mira el resto de la ventana.** En la tabla **Variables** (abajo a la derecha) aparece `nombre`, de tipo `texto`, con el valor `"Marta"`. Y en el **diagrama** (arriba a la derecha) tienes el dibujo del algoritmo: un óvalo de inicio, un paralelogramo `Leer nombre`, otro con `Mostrar "Hola,", nombre` y un óvalo de fin. En el capítulo 10 aprenderás a leerlo. La barra de estado, abajo del todo, dice `Terminó correctamente`.
+
+Ahora escribe tu propio algoritmo. Pulsa **Ctrl+A** (seleccionar todo), escribe esto encima y vuelve a pulsar **F5**:
 
 ```alg
 Mostrar "¡Hola mundo!".
 ```
 
-Pulsa **F5** (o el menú **Ejecutar**). En la consola de abajo aparece:
+En la consola aparece:
 
+<!--nocomprobar-->
 ```text
 ¡Hola mundo!
+— El programa terminó —
 ```
 
 ¡Ya programaste! La palabra `Mostrar` es una **instrucción**: le dice al ordenador que escriba algo. Lo que va entre comillas es un **texto** y se muestra tal cual.
 
-Mira el diagrama de la derecha: Alglen ha dibujado un óvalo de inicio, un paralelogramo con tu mensaje y un óvalo de fin. En el capítulo 10 aprenderás a leerlo.
+Dos cosas más que conviene saber desde el principio:
+
+- Si Alglen no entiende una línea, no ejecuta nada: la subraya en rojo, pone un punto rojo junto al número de línea y escribe el motivo en la consola. Lo verás con detalle en el capítulo 14.
+- Si quieres ir más despacio, pulsa **F10** en lugar de F5: ejecutarás **una instrucción cada vez**. Es el tema del capítulo 11.
 
 ## 1.4 Las reglas del juego
 
@@ -82,8 +144,8 @@ Estas pocas reglas valen para todo el lenguaje:
 - **Mayúsculas y tildes no importan.** `Según`, `segun` y `SEGUN` significan lo mismo.
 - **Los bloques terminan con dos puntos** (`:`) y su contenido va con **sangría**: 4 espacios o una tecla Tab. Lo verás en cuanto lleguemos a las decisiones.
 - **Comentarios** con `//`: lo que va detrás, hasta el final de la línea, se ignora. Sirven para explicarte las cosas a ti mismo.
-- **Título opcional.** La primera línea puede ser `Algoritmo: título libre`.
-- Los **textos** van entre comillas dobles: `"así"`. Los **números** decimales usan punto: `2.5`.
+- **Título opcional.** La primera línea puede ser `Algoritmo: título libre`. Ese título aparece sobre el diagrama.
+- Los **textos** van entre comillas dobles: `"así"` (también valen las comillas curvas “así”). Los **números** decimales usan punto: `2.5`.
 
 ```alg
 Algoritmo: saludo con comentarios
@@ -119,66 +181,156 @@ El **IDE** (entorno de desarrollo) es la ventana donde escribes, ejecutas y depu
 ## 2.1 La ventana
 
 ```text
-+--------------------------------------------------------------+
-| Archivo  Editar  Ejecutar  Diagrama  Exportar  Ayuda         |
-| [Nuevo] [Abrir] [Guardar] [Ejecutar] [Paso] [Detener] [Exp.] |
-+-----------------------------+--------------------------------+
-|                             |                                |
-|   EDITOR                    |   DIAGRAMA DE FLUJO            |
-|   (aquí escribes)           |   (se dibuja solo)             |
-|                             |                                |
-+-----------------------------+--------------------------------+
-|   CONSOLA                   |   VARIABLES                    |
-|   (entrada y salida)        |   (nombre y valor actual)      |
-+-----------------------------+--------------------------------+
-| Barra de estado: línea, columna, mensajes                    |
-+--------------------------------------------------------------+
++---------------------------------------------------------------------------+
+| Archivo  Editar  Ejecutar  Diagrama  Exportar  Ver  Ayuda                 |
+| Nuevo Abrir Guardar | > Ejecutar  Paso a paso  Detener  Reiniciar |       |
+|   Acercar Alejar Ajustar | PNG SVG C++ Python | Manual                    |
++--------------------------------+------------------------------------------+
+|  1  Algoritmo: ...             |                                          |
+|  2  Pedir al usuario ...       |   DIAGRAMA DE FLUJO                      |
+|  3  Mostrar ...                |   (se dibuja solo)                       |
+|     EDITOR                     |                                          |
++--------------------------------+------------------------------------------+
+|  CONSOLA                       |  VARIABLES                               |
+|  (entrada y salida)            |  Nombre | Tipo | Valor                   |
++--------------------------------+------------------------------------------+
+| Estado | Línea 3, Col 1 | Zoom 100% | UTF-8                               |
++---------------------------------------------------------------------------+
 ```
 
-- **Editor (izquierda).** Es donde escribes. Tiene numeración de líneas, colores para distinguir las frases (resaltado) y un **autocompletado** que te propone frases mientras tecleas. Si una línea no se entiende, la verás **subrayada** y, al pasar el ratón, aparece el motivo.
-- **Diagrama (derecha).** Se genera a partir de tu texto cada vez que cambias algo. Puedes acercarlo, alejarlo y desplazarlo. Mientras el algoritmo se ejecuta, la figura que se está ejecutando se **ilumina**.
-- **Consola (abajo).** Aquí aparece lo que muestra tu algoritmo. Cuando el algoritmo te pide un dato, la consola te hace la pregunta y espera a que escribas la respuesta y pulses Intro.
-- **Variables (abajo).** Una tabla con cada variable y su valor actual. Se actualiza al ejecutar, y es especialísima en el paso a paso.
-- **Barra de estado.** Muestra la línea en la que estás y los mensajes del programa.
-- **Tema claro y oscuro.** Puedes elegir el que cansa menos tus ojos.
+(La barra de botones real es una sola fila; aquí se ha partido para que quepa.)
+
+- **Editor (arriba a la izquierda).** Es donde escribes. Tiene numeración de líneas, colores para distinguir las frases (resaltado) y un **autocompletado** que te propone frases (lo verás en 2.5). Si una línea no se entiende, la verás **subrayada con una línea ondulada roja** y con un punto rojo junto a su número.
+- **Diagrama (arriba a la derecha).** Se genera a partir de tu texto: se redibuja una fracción de segundo (0,4 s) después de que dejas de teclear. En el paso a paso, la figura de la instrucción que toca se **ilumina**.
+- **Consola (abajo a la izquierda).** Aquí aparece lo que muestra tu algoritmo. Cuando el algoritmo te pide un dato, la consola escribe la pregunta y te da una casilla para la respuesta; al pulsar Intro, tu respuesta queda escrita con un `>` delante. Los errores salen en rojo.
+- **Variables (abajo a la derecha).** Una tabla con tres columnas: **Nombre**, **Tipo** (número, texto, lógico o lista) y **Valor**. Es especialísima en el paso a paso, porque marca en amarillo lo que acaba de cambiar.
+- **Barra de estado (abajo del todo).** Tiene cuatro zonas: un mensaje (`Listo`, `Ejecutando...`, `Terminó correctamente`...), la posición del cursor (`Línea 3, Col 1`), el zoom del diagrama (`Zoom 100%`) y la codificación de los archivos (`UTF-8`).
+- **Los separadores se arrastran.** Hay tres líneas de separación (entre editor y diagrama, entre editor y consola, entre diagrama y variables). Arrástralas con el ratón para dar más sitio a lo que más uses. Ojo: Alglen no recuerda la disposición al cerrarlo.
+
+El título de la ventana muestra el nombre del archivo y, si has cambiado algo sin guardar, un asterisco: `ejemplo.alg * — Alglen`. Un algoritmo nuevo se llama `Sin título`.
 
 ## 2.2 Los menús
 
-| Menú | Para qué sirve |
+| Menú | Opciones |
 |---|---|
-| **Archivo** | Nuevo, Abrir, Guardar, Guardar como y Salir. Los algoritmos se guardan con la extensión `.alg`. |
-| **Editar** | Deshacer, Rehacer, Cortar, Copiar, Pegar y Buscar. |
-| **Ejecutar** | Ejecutar (F5), Paso a paso (F10) y Detener. |
-| **Diagrama** | Acercar, alejar, ajustar a la ventana y exportar el diagrama como imagen PNG o como SVG. |
-| **Exportar** | Convertir tu algoritmo a código C++ o a Python. |
-| **Ayuda** | Este manual (F1), el catálogo de frases y la información del programa. |
-
-> Los nombres exactos de algunas opciones pueden cambiar un poco entre versiones del programa, pero cada menú contiene lo que se describe aquí.
+| **Archivo** | Nuevo (Ctrl+N), Abrir... (Ctrl+O), Guardar (Ctrl+S), Guardar como... (Ctrl+Mayús+S) y Salir (Alt+F4). Los algoritmos se guardan con extensión `.alg`. |
+| **Editar** | Deshacer (Ctrl+Z), Rehacer (Ctrl+Y), Cortar (Ctrl+X), Copiar (Ctrl+C), Pegar (Ctrl+V), Seleccionar todo (Ctrl+A) y Autocompletar (Ctrl+Espacio). |
+| **Ejecutar** | Ejecutar (F5), Paso a paso (F10), Detener (Mayús+F5) y Reiniciar (Ctrl+F5). |
+| **Diagrama** | Acercar (Ctrl++), Alejar (Ctrl+-), Ajustar a la ventana (Ctrl+0), Exportar como PNG... y Exportar como SVG... |
+| **Exportar** | Exportar a C++... y Exportar a Python... (muestran el código en una ventana; ver capítulo 12). |
+| **Ver** | Tema oscuro (activa o desactiva el tema oscuro). |
+| **Ayuda** | Manual (F1), Frases disponibles y Acerca de Alglen. |
 
 ## 2.3 Atajos de teclado
 
 | Tecla | Acción |
 |---|---|
-| **F5** | Ejecutar el algoritmo completo |
-| **F10** | Ejecutar paso a paso (una instrucción cada vez) |
-| **F1** | Abrir la ayuda (este manual) |
-| **Ctrl+S** | Guardar |
-| **Ctrl+O** | Abrir un archivo |
+| **F5** | Ejecutar el algoritmo completo. Si estás en pleno paso a paso, continúa hasta el final. |
+| **F10** | Paso a paso: ejecuta **una instrucción** cada vez. Si pulsas F10 mientras corre un F5, lo pausa. |
+| **Mayús+F5** | Detener la ejecución (también cuando está esperando un dato). |
+| **Ctrl+F5** | Reiniciar: vuelve al principio y se queda parado en la primera instrucción, listo para F10. |
+| **F1** | Abrir el manual (este documento) en el navegador. |
+| **Ctrl+N** / **Ctrl+O** / **Ctrl+S** | Nuevo / Abrir / Guardar. |
+| **Ctrl+Mayús+S** | Guardar como... |
+| **Ctrl+Espacio** | Autocompletar una frase. |
+| **Ctrl++**, **Ctrl+-**, **Ctrl+0** | Acercar, alejar y ajustar el diagrama a la ventana. |
+| **Tab** / **Mayús+Tab** | Sangrar / quitar sangría (también con varias líneas seleccionadas). |
+| **Alt+F4** | Salir. |
 
-Las mismas acciones están en los botones de la barra de herramientas: **Nuevo, Abrir, Guardar, Ejecutar, Paso, Detener y Exportar**.
+Los botones de la barra de herramientas hacen lo mismo que los menús, y al dejar el ratón encima de uno aparece una ayuda con su atajo. De izquierda a derecha son:
 
-## 2.4 Abrir un ejemplo
+| Grupo | Botones |
+|---|---|
+| Archivo | **Nuevo**, **Abrir**, **Guardar** |
+| Ejecución | **▶ Ejecutar**, **Paso a paso**, **■ Detener**, **Reiniciar** |
+| Diagrama | **Acercar**, **Alejar**, **Ajustar** |
+| Exportar | **PNG**, **SVG**, **C++**, **Python** |
+| Ayuda | **Manual** |
+
+El botón **Detener** está apagado (gris) cuando no hay nada ejecutándose.
+
+## 2.4 Escribir cómodamente en el editor
+
+- **Sangría automática.** Al pulsar **Intro**, la nueva línea empieza con la misma sangría que la anterior; y si la línea anterior acababa en `:` o en `entonces`, añade 4 espacios más.
+- **Tab** inserta 4 espacios. Con varias líneas seleccionadas, las sangra todas; **Mayús+Tab** quita la sangría.
+- **Pegar** siempre pega como texto plano (sin formatos de Word ni de la web).
+- **Ir a una línea.** Haz clic sobre un número de la columna de numeración (a la izquierda del editor) y el cursor salta al principio de esa línea. Es muy útil con los mensajes de error, que siempre te dicen la línea.
+- **Colores.** Los verbos (`Mostrar`, `Poner`, `Si`...) salen en negrita azul, los conectores (`en`, `y`, `como`...) en otro color, los textos entre comillas en naranja, los números en verde y los comentarios en gris.
+- **Errores.** Una línea con problemas lleva un subrayado ondulado rojo y un punto rojo junto a su número. Si colocas el cursor en ella, la barra de estado dice `Error en la línea N:` seguido del motivo (y la frase parecida que Alglen te sugiere, si la encuentra).
+- **Deshacer y rehacer** (Ctrl+Z, Ctrl+Y) funcionan con normalidad: el coloreado no ensucia el historial.
+
+### El autocompletado
+
+Escribe el principio de una frase en una línea, por ejemplo `Mos`, y pulsa **Ctrl+Espacio** (o el menú **Editar > Autocompletar**). Se abre una lista con las frases del catálogo que empiezan así, cada una con una breve explicación. Si lo que escribiste no está al principio de ninguna frase, la lista muestra las que lo contienen; y si no coincide ninguna, suena un pitido.
+
+- Con **↑ y ↓** (o **RePág y AvPág**) te mueves por la lista, y la lista se va filtrando mientras sigues escribiendo.
+- **Intro**, **Tab** o un **doble clic** insertan la frase elegida, **sustituyendo lo que habías escrito en esa línea**.
+- **Esc** cierra la lista sin insertar nada.
+
+La frase insertada es un ejemplo completo (por ejemplo `Poner suma en 0`): cambia los nombres y los valores por los tuyos.
+
+La lista aparece **solo cuando la pides** con Ctrl+Espacio; no salta sola mientras escribes.
+
+### Ver todas las frases
+
+El menú **Ayuda > Frases disponibles** abre una ventana con todo el catálogo: tres columnas (**Categoría**, **Ejemplo** y **Qué hace**), un buscador arriba (`Buscar una frase...`) y un contador (`153 frases`, o las que coincidan con tu búsqueda). Selecciona una y pulsa **Insertar en el editor** para escribirla en tu algoritmo.
+
+## 2.5 El diagrama
+
+- **Zoom:** con **Ctrl+rueda del ratón** sobre el diagrama, con los botones **Acercar** y **Alejar** o con **Ctrl++** y **Ctrl+-**. El zoom va del 10 % al 400 % y se ve en la barra de estado.
+- **Mover:** **arrastra** el diagrama con el ratón. También sirven la rueda (arriba y abajo) y **Mayús+rueda** (izquierda y derecha).
+- **Ajustar:** **doble clic** en el diagrama, el botón **Ajustar** o **Ctrl+0** encajan el dibujo entero en el panel.
+- **Exportar:** **PNG** (imagen) o **SVG** (dibujo vectorial) desde el menú **Diagrama** o desde los botones de la barra. Lo vemos en el capítulo 10.
+
+El diagrama es solo para mirar: no se puede editar ni seleccionar figuras con el ratón. Para cambiarlo, cambia el texto.
+
+## 2.6 Ejecutar, detener y reiniciar
+
+- **F5** ejecuta de una vez. El algoritmo corre en segundo plano, así que la ventana no se congela; en la tabla de variables ves los valores. Si pide un dato, la consola muestra la pregunta y la casilla de entrada.
+- **F10** ejecuta una sola instrucción por pulsación. La primera vez deja el programa **parado en la primera instrucción sin ejecutarla**. A partir de ahí cada F10 ejecuta una. La línea que se va a ejecutar a continuación se marca en el editor con un **fondo amarillo y una flecha naranja**, y su figura se ilumina en el diagrama.
+- **Mayús+F5** detiene todo en cualquier momento. Escribe en la consola `Ejecución detenida.`
+- **Ctrl+F5** empieza de nuevo, en modo paso a paso.
+- Si **cambias el texto** mientras hay una ejecución en marcha, se detiene.
+
+Antes de ejecutar, Alglen **analiza** el algoritmo. Si hay errores, no ejecuta nada: los lista en la consola (en rojo) y termina con `No se puede ejecutar: corrige los errores marcados en el editor.` Los **avisos** (por ejemplo, un bloque vacío) salen en la consola pero no impiden ejecutar.
+
+Cuando termina bien, la consola escribe `— El programa terminó —`. Si hay un error mientras se ejecuta, escribe `Error en la línea N:` y el motivo en rojo, y marca esa línea en el editor. Todos los mensajes están en el capítulo 14.
+
+## 2.7 Abrir un ejemplo
 
 1. Pulsa **Ctrl+O**.
 2. Entra en la carpeta `ejemplos` y elige, por ejemplo, `05_promedio_notas.alg`.
-3. Pulsa **F5**. La consola te preguntará "¿Cuántas notas?". Escribe `3` y pulsa Intro; luego las tres notas.
+3. Pulsa **F5**. La consola te preguntará `¿Cuántas notas?`. Escribe `3` y pulsa Intro; luego las tres notas.
 4. Fíjate cómo el diagrama de la derecha se corresponde con el texto de la izquierda.
 
-## 2.5 Ahora tú
+Si prefieres que el programa avance despacio, abre el mismo ejemplo y pulsa **F10** varias veces (capítulo 11).
+
+## 2.8 Tema claro y oscuro
+
+El menú **Ver > Tema oscuro** cambia los colores del editor, la consola, la tabla de variables y el diagrama a una paleta oscura, que cansa menos la vista de noche. El menú, la barra de botones y la barra de título conservan el aspecto claro de Windows. Al exportar el diagrama como PNG se usa siempre la paleta clara con fondo blanco, para que se vea bien en un documento.
+
+## 2.9 Limitaciones conocidas
+
+Para que no busques lo que no existe, estas son las cosas que Alglen **no** hace en esta versión:
+
+- **No hay buscar ni reemplazar** texto en el editor.
+- **No hay pestañas**: cada ventana trabaja con un solo algoritmo. Para tener dos a la vez, abre el segundo desde el Explorador con doble clic (se abre en otra ventana de Alglen).
+- **No se puede soltar un archivo `.alg` sobre una ventana ya abierta** (sí sobre el icono del programa, ver capítulo 1).
+- **Con F5 no se resalta la línea actual**: durante una ejecución normal solo se actualiza la tabla de variables. La línea y la figura se resaltan con **F10** o cuando la ejecución está en pausa.
+- **El diagrama no se puede editar**, ni se pueden seleccionar figuras con el ratón (solo zoom y desplazamiento).
+- **El tema oscuro** no cambia el menú, la barra de botones ni la barra de título.
+- **Exportar SVG** guarda solo el diagrama del programa principal, sin los de las funciones; **PNG** sí incluye todos.
+- **Ctrl+rueda en el editor** está desactivado a propósito (cambiar el tamaño de la letra descuadraría la numeración).
+- **No se guarda la disposición** de los paneles al cerrar.
+- La pantalla se ajusta a la escala de Windows (DPI), pero solo se ha comprobado con la escala del 100 %.
+
+## 2.10 Ahora tú
 
 Abre `08_tabla_multiplicar.alg`, ejecútalo con F5 y escribe `9` cuando pregunte. Luego cambia en el editor `hasta 10` por `hasta 12` y vuelve a ejecutar. ¿Cuántas líneas muestra ahora?
 
 **Solución:** doce líneas, de `9 x 1 = 9` a `9 x 12 = 108`.
+
+Y para practicar con el editor: escribe `Mos` en una línea nueva, pulsa Ctrl+Espacio y elige `Mostrar "Hola mundo"` con Intro.
 
 ---
 
@@ -280,10 +432,10 @@ Los enteros se muestran sin decimales (`5`, no `5.0`). `"5"` entre comillas es u
 Si usas una variable antes de darle un valor, Alglen se detiene y te lo explica:
 
 ```text
-Línea 2: La variable "total" todavía no tiene valor. Dale un valor antes de usarla (por ejemplo: Poner total en 0).
+Error en la línea 2: La variable 'total' no tiene valor todavía
 ```
 
-Ocurre casi siempre por un despiste o una errata en el nombre (`totl` en vez de `total`). Lo verás con más detalle en el capítulo 14.
+Ocurre casi siempre por un despiste o una errata en el nombre (`totl` en vez de `total`), o por olvidar un `Poner total en 0.` antes de usar la variable. Lo verás con más detalle en el capítulo 14.
 
 ## 3.7 Ahora tú
 
@@ -365,6 +517,7 @@ Leer edad.
 
 Esta forma corta pregunta sin explicar nada, así que lo normal es usar la forma con **pregunta**:
 
+<!--entrada: 15-->
 ```alg
 Pedir al usuario "¿Cuántos años tienes?" y guardarlo en edad.
 Mostrar "El año que viene tendrás", edad + 1.
@@ -394,6 +547,7 @@ Detalles importantes:
 
 ## 4.3 Un ejemplo completo
 
+<!--entrada: 7;5-->
 ```alg
 Pedir al usuario "Primer número:" y guardarlo en n1.
 Pedir al usuario "Segundo número:" y guardarlo en n2.
@@ -605,7 +759,8 @@ Mostrar "Ha salido un", dado.
 ## 5.7 Dos trampas habituales
 
 - **Dividir** da decimales: `7 / 2` es `3.5`. Si solo quieres la parte entera, usa `entero(7 / 2)`, que da `3`.
-- **Texto no es número**: `"5" + 1` no tiene sentido. Convierte con `número("5")`.
+- **Texto no es número**: `"5" + 1` **no suma**: como uno de los lados es un texto, Alglen los pega y da el texto `51`. Y `"5" * 2` da un error (`Se esperaba un número pero se encontró el texto "5"`). Convierte con `número("5")` antes de calcular.
+- **Otras formas de escribirlo**: `resto(17, 5)` es lo mismo que `resto de 17 entre 5` (da `2`) y `potencia(2, 10)` lo mismo que `2 elevado a 10` (da `1024`).
 
 ## 5.8 Ahora tú
 
@@ -635,6 +790,7 @@ Hasta ahora el algoritmo hacía siempre lo mismo. Con las **decisiones** puede e
 
 Para casos sencillos, todo en una línea: `Si CONDICIÓN, FRASE.` y, opcionalmente, `Si no, FRASE.` en la línea siguiente.
 
+<!--entrada: 20-->
 ```alg
 Pedir al usuario "¿Cuántos años tienes?" y guardarlo en edad.
 Si edad es mayor o igual que 18, mostrar "Eres mayor de edad".
@@ -653,6 +809,7 @@ La **condición** es una comparación (capítulo 5) que da verdadero o falso. Si
 
 Cuando hay que hacer varias cosas, se usa `entonces:` y las instrucciones van **con sangría** debajo:
 
+<!--entrada: 7-->
 ```alg
 Pedir al usuario "Nota:" y guardarla en nota.
 Si nota es mayor o igual que 5 entonces:
@@ -676,6 +833,7 @@ La sangría no es adorno: **dice qué líneas pertenecen al bloque**. Cuando vue
 
 Si hay más de dos caminos, encadena `Si no, si`:
 
+<!--entrada: 22-->
 ```alg
 Pedir al usuario "Temperatura:" y guardarla en grados.
 Si grados es mayor que 30 entonces:
@@ -714,6 +872,7 @@ Si no:
 
 Cuando comparas **una misma variable** con muchos valores concretos, `Según` es más limpio que una cadena de `Si no, si`. Es como el menú de un restaurante: según lo que elijas, te traen un plato.
 
+<!--entrada: 6-->
 ```alg
 Pedir al usuario "Día de la semana (1 a 7):" y guardarlo en dia.
 Según dia:
@@ -741,7 +900,7 @@ Ejemplo completo: [21_calculadora_segun.alg](../ejemplos/21_calculadora_segun.al
 
 ## 6.6 Errores típicos con las decisiones
 
-- **Olvidar el `entonces:` o los dos puntos** al final de un bloque.
+- **Olvidar el `entonces:` o los dos puntos** al final de un bloque. Alglen perdona los dos puntos si la línea siguiente tiene sangría, pero si no hay ni dos puntos ni sangría da el error `Esta frase abre un bloque, pero falta «:» al final de la línea.`
 - **Olvidar la sangría** de las líneas del bloque.
 - **Poner un `Si no` suelto**, sin un `Si` justo antes y al mismo nivel de sangría.
 - **Condiciones imposibles**: `Si n es mayor que 5 y n es menor que 3` nunca será verdadera.
@@ -881,6 +1040,7 @@ Sigue la variable `saldo`: 100, 70, 40, 10 y -20. En ese momento la condición (
 
 Es la versión "hazlo y luego comprueba": el bloque se ejecuta **al menos una vez**. Ideal para pedir un dato hasta que sea válido:
 
+<!--entrada: 1111;4321;1234-->
 ```alg
 Repetir:
     Pedir al usuario "Clave:" y guardarla en clave.
@@ -912,7 +1072,7 @@ Mientras verdadero:
 
 Un `Mientras verdadero` nunca acabaría solo; por eso necesita el `Terminar.` Ejemplo completo: [40_terminar_programa.alg](../ejemplos/40_terminar_programa.alg).
 
-> Nota: la frase `Salir del bucle.` (salir de un bucle sin terminar el programa) es opcional y puede no estar disponible en tu versión. Si no la tienes, ajusta la condición del bucle para que termine.
+> Nota: en Alglen no existe «Salir del bucle» (si lo escribes, da un error). Para terminar un bucle, haz que su condición deje de cumplirse; el capítulo 13 y el capítulo 14 lo explican.
 
 ## 7.6 Bucles dentro de bucles
 
@@ -1036,6 +1196,20 @@ Mostrar "Total:", total.
 Total: 40
 ```
 
+Si no necesitas la posición, hay una forma más corta, `Para cada`, que toma uno a uno los elementos:
+
+```alg
+Crear la lista precios con 10, 25, 5.
+Poner total en 0.
+Para cada precio en precios:
+    Sumar precio a total.
+Mostrar "Total:", total.
+```
+
+```text
+Total: 40
+```
+
 El patrón del **máximo**: empieza suponiendo que el primero es el mayor y compara con los demás:
 
 ```alg
@@ -1141,13 +1315,13 @@ Hola Luis
 Las variables creadas **dentro** de una función son privadas de esa función: viven solo mientras se ejecuta y no se mezclan con las de fuera. Es como una cocina ajena: lo que cocinas allí no sale de allí, salvo lo que entregues con `Devolver`. Por eso, pasa a la función todo lo que necesite como **parámetro**.
 
 ```alg
-Definir función potencia que recibe base, exponente:
+Definir función potencia_de que recibe base, exponente:
     Poner res en 1.
     Repetir exponente veces:
         Multiplicar res por base.
     Devolver res.
 
-Llamar a potencia con 2, 10 y guardar el resultado en r.
+Llamar a potencia_de con 2, 10 y guardar el resultado en r.
 Mostrar "2 elevado a 10 es", r.
 ```
 
@@ -1259,19 +1433,47 @@ Mostrar suma_hasta(4).
 
 Un **diagrama de flujo** es el dibujo de un algoritmo: figuras unidas por flechas que indican el orden de los pasos. Es como el plano de un metro: no te dice cómo es cada estación por dentro, pero te enseña por dónde puedes ir y dónde hay bifurcaciones.
 
-En Alglen **no tienes que dibujarlo**: el panel de la derecha lo genera solo a partir del texto, y siempre corresponde con tu código.
+En Alglen **no tienes que dibujarlo**: el panel de la derecha lo genera solo a partir del texto, y siempre corresponde con tu código. Se actualiza unas décimas de segundo después de que dejas de teclear.
 
 ## 10.1 Los símbolos
 
-| Figura | Nombre | Qué significa | Ejemplo de texto |
-|---|---|---|---|
-| Óvalo | **Inicio / Fin** | Dónde empieza y dónde termina el algoritmo | `Inicio`, `Fin` |
-| Rectángulo | **Proceso** | Una acción o un cálculo | `suma = suma + i` |
-| Paralelogramo | **Entrada / Salida** | Se lee o se muestra un dato | `Leer edad`, `Mostrar suma` |
-| Rombo | **Decisión** | Una pregunta con dos salidas: **Sí** y **No** | `edad >= 18` |
-| Rectángulo con barras laterales | **Subproceso** | Una llamada a una función | `factorial(5)` |
-| Círculo pequeño | **Conector** | Un punto donde se juntan caminos | (sin texto) |
-| Flecha | **Flujo** | Indica la dirección: de una figura a la siguiente | |
+| Figura | Nombre | Color | Qué significa | Texto de ejemplo |
+|---|---|---|---|---|
+| Óvalo | **Inicio / Fin** | Verde | Dónde empieza y dónde termina el algoritmo | `Inicio`, `Fin` |
+| Rectángulo | **Proceso** | Azul | Una acción o un cálculo | `suma ← suma + i` |
+| Paralelogramo | **Entrada / Salida** | Naranja claro | Se lee o se muestra un dato | `Leer edad`, `Mostrar suma` |
+| Rombo | **Decisión** | Amarillo | Una pregunta con dos salidas: **Sí** y **No** | `¿edad ≥ 18?` |
+| Rectángulo con barras laterales | **Subproceso** | Lila | Una llamada a una función | `d ← doble(4)` |
+| Círculo pequeño | **Conector** | Gris | Un punto donde se juntan caminos | (sin texto) |
+| Flecha | **Flujo** | | Indica la dirección: de una figura a la siguiente | |
+
+### Cómo escribe Alglen el texto de las figuras
+
+El diagrama no copia tus frases: las traduce a una notación corta, la misma de siempre en los diagramas de flujo.
+
+| Tú escribes | La figura dice |
+|---|---|
+| `Poner suma en 0.` / `Calcular suma como suma + nota.` | `suma ← 0` / `suma ← suma + nota` (la flecha `←` significa "guarda en") |
+| `Sumar nota a suma.`, `Incrementar i.` | `suma ← suma + nota`, `i ← i + 1` |
+| `Leer edad.` / `Pedir al usuario "Edad:" y guardarla en edad.` | `Leer edad` |
+| `Mostrar "Hola", nombre.` | `Mostrar "Hola", nombre` |
+| `Si edad es mayor o igual que 18` | `¿edad ≥ 18?` |
+| `Mientras n es mayor que 0:` | `¿n > 0?` |
+| `Si n es igual a 0` / `es distinto de` | `¿n = 0?` / `¿n ≠ 0?` |
+| `a por b`, `a entre b` | `a × b`, `a ÷ b` |
+| `resto de 17 entre 5` | `17 mod 5` |
+| `2 elevado a 3` | `2 ^ 3` |
+| `Crear la lista notas con 5, 7.` | `notas ← [5, 7]` |
+| `Agregar 3 a notas.` | `Agregar 3 a notas` |
+| `Quitar el elemento 2 de notas.` | `Quitar elemento 2 de notas` |
+| `Poner en el elemento 1 de notas el valor 9.` | `notas[1] ← 9` |
+| `elemento 1 de notas` | `notas[1]` |
+| `Llamar a doble con 4 y guardar el resultado en d.` | `d ← doble(4)` |
+| `Llamar a saludar con "Ana".` | `Llamar saludar("Ana")` |
+| `Devolver n * 2.` | `Devolver n × 2` |
+| `Terminar.` | `Detener` (en un óvalo verde) |
+
+Los símbolos de comparación son `=`, `≠`, `<`, `>`, `≤` y `≥`. Las condiciones con `y`, `o` y `no` se escriben tal cual: `¿r ≠ 0 y no (p mod 2 = 0)?`. Fíjate también en que los nombres de funciones predefinidas salen sin tilde (`raiz(9)`).
 
 ## 10.2 Cómo leer un diagrama
 
@@ -1280,6 +1482,8 @@ En Alglen **no tienes que dibujarlo**: el panel de la derecha lo genera solo a p
 3. En un **rombo**, responde la pregunta: sigue la flecha **Sí** si es verdadera y la **No** si es falsa.
 4. Si una flecha **vuelve hacia arriba**, es un bucle: estás repitiendo pasos.
 5. Termina al llegar al óvalo de **Fin**.
+
+Si la primera línea de tu algoritmo es `Algoritmo: título`, ese título aparece escrito encima del diagrama.
 
 ## 10.3 Ejemplo 1: una decisión
 
@@ -1291,14 +1495,15 @@ Si edad es mayor o igual que 18, mostrar "Mayor de edad".
 Si no, mostrar "Menor de edad".
 ```
 
-Y este es su diagrama (en el IDE tiene colores y figuras de verdad; aquí lo dibujamos con texto):
+Estas son las figuras que genera Alglen, en este orden: `Inicio`, `Leer edad`, `¿edad ≥ 18?`, `Mostrar "Mayor de edad"` (salida **Sí**), `Mostrar "Menor de edad"` (salida **No**), un conector y `Fin`. En el IDE tiene colores y figuras de verdad; aquí lo dibujamos con texto:
 
+<!--nocomprobar-->
 ```text
               (  Inicio  )
                    |
              / Leer edad /
                    |
-            < edad >= 18 ? >
+            < ¿edad ≥ 18? >
              Sí /      \ No
                /        \
  / Mostrar "Mayor     / Mostrar "Menor
@@ -1313,8 +1518,8 @@ Y este es su diagrama (en el IDE tiene colores y figuras de verdad; aquí lo dib
 Paso a paso:
 
 1. **Inicio:** el algoritmo arranca.
-2. **Paralelogramo "Leer edad":** la consola pregunta "Edad:" y guarda lo que escribas.
-3. **Rombo "edad >= 18":** el programa responde la pregunta. Con 20 sale por **Sí**; con 15, por **No**.
+2. **Paralelogramo `Leer edad`:** la consola pregunta "Edad:" y guarda lo que escribas.
+3. **Rombo `¿edad ≥ 18?`:** el programa responde la pregunta. Con 20 sale por **Sí**; con 15, por **No**.
 4. **Un paralelogramo de salida** en cada rama: solo se recorre una de las dos.
 5. Las ramas se juntan en el **conector** y se llega a **Fin**.
 
@@ -1327,56 +1532,80 @@ Para i desde 1 hasta 3:
 Mostrar suma.
 ```
 
+Al ejecutarlo muestra `6`. Y este es su diagrama, con las figuras tal como las genera Alglen:
+
+<!--nocomprobar-->
 ```text
           (  Inicio  )
                |
-         [ suma = 0 ]
+         [ suma ← 0 ]
                |
-          [ i = 1 ]
+          [ i ← 1 ]
                |
                v
-        <  i <= 3 ?  >-------- No --------+
-               | Sí                       |
-               v                          v
-      [ suma = suma + i ]          / Mostrar suma /
-               |                          |
-          [ i = i + 1 ]               (   Fin   )
-               |
-               +----> (vuelve al rombo)
+  +------> < ¿i ≤ 3? > ----- No ------+
+  |            | Sí                    |
+  |            v                       v
+  |   [ suma ← suma + i ]      / Mostrar suma /
+  |            |                       |
+  |     [ i ← i + 1 ]              (  Fin  )
+  |            |
+  +------------+
 ```
 
-El rombo es el "guardia" del bucle: mientras la respuesta sea **Sí**, entra al cuerpo; cuando es **No**, sale hacia abajo. La flecha que vuelve arriba es lo que hace que se repita. Si ejecutas el algoritmo con F10, verás cómo la figura iluminada recorre el dibujo:
+El rombo es el "guardia" del bucle: mientras la respuesta sea **Sí**, entra al cuerpo; cuando es **No**, sale hacia abajo. La flecha que vuelve arriba es lo que hace que se repita. Si sigues el dibujo con el dedo, pasas por las figuras en este orden:
 
-| Paso | Figura | `i` | `suma` |
-|---|---|---|---|
-| 1 | `suma = 0` | | 0 |
-| 2 | `i = 1` | 1 | 0 |
-| 3 | `i <= 3 ?` → Sí | 1 | 0 |
-| 4 | `suma = suma + i` | 1 | 1 |
-| 5 | `i <= 3 ?` → Sí | 2 | 1 |
-| 6 | `suma = suma + i` | 2 | 3 |
-| 7 | `i <= 3 ?` → Sí | 3 | 3 |
-| 8 | `suma = suma + i` | 3 | 6 |
-| 9 | `i <= 3 ?` → No | 4 | 6 |
-| 10 | `Mostrar suma` (muestra 6) | 4 | 6 |
+| Figura | `i` | `suma` |
+|---|---|---|
+| `suma ← 0` | | 0 |
+| `i ← 1` | 1 | 0 |
+| `¿i ≤ 3?` → Sí | 1 | 0 |
+| `suma ← suma + i` | 1 | 1 |
+| `i ← i + 1` | 2 | 1 |
+| `¿i ≤ 3?` → Sí | 2 | 1 |
+| `suma ← suma + i` | 2 | 3 |
+| `i ← i + 1` | 3 | 3 |
+| `¿i ≤ 3?` → Sí | 3 | 3 |
+| `suma ← suma + i` | 3 | 6 |
+| `i ← i + 1` | 4 | 6 |
+| `¿i ≤ 3?` → No | 4 | 6 |
+| `Mostrar suma` (muestra 6) | 4 | 6 |
+
+Ojo: este recorrido es más detallado que el del paso a paso. En el diagrama, la preparación del contador (`i ← 1`), la pregunta (`¿i ≤ 3?`) y el avance (`i ← i + 1`) son figuras separadas, mientras que el intérprete las junta en un único paso del `Para` (capítulo 11).
 
 ## 10.5 Cómo se dibuja cada estructura
 
-- **Decisión `Si`:** un rombo con dos ramas que se unen después.
+- **Decisión `Si`:** un rombo `¿condición?` con dos ramas, **Sí** y **No**, que se unen después en un conector. Si no hay `Si no`, la rama **No** va directa al conector.
 - **`Si no, si`:** rombos encadenados, uno en la salida **No** del anterior.
-- **`Según`:** una sucesión de rombos, uno por cada caso, más la salida `En otro caso`.
-- **`Para`, `Mientras`, `Repetir N veces`:** un rombo antes del cuerpo, con una flecha que regresa a él.
-- **`Repetir ... Hasta que`:** el cuerpo va primero y el rombo después, con la flecha de vuelta hacia arriba si la condición aún no se cumple.
-- **Funciones:** cada función tiene su propio diagrama, con su Inicio y Fin; las llamadas se ven como subproceso.
+- **`Según`:** una cadena de rombos, uno por cada caso, con el texto `¿valor = caso?` (por ejemplo `¿op = 1?`, `¿op = 2?`). Si ninguno se cumple, se sigue por el último **No**, que es el `En otro caso`.
+- **`Para i desde A hasta B`:** primero un rectángulo `i ← A`; luego un rombo `¿i ≤ B?` (si el paso es negativo, `¿i ≥ B?`); en la salida **Sí**, el cuerpo y un rectángulo final `i ← i + 1` (o `i ← i - 3` si el paso es -3) con una flecha que **vuelve al rombo**; en la salida **No**, el resto del programa.
+- **`Para cada X en L`:** se dibuja como un `Para` sobre una posición oculta: `_posicion_x ← 1`, el rombo `¿_posicion_x ≤ longitud(L)?`, la asignación `x ← L[_posicion_x]`, el cuerpo y `_posicion_x ← _posicion_x + 1`. (Esa variable `_posicion_x` solo existe en el dibujo.)
+- **`Repetir N veces`:** igual que un `Para`, pero con un contador ficticio llamado `contador`: `contador ← 1`, `¿contador ≤ N?`, el cuerpo y `contador ← contador + 1`.
+- **`Mientras`:** un rombo antes del cuerpo y, al final del cuerpo, una flecha que regresa a él.
+- **`Repetir ... Hasta que`:** el cuerpo va primero y el rombo después. En el rombo, la salida **Sí** (la condición ya se cumple) sigue adelante y la salida **No** vuelve hacia arriba, al principio del cuerpo.
+- **`Llamar a` y llamadas con resultado:** `Llamar a doble con 4 y guardar el resultado en d` es un **subproceso** `d ← doble(4)`; `Llamar a saludar con "Ana"` es el subproceso `Llamar saludar("Ana")`. En cambio, una función usada dentro de una cuenta (`Calcular e como doble(5)`) sale como un rectángulo normal, `e ← doble(5)`.
+- **Funciones:** cada función tiene **su propio diagrama**, con su propio inicio (`Función doble(n)`) y su fin. Aparecen debajo del diagrama principal, cada uno con su título (`Programa principal`, `Función: doble`).
+- **`Terminar`:** un óvalo verde con el texto `Detener`.
 
-## 10.6 Controles del panel de diagrama
+## 10.6 Limitaciones del diagrama
 
-- **Acercar y alejar** con el menú **Diagrama** o con la rueda del ratón.
-- **Desplazar** arrastrando.
-- **Figura en ejecución resaltada** cuando ejecutas (F5) o avanzas con F10.
-- **Exportar** el diagrama como imagen **PNG** o como dibujo vectorial **SVG** (menú **Diagrama**), para ponerlo en un documento o presentación.
+El diagrama es una ayuda visual, y tiene algunas simplificaciones que conviene conocer:
 
-## 10.7 Ahora tú
+- **`Terminar` corta solo esa rama.** Se dibuja un óvalo `Detener` sin flecha de salida; lo que va después de él en esa rama no se dibuja. Las demás ramas siguen hasta el `Fin` normal.
+- **`Devolver` no corta el flujo en el dibujo.** Dentro de una función, `Devolver 1` es un rectángulo y el dibujo **continúa** con lo siguiente, aunque en la ejecución real la función termina ahí. Es solo una simplificación del dibujo; el programa se comporta bien.
+- **Los algoritmos con muchas estructuras anidadas salen anchos y altos** (un `Para` dentro de otro `Para` con un `Si` dentro, por ejemplo). Usa **Ajustar** (doble clic en el diagrama) o el zoom para verlos enteros, o exporta la imagen y ábrela en otro programa.
+- **No se puede editar** ni seleccionar figuras con el ratón: para cambiar el dibujo, cambia el texto.
+- **Si el algoritmo tiene errores de escritura**, el diagrama se dibuja con lo que Alglen ha podido entender.
+
+## 10.7 Controles del panel de diagrama
+
+- **Acercar y alejar** con **Ctrl+rueda del ratón**, los botones **Acercar** y **Alejar** o los atajos **Ctrl++** y **Ctrl+-**.
+- **Desplazar** arrastrando con el ratón (también con la rueda y con Mayús+rueda).
+- **Ajustar a la ventana:** doble clic en el diagrama, el botón **Ajustar** o **Ctrl+0**.
+- **Figura resaltada** cuando avanzas con **F10** o cuando la ejecución está en pausa: la figura de la instrucción que toca se rellena de amarillo con borde naranja. Con **F5** no se resalta.
+- **Exportar** el diagrama como imagen **PNG** o como dibujo vectorial **SVG** (menú **Diagrama** o botones **PNG** y **SVG**), para ponerlo en un documento o presentación. El **PNG** incluye todos los diagramas (el principal y los de las funciones), a doble resolución y con fondo blanco. El **SVG** guarda solo el diagrama del programa principal.
+
+## 10.8 Ahora tú
 
 Dibuja en papel el diagrama de este algoritmo y luego compáralo con el que genera Alglen:
 
@@ -1386,7 +1615,7 @@ Si n es par, mostrar "Par".
 Si no, mostrar "Impar".
 ```
 
-**Solución:** Inicio, un paralelogramo `Leer n`, un rombo `n es par ?`, un paralelogramo `Mostrar "Par"` en la rama **Sí**, otro `Mostrar "Impar"` en la rama **No**, las dos ramas se unen y terminan en Fin.
+**Solución:** Inicio, un paralelogramo `Leer n`, un rombo `¿n mod 2 = 0?`, un paralelogramo `Mostrar "Par"` en la rama **Sí**, otro `Mostrar "Impar"` en la rama **No**, un conector donde se unen las dos ramas, y Fin.
 
 ---
 
@@ -1397,16 +1626,47 @@ Si no, mostrar "Impar".
 - **F5, Ejecutar:** corre el algoritmo de una vez hasta el final.
 - **F10, Paso a paso:** ejecuta **una sola instrucción** cada vez que lo pulsas. Es como ver una película fotograma a fotograma.
 
+Los dos modos se pueden mezclar: en pleno paso a paso, **F5** continúa a toda velocidad hasta el final; y si pulsas **F10** mientras un F5 está corriendo, la ejecución **se pausa** y a partir de ahí avanzas de una en una.
+
+La primera vez que pulsas F10, el programa **arranca y se queda parado en la primera instrucción, sin ejecutarla**. Esa instrucción queda marcada. Cada F10 siguiente ejecuta la instrucción marcada y marca la siguiente.
+
 Con el paso a paso verás a la vez:
 
-- **El editor:** la línea que se va a ejecutar a continuación.
-- **El diagrama:** la figura correspondiente, iluminada.
-- **La tabla de variables:** el valor de cada variable justo en ese instante.
+- **El editor:** la línea que se va a ejecutar **a continuación** (no la que acaba de ejecutarse), con fondo amarillo y una flecha naranja junto al número.
+- **El diagrama:** la figura correspondiente a esa línea, iluminada (relleno amarillo y borde naranja).
+- **La tabla de variables:** el valor de cada variable justo en ese instante, con lo que ha cambiado marcado en amarillo (ver 11.4).
 - **La consola:** lo que se ha mostrado hasta ahora (y las preguntas pendientes).
+- **La barra de estado:** el mensaje `Paso a paso: próxima instrucción en la línea 3 (F10 avanza, F5 continúa)`.
 
-El botón **Detener** (menú **Ejecutar**) interrumpe la ejecución en cualquier momento.
+Otros controles: **Mayús+F5** (o el botón **■ Detener**) interrumpe la ejecución en cualquier momento, y **Ctrl+F5** (botón **Reiniciar**) vuelve al principio y se queda parado en la primera instrucción, listo para otra tanda de F10.
 
-## 11.2 Un ejemplo para seguir
+## 11.2 Qué cuenta como un paso
+
+Un **paso** es lo que se ejecuta con una pulsación de F10. No siempre coincide con "una línea": depende de lo que haga la instrucción. Esta es la regla exacta que sigue el intérprete de Alglen:
+
+| Instrucción | Cuántos pasos cuesta |
+|---|---|
+| `Poner`, `Calcular`, `Sumar`, `Restar`, `Incrementar`, `Mostrar`, `Pedir`, `Leer`, `Agregar`, `Quitar`, `Crear la lista`, `Terminar`... | **1 paso** cada una. (`Pedir` y `Leer` esperan a que escribas la respuesta en la consola.) |
+| `Si condición:` | **1 paso**: se evalúa la condición y se entra en el bloque que toque (o se salta). `Si no:` no tiene paso propio. |
+| `Si no, si condición:` | **1 paso más**, pero solo si hay que evaluarla (es decir, si las condiciones anteriores han sido falsas). |
+| `Según valor:` | **1 paso**: se compara con los casos y se entra en el que coincide. |
+| `Mientras condición:` | **1 paso por cada comprobación de la condición**, incluida la última, la que sale del bucle. Un bucle de N vueltas son **N + 1** pasos de la línea `Mientras`. |
+| `Para i desde A hasta B:` | Igual: **1 paso por cada comprobación** (en ese mismo paso se le da su valor a `i`). N vueltas son **N + 1** pasos de la línea `Para`. |
+| `Repetir N veces:` | Igual: N vueltas son **N + 1** pasos de la línea `Repetir`; el último decide que ya no hay más vueltas. |
+| `Repetir:` ... `Hasta que condición` | **1 paso** para entrar y **1 paso por cada comprobación** de `Hasta que`. Esa comprobación aparece marcada en la línea de `Repetir:`. |
+| `Definir función` | **0 pasos**: una definición no se ejecuta; solo se ejecuta cuando alguien la llama. |
+| `Llamar a f ...` | **1 paso** para entrar en la función. Después, cada instrucción de dentro cuenta como cualquier otra. `Devolver` cuenta como 1 paso. Si el cuerpo de la función termina sin `Devolver`, se vuelve al sitio de la llamada **sin gastar ningún paso**. |
+| Función dentro de una cuenta (`Calcular y como doble(x)`) | La línea se visita **dos veces**: la primera entra en la función; cuando la función devuelve su valor, se vuelve a la misma línea para terminar la cuenta y guardar el resultado. |
+| Comentarios y líneas en blanco | **0 pasos**: no son instrucciones. |
+
+Y dos detalles más:
+
+- **Cada comprobación de una condición es un paso.** Por eso, en un bucle verás que la flecha del editor vuelve a la línea del `Mientras` o del `Para` antes de cada vuelta. Es normal: es el momento en que el programa decide si da otra vuelta.
+- **Hay un tope de 1 000 000 de pasos.** Si un algoritmo lo supera, Alglen lo detiene diciendo que parece un bucle infinito (capítulo 14).
+
+El diagrama de flujo (capítulo 10) es más detallado que esto: dibuja el avance del contador de un `Para` como una figura aparte. El intérprete, en cambio, lo hace dentro del paso del propio `Para`.
+
+## 11.3 Un ejemplo para seguir
 
 Abre este algoritmo y pulsa **F10** repetidas veces, mirando la tabla de variables:
 
@@ -1417,24 +1677,28 @@ Calcular a_pagar como a_pagar - a_pagar * descuento / 100.
 Mostrar "Pagas", a_pagar.
 ```
 
-| Tras la línea | `a_pagar` | `descuento` |
-|---|---|---|
-| 1 | 100 | |
-| 2 | 100 | 10 |
-| 3 | 90 | 10 |
-| 4 (muestra `Pagas 90`) | 90 | 10 |
+| Pulsación | Línea ejecutada | `a_pagar` | `descuento` | Consola |
+|---|---|---|---|---|
+| 1 | (arranca y marca la línea 1) | | | |
+| 2 | 1 | **100** | | |
+| 3 | 2 | 100 | **10** | |
+| 4 | 3 | **90** | 10 | |
+| 5 | 4 | 90 | 10 | `Pagas 90` |
 
-## 11.3 Qué es depurar
+En negrita está lo que la tabla de variables marca en amarillo en cada pulsación. Tras la quinta pulsación el algoritmo ha terminado y la consola escribe `— El programa terminó —`.
 
-**Depurar** es encontrar y arreglar los errores de un algoritmo (en inglés *bugs*, "bichos"). La técnica más fiable tiene tres pasos:
+## 11.4 La tabla de variables marca lo que cambia
 
-1. **Predice.** Antes de pulsar F10, piensa qué valor deberían tener las variables después de la línea.
-2. **Observa.** Pulsa F10 y mira la tabla de variables.
-3. **Compara.** Si coinciden, sigue. Si no, **ahí está el error**: justo en la línea que acabas de ejecutar.
+En la tabla de variables (columnas **Nombre**, **Tipo** y **Valor**), cada vez que avanzas **se marca en amarillo** la fila de toda variable cuyo valor ha cambiado desde la pulsación anterior, y también la de las variables que acaban de nacer. Así no tienes que comparar números de memoria: tus ojos van directamente a lo que ha hecho la última instrucción.
 
-Es el método del detective: no mires todo el código a ver si algo salta a la vista; avanza hasta que lo observado deje de coincidir con lo esperado.
+Algunos detalles:
 
-## 11.4 Un error para cazar
+- Si una instrucción **no cambia** ninguna variable (un `Mostrar`, por ejemplo), no hay nada en amarillo.
+- Si una variable recibe **el mismo valor que ya tenía**, no se marca, porque no ha cambiado.
+- Los textos se ven entre comillas (`"Marta"`) y las listas entre corchetes (`[7, 5, 9]`); si un valor es larguísimo, se recorta con puntos suspensivos.
+- La tabla muestra siempre las variables **de la función en la que estás**. Si el programa entra en una función, la tabla cambia a las variables de esa función (empezando por sus parámetros) y, al salir, vuelve a las de fuera. Lo vemos en 11.6.
+
+## 11.5 Un bucle, paso a paso
 
 Este algoritmo quiere sumar los números del 1 al 5, pero muestra 10 en vez de 15:
 
@@ -1445,21 +1709,98 @@ Para i desde 1 hasta 4:
 Mostrar suma.
 ```
 
-Con F10 verás que el bucle sale cuando `i` vale 5, sin haber sumado el 5: el `hasta` debería ser 5. Es un fallo típico, **de uno de menos** (en inglés, *off-by-one*), uno de los más frecuentes en programación.
+```text
+10
+```
 
-## 11.5 Trucos para depurar
+Pulsa F10 y sigue la tabla. Observa que la flecha del editor sube y baja entre la línea 2 (el `Para`) y la línea 3 (el cuerpo). Estos son los once pasos:
+
+| Paso | Línea ejecutada | Qué ocurre | `i` | `suma` |
+|---|---|---|---|---|
+| 1 | 1 | `suma` nace con 0 | | 0 |
+| 2 | 2 | 1.ª comprobación: `i` vale 1, entra | 1 | 0 |
+| 3 | 3 | suma 1 | 1 | 1 |
+| 4 | 2 | 2.ª comprobación: `i` vale 2, entra | 2 | 1 |
+| 5 | 3 | suma 2 | 2 | 3 |
+| 6 | 2 | 3.ª comprobación: `i` vale 3, entra | 3 | 3 |
+| 7 | 3 | suma 3 | 3 | 6 |
+| 8 | 2 | 4.ª comprobación: `i` vale 4, entra | 4 | 6 |
+| 9 | 3 | suma 4 | 4 | 10 |
+| 10 | 2 | 5.ª comprobación: el siguiente valor, 5, ya pasa de 4: el bucle termina | 4 | 10 |
+| 11 | 4 | `Mostrar suma` escribe `10` | 4 | 10 |
+
+Aquí se ve la regla de la sección 11.2: cuatro vueltas son **cinco** pasos del `Para`. Y se ve el fallo: la última comprobación saca al programa del bucle **sin haber sumado el 5**. El `hasta` debería ser 5. Es un fallo típico, **de uno de menos** (en inglés, *off-by-one*), uno de los más frecuentes en programación.
+
+## 11.6 Las funciones, paso a paso
+
+Cuando el programa entra en una función, la tabla de variables cambia:
+
+```alg
+Definir función doble que recibe n:
+    Devolver n * 2.
+
+Poner x en 5.
+Calcular y como doble(x).
+Mostrar y.
+```
+
+```text
+10
+```
+
+| Paso | Línea ejecutada | Qué ocurre | La tabla muestra |
+|---|---|---|---|
+| 1 | 4 | `x` nace con 5 | `x` = 5 |
+| 2 | 5 | Entra en `doble`: llama con el valor de `x` | `n` = 5 (las variables de la función) |
+| 3 | 2 | `Devolver n * 2`: la función termina y entrega 10 | `x` = 5 |
+| 4 | 5 | Vuelve a la línea del `Calcular` y termina la cuenta | `x` = 5, `y` = 10 |
+| 5 | 6 | `Mostrar y` escribe `10` | `x` = 5, `y` = 10 |
+
+Las líneas 1 a 3 (la definición de la función y la línea en blanco) no son pasos. Y fíjate en que la línea 5 se visita dos veces, como explica la tabla de la sección 11.2. Con una función recursiva, cada llamada tiene su propia tabla de variables, y verás cómo la ejecución "baja" llamada a llamada y luego "sube" devolviendo los resultados.
+
+## 11.7 Qué es depurar
+
+**Depurar** es encontrar y arreglar los errores de un algoritmo (en inglés *bugs*, "bichos"). La técnica más fiable tiene tres pasos:
+
+1. **Predice.** Antes de pulsar F10, piensa qué valor deberían tener las variables después de la línea.
+2. **Observa.** Pulsa F10 y mira la tabla de variables.
+3. **Compara.** Si coinciden, sigue. Si no, **ahí está el error**: justo en la línea que acabas de ejecutar.
+
+Es el método del detective: no mires todo el código a ver si algo salta a la vista; avanza hasta que lo observado deje de coincidir con lo esperado.
+
+## 11.8 Trucos para depurar
 
 - **Mostrar a mano.** Añade `Mostrar "aquí, i vale", i.` dentro del bucle para ver qué ocurre. Cuando lo arregles, bórralo.
 - **Reducir el problema.** Prueba primero con datos pequeños (3 notas, no 300).
 - **Un cambio a la vez.** Cambia una cosa, ejecuta y comprueba.
 - **Cuando hay un error,** mira la línea que indica el mensaje y también **la anterior**: a veces el fallo nace antes.
-- **Sigue el diagrama.** Si el camino iluminado no es el que esperabas, la condición de un rombo no dice lo que crees.
+- **Sigue el diagrama.** Si la figura iluminada no es la que esperabas, la condición de un rombo no dice lo que crees.
+- **Fíjate en el amarillo.** Si tras una instrucción no se pone nada en amarillo y esperabas un cambio, esa instrucción no ha hecho lo que crees.
+- **Usa F5 para llegar y F10 para mirar.** Pulsa F10 para pausar justo antes de la parte sospechosa, o pon un `Pedir` antes de ella para que el programa se detenga a esperar.
 
-## 11.6 Ahora tú
+## 11.9 Ahora tú
 
-Abre `12_numero_primo.alg`, ejecútalo con F10 y escribe 15. ¿Qué valor tiene `esprimo` al final y qué divisor lo ha cambiado?
+Este algoritmo comprueba si un número es primo. Ejecútalo con **F10** y escribe 15. ¿Qué valor tiene `esprimo` al final y qué valor tenía `divisor` cuando cambió?
 
-**Solución:** `esprimo` pasa a `falso` cuando `divisor` vale 3 (porque 15 es múltiplo de 3); el bucle termina a continuación y se muestra `15 no es primo`.
+<!--entrada: 15-->
+```alg
+Pedir al usuario "Número a revisar:" y guardarlo en n.
+Poner esprimo en verdadero.
+Poner divisor en 2.
+Mientras divisor * divisor <= n y esprimo:
+    Si n es múltiplo de divisor, poner esprimo en falso.
+    Incrementar divisor.
+Si esprimo, mostrar n, "es primo".
+Si no, mostrar n, "no es primo".
+```
+
+```text
+15 no es primo
+```
+
+**Solución:** `esprimo` pasa a `falso` cuando `divisor` vale 3 (porque 15 es múltiplo de 3). A continuación `divisor` sube a 4, la condición del `Mientras` deja de cumplirse y el bucle termina; se muestra `15 no es primo`. (Con 2 no cambia nada: 15 no es múltiplo de 2.)
+
+El ejemplo [12_numero_primo.alg](../ejemplos/12_numero_primo.alg) hace lo mismo tres veces seguidas con tres datos (29, 15 y 1).
 
 ---
 
@@ -1467,74 +1808,271 @@ Abre `12_numero_primo.alg`, ejecútalo con F10 y escribe 15. ¿Qué valor tiene 
 
 Cuando tu algoritmo funciona, puedes **traducirlo** a un lenguaje de programación profesional con el menú **Exportar**:
 
-- **Exportar a C++...** genera un archivo `.cpp`.
-- **Exportar a Python...** genera un archivo `.py`.
+- **Exportar > Exportar a C++...** (o el botón **C++**) genera código C++17.
+- **Exportar > Exportar a Python...** (o el botón **Python**) genera código Python 3.
 
-Es como pasar tu receta a otro idioma: el plato es el mismo y por eso es una buena forma de **empezar a leer código real**: compara tu texto en español con el resultado.
+Es como pasar tu receta a otro idioma: el plato es el mismo, y por eso es una buena forma de **empezar a leer código real**: compara tu texto en español con el resultado.
 
-## 12.1 Un ejemplo
+## 12.1 Cómo se exporta
 
-Este es tu algoritmo:
+1. Escribe tu algoritmo y comprueba que no tiene errores (nada subrayado en rojo). Los *avisos* no impiden exportar; los *errores* sí: si los hay, Alglen te dice `Corrige primero los errores del algoritmo (marcados en rojo en el editor).`
+2. Elige **Exportar a C++...** o **Exportar a Python...**.
+3. Se abre una ventana (`Código C++` o `Código Python`) con el programa completo. Tiene tres botones: **Copiar** (lo manda al portapapeles; el botón dice `¡Copiado!` un momento), **Guardar como...** (te propone el nombre de tu archivo con la extensión `.cpp` o `.py`, o `algoritmo` si aún no lo has guardado) y **Cerrar** (también vale la tecla Esc).
 
+El código generado es **completo**: compila o se ejecuta tal cual. Y cada instrucción de tu algoritmo aparece como un **comentario** justo encima del código que la traduce, para que veas qué línea de Alglen corresponde a cuál.
+
+## 12.2 Un ejemplo completo
+
+Este es el algoritmo (el factorial recursivo del capítulo 9):
+
+<!--sin-salida-->
 ```alg
-Pedir al usuario "Primer número:" y guardarlo en n1.
-Pedir al usuario "Segundo número:" y guardarlo en n2.
-Calcular suma como n1 + n2.
-Mostrar "La suma es", suma.
+Algoritmo: factorial recursivo
+Definir función factorial que recibe n:
+    Si n es menor o igual que 1 entonces:
+        Devolver 1.
+    Devolver n * factorial(n - 1).
+
+Mostrar "5! =", factorial(5).
 ```
 
-Y esto es, aproximadamente, lo que obtendrás en **Python**:
-
-```python
-n1 = float(input("Primer número:"))
-n2 = float(input("Segundo número:"))
-suma = n1 + n2
-print("La suma es", suma)
-```
-
-Y en **C++**:
+Al ejecutarlo muestra `5! = 120`. Esto es **exactamente** lo que genera Alglen en **C++**:
 
 ```cpp
+// Programa generado por Alglen (C++17)
+// Algoritmo: factorial recursivo
+// Compilar:  g++ -std=c++17 -o programa programa.cpp
+#include <cmath>
+#include <cstdio>
 #include <iostream>
+#include <string>
+#include <vector>
+
+// Muestra un numero como Alglen: enteros sin decimales
+inline std::string al_fmt(double x) {
+    char buf[64];
+    if (std::floor(x) == x && std::fabs(x) < 1e15)
+        std::snprintf(buf, sizeof buf, "%.0f", x);
+    else
+        std::snprintf(buf, sizeof buf, "%.10g", x);
+    return buf;
+}
+inline std::string al_fmt(bool b) { return b ? "verdadero" : "falso"; }
+inline std::string al_fmt(const std::string& s) { return s; }
+template <class X>
+std::string al_fmt(const std::vector<X>& v) {
+    std::string s = "[";
+    for (size_t i = 0; i < v.size(); ++i) {
+        if (i) s += ", ";
+        s += al_fmt(static_cast<X>(v[i]));
+    }
+    return s + "]";
+}
+
+double factorial(double n);
+
+// Definir función factorial que recibe n:
+double factorial(double n) {
+    // Si n es menor o igual que 1 entonces:
+    if (n <= 1) {
+        // Devolver 1
+        return 1;
+    }
+    // Devolver n * factorial(n - 1)
+    return n * factorial(n - 1);
+}
 
 int main() {
-    double n1, n2, suma;
-    std::cout << "Primer número:";
-    std::cin >> n1;
-    std::cout << "Segundo número:";
-    std::cin >> n2;
-    suma = n1 + n2;
-    std::cout << "La suma es" << " " << suma << std::endl;
+    // Mostrar "5! =", factorial(5)
+    std::cout << "5! = " << al_fmt(factorial(5)) << "\n";
     return 0;
 }
 ```
 
-> El código exacto que genera Alglen puede diferir en detalles (nombres, espacios, comentarios), pero tiene el mismo significado.
+Y esto es lo que genera en **Python**:
 
-## 12.2 Cómo usar el resultado
+```python
+# Programa generado por Alglen (Python 3)
+# Algoritmo: factorial recursivo
 
-- **Python:** guarda el archivo como `suma.py` y ejecútalo con `python suma.py` (necesitas tener Python instalado).
-- **C++:** guarda como `suma.cpp` y compila con `g++ -std=c++17 suma.cpp -o suma`; luego ejecuta `suma`.
+import math
 
-## 12.3 Correspondencias útiles
+
+def _t(x):
+    """Convierte un valor a texto como lo hace Alglen."""
+    if isinstance(x, bool):
+        return "verdadero" if x else "falso"
+    if isinstance(x, (int, float)):
+        x = float(x)
+        if math.isfinite(x) and x == math.floor(x) and abs(x) < 1e15:
+            return "%.0f" % x
+        return "%.10g" % x
+    if isinstance(x, list):
+        return "[" + ", ".join(_t(e) for e in x) + "]"
+    if x is None:
+        return ""
+    return str(x)
+
+
+
+# Definir función factorial que recibe n:
+def factorial(n):
+    # Si n es menor o igual que 1 entonces:
+    if n <= 1:
+        # Devolver 1
+        return 1
+    # Devolver n * factorial(n - 1)
+    return n * factorial(n - 1)
+
+
+def principal():
+    # Mostrar "5! =", factorial(5)
+    print("5! =", _t(factorial(5)))
+
+
+if __name__ == "__main__":
+    principal()
+```
+
+Cómo leerlo:
+
+- **Arriba** hay unas líneas de ayuda (`al_fmt` en C++, `_t` en Python) que se encargan de **escribir los números como lo hace Alglen**: los enteros sin decimales (`120`, no `120.0`) y los lógicos como `verdadero` y `falso`. Solo se incluyen las ayudas que tu programa necesita: un algoritmo sencillo lleva muy pocas.
+- Tu función `factorial` se convierte en una función normal de C++ (con su declaración previa) o en un `def` de Python. Fíjate en la sangría y en las llaves `{ }`: en C++ los bloques se delimitan con llaves; en Python, con `:` y la sangría, igual que en Alglen.
+- El programa principal es `main` en C++ y `principal()` en Python.
+- Mostrar `"5! =", factorial(5)` se convierte en `std::cout << ... << "\n"` o en `print(...)`; los elementos van separados por un espacio, como en Alglen.
+
+## 12.3 Cómo se compila y se ejecuta
+
+- **C++:** guarda el archivo como `factorial.cpp` y compila con `g++ -std=c++17 -o factorial factorial.cpp`; luego ejecuta `factorial`. (Necesitas un compilador, como MinGW-w64; la línea `Compilar:` del encabezado del archivo te recuerda el comando.)
+- **Python:** guarda el archivo como `factorial.py` y ejecútalo con `python factorial.py` (necesitas tener Python 3 instalado).
+
+Si el programa pide datos, los lees del teclado igual que en Alglen. Los dos programas generados se han comprobado con los ejemplos del curso: dan la misma salida que el intérprete de Alglen.
+
+## 12.4 Cómo se traduce cada cosa
 
 | En Alglen | En C++ | En Python |
 |---|---|---|
-| `Mostrar` | `std::cout <<` | `print(...)` |
-| `Pedir al usuario` | `std::cin >>` | `input(...)` |
-| `Si ... entonces:` | `if (...) { }` | `if ...:` |
-| `Para i desde 1 hasta 5:` | `for (int i = 1; i <= 5; ++i)` | `for i in range(1, 6):` |
-| `Mientras ...:` | `while (...) { }` | `while ...:` |
-| `Crear la lista L` | `std::vector<...>` | `L = []` |
-| `Definir función` | una función de C++ | `def` |
+| `Mostrar a, b` | `std::cout << ... << "\n"` | `print(..., ...)` |
+| `Pedir ... y guardarlo en n` | `std::cout << "pregunta" << " "; n = al_numero(al_leer());` | `n = _leer("pregunta")` |
+| `Si ... entonces:` / `Si no:` | `if (...) { } else { }` | `if ...:` / `else:` |
+| `Mientras c:` | `while (c) { }` | `while c:` |
+| `Repetir:` ... `Hasta que c` | `do { } while (!(c));` | `while True:` con `if c: break` al final |
+| `Repetir 2 veces:` | `for (int al_rep1 = 0; al_rep1 < 2; ++al_rep1)` | `for _ in range(2):` |
+| `Para i desde 1 hasta 5:` | un bloque con un `for` sobre un contador auxiliar (`al_k1`) que calcula `i` en cada vuelta | `for i in _rango(1, 5):` |
+| `Para cada x en L:` | igual que un `Para` sobre una posición oculta (`v_posicion_x`) | `for v_posicion_x in _rango(1, len(L)):` y `x = L[...]` |
+| `Según n:` y sus casos | `const double al_valor2 = n;` y `if ... else if ... else` | `_s1 = n` y `if ... elif ... else` |
+| `Crear la lista L con 1, 2` | `std::vector<double> L; L = {1, 2};` | `L = [1, 2]` |
+| `Definir función f que recibe a` | `double f(double a)` (con declaración previa) | `def f(a):` |
+| `Terminar` | `return 0;` | `return` |
 
-Dos diferencias a recordar: en Alglen las listas empiezan en la posición **1**, y en C++ y Python en la **0**; el exportador ya se ocupa de ajustarlo. Y en Python y C++ los bloques se delimitan con `:` y llaves, no con la palabra `entonces`.
+El `Para` es más largo que un `for` típico de C++ a propósito: así copia exactamente lo que hace Alglen (calcular `i` desde el principio en cada vuelta, sin acumular errores de decimales, y sin que cambiar `i` dentro del cuerpo altere el número de vueltas).
 
-## 12.4 Ahora tú
+## 12.5 El criterio de tipos (C++)
+
+Alglen no pide que declares los tipos de las variables; C++ sí. Por eso, antes de generar el código, el exportador **averigua el tipo de cada variable** mirando cómo la usas:
+
+- Un **número** (entero o decimal) se guarda siempre como **`double`**: `double suma = 0;`. Así `7 / 2` da `3.5` igual que en Alglen.
+- Un **texto** es `std::string`, un **lógico** es `bool`, y una lista es `std::vector<double>` (o de `std::string`, o de `bool`).
+- Las variables que solo reciben un `Pedir` se tipan **por cómo se usan**: si entran en una cuenta o se comparan con números, son `double`; si solo se muestran o se pegan a otros textos, son texto.
+- Todas las variables se declaran juntas al principio de `main`, en el apartado `// Variables`.
+
+Solo si **una misma variable mezcla tipos** (por ejemplo, primero guarda un número y luego un texto), esa variable, y solo esa, pasa a ser de un tipo especial llamado **`Val`**, que puede guardar un número, un texto, un lógico o una lista. `Val` está definido dentro del propio archivo generado, así que el código sigue compilando sin nada extra. Un ejemplo real:
+
+```alg
+Poner x en 5.
+Mostrar x.
+Poner x en "cinco".
+Mostrar x, longitud de x.
+```
+
+El exportador ve que `x` es número y texto a la vez, y genera:
+
+```cpp
+    Val x;
+    // Poner x en 5
+    x = 5;
+    // Mostrar x
+    std::cout << x.str() << "\n";
+    // Poner x en "cinco"
+    x = "cinco";
+    // Mostrar x, longitud de x
+    std::cout << x.str() << " " << al_fmt(x.longitud()) << "\n";
+```
+
+Es poco habitual (casi siempre es mejor que una variable guarde un solo tipo de dato), pero está ahí para que cualquier algoritmo que funcione en Alglen compile en C++. Python no necesita nada de esto: es dinámico igual que Alglen.
+
+## 12.6 Las listas empiezan en 0
+
+En Alglen el primer elemento de una lista es el **1**; en C++ y en Python es el **0**. El exportador lo ajusta por ti restando 1 a cada posición:
+
+```alg
+Crear la lista notas con 7, 5, 9.
+Mostrar "Primero:", elemento 1 de notas.
+Poner en el elemento 2 de notas el valor 8.
+```
+
+```cpp
+        // Crear la lista notas con 7, 5, 9
+        notas = {7, 5, 9};
+        // Mostrar "Primero:", elemento 1 de notas
+        std::cout << "Primero: " << al_fmt(notas.at(0)) << "\n";
+        // Poner en el elemento 2 de notas el valor 8
+        notas.at(1) = 8;
+```
+
+```python
+    # Crear la lista notas con 7, 5, 9
+    notas = [7, 5, 9]
+    # Mostrar "Primero:", elemento 1 de notas
+    print("Primero:", _t(notas[0]))
+    # Poner en el elemento 2 de notas el valor 8
+    notas[1] = 8
+```
+
+Cuando la posición es una variable (`elemento i de notas`), el código generado hace la resta por ti (`notas.at(static_cast<size_t>(i) - 1)` en C++). Y si te sales de la lista, los dos programas se detienen con un error. Si luego **retocas a mano** el código exportado, recuerda que ahí las listas ya cuentan desde 0.
+
+## 12.7 Nombres con tildes y eñes
+
+Los nombres de variables y funciones pueden llevar tildes y ñ en Alglen, pero en el código exportado se **convierten** a letras sin tilde, para que cualquier compilador los acepte:
+
+| En Alglen | En el código exportado |
+|---|---|
+| `año` | `anyo` |
+| `niño` | `ninyo` |
+| `canción` | `cancion` |
+| á é í ó ú ü | a e i o u u |
+| ñ | ny |
+| ç | c |
+
+Además, si el nombre coincide con una palabra reservada del lenguaje de destino, se le añade un guion bajo al final: una variable llamada `class` pasa a ser `class_`, `int` a `int_` y, en Python, `print` a `print_`. Los textos que muestras (`"canción"`) **no** se tocan: salen con sus tildes.
+
+## 12.8 Diferencias con el intérprete que siguen existiendo
+
+El código exportado hace lo mismo que el intérprete de Alglen en los programas normales: la misma salida, los mismos números con el mismo formato y las listas con el mismo contenido. Pero no es idéntico en las **situaciones de error**, porque el intérprete de Alglen detecta los problemas y los explica en español, y C++ y Python no. Estas son las diferencias que conviene conocer:
+
+| Situación | Intérprete de Alglen | C++ exportado | Python exportado |
+|---|---|---|---|
+| **Dividir entre cero** (`1 / n` con `n` = 0) | Se detiene: `No se puede dividir entre cero` | No falla: da `inf` (infinito) y sigue | Se detiene con `ZeroDivisionError: division by zero` |
+| **Raíz de un número negativo** | Se detiene con un mensaje en español | Da `nan` ("no es un número") y sigue | Se detiene con `ValueError` |
+| **Posición fuera de la lista** | Se detiene: `El elemento 4 no existe: la lista 'datos' tiene 3 elementos` | Se detiene con `Error: vector::_M_range_check ...` (en inglés) | Se detiene con `IndexError: list index out of range` |
+| **El usuario escribe un texto donde se espera un número** (`abc`) | Se detiene: `Se esperaba un número pero se encontró el texto "abc"` | Lo toma como **0** y sigue | Lo guarda como texto: `"abc" * 2` daría `abcabc` y `"abc" + 1` daría un error |
+| **Se acaban los datos** (no hay más que leer) | Se detiene: `No hay más datos para leer` | Lee un texto vacío (o un 0) y sigue | Lee un texto vacío y sigue |
+| **Sumar un texto y un número con `+`** (`"n=" + 3`) | Pega los dos como texto: `n=3` | Pega los dos como texto | Se detiene con `TypeError` (usa `unido con`, que sí funciona en los tres) |
+| **Bucle infinito** | A 1 000 000 de pasos se detiene y avisa | No hay tope: sigue hasta que lo pares tú | No hay tope: sigue hasta que lo pares tú |
+| **Recursión sin caso base** | A 1000 llamadas se detiene y avisa | El programa se cierra de golpe (desbordamiento de pila) | `RecursionError` hacia las 1000 llamadas |
+| **Un error cualquiera** | `Error en la línea N: ...` en la consola | Escribe `Error: ...` y termina con código 1 | Muestra el error de Python (*traceback*) y termina con código 1 |
+
+La moraleja: **depura en Alglen** (donde los errores salen claros, con su línea) y exporta cuando el algoritmo ya funciona. Si en el programa exportado necesitas protegerte, usa una decisión (`Si n es distinto de 0 ...`) como en el capítulo 14: así el algoritmo es correcto en los tres sitios.
+
+Otras diferencias menores: `aleatorio` da números distintos en cada ejecución, claro; y el programa exportado no tiene el tope de 1 000 000 de pasos ni muestra la tabla de variables.
+
+Cosas que **antes** eran diferencias y ya no lo son: la longitud de un texto con tildes cuenta caracteres (no bytes) en los tres; cambiar el contador de un `Para` dentro del cuerpo no altera las vueltas en ninguno; y el resto (`resto de a entre b`) y el redondeo (`redondear`) dan lo mismo.
+
+## 12.9 Ahora tú
 
 Exporta `10_factorial.alg` a Python y localiza en el archivo generado el bucle `for`. ¿Con qué número empieza y en cuál termina el contador?
 
-**Solución:** empieza en 2 y, como `range` no incluye el último valor, termina en `n + 1` (se ejecuta hasta `n`).
+**Solución:** el bucle es `for i in _rango(2, n):`. Empieza en 2 y termina en `n`, **incluido** (`_rango` es una pequeña función del propio archivo que, a diferencia de `range`, incluye el último valor, igual que `hasta` en Alglen).
 
 ---
 
@@ -1548,7 +2086,7 @@ Esta es la lista completa de frases que entiende Alglen, por categorías. Las re
 - `{bloque}` indica que debajo va un bloque de instrucciones con sangría.
 - El punto final de cada frase es opcional.
 
-El catálogo se puede **regenerar automáticamente** desde el propio programa ejecutando `manual/generar_catalogo.ps1`. Lo que sigue es la versión escrita a mano a partir de la especificación del lenguaje.
+La tabla de abajo tiene las **153 frases** (plantillas) que Alglen trae de serie, agrupadas en 8 categorías. No está escrita a mano: se genera a partir del propio programa con el script `manual/generar_catalogo.ps1`, así que siempre coincide con lo que de verdad entiende. Las mismas frases, con un buscador, están en el menú **Ayuda > Frases disponibles**. Después de la tabla verás otras formas de escribir lo mismo (13.1) y lo que no existe (13.2).
 
 <!--CATALOGO-->
 
@@ -1556,142 +2094,297 @@ El catálogo se puede **regenerar automáticamente** desde el propio programa ej
 
 | Frase | Qué hace | Ejemplo |
 |---|---|---|
-| `(Leer\|Pedir\|Preguntar) {variable}` | Pide un dato al usuario y lo guarda | `Leer edad.` |
-| `(Pedir [al usuario]\|Preguntar\|Leer) {texto} y (guardarlo\|guardarla\|guardar) en {variable}` | Muestra una pregunta y guarda la respuesta | `Pedir al usuario "¿Cuántas notas?" y guardarlo en cantidad.` |
-| `Pedir al usuario {palabras} y (guardarlo\|guardarla) en {variable}` | Igual, usando palabras como pregunta | `Pedir al usuario la edad y guardarla en edad.` |
-| `(Mostrar\|Escribir\|Imprimir\|Decir) {valor}, {valor} [y {valor}]` | Muestra uno o varios elementos en una línea, separados por un espacio | `Mostrar "Total:", total.` |
+| `leer {variable}` | Pide un dato al usuario y lo guarda en una variable. | `Leer edad` |
+| `pedir {variable}` | Pide un dato al usuario y lo guarda en una variable. | `Pedir nombre` |
+| `preguntar {variable}` | Pregunta un dato al usuario y lo guarda en una variable. | `Preguntar color` |
+| `(ingresar\|solicitar\|capturar) {variable}` | Pide que se ingrese un dato y lo guarda. | `Ingresar cantidad` |
+| `leer {variable}, {variable} y {variable}` | Lee varios datos seguidos, uno por variable. | `Leer a, b y c` |
+| `pedir al usuario {texto} y guardarlo en {variable}` | Muestra una pregunta, espera la respuesta y la guarda. | `Pedir al usuario "¿Cuántas notas?" y guardarlo en cantidad` |
+| `preguntar {texto} y guardarlo en {variable}` | Hace una pregunta y guarda la respuesta. | `Preguntar "¿Cómo te llamas?" y guardarlo en nombre` |
+| `leer {texto} y guardar en {variable}` | Muestra un mensaje, lee la respuesta y la guarda. | `Leer "Escribe un número:" y guardar en n` |
+| `pedir al usuario [la] {palabras} y guardarla en {variable}` | Si en vez de comillas pones palabras, esas palabras son la pregunta. | `Pedir al usuario la edad y guardarla en edad` |
+| `solicitar al usuario {texto} y guardarlo en {variable}` | Solicita un dato con un mensaje y lo guarda. | `Solicitar al usuario "Tu nombre:" y guardarlo en nombre` |
+| `pedir {texto} y guardar el resultado en {variable}` | Pide un valor mostrando una pregunta y guarda el resultado. | `Pedir "Dame un número" y guardar el resultado en x` |
+| `mostrar {valor}` | Muestra un valor o un texto en pantalla. | `Mostrar "Hola mundo"` |
+| `mostrar {valor}, {valor}[ y {valor}]` | Muestra varios valores en una línea, separados por un espacio. | `Mostrar "El promedio es", promedio` |
+| `mostrar {valor}, {valor} y {valor}` | El último elemento puede ir precedido de «y». | `Mostrar "Total:", a y b` |
+| `escribir {valor}` | Igual que Mostrar: escribe un valor en pantalla. | `Escribir "Hola"` |
+| `imprimir {valor}` | Igual que Mostrar: imprime un valor. | `Imprimir resultado` |
+| `decir {valor}` | Igual que Mostrar: dice un mensaje. | `Decir "Bienvenido"` |
+| `visualizar {valor}` | Igual que Mostrar: visualiza un valor. | `Visualizar total` |
+| `mostrar en pantalla {valor}` | Muestra algo «en pantalla». | `Mostrar en pantalla "Listo"` |
+| `mostrar {expresion}` | Puedes mostrar directamente el resultado de una cuenta. | `Mostrar 2 + 3 * 4` |
 
 ### Variables
 
 | Frase | Qué hace | Ejemplo |
 |---|---|---|
-| `Poner {variable} en {valor}` | Da un valor a una variable | `Poner suma en 0.` |
-| `Guardar {valor} en {variable}` | Igual | `Guardar 5 en cantidad.` |
-| `Asignar {valor} a {variable}` | Igual | `Asignar verdadero a activo.` |
-| `{variable} vale {valor}` | Igual | `precio vale 2.5.` |
-| `Calcular {variable} como {valor}` | Guarda el resultado de una fórmula | `Calcular area como base * altura / 2.` |
-| `Sumar {valor} a {variable}` | Aumenta la variable | `Sumar nota a suma.` |
-| `Restar {valor} de {variable}` | Disminuye la variable | `Restar 30 de saldo.` |
-| `Multiplicar {variable} por {valor}` | Multiplica la variable | `Multiplicar fact por i.` |
-| `Dividir {variable} entre {valor}` | Divide la variable | `Dividir cuenta entre 4.` |
-| `Incrementar {variable} [en {valor}]` | Suma 1 (o el valor dado) | `Incrementar contador.` |
-| `Disminuir {variable} [en {valor}]` | Resta 1 (o el valor dado) | `Disminuir n en 3.` |
+| `poner {variable} en {valor}` | Guarda un valor en una variable (se crea si no existe). | `Poner suma en 0` |
+| `guardar {valor} en {variable}` | Guarda un valor en una variable. | `Guardar 10 en limite` |
+| `asignar {valor} a {variable}` | Asigna un valor a una variable. | `Asignar 5 a x` |
+| `asignar a {variable} el valor {valor}` | Otra forma de asignar un valor. | `Asignar a x el valor 5` |
+| `{variable} vale {valor}` | La variable pasa a valer el valor indicado. | `x vale 5` |
+| `{variable} = {valor}` | Asignación con el símbolo igual. | `x = 5` |
+| `{variable} toma el valor {valor}` | La variable toma el valor indicado. | `contador toma el valor 1` |
+| `establecer {variable} en {valor}` | Establece el valor de una variable. | `Establecer total en 100` |
+| `definir {variable} como {valor}` | Define una variable con un valor inicial. | `Definir limite como 10` |
+| `inicializar {variable} en {valor}` | Da un valor inicial a una variable. | `Inicializar suma en 0` |
+| `calcular {variable} como {expresion}` | Calcula una expresión y guarda el resultado. | `Calcular area como base * altura` |
+| `calcular {variable} como {valor} entre {valor}` | Calcula una división con palabras. | `Calcular promedio como suma entre cantidad` |
+| `calcular {variable} igual a {expresion}` | Otra forma de escribir un cálculo. | `Calcular doble igual a x * 2` |
 
-### Operaciones y expresiones
+### Operaciones
 
 | Frase | Qué hace | Ejemplo |
 |---|---|---|
-| `{a} (+\|más) {b}` | Suma | `3 más 4` |
-| `{a} (-\|menos) {b}` | Resta | `10 - 3` |
-| `{a} (*\|por) {b}` | Multiplica | `precio por cantidad` |
-| `{a} (/\|entre) {b}` | Divide | `suma entre cantidad` |
-| `resto de {a} entre {b}` | Resto de la división | `resto de n entre 10` |
-| `{a} elevado a {b}` | Potencia | `2 elevado a 10` |
-| `raíz de {a}` | Raíz cuadrada | `raíz de 81` |
-| `valor absoluto de {a}` | Valor sin signo | `valor absoluto de t` |
-| `{a} unido con {b}` | Pega dos textos | `"Hola " unido con nombre` |
-| `longitud de {texto o lista}` | Número de letras o de elementos | `longitud de nombre` |
-| `mayúsculas de {texto}` | Pasa a mayúsculas | `mayúsculas de nombre` |
-| `minúsculas de {texto}` | Pasa a minúsculas | `minúsculas de nombre` |
-| `elemento {i} de {lista}` | Lee una posición de una lista (1 = primero) | `elemento 1 de datos` |
-| `{nombre}({a}, {b})` o `resultado de {nombre} con {a}, {b}` | Llama a una función en una expresión | `factorial(5)` |
-| `raíz(a)`, `abs(a)`, `redondear(a)`, `entero(a)`, `aleatorio(a, b)`, `texto(a)`, `número(a)` | Funciones predefinidas | `entero(7 / 2)` |
-| `{a} es igual a {b}` (o `==`) | Comparación de igualdad | `n es igual a 0` |
-| `{a} es distinto de {b}` (o `!=`) | Comparación de desigualdad | `q es distinto de 0` |
-| `{a} es mayor que {b}` (o `>`) | Mayor que | `edad es mayor que 17` |
-| `{a} es menor que {b}` (o `<`) | Menor que | `nota es menor que 5` |
-| `{a} es mayor o igual que {b}` (o `>=`) | Mayor o igual | `promedio es mayor o igual que 5` |
-| `{a} es menor o igual que {b}` (o `<=`) | Menor o igual | `i es menor o igual que 10` |
-| `{a} es múltiplo de {b}` | Divisible exactamente | `n es múltiplo de 3` |
-| `{a} es par` / `{a} es impar` | Par o impar | `n es par` |
-| `{a} está entre {b} y {c}` | Está dentro de un rango | `nota está entre 5 y 10` |
-| `{a} no es ...` | Niega la comparación | `n no es igual a 0` |
-| `{a} y {b}` / `{a} o {b}` / `no {a}` | Lógica | `edad es mayor que 17 y tiene_carnet` |
+| `sumar {valor} a {variable}` | Suma un valor a una variable. | `Sumar 5 a total` |
+| `acumular {valor} en {variable}` | Acumula un valor en una variable (la suma). | `Acumular nota en suma` |
+| `restar {valor} de {variable}` | Resta un valor a una variable. | `Restar 2 de vidas` |
+| `multiplicar {variable} por {valor}` | Multiplica una variable por un valor. | `Multiplicar factorial por i` |
+| `dividir {variable} entre {valor}` | Divide una variable entre un valor. | `Dividir total entre 2` |
+| `dividir {variable} por {valor}` | Igual que dividir entre. | `Dividir total por 2` |
+| `incrementar {variable}` | Suma 1 a la variable. | `Incrementar contador` |
+| `incrementar {variable} en {valor}` | Suma un valor a la variable. | `Incrementar contador en 5` |
+| `aumentar {variable}[ en {valor}]` | Igual que Incrementar. | `Aumentar edad en 1` |
+| `disminuir {variable}` | Resta 1 a la variable. | `Disminuir vidas` |
+| `disminuir {variable} en {valor}` | Resta un valor a la variable. | `Disminuir vidas en 2` |
+| `decrementar {variable}[ en {valor}]` | Igual que Disminuir. | `Decrementar n` |
+| `reducir {variable} en {valor}` | Resta un valor a la variable. | `Reducir stock en 3` |
+| `duplicar {variable}` | Multiplica la variable por 2. | `Duplicar x` |
+| `triplicar {variable}` | Multiplica la variable por 3. | `Triplicar x` |
+| `elevar {variable} a {valor}` | Eleva la variable a una potencia. | `Elevar x a 2` |
+| `resto de {valor} entre {valor}` | Resto de una división entera. | `Calcular r como resto de 17 entre 5` |
+| `{valor} elevado a {valor}` | Potencia. | `Calcular p como 2 elevado a 10` |
+| `{valor} elevado al cuadrado` | Cuadrado de un valor. | `Calcular c como x elevado al cuadrado` |
+| `raíz de {valor}` | Raíz cuadrada. | `Calcular r como raíz de 144` |
+| `valor absoluto de {valor}` | Valor absoluto (sin signo). | `Calcular d como valor absoluto de a - b` |
+| `redondear({valor})` | Redondea al entero más cercano. | `Calcular r como redondear(3.7)` |
+| `parte entera de {valor}` | Parte entera de un número. | `Calcular e como parte entera de 7.9` |
+| `aleatorio entre {valor} y {valor}` | Número entero al azar en un rango. | `Calcular dado como aleatorio entre 1 y 6` |
+| `texto({valor})` | Convierte un valor en texto. | `Calcular t como texto(5)` |
+| `número({valor})` | Convierte un texto en número. | `Calcular n como número("42")` |
+| `{valor} unido con {valor}` | Une dos textos. | `Calcular saludo como "Hola, " unido con nombre` |
+| `longitud de {valor}` | Cantidad de caracteres de un texto o de elementos de una lista. | `Mostrar longitud de nombre` |
+| `mayúsculas de {texto}` | Convierte un texto a mayúsculas. | `Calcular m como mayúsculas de nombre` |
+| `minúsculas de {texto}` | Convierte un texto a minúsculas. | `Calcular m como minúsculas de nombre` |
 
 ### Decisiones
 
 | Frase | Qué hace | Ejemplo |
 |---|---|---|
-| `Si {condición}, {frase}` | Decisión en una línea | `Si n es par, mostrar "Par".` |
-| `Si no, {frase}` | Alternativa en una línea | `Si no, mostrar "Impar".` |
-| `Si {condición} entonces: {bloque}` | Decisión en bloque | `Si nota es mayor que 4 entonces:` |
-| `Si no, si {condición} entonces: {bloque}` | Otra alternativa en bloque | `Si no, si grados es mayor que 15 entonces:` |
-| `Si no: {bloque}` | Lo que se hace si nada se cumplió | `Si no:` |
-| `Según {valor}: {bloque}` | Elige entre varios casos | `Según opcion:` |
-| `(Si\|Cuando) es {valor}: {bloque}` | Un caso dentro de Según | `Cuando es 2:` |
-| `En otro caso: {bloque}` | Caso por defecto del Según | `En otro caso:` |
+| `si {condicion}, {frase}` | Si se cumple la condición, hace la frase. | `Si edad es mayor o igual que 18, mostrar "Adulto"` |
+| `si {condicion} entonces {frase}` | Igual que la anterior, con «entonces». | `Si x > 3 entonces mostrar "grande"` |
+| `si {condicion} entonces:{bloque}` | Si se cumple la condición, ejecuta el bloque de abajo. | `Si x > 3 entonces:` |
+| `si {condicion}:{bloque}` | Si se cumple la condición, ejecuta el bloque (sin «entonces»). | `Si nota < 5:` |
+| `si no, {frase}` | Si no se cumplió el Si anterior, hace la frase. | `Si no, mostrar "Reprobado"` |
+| `si no:{bloque}` | Si no se cumplió el Si anterior, ejecuta el bloque. | `Si no:` |
+| `si no, si {condicion} entonces:{bloque}` | Otra condición si la anterior no se cumplió. | `Si no, si x == 0 entonces:` |
+| `sino:{bloque}` | Igual que «Si no:». | `Sino:` |
+| `de lo contrario:{bloque}` | Igual que «Si no:». | `De lo contrario:` |
+| `en caso contrario, {frase}` | Igual que «Si no,». | `En caso contrario, mostrar "otro"` |
+| `según {valor}:{bloque}` | Compara un valor con varios casos. | `Según opcion:` |
+| `dependiendo de {valor}:{bloque}` | Igual que «Según». | `Dependiendo de opcion:` |
+| `si es {valor}:{bloque}` | Un caso dentro de un «Según». | `Si es 1:` |
+| `cuando es {valor}:{bloque}` | Un caso dentro de un «Según». | `Cuando es "a":` |
+| `caso {valor}:{bloque}` | Un caso dentro de un «Según». | `Caso 3:` |
+| `en otro caso:{bloque}` | El caso por defecto de un «Según». | `En otro caso:` |
+| `por defecto:{bloque}` | El caso por defecto de un «Según». | `Por defecto:` |
+| `{valor} es igual a {valor}` | Comparación: son iguales. | `Si clave es igual a "abc", mostrar "ok"` |
+| `{valor} es distinto de {valor}` | Comparación: son diferentes. | `Si x es distinto de 0, mostrar x` |
+| `{valor} es mayor que {valor}` | Comparación: mayor. | `Si x es mayor que 10, mostrar x` |
+| `{valor} es menor que {valor}` | Comparación: menor. | `Si x es menor que 10, mostrar x` |
+| `{valor} es mayor o igual que {valor}` | Comparación: mayor o igual. | `Si x es mayor o igual que 5, mostrar x` |
+| `{valor} es menor o igual que {valor}` | Comparación: menor o igual. | `Si x es menor o igual que 5, mostrar x` |
+| `{valor} es múltiplo de {valor}` | Comparación: es divisible entre el otro. | `Si n es múltiplo de 3, mostrar "tres"` |
+| `{valor} es par` | Comparación: es un número par. | `Si n es par, mostrar "par"` |
+| `{valor} es impar` | Comparación: es un número impar. | `Si n es impar, mostrar "impar"` |
+| `{valor} está entre {valor} y {valor}` | Comparación: está dentro de un rango (incluye los extremos). | `Si n está entre 1 y 10, mostrar "ok"` |
+| `{valor} (==\|!=\|<\|<=\|>\|>=) {valor}` | Comparación con símbolos. | `Si a != b, mostrar "distintos"` |
+| `{valor} no es {comparacion}` | Niega una comparación. | `Si n no es par, mostrar "impar"` |
+| `{condicion} y {condicion}` | Se cumplen las dos condiciones. | `Si x > 1 y x < 10, mostrar "rango"` |
+| `{condicion} o {condicion}` | Se cumple al menos una condición. | `Si x < 1 o x > 10, mostrar "fuera"` |
+| `{valor} es mayor que {valor} y menor que {valor}` | El sujeto se puede omitir en la segunda parte. | `Si x es mayor que 1 y menor que 10, mostrar "dentro"` |
+| `{valor} es positivo\|negativo` | Comparación con cero. | `Si x es positivo, mostrar "mayor que cero"` |
 
 ### Bucles
 
 | Frase | Qué hace | Ejemplo |
 |---|---|---|
-| `Repetir {n} veces: {bloque}` | Repite un número fijo de veces | `Repetir 3 veces:` |
-| `Para {variable} desde {a} hasta {b}: {bloque}` | Cuenta de a en 1 | `Para i desde 1 hasta 10:` |
-| `Para {variable} desde {a} hasta {b} de {p} en {p}: {bloque}` | Cuenta con paso (puede ser negativo) | `Para i desde 10 hasta 0 de -2 en -2:` |
-| `Mientras {condición}: {bloque}` | Repite mientras se cumpla | `Mientras n es mayor que 0:` |
-| `Repetir: {bloque}` y después `Hasta que {condición}` | Repite al menos una vez, hasta que se cumpla | `Hasta que intento es igual a secreto.` |
-| `Terminar` | Detiene el algoritmo | `Terminar.` |
-| `Salir del bucle` | Sale del bucle actual (opcional, puede no estar disponible) | `Salir del bucle.` |
+| `repetir {valor} veces:{bloque}` | Repite el bloque una cantidad de veces. | `Repetir 3 veces:` |
+| `repetir {valor} veces, {frase}` | Repite una frase una cantidad de veces. | `Repetir 3 veces, mostrar "hola"` |
+| `hacer {valor} veces:{bloque}` | Igual que «Repetir N veces». | `Hacer 3 veces:` |
+| `para {variable} desde {valor} hasta {valor}:{bloque}` | Cuenta de uno en uno desde un valor hasta otro. | `Para i desde 1 hasta 10:` |
+| `para {variable} desde {valor} hasta {valor} de {paso} en {paso}:{bloque}` | Cuenta con un paso distinto de 1 (puede ser negativo). | `Para i desde 10 hasta 0 de -2 en -2:` |
+| `para {variable} desde {valor} hasta {valor} con paso {valor}:{bloque}` | Otra forma de indicar el paso. | `Para i desde 1 hasta 10 con paso 2:` |
+| `para {variable} desde {valor} hasta {valor} bajando:{bloque}` | Cuenta hacia atrás de uno en uno. | `Para i desde 5 hasta 1 bajando:` |
+| `para cada {variable} en {lista}:{bloque}` | Recorre todos los elementos de una lista. | `Para cada nota en notas:` |
+| `mientras {condicion}:{bloque}` | Repite el bloque mientras se cumpla la condición. | `Mientras x < 10:` |
+| `mientras que {condicion} hacer:{bloque}` | Igual que Mientras. | `Mientras que x < 10 hacer:` |
+| `repetir:{bloque} + hasta que {condicion}` | Repite el bloque al menos una vez, hasta que se cumpla la condición (la línea «Hasta que» va debajo, con la misma sangría que «Repetir:»). | `Repetir:` |
+| `hasta que {condicion}` | Cierra un bloque «Repetir:». | `Hasta que x >= 10` |
+| `repetir hasta que {condicion}:{bloque}` | Repite el bloque hasta que se cumpla la condición. | `Repetir hasta que x > 5:` |
+| `terminar` | Detiene el programa. | `Terminar` |
+| `detener [el programa]` | Detiene el programa. | `Detener el programa` |
+| `parar` | Detiene el programa. | `Parar` |
+| `finalizar [el programa]` | Detiene el programa. | `Finalizar el programa` |
+| `salir del programa` | Detiene el programa. | `Salir del programa` |
 
 ### Listas
 
 | Frase | Qué hace | Ejemplo |
 |---|---|---|
-| `Crear la lista {variable}` | Crea una lista vacía | `Crear la lista compras.` |
-| `Crear la lista {variable} con {valor}, {valor}, ...` | Crea una lista con datos | `Crear la lista datos con 1, 2, 3.` |
-| `Agregar {valor} a {lista}` | Añade al final | `Agregar "uva" a frutas.` |
-| `Quitar el elemento {i} de {lista}` | Elimina una posición | `Quitar el elemento 1 de frutas.` |
-| `Poner en el elemento {i} de {lista} el valor {valor}` | Cambia una posición | `Poner en el elemento 2 de datos el valor 9.` |
+| `crear la lista {variable}` | Crea una lista vacía. | `Crear la lista notas` |
+| `crear la lista {variable} con {valor}, {valor}, ...` | Crea una lista con elementos iniciales. | `Crear la lista notas con 5, 7, 9` |
+| `crear una lista vacía llamada {variable}` | Otra forma de crear una lista vacía. | `Crear una lista vacía llamada pila` |
+| `declarar la lista {variable}` | Igual que Crear la lista. | `Declarar la lista datos` |
+| `agregar {valor} a {variable}` | Agrega un valor al final de la lista. | `Agregar 5 a notas` |
+| `añadir {valor} a {variable}` | Igual que Agregar. | `Añadir 5 a notas` |
+| `agregar {valor} al final de la lista {variable}` | Agrega un valor al final de la lista. | `Agregar x al final de la lista notas` |
+| `insertar {valor} en {variable}` | Igual que Agregar. | `Insertar 3 en notas` |
+| `quitar el elemento {indice} de {variable}` | Quita un elemento de la lista (1 = primero). | `Quitar el elemento 2 de notas` |
+| `eliminar el elemento {indice} de {variable}` | Igual que Quitar. | `Eliminar el elemento i de notas` |
+| `borrar el elemento {indice} de {variable}` | Igual que Quitar. | `Borrar el elemento 1 de notas` |
+| `quitar el último elemento de {variable}` | Quita el último elemento de la lista. | `Quitar el último elemento de notas` |
+| `quitar el primer elemento de {variable}` | Quita el primer elemento de la lista. | `Quitar el primer elemento de notas` |
+| `poner en el elemento {indice} de {variable} el valor {valor}` | Cambia el valor de un elemento de la lista. | `Poner en el elemento 2 de notas el valor 8` |
+| `cambiar el elemento {indice} de {variable} por {valor}` | Igual que la anterior. | `Cambiar el elemento 1 de notas por 9` |
+| `asignar al elemento {indice} de {variable} el valor {valor}` | Igual que la anterior. | `Asignar al elemento 1 de notas el valor 4` |
+| `{variable}[{indice}] = {valor}` | Cambia un elemento usando corchetes. | `notas[1] = 5` |
+| `elemento {indice} de {lista}` | Obtiene un elemento de la lista (1 = primero). | `Mostrar elemento 1 de notas` |
+| `primer elemento de {lista}` | Obtiene el primer elemento. | `Mostrar primer elemento de notas` |
+| `último elemento de {lista}` | Obtiene el último elemento. | `Mostrar último elemento de notas` |
+| `cantidad de elementos de {lista}` | Cantidad de elementos de la lista. | `Mostrar cantidad de elementos de notas` |
 
 ### Funciones
 
 | Frase | Qué hace | Ejemplo |
 |---|---|---|
-| `Definir función {nombre}: {bloque}` | Crea una función sin datos de entrada | `Definir función saludar:` |
-| `Definir función {nombre} que recibe {a}, {b}: {bloque}` | Crea una función con parámetros | `Definir función potencia que recibe base, exponente:` |
-| `Devolver {valor}` | Entrega el resultado y sale de la función | `Devolver res.` |
-| `Llamar a {nombre} con {a}, {b}` | Usa la función | `Llamar a mover con 3, "A", "C", "B".` |
-| `Llamar a {nombre} con {a}, {b} y guardar el resultado en {variable}` | Usa la función y guarda lo que devuelve | `Llamar a potencia con 2, 10 y guardar el resultado en r.` |
+| `definir función {nombre}:{bloque}` | Define una función sin parámetros. | `Definir función saludar:` |
+| `definir función {nombre} que recibe {variable}, {variable}:{bloque}` | Define una función con parámetros. | `Definir función sumar que recibe a, b:` |
+| `definir función {nombre}({variable}, ...):{bloque}` | Define una función con paréntesis. | `Definir función doble(x):` |
+| `crear función {nombre} que recibe {variable} y {variable}:{bloque}` | Igual que Definir función. | `Crear función area que recibe base y altura:` |
+| `función {nombre}({variable}):{bloque}` | Forma corta de definir una función. | `Función cubo(x):` |
+| `devolver {valor}` | Termina la función y entrega un valor. | `Devolver x * 2` |
+| `retornar {valor}` | Igual que Devolver. | `Retornar resultado` |
+| `devolver` | Termina la función sin entregar valor. | `Devolver` |
+| `llamar a {nombre}` | Ejecuta una función. | `Llamar a saludar` |
+| `llamar a {nombre} con {valor}, {valor}` | Ejecuta una función con argumentos. | `Llamar a sumar con 3, 4` |
+| `llamar a {nombre} con {valor}, {valor} y guardar el resultado en {variable}` | Ejecuta una función y guarda lo que devuelve. | `Llamar a sumar con 3, 4 y guardar el resultado en r` |
+| `llamar a {nombre} con {valor} guardando el resultado en {variable}` | Igual que la anterior. | `Llamar a doble con 5 guardando el resultado en d` |
+| `invocar a {nombre}` | Igual que Llamar. | `Invocar a saludar` |
+| `ejecutar {nombre}` | Igual que Llamar. | `Ejecutar saludar` |
+| `resultado de {nombre} con {valor}, {valor}` | Usa lo que devuelve una función dentro de una expresión. | `Poner r en resultado de doble con 5` |
+| `{nombre}({valor}, {valor})` | Llamada a una función dentro de una expresión. | `Poner r en doble(5)` |
 
 ### Otros
 
 | Frase | Qué hace | Ejemplo |
 |---|---|---|
-| `Algoritmo: {título}` | Título opcional (primera línea) | `Algoritmo: promedio de notas` |
-| `// comentario` | Comentario: se ignora hasta el final de la línea | `// esto es una nota` |
+| `algoritmo: {título}` | Título opcional del programa (primera línea). | `Algoritmo: promedio de notas` |
+| `{frase} // {comentario}` | Todo lo que va después de // se ignora. | `Mostrar "hola" // saludo` |
 
 <!--/CATALOGO-->
 
 Reglas generales que se aplican a todo el catálogo: una instrucción por línea, el punto final es opcional, y las mayúsculas y las tildes no importan.
 
+## 13.1 Más formas de decir lo mismo
+
+La tabla de arriba recoge **una forma** de cada frase, la que se usa en los ejemplos. Pero Alglen entiende varias variantes más, para que escribas como te salga con naturalidad. Todas las que siguen están comprobadas con el programa real.
+
+| Puedes escribir | Equivale a |
+|---|---|
+| `Para cada nota en notas:` | Recorrer la lista `notas` poniendo cada elemento en `nota` |
+| `Si x es mayor que 1 y menor que 10, mostrar "dentro".` | Una condición con **sujeto omitido**: el segundo `menor que 10` se entiende como `x es menor que 10` |
+| `resto(17, 5)` y `17 mod 5` | El resto de dividir 17 entre 5 (da `2`) |
+| `potencia(2, 10)` y `2 elevado a 10` | 2 elevado a 10 (da `1024`) |
+| `len("hola")` y `largo(...)` | La longitud de un texto o de una lista (en el ejemplo, `4`) |
+| `primer elemento de notas`, `último elemento de notas` | Los extremos de una lista |
+| `cantidad de elementos de notas` | La longitud de la lista |
+| `elevado al cuadrado`, `parte entera de` | Operaciones habituales con nombre propio |
+| `Repetir 2 veces, mostrar "hola".` | Una instrucción corta en una sola línea |
+| `Para i desde 1 hasta 10 con paso 4:` | Un `Para` que avanza de 4 en 4 (1, 5, 9) |
+| `Para i desde 10 hasta 1 bajando:` | Un `Para` que cuenta hacia atrás |
+| `notas[1] = 10.` | Cambiar el elemento 1 de la lista |
+| `Aumentar x en 2.` y `Duplicar x.` | Sumar 2 a `x` y multiplicar `x` por 2 |
+| `7 entre 2`, `7 más 2`, `7 menos 2`, `7 por 2` | Las cuatro operaciones con palabras |
+| `Mientras que x > 100 hacer:` | Un `Mientras` con palabras de relleno |
+| `x es positivo`, `x no es igual a 3`, `x está entre 1 y 5` | Condiciones con palabras |
+
+Dos detalles más sobre cómo se escribe:
+
+- **Comillas tipográficas.** Las comillas curvas de los procesadores de texto (“así”) valen igual que las rectas (`"así"`), de modo que pegar un texto desde un documento no estropea nada.
+- **Mayúsculas y tildes.** Dan igual: `MOSTRAR "a"` y `mostrar "a"` son la misma frase, y `Según` se puede escribir `segun`. Los nombres de variables tampoco distinguen mayúsculas (`año` y `AÑO` son la misma variable).
+
+<!--entrada: -->
+```alg
+Crear la lista notas con 7, 9, 3.
+Para cada nota en notas:
+    Mostrar nota.
+Mostrar resto(17, 5), potencia(2, 10), largo("hola").
+```
+
+```text
+7
+9
+3
+2 1024 4
+```
+
+## 13.2 Lo que no existe
+
+Alglen no tiene instrucciones para saltarse el flujo desde dentro de un bucle. En particular, **`Salir del bucle` no existe**. Si lo escribes, el programa no lo ejecuta: lo marca como error con este mensaje:
+
+```text
+«Salir del bucle» todavía no existe en Alglen. Usa una condición en «Mientras» o «Repetir … Hasta que».
+```
+
+Para terminar un bucle, haz que su condición deje de cumplirse. Para acabar el programa entero, usa `Terminar.` (el capítulo 14 lo explica con un ejemplo).
+
 ---
 
 # Capítulo 14. Errores comunes
 
-Equivocarse es parte de programar; todo el mundo lo hace. Alglen intenta que cada error te diga **en qué línea ocurre, qué ha pasado y cómo arreglarlo**. Los textos exactos de los mensajes pueden variar un poco entre versiones, pero el sentido es el que sigue.
+Equivocarse es parte de programar; todo el mundo lo hace. Alglen intenta que cada error te diga **en qué línea ocurre, qué ha pasado y cómo arreglarlo**. Los mensajes que verás en este capítulo están **copiados tal cual** de lo que escribe el programa.
 
-## 14.1 Errores al escribir (antes de ejecutar)
+Los ejemplos con errores llevan en su primera línea el comentario `// INCORRECTO`. Si los copias en el editor, verás exactamente el mensaje que se muestra debajo. Los números de línea del mensaje cuentan ese comentario como línea 1.
+
+## 14.1 Los tres tipos de aviso
+
+1. **Errores al escribir.** Alglen analiza el texto antes de ejecutarlo. Si una línea no se entiende, no ejecuta nada: subraya la línea en rojo, pone un punto rojo junto a su número y escribe en la consola, en rojo, `Línea N:` seguido del motivo. Si encuentra en el catálogo una frase parecida, añade debajo `¿Quisiste decir: «…»?`. Al final dice `No se puede ejecutar: corrige los errores marcados en el editor.`
+2. **Avisos.** Son problemas menos graves (un bloque vacío, una función que no existe...). Salen en la consola en color ámbar, también como `Línea N:`, pero **no impiden ejecutar**.
+3. **Errores al ejecutar.** El algoritmo se entiende, pero a mitad de camino pasa algo imposible (dividir entre cero, usar una variable que no existe...). La ejecución se detiene, la consola escribe en rojo `Error en la línea N:` y el motivo, la línea queda marcada en el editor y la barra de estado dice `Error durante la ejecución`.
+
+La **sugerencia** (`¿Quisiste decir...?`) es la frase del catálogo que más se parece a la tuya. Es un *ejemplo* de cómo se escribe algo parecido, no tu línea corregida: sirve de pista, no hay que copiarla tal cual.
+
+## 14.2 Errores al escribir (antes de ejecutar)
 
 ### Frase no entendida
 
-```text
+```alg
+// INCORRECTO: "Mostar" tiene una errata
 Mostar "hola".
 ```
 
-Alglen no ha encontrado ninguna frase con ese aspecto y te lo dice, con la **sugerencia** más parecida:
-
 ```text
-Línea 1: No entiendo esta frase: Mostar "hola".
-¿Quisiste decir: Mostrar "hola"?
+Línea 2: No entiendo la frase: «Mostar "hola"»
+    ¿Quisiste decir: «Mostrar "Hola mundo"»?
+No se puede ejecutar: corrige los errores marcados en el editor.
 ```
 
-**Cómo arreglarlo:** casi siempre es una errata. Mira la sugerencia o busca la frase en el catálogo (capítulo 13). Si lo que querías hacer no tiene frase, descomponlo en pasos más simples.
+Alglen no ha encontrado ninguna frase con ese aspecto y te lo dice, con la sugerencia más parecida. **Cómo arreglarlo:** casi siempre es una errata. Mira la sugerencia o busca la frase en el catálogo (capítulo 13, o el menú **Ayuda > Frases disponibles**). Si lo que querías hacer no tiene frase, descomponlo en pasos más simples.
 
 ### Bloque sin cerrar o con mala sangría
 
-```text
+```alg
+// INCORRECTO: falta el ":" y las líneas del bloque no tienen sangría
 Si edad es mayor que 17 entonces
 Mostrar "Adulto".
+```
+
+```text
+Línea 2: Esta frase abre un bloque, pero falta «:» al final de la línea.
+    ¿Quisiste decir: «Si x es mayor que 10, mostrar x»?
+No se puede ejecutar: corrige los errores marcados en el editor.
 ```
 
 **Cómo arreglarlo:** el `Si ... entonces` necesita **dos puntos** al final y las líneas de su bloque deben ir **con sangría** (4 espacios o Tab):
@@ -1702,44 +2395,187 @@ Si edad es mayor que 17 entonces:
     Mostrar "Adulto".
 ```
 
-### Comillas sin cerrar
+Un detalle: Alglen es tolerante con los dos puntos si la línea siguiente sí tiene sangría (entiende que abres un bloque), pero conviene escribirlos siempre. El error aparece cuando faltan los dos puntos **y** no hay sangría. Y si pones los dos puntos pero te olvidas de la sangría, no hay error, sino un **aviso** (el bloque queda vacío y la línea de abajo se ejecuta siempre):
+
+```alg
+// INCORRECTO: los dos puntos están, pero falta la sangría
+Poner edad en 10.
+Si edad es mayor que 17 entonces:
+Mostrar "Adulto".
+```
 
 ```text
+Línea 3: El bloque «Si» está vacío: escribe debajo, con sangría, lo que se debe hacer.
+```
+
+Otro aviso de sangría es `Esta línea tiene más sangría de la necesaria: no hay ningún bloque arriba que la use.`, que sale cuando sangras una línea sin que haya ningún bloque encima.
+
+### Comillas sin cerrar
+
+```alg
+// INCORRECTO: falta cerrar las comillas
 Mostrar "Hola.
+```
+
+```text
+Línea 2: Falta cerrar las comillas del texto.
+    ¿Quisiste decir: «Mostrar "Hola mundo"»?
+No se puede ejecutar: corrige los errores marcados en el editor.
 ```
 
 **Cómo arreglarlo:** todo texto abre y cierra con comillas dobles: `Mostrar "Hola".`
 
 ### Un `Si no` huérfano
 
+```alg
+// INCORRECTO: este "Si no" no tiene un "Si" justo encima
+Poner a en 1.
+Mostrar a.
+Si no, mostrar "x".
+```
+
+```text
+Línea 4: Hay un «Si no» sin un «Si» justo antes. Debe ir debajo de un «Si …» y con la misma sangría.
+    ¿Quisiste decir: «Si no, mostrar "Reprobado"»?
+No se puede ejecutar: corrige los errores marcados en el editor.
+```
+
 Un `Si no` debe ir justo después de un `Si` (o `Si no, si`) **al mismo nivel de sangría**. Si queda separado por otras instrucciones, no sabe a qué decisión pertenece.
 
-## 14.2 Errores al ejecutar
+### Una frase a medias
+
+Cuando empiezas una frase conocida pero te falta una pieza, el mensaje te dice cuál. Estos son algunos de los más habituales:
+
+| Lo que escribes | Mensaje |
+|---|---|
+| `Para i en 1 hasta 5:` | `En «Para» falta «desde». Ejemplo: Para i desde 1 hasta 10:` |
+| `Repetir 3:` | `En «Repetir» falta la palabra «veces». Ejemplo: Repetir 3 veces:` |
+| `Repetir:` sin `Hasta que` | `Falta «Hasta que …» para cerrar este «Repetir:». Va después del bloque, con la misma sangría que «Repetir:».` |
+| `Hasta que x > 3.` suelto | `«Hasta que» solo se usa al final de un bloque «Repetir:», con la misma sangría que «Repetir:».` |
+| `Mostrar.` | `Falta lo que se quiere mostrar.` |
+| `Mostrar (2 + 3.` | `Falta cerrar el paréntesis.` |
+| `Poner x en.` | `Falta un valor o una expresión.` |
+| `Poner nota 1 en 5.` | `En «Poner» falta «en» y el valor. Ejemplo: Poner suma en 0` |
+| `Quitar el elemento 1 notas.` | `Falta «de» y el nombre de la lista. Ejemplo: Quitar el elemento 2 de notas` |
+| `Llamar a.` | `Falta el nombre de la función. Ejemplo: Llamar a saludar` |
+| `Mostrar 5 $ 3.` | `Carácter no reconocido: $.` |
+| `Definir función f que recibe a, a:` | `El parámetro «a» está repetido.` |
+
+### Salir del bucle no existe
+
+```alg
+// INCORRECTO: no existe "Salir del bucle"
+Mientras verdadero:
+    Salir del bucle.
+```
+
+```text
+Línea 3: «Salir del bucle» todavía no existe en Alglen. Usa una condición en «Mientras» o «Repetir … Hasta que».
+    ¿Quisiste decir: «Salir del programa»?
+Línea 2: El bloque «Mientras» está vacío: escribe debajo, con sangría, lo que se debe hacer.
+No se puede ejecutar: corrige los errores marcados en el editor.
+```
+
+(El aviso del bloque vacío aparece porque la única línea del cuerpo es la que da error.)
+
+**Cómo arreglarlo:** haz que la condición del bucle deje de cumplirse (`Mientras n es mayor que 0:`), usa `Repetir ... Hasta que`, o, si quieres acabar el programa entero, `Terminar.`
+
+### La expresión es demasiado larga
+
+Una sola línea admite como máximo **300 operadores** (sumas, restas, comparaciones, `y`, `o`...). Si una sola línea llega a 301 operadores, Alglen lo dice así:
+
+```text
+Línea 2: La expresión es demasiado larga. Divídela en varios pasos con variables intermedias.
+```
+
+**Cómo arreglarlo:** reparte la cuenta en varias líneas con variables intermedias:
+
+```alg
+Poner a en 1.
+Poner b en 2.
+Poner c en 3.
+Calcular parcial1 como a + b + c.
+Calcular parcial2 como a * b * c.
+Calcular total como parcial1 + parcial2.
+Mostrar total.
+```
+
+```text
+12
+```
+
+Es muy raro llegar a ese límite escribiendo a mano; sale sobre todo con textos generados por otros programas.
+
+### Demasiados «Si no, si»
+
+Se admiten **300** `Si no, si` encadenados. El 301 da este error:
+
+```text
+Línea 604: Hay demasiados «Si no, si» encadenados. Usa «Según» para elegir entre muchos casos.
+```
+
+**Cómo arreglarlo:** cuando comparas **una misma variable** con muchos valores, usa `Según` (capítulo 6). Es más corto y más claro.
+
+### Avisos que no impiden ejecutar
+
+| Aviso | Qué significa |
+|---|---|
+| `El bloque «Si» está vacío: escribe debajo, con sangría, lo que se debe hacer.` | Pusiste `Si ...:` (o `Mientras`, `Para`...) pero no hay nada con sangría debajo. |
+| `La función «suma» no está definida en este programa.` | Llamas a una función que no has definido (o con otro nombre). Al ejecutar, fallará (ver más abajo). |
+| `El nombre 'len' coincide con una función predefinida; elige otro` | Ver la sección siguiente. |
+| `Esta línea tiene más sangría de la necesaria: no hay ningún bloque arriba que la use.` | Una línea sangrada sin bloque. |
+| `El «Según» no tiene casos: escribe debajo «Si es VALOR:» con sangría.` | Un `Según` sin ningún caso debajo. |
+
+### Una función con el nombre de una predefinida
+
+```alg
+// INCORRECTO: "potencia" y "largo" ya existen como funciones predefinidas
+Definir función potencia que recibe base, exponente:
+    Devolver 99.
+
+Mostrar potencia(2, 3).
+```
+
+```text
+Línea 2: El nombre 'potencia' coincide con una función predefinida; elige otro
+```
+
+Es un **aviso**: el algoritmo se ejecuta, pero **no hace lo que crees**. Los nombres `len`, `largo`, `tamaño`, `resto` y `potencia` se reconocen siempre como las operaciones incorporadas (longitud, resto y potencia), así que `potencia(2, 3)` calcula 2 elevado a 3 y muestra `8`, no `99`: tu función **nunca se ejecuta**. Algo parecido pasa con `raíz`, `abs`, `redondear`, `entero`, `aleatorio`, `texto`, `número` y `mayúsculas`: se reconocen como predefinidas y el aviso te pide que cambies el nombre para evitar confusiones.
+
+**Cómo arreglarlo:** elige otro nombre, por ejemplo `potencia_entera` o `mi_potencia`.
+
+## 14.3 Errores al ejecutar
+
+En el IDE, estos errores salen en la consola con el formato `Error en la línea N: mensaje`. La línea queda marcada en el editor y en el diagrama.
 
 ### La variable no tiene valor
 
-```text
+```alg
+// INCORRECTO: "total" nunca recibió un valor
 Poner suma en 0.
 Para i desde 1 hasta 3:
     Sumar i a total.
 ```
 
 ```text
-Línea 3: La variable "total" todavía no tiene valor.
+Error en la línea 4: La variable 'total' no tiene valor todavía
 ```
 
 **Cómo arreglarlo:** la variable `total` no existe porque no se le dio valor antes. Casi siempre es un nombre mal escrito (`total` en vez de `suma`) o falta una línea como `Poner total en 0.` **antes** del bucle.
 
 ### División entre cero
 
-```text
+```alg
+// INCORRECTO: el divisor vale 0
 Poner n en 0.
 Calcular inverso como 1 / n.
 ```
 
 ```text
-Línea 2: No se puede dividir entre cero.
+Error en la línea 3: No se puede dividir entre cero
 ```
+
+El resto también tiene su propio mensaje: `No se puede calcular el resto de una división entre cero`.
 
 **Cómo arreglarlo:** comprueba antes que el divisor no sea cero:
 
@@ -1752,19 +2588,55 @@ Si no:
     Mostrar "No se puede dividir entre cero".
 ```
 
-### Bucle infinito
+```text
+No se puede dividir entre cero
+```
+
+### Raíz de un número negativo
+
+```alg
+// INCORRECTO: no hay raíz cuadrada de un número negativo
+Calcular r como raíz de -4.
+```
 
 ```text
+Error en la línea 2: No se puede calcular la raíz de un número negativo (-4)
+```
+
+**Cómo arreglarlo:** comprueba que el número no es negativo, o usa el valor absoluto si es lo que querías: `raíz de valor absoluto de n`.
+
+### Posición fuera de la lista
+
+```alg
+// INCORRECTO: la lista tiene 3 elementos y se pide el 4
+Crear la lista datos con 5, 6, 7.
+Mostrar elemento 4 de datos.
+```
+
+```text
+Error en la línea 3: El elemento 4 no existe: la lista 'datos' tiene 3 elementos
+```
+
+Otros mensajes de la misma familia, según el caso: `El elemento 1 no existe: la lista 'datos' está vacía`, `Los elementos se cuentan desde 1; el índice 0 no es válido en la lista 'datos'` y `El índice debe ser un número entero, no 1.5`.
+
+**Cómo arreglarlo:** las posiciones van de 1 a `longitud de` la lista. Revisa los límites del `Para` (lo más habitual es pasarse por uno: `hasta longitud de datos + 1`) y recuerda que en Alglen se empieza en 1, no en 0.
+
+### Bucle infinito
+
+```alg
+// INCORRECTO: n nunca cambia, así que la condición siempre es verdadera
 Poner n en 10.
 Mientras n es mayor que 0:
     Mostrar n.
 ```
 
-Aquí `n` nunca cambia, así que la condición siempre es verdadera. Alglen cuenta los pasos y, al pasar de un millón, se detiene:
+Aquí `n` nunca cambia y el bucle no acaba. Alglen cuenta los pasos y, al pasar de **un millón**, se detiene:
 
 ```text
-Línea 2: Parece un bucle infinito: el algoritmo ha dado más de 1000000 pasos y no termina.
+Error en la línea 4: Parece un bucle infinito (más de 1000000 pasos)
 ```
+
+La línea que indica es la que estaba ejecutando cuando se acabó la paciencia (aquí, el `Mostrar` del cuerpo), no necesariamente la del fallo: **el fallo está en lo que *no* cambia** (aquí, falta modificar `n`). Mientras llegaba al millón, la consola se habrá llenado de `10`.
 
 **Cómo arreglarlo:** asegúrate de que algo dentro del bucle cambia la condición. Aquí falta `Disminuir n.`:
 
@@ -1775,19 +2647,28 @@ Mientras n es mayor que 0:
     Disminuir n.
 ```
 
-También puedes pulsar **Detener** si ves que no acaba. Con **F10** descubrirás enseguida qué variable no cambia.
+```text
+3
+2
+1
+```
+
+También puedes pulsar **Detener** (Mayús+F5) si ves que no acaba. Con **F10** descubrirás enseguida qué variable no cambia.
 
 ### Recursión demasiado profunda
 
-```text
+```alg
+// INCORRECTO: la función se llama a sí misma sin caso base
 Definir función contar que recibe n:
     Devolver contar(n + 1).
+
+Mostrar contar(1).
 ```
 
-La función se llama a sí misma sin caso base. Cada llamada queda "en espera", y al llegar a 1000 se detiene:
+La función se llama a sí misma sin parar. Cada llamada queda "en espera", y al llegar a **1000** llamadas anidadas se detiene:
 
 ```text
-Línea 2: Recursión demasiado profunda: la función "contar" se ha llamado a sí misma más de 1000 veces. ¿Falta el caso base?
+Error en la línea 3: Recursión demasiado profunda (más de 1000 llamadas anidadas a 'contar')
 ```
 
 **Cómo arreglarlo:** añade un caso base que pare y comprueba que cada llamada se acerque a él:
@@ -1802,28 +2683,137 @@ Definir función cuenta_atras que recibe n:
 Llamar a cuenta_atras con 3.
 ```
 
-### Posición fuera de la lista
-
 ```text
-Crear la lista datos con 5, 6, 7.
-Mostrar elemento 4 de datos.
+3
+2
+1
 ```
-
-```text
-Línea 2: La lista "datos" tiene 3 elementos; no existe el elemento 4.
-```
-
-**Cómo arreglarlo:** las posiciones van de 1 a `longitud de` la lista. Revisa los límites del `Para`.
 
 ### Mezclar texto y números
 
-`"5" + 1` no tiene sentido. Convierte con `número("5")` si el texto contiene un número. Y al contrario: `texto(5)`.
+```alg
+// INCORRECTO: un texto no se puede multiplicar
+Poner a en "hola".
+Calcular b como a * 2.
+```
+
+```text
+Error en la línea 3: Se esperaba un número pero se encontró el texto "hola"
+```
+
+El caso más traicionero es el de un texto que **parece** un número, porque va entre comillas:
+
+```alg
+// INCORRECTO: "5" entre comillas es un texto, no un número
+Poner a en "5".
+Calcular b como a * 2.
+```
+
+```text
+Error en la línea 3: Se esperaba un número pero se encontró el texto "5" (usa numero(...) para convertirlo)
+```
+
+También ocurre cuando el usuario responde algo que no es un número a un `Pedir` y luego se hacen cuentas con ello. Los datos que el usuario escribe y que parecen números (`12`, `3.5`) se guardan ya como números; el resto, como texto.
+
+**Cómo arreglarlo:** convierte el texto con `número(...)`, que da un número si el texto lo contiene:
+
+```alg
+Poner a en "5".
+Calcular b como número(a) * 2.
+Mostrar b.
+```
+
+```text
+10
+```
+
+Si el texto no contiene un número (`número("abc")`), Alglen dice `No puedo convertir el texto "abc" en un número`. Y al contrario, `texto(5)` convierte un número en texto. Ojo: el operador `+` sí admite mezclar: `"n=" + 3` da el texto `n=3` (el texto "se lo come" todo). Para pegar textos es más claro usar `unido con`.
 
 ### Se acabaron los datos
 
-Si tu algoritmo pide más datos de los que el usuario da (por ejemplo, al ejecutar con datos de prueba), se detiene al no haber más entrada. Cuenta cuántos `Pedir` se ejecutan realmente.
+```alg
+// INCORRECTO: pide dos datos
+Pedir al usuario "Edad:" y guardarla en edad.
+Pedir al usuario "Nombre:" y guardarlo en nombre.
+Mostrar nombre, edad.
+```
 
-## 14.3 El error que no avisa: el resultado incorrecto
+Si el programa se ejecuta con datos preparados de antemano y se queda sin ellos (por ejemplo, con un solo dato `15`), se detiene al pedir el segundo:
+
+```text
+Error en la línea 3: No hay más datos para leer
+```
+
+En el IDE normal esto casi no ocurre, porque la consola se queda esperando a que escribas cada respuesta. Si lo ves, cuenta cuántos `Pedir` se ejecutan realmente y cuántos datos hay.
+
+### La función no existe o recibe otros datos
+
+| Mensaje | Causa |
+|---|---|
+| `La función 'suma' no existe` | Llamas a una función que no definiste (el aviso `La función «suma» no está definida en este programa.` ya te lo decía antes de ejecutar). |
+| `La función 'f' espera 2 valores pero recibió 1` | Llamas a la función con un número de datos distinto al de sus parámetros. |
+| `La función 'g' no devolvió ningún valor, pero se esperaba un resultado` | Usas el resultado de una función (`Poner r en g(1)`) que nunca ejecuta un `Devolver`. |
+
+### Otros errores de uso
+
+| Mensaje | Causa |
+|---|---|
+| `No se pueden comparar el texto "a" y el número 1: deben ser dos números o dos textos` | Comparas con `>` o `<` un texto con un número. (`es igual a` sí admite cualquier mezcla: simplemente da falso.) |
+| `Se esperaba un valor verdadero o falso pero se encontró el número 5` | Una condición (`Si 5`, `Mientras n`) que no es una pregunta de sí o no. |
+| `'n' no es una lista, es el número 5` | `Agregar 1 a n` cuando `n` no es una lista. |
+| `No se puede elevar cero a una potencia negativa` | `0 elevado a -1`. |
+| `No se puede elevar un número negativo a una potencia con decimales` | `(-8) elevado a 0.5`. |
+| `El resultado es demasiado grande o no es un número válido` | `10 elevado a 400`: se sale del rango de los números. |
+| `El paso del bucle 'Para' no puede ser cero (nunca terminaría)` | `Para i desde 1 hasta 5 de 0 en 0`. |
+| `En aleatorio el primer límite no puede ser mayor que el segundo` | `aleatorio(5, 1)`. |
+
+### Se llenó la memoria: textos y listas demasiado grandes
+
+Alglen pone **topes** para que un algoritmo descontrolado no bloquee tu ordenador. Si un texto o una lista crece demasiado, se detiene con uno de estos mensajes:
+
+```alg
+// INCORRECTO: el texto se duplica en cada vuelta
+Poner t en "x".
+Repetir 25 veces:
+    Poner t en t unido con t.
+```
+
+```text
+Error en la línea 4: El texto resultante es demasiado largo (más de 10 000 000 caracteres)
+```
+
+```alg
+// INCORRECTO: la lista se duplica en cada vuelta
+Crear la lista l con 1.
+Repetir 30 veces:
+    Poner l en l + l.
+```
+
+```text
+Error en la línea 4: La lista es demasiado grande (más de 1 000 000 elementos)
+```
+
+```alg
+// INCORRECTO: listas dentro de listas dentro de listas...
+Crear la lista l.
+Repetir 200 veces:
+    Crear la lista m con l.
+    Poner l en m.
+```
+
+```text
+Error en la línea 4: Las listas están anidadas a demasiada profundidad (máximo 100 niveles)
+```
+
+Los topes son: **10 000 000 de caracteres** por texto, **1 000 000 de elementos** por lista, **100 niveles** de listas dentro de listas, y **5 000 000 de valores** en total dentro de una lista (con sus listas interiores), que da el mensaje `Las listas contienen demasiados valores en total (más de 5 000 000)`.
+
+Si aun así el ordenador se queda sin memoria, Alglen lo detecta y escribe `Memoria insuficiente: el algoritmo usa demasiados datos (textos o listas demasiado grandes)`. (Este último mensaje no se ha podido provocar en las pruebas sin saturar el ordenador, pero es el que escribe el programa.)
+
+**Cómo arreglarlo:** casi siempre es un bucle que hace crecer algo sin control (como una variable que se pega a sí misma). Revisa qué crece dentro del bucle y cuántas vueltas da.
+
+Y un último tope de la ventana: si un algoritmo escribe más de 200 000 líneas, la consola se detiene con `(salida truncada: demasiadas lineas)` para no colgarse.
+
+## 14.4 El error que no avisa: el resultado incorrecto
 
 Lo más difícil no son los errores que Alglen detecta, sino los algoritmos que **funcionan pero dan un resultado equivocado**. Ejemplos:
 
@@ -1833,7 +2823,7 @@ Lo más difícil no son los errores que Alglen detecta, sino los algoritmos que 
 
 La cura es el **paso a paso** (capítulo 11) y probar siempre con **datos pequeños de los que ya conoces el resultado**.
 
-## 14.4 Lista rápida de comprobación
+## 14.5 Lista rápida de comprobación
 
 1. ¿Terminan los bloques con `:` y tienen sangría?
 2. ¿Todas las variables tienen valor antes de usarse?
@@ -1841,24 +2831,37 @@ La cura es el **paso a paso** (capítulo 11) y probar siempre con **datos peque�
 4. ¿Hay un caso base en la función recursiva?
 5. ¿Empiezan las listas en 1, no en 0?
 6. ¿Están todos los textos entre comillas?
+7. ¿Los números que vienen de un texto se han convertido con `número(...)`?
+8. ¿Ninguna de tus funciones se llama `len`, `largo`, `resto`, `potencia`, `raíz`...?
 
-## 14.5 Ahora tú
+## 14.6 Ahora tú
 
 Este algoritmo debería mostrar los números del 1 al 3, pero se queda colgado. ¿Por qué? Arréglalo.
 
-```text
+```alg
+// INCORRECTO: el algoritmo se queda colgado
 Poner i en 1.
 Mientras i es menor o igual que 3:
     Mostrar i.
 ```
 
-**Solución:** falta `Incrementar i.` dentro del bucle, así que `i` vale siempre 1.
+```text
+Error en la línea 4: Parece un bucle infinito (más de 1000000 pasos)
+```
+
+**Solución:** falta `Incrementar i.` dentro del bucle, así que `i` vale siempre 1 y Alglen acaba con `Parece un bucle infinito (más de 1000000 pasos)`.
 
 ```alg
 Poner i en 1.
 Mientras i es menor o igual que 3:
     Mostrar i.
     Incrementar i.
+```
+
+```text
+1
+2
+3
 ```
 
 ---
@@ -2051,13 +3054,40 @@ Estos ejemplos no están resueltos en el manual, pero sí en la carpeta `ejemplo
 
 ---
 
+# Apéndice A. Novedades de la versión 0.1
+
+Esta es la primera versión pública de Alglen. Esto es lo que incluye, para que sepas con qué cuentas:
+
+**El lenguaje**
+
+- Frases en español natural: **153 plantillas** de frases repartidas en 8 categorías (entrada y salida, variables, operaciones, decisiones, bucles, listas, funciones y otros), con muchas variantes de escritura (capítulo 13).
+- Tipos: números, textos, lógicos (verdadero y falso) y listas, incluso listas dentro de listas.
+- Decisiones `Si`, `Si no, si`, `Si no` y `Según`; bucles `Mientras`, `Para`, `Para cada`, `Repetir N veces` y `Repetir ... Hasta que`; funciones propias con recursión.
+- Mensajes de error en español, con la línea, la causa y, cuando es posible, la sugerencia `¿Quisiste decir...?`.
+- Topes de seguridad: 1 000 000 de pasos, 1000 llamadas anidadas, 10 000 000 de caracteres por texto y 1 000 000 de elementos por lista.
+
+**El programa**
+
+- Un solo archivo, `alglen.exe`, que no se instala y no necesita nada más (capítulo 1). Se puede asociar a los archivos `.alg` para abrirlos con doble clic.
+- Editor con números de línea, errores subrayados en rojo, sangría automática y autocompletado con **Ctrl+Espacio**.
+- Diagrama de flujo que se dibuja solo mientras escribes, con zoom y arrastre, y que se puede guardar como PNG o SVG (capítulo 10).
+- Ejecución normal (F5) y **paso a paso** (F10) con tabla de variables que marca lo que cambia (capítulo 11).
+- Exportación a **C++ y Python** (capítulo 12).
+- Ventana de **Frases disponibles** con buscador, tema oscuro y manual integrado con **F1**.
+
+**Lo que todavía no tiene**
+
+Estas cosas no están en la versión 0.1 (capítulo 2, "Limitaciones conocidas"): buscar y reemplazar, varios archivos abiertos en pestañas, resaltado de la línea actual al ejecutar con F5 (solo con F10), un diagrama que se pueda editar con el ratón, exportar a SVG todos los diagramas de las funciones, y arrastrar un archivo sobre la ventana abierta.
+
+---
+
 # Glosario
 
 **Acumulador.** Variable que va guardando un total vuelta tras vuelta en un bucle (una suma, un producto...).
 
 **Algoritmo.** Lista ordenada y precisa de pasos para resolver un problema.
 
-**Argumento.** El dato concreto que se entrega a una función al llamarla (`potencia con 2, 10`: los argumentos son 2 y 10).
+**Argumento.** El dato concreto que se entrega a una función al llamarla (`potencia_de con 2, 10`: los argumentos son 2 y 10).
 
 **Bandera.** Variable lógica (verdadero o falso) que recuerda si ha ocurrido algo.
 

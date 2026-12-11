@@ -2,8 +2,8 @@
 # Uso:  powershell -ExecutionPolicy Bypass -File manual\generar_catalogo.ps1
 # Compila un programa minimo que imprime catalogo() en Markdown y sustituye lo que hay
 # entre <!--CATALOGO--> y <!--/CATALOGO--> en manual.md. Si no se puede compilar (por ejemplo
-# porque motor\catalogo.cpp aun no existe) deja el manual como esta: la tabla escrita a mano
-# a partir de docs\lenguaje.md sigue siendo valida.
+# porque motor\catalogo.cpp aun no existe) deja el manual como esta: la tabla anterior
+# sigue siendo valida.
 # Requiere g++ (MinGW-w64) en el PATH o en C:\msys64\ucrt64\bin.
 param(
     [string]$Manual = (Join-Path $PSScriptRoot 'manual.md')
