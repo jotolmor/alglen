@@ -1,4 +1,5 @@
 // Pruebas del generador de diagramas (construyen Programas a mano; no usan el parser)
+#include <chrono>
 #include <cmath>
 #include <cstdio>
 #include <fstream>
@@ -531,4 +532,39 @@ PRUEBA("diagrama: ejemplo promedio de notas => build/ejemplo_diagrama.svg") {
     Diagrama t = construirDiagrama(progTodo());
     std::ofstream h("build/ejemplo_diagrama_todo.svg", std::ios::binary);
     if (h) h << diagramaASVG(t);
+}
+
+PRUEBA("diagrama: texto enorme en una figura se recorta en tiempo lineal") {
+    Programa p;
+    p.instrucciones.push_back(escribir({txt(std::string(1000000, 'a'))}, 1));
+    std::string palabras;
+    for (int i = 0; i < 100000; ++i) palabras += "palabra ";
+    p.instrucciones.push_back(escribir({txt(palabras)}, 2));
+    auto t0 = std::chrono::steady_clock::now();
+    Diagrama d = construirDiagrama(p);
+    const double s = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
+    ESPERAR(s < 0.5);
+    ESPERAR_IGUAL(d.figuras.size(), static_cast<size_t>(4));
+    for (const Figura& f : d.figuras) ESPERAR(f.w < 400 && f.h < 200);
+    ESPERAR(flechasValidas(d));
+}
+
+PRUEBA("diagrama: anidamiento y expresiones en el limite del parser no revientan") {
+    // cadena Si / Si no, si de 300 niveles (el maximo que admite el parser)
+    Nodo cadena = si(bin("==", var("x"), num(0)), {escribir({num(0)}, 1)}, {}, 1);
+    Nodo* ult = &cadena;
+    for (int i = 1; i < 300; ++i) {
+        ult->sino.push_back(si(bin("==", var("x"), num(i)), {escribir({num(i)}, i + 1)}, {}, i + 1));
+        ult = &ult->sino[0];
+    }
+    Programa p;
+    p.instrucciones.push_back(cadena);
+    // expresion plana de 300 sumas
+    ExprPtr e = num(1);
+    for (int i = 0; i < 300; ++i) e = bin("+", e, num(1));
+    p.instrucciones.push_back(asignar("y", e, 400));
+    Diagrama d = construirDiagrama(p);
+    ESPERAR(d.figuras.size() > 300);
+    ESPERAR(flechasValidas(d));
+    ESPERAR(!diagramaASVG(d).empty());
 }

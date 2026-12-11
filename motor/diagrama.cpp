@@ -55,30 +55,54 @@ std::string cortar(std::string& s, size_t n) {
     return r;
 }
 
+// Indice (en bytes) tras avanzar hasta n codepoints desde pos, sin pasar de fin.
+size_t avanzarCps(const std::string& s, size_t pos, size_t fin, size_t n) {
+    size_t cnt = 0;
+    while (pos < fin) {
+        if ((static_cast<unsigned char>(s[pos]) & 0xC0) != 0x80) {
+            if (cnt == n) break;
+            ++cnt;
+        }
+        ++pos;
+    }
+    return pos;
+}
+
+// Parte el texto en lineas de a lo sumo maxc caracteres. Deja de trabajar en cuanto hay mas de
+// maxLineas lineas (el resto se descarta), asi el coste es lineal y acotado aunque el texto sea enorme.
 std::vector<std::string> ajustar(const std::string& t, size_t maxc, size_t maxLineas) {
-    std::vector<std::string> palabras, lineas;
-    std::string w;
-    for (char c : t) {
-        if (c == ' ' || c == '\n' || c == '\t' || c == '\r') {
-            if (!w.empty()) palabras.push_back(w);
-            w.clear();
-        } else {
-            w += c;
-        }
-    }
-    if (!w.empty()) palabras.push_back(w);
+    std::vector<std::string> lineas;
     std::string cur;
-    for (std::string p : palabras) {
-        while (cps(p) > maxc) {
-            if (!cur.empty()) { lineas.push_back(cur); cur.clear(); }
-            lineas.push_back(cortar(p, maxc));
+    size_t curN = 0;
+    const size_t n = t.size();
+    auto esEsp = [](char c) { return c == ' ' || c == '\n' || c == '\t' || c == '\r'; };
+    size_t i = 0;
+    while (i < n && lineas.size() <= maxLineas) {
+        while (i < n && esEsp(t[i])) ++i;
+        if (i >= n) break;
+        size_t fin = i;
+        while (fin < n && !esEsp(t[fin])) ++fin;
+        size_t pos = i;
+        i = fin;
+        // palabra mas larga que una linea: se corta por indice (corte==fin: el resto cabe en una linea)
+        for (;;) {
+            const size_t corte = avanzarCps(t, pos, fin, maxc + 1);
+            if (corte == fin) break;
+            if (!cur.empty()) { lineas.push_back(cur); cur.clear(); curN = 0; }
+            const size_t e = avanzarCps(t, pos, fin, maxc);
+            lineas.push_back(t.substr(pos, e - pos));
+            pos = e;
+            if (lineas.size() > maxLineas) break;
         }
-        if (p.empty()) continue;
-        if (cur.empty()) cur = p;
-        else if (cps(cur) + 1 + cps(p) <= maxc) cur += " " + p;
-        else { lineas.push_back(cur); cur = p; }
+        if (lineas.size() > maxLineas) break;
+        if (pos >= fin) continue;
+        const size_t wN = cps(t.substr(pos, fin - pos));
+        const std::string p = t.substr(pos, fin - pos);
+        if (cur.empty()) { cur = p; curN = wN; }
+        else if (curN + 1 + wN <= maxc) { cur += " "; cur += p; curN += 1 + wN; }
+        else { lineas.push_back(cur); cur = p; curN = wN; }
     }
-    if (!cur.empty()) lineas.push_back(cur);
+    if (!cur.empty() && lineas.size() <= maxLineas) lineas.push_back(cur);
     if (lineas.size() > maxLineas) {
         lineas.resize(maxLineas);
         std::string tmp = lineas.back();

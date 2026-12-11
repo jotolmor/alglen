@@ -66,8 +66,9 @@ LRESULT CALLBACK Editor::procGutter(HWND h, UINT m, WPARAM w, LPARAM l) {
     if (m == WM_ERASEBKGND) return 1;
     if (e && m == WM_LBUTTONDOWN) {
         POINT p = {GET_X_LPARAM(l), GET_Y_LPARAM(l)};
-        LRESULT idx = SendMessageW(e->ed_, EM_CHARFROMPOS, 0, MAKELPARAM(2, p.y));
-        int linea = (int)SendMessageW(e->ed_, EM_LINEFROMCHAR, (WPARAM)LOWORD(idx), 0);
+        POINTL pt = {2, p.y};  // RichEdit exige un puntero a POINTL, no coordenadas empaquetadas
+        LRESULT idx = SendMessageW(e->ed_, EM_CHARFROMPOS, 0, reinterpret_cast<LPARAM>(&pt));
+        int linea = (int)SendMessageW(e->ed_, EM_EXLINEFROMCHAR, 0, idx);
         e->irALinea(linea + 1);
         SetFocus(e->ed_);
         return 0;

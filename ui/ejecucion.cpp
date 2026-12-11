@@ -1,5 +1,7 @@
 #include "ejecucion.h"
 
+#include <exception>
+
 #include "../motor/interprete.h"
 
 namespace ui {
@@ -16,7 +18,9 @@ Ejecucion::Ejecucion(alglen::Programa programa, HWND destino, UINT mensaje)
 Ejecucion::~Ejecucion() {
     cancelar();
     if (hilo_) {
-        if (WaitForSingleObject(hilo_, 5000) == WAIT_TIMEOUT) TerminateThread(hilo_, 1);
+        // El hilo comprueba cancelar_ entre instrucciones (cancelacion cooperativa) y las lecturas
+        // se desbloquean con evEntrada_. TerminateThread queda solo como ultimo recurso.
+        if (WaitForSingleObject(hilo_, 10000) == WAIT_TIMEOUT) TerminateThread(hilo_, 1);
         CloseHandle(hilo_);
     }
     CloseHandle(evOrden_);
@@ -53,45 +57,67 @@ void Ejecucion::fotografiar() {
 }
 
 void Ejecucion::hilo() {
-    Interprete interp(programa_, *this);
-    interprete_ = &interp;
-    fotografiar();
-    for (;;) {
-        WaitForSingleObject(evOrden_, INFINITE);
-        if (cancelar_) break;
-        int o = orden_.exchange(0);
-        if (o == 0) continue;
-        bool fin = false;
-        if (o == 1) {
-            interp.paso();
-            fin = interp.termino() || interp.huboError();
-            fotografiar();
-        } else {
-            corriendo_ = true;
-            pausar_ = false;
-            ULONGLONG ultima = GetTickCount64();
-            while (!cancelar_) {
-                bool ok = interp.paso();
-                if (!ok || interp.termino() || interp.huboError()) {
-                    fin = true;
-                    break;
+    // Si algo falla de forma inesperada (p. ej. std::bad_alloc) se deja una foto final con error:
+    // ninguna excepcion puede escapar del hilo (terminaria el proceso).
+    auto errorFatal = [this](const std::string& msg) {
+        interprete_ = nullptr;
+        Instantanea f;
+        f.termino = true;
+        f.error = true;
+        f.diag.mensaje = msg;
+        f.diag.esError = true;
+        EnterCriticalSection(&cs_);
+        foto_ = std::move(f);
+        fotoNueva_ = true;
+        LeaveCriticalSection(&cs_);
+    };
+    try {
+        Interprete interp(programa_, *this);
+        interprete_ = &interp;
+        fotografiar();
+        for (;;) {
+            WaitForSingleObject(evOrden_, INFINITE);
+            if (cancelar_) break;
+            int o = orden_.exchange(0);
+            if (o == 0) continue;
+            bool fin = false;
+            if (o == 1) {
+                interp.paso();
+                fin = interp.termino() || interp.huboError();
+                fotografiar();
+            } else {
+                corriendo_ = true;
+                pausar_ = false;
+                ULONGLONG ultima = GetTickCount64();
+                // cancelacion cooperativa: se consulta cancelar_ entre instrucciones; como el
+                // interprete limita textos y listas, ninguna instruccion se queda bloqueada mucho rato
+                while (!cancelar_) {
+                    bool ok = interp.paso();
+                    if (!ok || interp.termino() || interp.huboError()) {
+                        fin = true;
+                        break;
+                    }
+                    if (pausar_) break;
+                    ULONGLONG ahora = GetTickCount64();
+                    if (ahora - ultima > 60) {
+                        fotografiar();
+                        ultima = ahora;
+                    }
                 }
-                if (pausar_) break;
-                ULONGLONG ahora = GetTickCount64();
-                if (ahora - ultima > 60) {
-                    fotografiar();
-                    ultima = ahora;
-                }
+                corriendo_ = false;
+                fotografiar();
             }
-            corriendo_ = false;
-            fotografiar();
+            if (fin || cancelar_) break;
         }
-        if (fin || cancelar_) break;
+        fotografiar();
+    } catch (const std::exception& e) {
+        errorFatal(std::string("Memoria insuficiente o fallo interno: ") + e.what());
+    } catch (...) {
+        errorFatal("Fallo interno inesperado durante la ejecución");
     }
-    fotografiar();
-    terminada_ = true;
-    corriendo_ = false;
     interprete_ = nullptr;
+    corriendo_ = false;
+    terminada_ = true;   // despues de la foto final: sondear() la ve ya completa
     // aviso final (siempre, aunque haya otro pendiente)
     PostMessageW(destino_, mensaje_, 1, 0);
 }
@@ -174,6 +200,11 @@ Ejecucion::Novedades Ejecucion::sondear() {
     }
     if (terminada_ && !finNotificado_) {
         // cuando el hilo acabo ya no cambiara nada mas: vaciamos tambien lo ultimo
+        // y entregamos SIEMPRE la foto final (con el error, si lo hubo): si una foto anterior
+        // ya se habia consumido como intermedia, la UI no debe quedarse sin ella
+        n.hayInstantanea = true;
+        n.instantanea = foto_;
+        fotoNueva_ = false;
         n.termino = true;
         finNotificado_ = true;
     }

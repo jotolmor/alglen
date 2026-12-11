@@ -760,14 +760,21 @@ std::string al_fmt(const std::vector<X>& v) {
 )CPP"},
         {"numero", {}, R"CPP(// Convierte texto a numero (devuelve false si no es un numero)
 inline bool al_a_numero(const std::string& t, double& v) {
-    const char* ini = t.c_str();
-    while (*ini == ' ' || *ini == '\t') ++ini;
-    if (!(std::isdigit(static_cast<unsigned char>(*ini)) || *ini == '-' || *ini == '+' || *ini == '.')) return false;
+    std::string s = t;
+    for (char& c : s) if (c == ',') c = '.';
+    size_t a = 0, b = s.size();
+    while (a < b && std::isspace(static_cast<unsigned char>(s[a]))) ++a;
+    while (b > a && std::isspace(static_cast<unsigned char>(s[b - 1]))) --b;
+    s = s.substr(a, b - a);
+    if (s.empty()) return false;
+    for (char c : s)
+        if (!(std::isdigit(static_cast<unsigned char>(c)) || c == '+' || c == '-' || c == '.' || c == 'e' || c == 'E'))
+            return false;
     char* fin = nullptr;
-    v = std::strtod(ini, &fin);
-    if (fin == ini) return false;
-    while (*fin == ' ' || *fin == '\t') ++fin;
-    return *fin == '\0';
+    double x = std::strtod(s.c_str(), &fin);
+    if (fin == s.c_str() || *fin != '\0' || !std::isfinite(x)) return false;
+    v = x;
+    return true;
 }
 inline double al_numero(const std::string& t) {
     double v = 0;
@@ -782,7 +789,49 @@ inline std::string al_leer() {
     return s;
 }
 )CPP"},
-        {"val", {"fmt", "numero"}, R"CPP(// Valor dinamico (numero, texto, logico o lista) para variables que cambian de tipo
+        {"u8", {}, R"CPP(// Textos UTF-8: se cuentan y se indexan caracteres, no bytes
+inline std::vector<std::string> al_caracteres(const std::string& s) {
+    std::vector<std::string> r;
+    for (size_t i = 0; i < s.size();) {
+        unsigned char c = static_cast<unsigned char>(s[i]);
+        size_t n = 1;
+        if (c >= 0xF0) n = 4;
+        else if (c >= 0xE0) n = 3;
+        else if (c >= 0xC0) n = 2;
+        if (i + n > s.size()) n = s.size() - i;
+        r.push_back(s.substr(i, n));
+        i += n;
+    }
+    return r;
+}
+inline double al_longitud_txt(const std::string& s) { return static_cast<double>(al_caracteres(s).size()); }
+inline std::string al_caracter(const std::string& s, double i) {
+    std::vector<std::string> cs = al_caracteres(s);
+    if (i < 1 || i >= static_cast<double>(cs.size()) + 1) throw std::out_of_range("indice fuera de rango");
+    return cs[static_cast<size_t>(i) - 1];
+}
+inline std::string al_caja(const std::string& s, bool mayus) {
+    std::string r;
+    r.reserve(s.size());
+    for (size_t i = 0; i < s.size(); ++i) {
+        unsigned char c = static_cast<unsigned char>(s[i]);
+        if (c == 0xC3 && i + 1 < s.size()) {
+            unsigned char d = static_cast<unsigned char>(s[i + 1]);
+            if (mayus && d >= 0xA0 && d <= 0xBE && d != 0xB7) d = static_cast<unsigned char>(d - 0x20);
+            else if (!mayus && d >= 0x80 && d <= 0x9E && d != 0x97) d = static_cast<unsigned char>(d + 0x20);
+            r += static_cast<char>(c);
+            r += static_cast<char>(d);
+            ++i;
+        } else if (c < 0x80) {
+            r += static_cast<char>(mayus ? std::toupper(c) : std::tolower(c));
+        } else {
+            r += static_cast<char>(c);
+        }
+    }
+    return r;
+}
+)CPP"},
+        {"val", {"fmt", "numero", "u8"}, R"CPP(// Valor dinamico (numero, texto, logico o lista) para variables que cambian de tipo
 struct Val {
     enum Tipo { Nulo, Numero, Texto, Logico, Lista };
     Tipo tipo = Nulo;
@@ -834,7 +883,12 @@ struct Val {
             default: return "";
         }
     }
-    double longitud() const { return tipo == Lista ? static_cast<double>(l.size()) : static_cast<double>(str().size()); }
+    double longitud() const { return tipo == Lista ? static_cast<double>(l.size()) : al_longitud_txt(str()); }
+    Val ver(double i) const {
+        if (tipo == Texto) return Val(al_caracter(s, i));
+        if (tipo != Lista || i < 1 || i > static_cast<double>(l.size())) throw std::out_of_range("indice fuera de rango");
+        return l[static_cast<size_t>(i) - 1];
+    }
     Val& en(double i) {
         if (tipo != Lista || i < 1 || i > static_cast<double>(l.size())) throw std::out_of_range("indice fuera de rango");
         return l[static_cast<size_t>(i) - 1];
@@ -900,14 +954,12 @@ inline double al_redondear(double x, double dec) {
     return std::round(x * m) / m;
 }
 )CPP"},
-        {"mayus", {}, R"CPP(inline std::string al_mayus(std::string s) {
-    for (char& c : s) c = static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
-    return s;
+        {"mayus", {"u8"}, R"CPP(inline std::string al_mayus(const std::string& s) {
+    return al_caja(s, true);
 }
 )CPP"},
-        {"minus", {}, R"CPP(inline std::string al_minus(std::string s) {
-    for (char& c : s) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
-    return s;
+        {"minus", {"u8"}, R"CPP(inline std::string al_minus(const std::string& s) {
+    return al_caja(s, false);
 }
 )CPP"},
         {"quitar", {}, R"CPP(// Quita el elemento i (base 1) de una lista
@@ -1199,8 +1251,12 @@ private:
             uso("val");
             o.c = par(x, 9) + ".longitud()";
         } else if (x.t == T::Txt || esLista(x.t)) {
-            o.c = "static_cast<double>(" + par(aTxt(x, false), 9) + ".size())";
-            if (esLista(x.t)) o.c = "static_cast<double>(" + par(x, 9) + ".size())";
+            if (esLista(x.t)) {
+                o.c = "static_cast<double>(" + par(x, 9) + ".size())";
+            } else {
+                uso("u8");
+                o.c = "al_longitud_txt(" + aTxt(x, false).c + ")";
+            }
         } else {
             uso("val");
             o.c = "Val(" + x.c + ").longitud()";
@@ -1304,7 +1360,7 @@ private:
                 } else {
                     lanza_ = true;
                     r.t = T::Dyn;
-                    r.c = par(asVal(l), 9) + ".en(" + aNum(i).c + ")";
+                    r.c = par(asVal(l), 9) + ".ver(" + aNum(i).c + ")";
                 }
                 return r;
             }
@@ -1388,7 +1444,8 @@ private:
             case Pre::Aleatorio:
                 uso("aleat");
                 r.t = T::Num;
-                r.c = "al_aleatorio(" + aNum(arg(0)).c + ", " + aNum(arg(1)).c + ")";
+                r.c = a.size() > 1 ? "al_aleatorio(" + aNum(arg(0)).c + ", " + aNum(arg(1)).c + ")"
+                                   : "al_aleatorio(1, " + aNum(arg(0)).c + ")";
                 return r;
             case Pre::Texto: return aTxt(arg(0), false);
             case Pre::Numero:
@@ -1596,6 +1653,8 @@ private:
             s.l(ind, "const double al_veces" + k + " = " + aNum(q).c + ";");
             lim = "al_veces" + k;
         }
+        // como el interprete: parte entera (con un margen minimo para errores de redondeo)
+        if (!(q.lit && q.v == std::floor(q.v))) lim = "std::floor(" + lim + " + 1e-9)";
         std::string c = "al_rep" + k;
         s.l(ind, "for (int " + c + " = 0; " + c + " < " + lim + "; ++" + c + ") {");
         bloque(cx, n.cuerpo, s, ind + 1);
@@ -1603,50 +1662,29 @@ private:
     }
 
     void para(Ctx& cx, const Nodo& n, Sal& s, int ind) {
-        std::set<std::string> mod;
-        asignadas(n.cuerpo, mod);
-        mod.insert(n.nombre);
-        auto seguro = [&](const ExprPtr& e) {
-            if (!pura(e, an_)) return false;
-            std::set<std::string> v;
-            varsDe(e, v);
-            for (auto& x : v) if (mod.count(x)) return false;
-            return true;
-        };
+        // Como el interprete: desde, hasta y paso se evaluan una sola vez; un contador entero oculto
+        // da el valor desde + k*paso (con tolerancia) y el contador visible solo se asigna al entrar
+        // en cada vuelta, asi que modificarlo en el cuerpo no cambia el numero de vueltas.
         std::string k = std::to_string(++cx.cont);
         T tc = cx.amb->var.at(n.nombre);
         std::string c = idv(cx, n.nombre);
-        std::string cr = tc == T::Num ? c : c + ".num()";
         if (tc != T::Num) uso("val");
-
-        R desde = gen(cx, X(n, 0)), hasta = gen(cx, X(n, 1));
-        std::string fin = par(aNum(hasta), 5);
-        if (!hasta.cst && !seguro(X(n, 1))) {
-            s.l(ind, "const double al_fin" + k + " = " + aNum(hasta).c + ";");
-            fin = "al_fin" + k;
-        }
-        std::string cond, incr;
         bool hayPaso = n.exprs.size() > 2 && n.exprs[2];
-        R paso;
-        if (hayPaso) paso = gen(cx, n.exprs[2]);
-        if (!hayPaso || paso.lit) {
-            double v = hayPaso ? paso.v : 1;
-            std::string mag = textoNumero(std::fabs(v));
-            cond = cr + (v < 0 ? " >= " : " <= ") + fin;
-            if (tc == T::Num) {
-                if (std::fabs(v) == 1) incr = std::string(v < 0 ? "--" : "++") + c;
-                else incr = c + (v < 0 ? " -= " : " += ") + mag;
-            } else {
-                incr = c + " = " + cr + (v < 0 ? " - " : " + ") + mag;
-            }
-        } else {
-            std::string ps = "al_paso" + k;
-            s.l(ind, "const double " + ps + " = " + aNum(paso).c + ";");
-            cond = "(" + ps + " > 0 ? " + cr + " <= " + fin + " : " + cr + " >= " + fin + ")";
-            incr = tc == T::Num ? c + " += " + ps : c + " = " + cr + " + " + ps;
-        }
-        s.l(ind, "for (" + c + " = " + aNum(desde).c + "; " + cond + "; " + incr + ") {");
-        bloque(cx, n.cuerpo, s, ind + 1);
+        std::string d = "al_desde" + k, h = "al_hasta" + k, p = "al_paso" + k, i = "al_k" + k, v = "al_val" + k;
+        s.l(ind, "{");
+        s.l(ind + 1, "const double " + d + " = " + aNum(gen(cx, X(n, 0))).c + ";");
+        s.l(ind + 1, "const double " + h + " = " + aNum(gen(cx, X(n, 1))).c + ";");
+        s.l(ind + 1, "const double " + p + " = " + (hayPaso ? aNum(gen(cx, n.exprs[2])).c : std::string("1")) + ";");
+        lanza_ = true;
+        s.l(ind + 1, "if (" + p + " == 0) throw std::runtime_error(\"el paso del bucle 'Para' no puede ser cero\");");
+        s.l(ind + 1, "for (long long " + i + " = 0;; ++" + i + ") {");
+        s.l(ind + 2, "const double " + v + " = " + d + " + static_cast<double>(" + i + ") * " + p + ";");
+        s.l(ind + 2, "const double al_eps" + k + " = 1e-9 * std::fabs(" + p + ");");
+        s.l(ind + 2, "if (!(" + p + " > 0 ? " + v + " <= " + h + " + al_eps" + k + " : " + v + " >= " + h + " - al_eps" + k + ")) break;");
+        s.l(ind + 2, c + " = " + v + ";");
+        bloque(cx, n.cuerpo, s, ind + 2);
+        s.l(ind + 1, "}");
+        s.l(ind + 1, "(void)" + c + ";");  // evita el aviso si el contador no se lee
         s.l(ind, "}");
     }
 
@@ -1710,9 +1748,14 @@ const std::vector<HelperPy>& helpersPy() {
 )PY"},
         {"anum", {}, {"math"}, R"PY(def _a_num(s):
     """Devuelve el numero que representa el texto, o None si no es un numero."""
+    if not isinstance(s, str):
+        return None
+    s = s.replace(",", ".").strip()
+    if not s or any(c not in "0123456789+-.eE" for c in s):
+        return None
     try:
         v = float(s)
-    except (TypeError, ValueError):
+    except ValueError:
         return None
     if not math.isfinite(v):
         return None
@@ -1738,10 +1781,18 @@ const std::vector<HelperPy>& helpersPy() {
     """Valores de desde a hasta (incluido), de paso en paso; el paso puede ser negativo."""
     if paso == 0:
         raise ValueError("el paso no puede ser 0")
-    i = desde
-    while (i <= hasta) if paso > 0 else (i >= hasta):
-        yield i
-        i += paso
+    eps = 1e-9 * abs(paso)
+    k = 0
+    while True:
+        v = desde + k * paso
+        if not ((v <= hasta + eps) if paso > 0 else (v >= hasta - eps)):
+            return
+        yield v
+        k += 1
+)PY"},
+        {"veces", {}, {"math"}, R"PY(def _veces(n):
+    """Numero de vueltas de 'Repetir n veces': parte entera (0 si es negativo)."""
+    return max(0, int(math.floor(n + 1e-9)))
 )PY"},
         {"indef", {}, {}, R"PY(def _indefinida(nombre):
     raise NameError("la funcion '" + nombre + "' no esta definida")
@@ -2009,7 +2060,8 @@ private:
             case Pre::Aleatorio:
                 imp("random");
                 r.t = T::Num;
-                r.c = "random.randint(int(" + arg(0).c + "), int(" + arg(1).c + "))";
+                r.c = a.size() > 1 ? "random.randint(int(" + arg(0).c + "), int(" + arg(1).c + "))"
+                                   : "random.randint(1, int(" + arg(0).c + "))";
                 return r;
             case Pre::Texto: uso("t"); r.t = T::Txt; r.c = "_t(" + arg(0).c + ")"; return r;
             case Pre::Numero: uso("num"); r.t = T::Num; r.c = "_num(" + arg(0).c + ")"; return r;
@@ -2089,7 +2141,8 @@ private:
                 break;
             case Clase::RepetirVeces: {
                 R q = gen(cx, X(n, 0));
-                std::string c = q.lit && q.v >= 0 ? q.c : "int(" + q.c + ")";
+                std::string c = q.lit && q.v >= 0 && q.v == std::floor(q.v) ? q.c : "_veces(" + q.c + ")";
+                if (c[0] == '_') uso("veces");
                 s.l(ind, "for _ in range(" + c + "):");
                 cuerpo(cx, n.cuerpo, s, ind + 1);
                 break;
@@ -2100,7 +2153,8 @@ private:
                 R p;
                 if (hayPaso) p = gen(cx, n.exprs[2]);
                 std::string v = cx.namer.id(n.nombre), it;
-                if (d.lit && h.lit && (!hayPaso || (p.lit && p.v != 0))) {
+                auto ent = [](const R& x) { return x.lit && x.v == std::floor(x.v); };
+                if (ent(d) && ent(h) && (!hayPaso || (ent(p) && p.v != 0))) {
                     double st = hayPaso ? p.v : 1;
                     std::string fin = textoNumero(st > 0 ? h.v + 1 : h.v - 1);
                     it = "range(" + d.c + ", " + fin + (st == 1 ? "" : ", " + textoNumero(st)) + ")";

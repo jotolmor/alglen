@@ -20,6 +20,17 @@ struct Valor {
     static Valor deLogico(bool b) { Valor v; v.tipo = Tipo::Logico; v.log = b; return v; }
     static Valor deLista() { Valor v; v.tipo = Tipo::Lista; return v; }
 
+    // Niveles de listas anidadas: 0 si no es lista, 1 para una lista sin listas dentro, etc.
+    int profundidad() const {
+        if (tipo != Tipo::Lista) return 0;
+        int m = 0;
+        for (const Valor& e : lista) {
+            int d = e.profundidad();
+            if (d > m) m = d;
+        }
+        return m + 1;
+    }
+
     // Representacion para mostrar: enteros sin decimales, logicos "verdadero"/"falso",
     // listas como "[1, 2, 3]".
     std::string aTexto() const {

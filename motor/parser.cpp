@@ -173,6 +173,8 @@ private:
     bool stopY_ = false, stopO_ = false;
     ExprPtr sujeto_;
     int profExpr_ = 0;
+    int nOps_ = 0;     // operadores encadenados en la linea actual (limita los arboles planos enormes)
+    int nErrSug_ = 0;  // errores a los que ya se les busco sugerencia
     int profBloque_ = 0;
     int profFrase_ = 0;
 
@@ -200,6 +202,13 @@ private:
 
     // ---------------------------------------------------------------- utilidades de cursor
     [[noreturn]] void falla(const std::string& msg = "") const { throw ErrorParse{msg}; }
+
+    // Cada operador binario encadenado cuenta: una expresion plana muy larga crearia un arbol de
+    // profundidad enorme (desborde de pila al recorrerlo o destruirlo).
+    void cuentaOp() {
+        if (++nOps_ > 300)
+            falla("La expresión es demasiado larga. Divídela en varios pasos con variables intermedias.");
+    }
 
     const Token* tk(size_t k = 0) const {
         return (T_ && p_ + k < T_->size()) ? &(*T_)[p_ + k] : nullptr;
@@ -298,6 +307,7 @@ private:
         while (!stopO_ && pal("o")) {
             ExprPtr suj = sujeto_;
             ++p_;
+            cuentaOp();
             ExprPtr r;
             if (suj && empiezaComparacion()) r = intentaComparacion(suj);
             if (!r) r = parseY();
@@ -312,6 +322,7 @@ private:
         while (!stopY_ && pal("y")) {
             ExprPtr suj = sujeto_;
             ++p_;
+            cuentaOp();
             ExprPtr r;
             if (suj && empiezaComparacion()) r = intentaComparacion(suj);
             if (!r) r = parseNo();
@@ -456,6 +467,7 @@ private:
                 hayFrase({"concatenado", "con"}) || hayFrase({"concatenada", "con"}) ||
                 hayFrase({"junto", "con"}) || hayFrase({"seguido", "de"}) || hayFrase({"unido", "a"})) {
                 if (sim("&")) ++p_; else p_ += 2;
+                cuentaOp();
                 l = eBin("&", l, parseSuma());
             } else {
                 break;
@@ -469,9 +481,11 @@ private:
         for (;;) {
             if (sim("+") || pal("mas")) {
                 ++p_;
+                cuentaOp();
                 l = eBin("+", l, parseMul());
             } else if (sim("-") || pal("menos")) {
                 ++p_;
+                cuentaOp();
                 l = eBin("-", l, parseMul());
             } else {
                 break;
@@ -485,18 +499,23 @@ private:
         for (;;) {
             if (sim("*") || pal("por")) {
                 ++p_;
+                cuentaOp();
                 l = eBin("*", l, parseUnario());
             } else if (sim("/") || pal("entre")) {
                 ++p_;
+                cuentaOp();
                 l = eBin("/", l, parseUnario());
             } else if (sim("%") || pal("mod") || pal("modulo")) {
                 ++p_;
+                cuentaOp();
                 l = eBin("%", l, parseUnario());
             } else if (pal("dividido") && (pal("entre", 1) || pal("por", 1))) {
                 p_ += 2;
+                cuentaOp();
                 l = eBin("/", l, parseUnario());
             } else if (pal("multiplicado") && pal("por", 1)) {
                 p_ += 2;
+                cuentaOp();
                 l = eBin("*", l, parseUnario());
             } else {
                 break;
@@ -1195,6 +1214,8 @@ private:
         if (!c->sino.empty()) falla("Este «Si» ya tiene su «Si no». No puede haber dos seguidos.");
         tomaSim(",");
         if (pal("si")) {
+            if (st.prof >= 300)
+                falla("Hay demasiados «Si no, si» encadenados. Usa «Según» para elegir entre muchos casos.");
             Nodo n2 = parseSi(ln, enLinea);
             c = cadenaSi(out, st);
             c->sino.push_back(std::move(n2));
@@ -1467,6 +1488,11 @@ private:
         if (pal("funcion") || pal("procedimiento")) ++p_;
         if (!esPal()) falla("Falta el nombre de la función. Ejemplo: Definir función saludar:");
         n.nombre = nombreVar(*tk());
+        {
+            const std::string cl = analisis::sinTildes(n.nombre);
+            if (!funcionPredefinida(cl).empty() || enConjunto(cl, {"longitud", "largo", "len", "tamano", "resto", "potencia"}))
+                avisar(ln.numero, "El nombre '" + n.nombre + "' coincide con una función predefinida; elige otro");
+        }
         ++p_;
         if (sim("(")) {
             ++p_;
@@ -1665,7 +1691,10 @@ private:
         Diagnostico d;
         d.linea = ln.numero;
         d.mensaje = e.msg.empty() ? "No entiendo la frase: «" + ln.texto + "»" : e.msg;
-        d.sugerencia = sugerir(ln.texto);
+        if (nErrSug_ < 20) {
+            ++nErrSug_;
+            d.sugerencia = sugerir(ln.texto);
+        }
         d.esError = true;
         diag_.push_back(d);
     }
@@ -1695,6 +1724,7 @@ private:
                 avisar(ln.numero, "Esta línea tiene más sangría de la necesaria: no hay ningún bloque arriba que la use.");
             try {
                 blocPadre_ = padre;
+                nOps_ = 0;
                 frase(ln, ln.tokens, out, st, false);
                 if (idx_ == mio) ++idx_;
             } catch (const ErrorParse& e) {
@@ -1752,7 +1782,9 @@ Programa parsear(const std::string& fuente, std::vector<Diagnostico>& diag) {
 
 std::string sugerir(const std::string& frase) {
     try {
-        const std::string f = normalizarFrase(frase);
+        // Solo se compara el principio de la frase: la distancia de edicion es cuadratica.
+        std::string f = normalizarFrase(frase.size() > 600 ? frase.substr(0, 600) : frase);
+        if (f.size() > 120) f.resize(120);
         if (f.empty()) return "";
         const std::string fw = primeraPalabra(f);
         const auto& cat = catalogo();

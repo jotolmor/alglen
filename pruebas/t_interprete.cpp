@@ -608,3 +608,96 @@ PRUEBA("interprete: ejemplo completo promedio con entrada") {
     ESPERAR(!c.in->huboError());
     ESPERAR_IGUAL(unir(c.es.salida), std::string("Aprobado|El promedio es 7"));
 }
+
+// ---------- regresiones: topes de memoria, profundidad, rangos ----------
+
+PRUEBA("interprete: texto que se duplica en bucle da error de memoria legible (no bad_alloc)") {
+    Corrida c(prog({
+        asignar(1, "t", txt("abcdefgh")),
+        veces(2, num(40), {asignar(3, "t", bin("&", var("t"), var("t")))}),
+    }));
+    ESPERAR(c.in->huboError());
+    ESPERAR(contiene(c.in->error().mensaje, "demasiado largo"));
+    ESPERAR_IGUAL(c.in->error().linea, 3);
+    Corrida d(prog({
+        asignar(1, "t", txt("abcdefgh")),
+        veces(2, num(40), {asignar(3, "t", bin("+", var("t"), var("t")))}),
+    }));
+    ESPERAR(d.in->huboError());
+    ESPERAR(contiene(d.in->error().mensaje, "demasiado largo"));
+}
+
+PRUEBA("interprete: listas enormes (agregar, concatenar, crear) dan error legible") {
+    // el limite de pasos (1 000 000) se alcanza antes que el de elementos; con mas pasos salta el tope
+    Programa p = prog({
+        crearLista(1, "l", {num(1)}),
+        veces(2, num(40), {asignar(3, "l", bin("+", var("l"), var("l")))}),
+    });
+    Corrida b(p);
+    ESPERAR(b.in->huboError());
+    ESPERAR(contiene(b.in->error().mensaje, "demasiado grande"));
+    Programa q = prog({
+        crearLista(1, "l", {num(1)}),
+        mientras(2, lg(true), {agregar(3, "l", num(1))}),
+    });
+    ESFalsa es;
+    Interprete in(q, es);
+    in.limite_pasos = 5000000;
+    in.ejecutarTodo();
+    ESPERAR(in.huboError());
+    ESPERAR(contiene(in.error().mensaje, "demasiado grande"));
+    ESPERAR_IGUAL(in.error().linea, 3);
+}
+
+PRUEBA("interprete: listas anidadas muy profundas se limitan a 100 niveles") {
+    Corrida c(prog({
+        crearLista(1, "l", {}),
+        para(2, "i", num(1), num(100000), nullptr, {crearLista(3, "l", {var("l")})}),
+    }));
+    ESPERAR(c.in->huboError());
+    ESPERAR(contiene(c.in->error().mensaje, "profundidad"));
+    ESPERAR_IGUAL(c.in->error().linea, 3);
+    // agregar una lista a si misma tambien se limita
+    Corrida d(prog({
+        crearLista(1, "l", {}),
+        para(2, "i", num(1), num(100000), nullptr, {agregar(3, "l", var("l"))}),
+    }));
+    ESPERAR(d.in->huboError());
+    ESPERAR(!d.in->error().mensaje.empty());
+    // y la doble copia (l = [l, l]) se detiene por tamano o profundidad sin agotar memoria
+    Corrida e(prog({
+        crearLista(1, "l", {}),
+        para(2, "i", num(1), num(100), nullptr, {crearLista(3, "l", {var("l"), var("l")})}),
+    }));
+    ESPERAR(e.in->huboError());
+    // la profundidad normal sigue funcionando
+    Corrida g(prog({
+        crearLista(1, "l", {}),
+        para(2, "i", num(1), num(50), nullptr, {crearLista(3, "l", {var("l")})}),
+        escribir(4, {longi(var("l"))}),
+    }));
+    ESPERAR(!g.in->huboError());
+}
+
+PRUEBA("interprete: Repetir con un numero gigante termina como bucle infinito, no en silencio") {
+    Corrida c(prog({veces(1, num(3000000000.0), {asignar(2, "x", num(1))}), escribir(3, {txt("fin")})}));
+    ESPERAR(c.in->huboError());
+    ESPERAR(contiene(c.in->error().mensaje, "bucle infinito"));
+    Corrida d(prog({veces(1, num(1e300), {asignar(2, "x", num(1))})}));
+    ESPERAR(d.in->huboError());
+    ESPERAR(contiene(d.in->error().mensaje, "bucle infinito"));
+    Corrida e(prog({veces(1, num(3), {escribir(2, {txt("a")})})}));
+    ESPERAR(!e.in->huboError());
+    ESPERAR_IGUAL(e.es.salida.size(), static_cast<size_t>(3));
+}
+
+PRUEBA("interprete: aleatorio valida el rango antes de convertir") {
+    Corrida c(prog({asignar(1, "x", llam("aleatorio", {num(1), num(1e300)}))}));
+    ESPERAR(c.in->huboError());
+    ESPERAR(contiene(c.in->error().mensaje, "demasiado grandes"));
+    Corrida d(prog({asignar(1, "x", llam("aleatorio", {num(-1e300), num(5)}))}));
+    ESPERAR(d.in->huboError());
+    Corrida e(prog({asignar(1, "x", llam("aleatorio", {num(3), num(3)})), escribir(2, {var("x")})}));
+    ESPERAR(!e.in->huboError());
+    ESPERAR_IGUAL(unir(e.es.salida), std::string("3"));
+}

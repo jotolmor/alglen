@@ -13,6 +13,8 @@
 #include <cctype>
 #include <cmath>
 #include <cstdlib>
+#include <exception>
+#include <new>
 #include <memory>
 #include <random>
 #include <vector>
@@ -32,6 +34,40 @@ struct NeedCall {
 };
 
 [[noreturn]] void fallar(const std::string& m) { throw ErrorAlg{m}; }
+
+// ---------- topes de memoria (evitan std::bad_alloc y desbordes de pila) ----------
+const size_t kMaxTexto = 10000000;   // caracteres (bytes) por texto
+const size_t kMaxLista = 1000000;    // elementos por lista
+const size_t kMaxNodos = 5000000;    // valores en total dentro de una lista (anidadas incluidas)
+const int kMaxProfundidad = 100;     // niveles de listas dentro de listas
+
+void limitarTexto(size_t n) {
+    if (n > kMaxTexto) fallar("El texto resultante es demasiado largo (más de 10 000 000 caracteres)");
+}
+
+void limitarLista(size_t n) {
+    if (n > kMaxLista) fallar("La lista es demasiado grande (más de 1 000 000 elementos)");
+}
+
+// Cuenta los valores de v (listas anidadas incluidas) parando al pasar de "tope".
+size_t contarNodos(const Valor& v, size_t tope) {
+    size_t n = 1;
+    if (v.tipo == Valor::Tipo::Lista)
+        for (const Valor& e : v.lista) {
+            n += contarNodos(e, tope);
+            if (n > tope) return n;
+        }
+    return n;
+}
+
+// Comprueba que la lista v puede meterse dentro de una lista que ya tiene "actuales" valores.
+void validarElemento(const Valor& v, size_t actuales) {
+    if (v.tipo != Valor::Tipo::Lista) return;
+    if (v.profundidad() + 1 > kMaxProfundidad)
+        fallar("Las listas están anidadas a demasiada profundidad (máximo 100 niveles)");
+    if (actuales + contarNodos(v, kMaxNodos) > kMaxNodos)
+        fallar("Las listas contienen demasiados valores en total (más de 5 000 000)");
+}
 
 // ---------- utilidades de texto ----------
 
@@ -186,7 +222,7 @@ struct Interprete::Impl {
         size_t idx = 0;
         const Nodo* nodo = nullptr;  // bucles
         double a = 0, b = 0, c = 0;  // Para: desde, hasta, paso
-        long cnt = 0;                // Para: iteraciones hechas; Veces: restantes
+        long long cnt = 0;           // Para: iteraciones hechas; Veces: restantes
     };
     struct Frame {
         std::map<std::string, Valor> vars;
@@ -341,7 +377,11 @@ struct Interprete::Impl {
         }
         Valor l = eval(*e.args[0], f);
         Valor r = eval(*e.args[1], f);
-        if (op == "&") return Valor::deTexto(l.aTexto() + r.aTexto());
+        if (op == "&") {
+            std::string a = l.aTexto(), b = r.aTexto();
+            limitarTexto(a.size() + b.size());
+            return Valor::deTexto(a + b);
+        }
         if (op == "==") return Valor::deLogico(igual(l, r));
         if (op == "!=") return Valor::deLogico(!igual(l, r));
         if (op == "<" || op == "<=" || op == ">" || op == ">=") {
@@ -359,9 +399,15 @@ struct Interprete::Impl {
             return Valor::deLogico(cmp >= 0);
         }
         if (op == "+") {
-            if (l.tipo == Valor::Tipo::Texto || r.tipo == Valor::Tipo::Texto)
-                return Valor::deTexto(l.aTexto() + r.aTexto());
+            if (l.tipo == Valor::Tipo::Texto || r.tipo == Valor::Tipo::Texto) {
+                std::string a = l.aTexto(), b = r.aTexto();
+                limitarTexto(a.size() + b.size());
+                return Valor::deTexto(a + b);
+            }
             if (l.tipo == Valor::Tipo::Lista && r.tipo == Valor::Tipo::Lista) {
+                limitarLista(l.lista.size() + r.lista.size());
+                if (contarNodos(l, kMaxNodos) + contarNodos(r, kMaxNodos) > kMaxNodos)
+                    fallar("Las listas contienen demasiados valores en total (más de 5 000 000)");
                 Valor res = l;
                 res.lista.insert(res.lista.end(), r.lista.begin(), r.lista.end());
                 return res;
@@ -448,6 +494,8 @@ struct Interprete::Impl {
             if (a.size() == 1) hi = numero(a[0]);
             else { lo = numero(a[0]); hi = numero(a[1]); }
             if (!esEntero(lo) || !esEntero(hi)) fallar("Los límites de aleatorio deben ser números enteros");
+            if (std::fabs(lo) > 9e15 || std::fabs(hi) > 9e15)
+                fallar("Los límites de aleatorio son demasiado grandes (máximo 9 000 000 000 000 000)");
             long long l = std::llround(lo), h = std::llround(hi);
             if (l > h) fallar("En aleatorio el primer límite no puede ser mayor que el segundo");
             std::uniform_int_distribution<long long> d(l, h);
@@ -455,7 +503,9 @@ struct Interprete::Impl {
         }
         if (n == "texto") {
             aridad(nombreOrig, a.size(), 1, 1);
-            return Valor::deTexto(a[0].aTexto());
+            std::string t = a[0].aTexto();
+            limitarTexto(t.size());
+            return Valor::deTexto(t);
         }
         if (n == "numero") {
             aridad(nombreOrig, a.size(), 1, 1);
@@ -523,19 +573,22 @@ struct Interprete::Impl {
         curLinea = lineaInterna();
         size_t fi = frames.size() - 1;
         try {
-            ejecutar(fi);
+            try {
+                ejecutar(fi);
+            } catch (NeedCall& nc) {
+                iniciarLlamada(*nc.fn, nc.expr->nombre, nc.args, nc.expr, "", curLinea);
+            }
+            settle();
         } catch (ErrorAlg& e) {
             setError(curLinea, e.msg);
             return false;
-        } catch (NeedCall& nc) {
-            try {
-                iniciarLlamada(*nc.fn, nc.expr->nombre, nc.args, nc.expr, "", curLinea);
-            } catch (ErrorAlg& e) {
-                setError(curLinea, e.msg);
-                return false;
-            }
+        } catch (const std::bad_alloc&) {
+            setError(curLinea, "Memoria insuficiente: el algoritmo usa demasiados datos (textos o listas demasiado grandes)");
+            return false;
+        } catch (const std::exception& e) {
+            setError(curLinea, std::string("Memoria insuficiente o fallo interno: ") + e.what());
+            return false;
         }
-        settle();
         return !hayError;
     }
 
@@ -597,6 +650,7 @@ struct Interprete::Impl {
                 Valor v = eval(expr(1), f);
                 Valor& lst = listaVar(n.nombre, f);
                 size_t pos = indiceValido(iv, lst.lista.size(), n.nombre);
+                validarElemento(v, v.tipo == Valor::Tipo::Lista ? contarNodos(lst, kMaxNodos) : 0);
                 avanzar(fi);
                 lst.lista[pos] = std::move(v);
                 break;
@@ -621,7 +675,13 @@ struct Interprete::Impl {
                 Valor v = eval(expr(0), f);
                 double d = numero(v);
                 if (!esEntero(d) && d < 0) d = 0;
-                long cnt = d < 0 ? 0 : static_cast<long>(std::floor(d + 1e-9));
+                long long cnt = 0;
+                if (d >= 0) {
+                    // un numero enorme no cabe en un entero: se usa el limite de pasos para que
+                    // termine en "parece un bucle infinito"
+                    cnt = d > static_cast<double>(yo.limite_pasos) ? static_cast<long long>(yo.limite_pasos) + 1
+                                                                   : static_cast<long long>(std::floor(d + 1e-9));
+                }
                 avanzar(fi);
                 if (cnt > 0) {
                     Ctx c;
@@ -676,7 +736,14 @@ struct Interprete::Impl {
             }
             case Nodo::Clase::CrearLista: {
                 Valor l = Valor::deLista();
-                for (auto& e : n.exprs) l.lista.push_back(eval(*e, f));
+                limitarLista(n.exprs.size());
+                size_t nodos = 0;
+                for (auto& e : n.exprs) {
+                    Valor v = eval(*e, f);
+                    validarElemento(v, nodos);
+                    nodos += v.tipo == Valor::Tipo::Lista ? contarNodos(v, kMaxNodos) : 1;
+                    l.lista.push_back(std::move(v));
+                }
                 avanzar(fi);
                 f.vars[n.nombre] = std::move(l);
                 break;
@@ -684,6 +751,8 @@ struct Interprete::Impl {
             case Nodo::Clase::AgregarLista: {
                 Valor v = eval(expr(0), f);
                 Valor& lst = listaVar(n.nombre, f);
+                limitarLista(lst.lista.size() + 1);
+                validarElemento(v, v.tipo == Valor::Tipo::Lista ? contarNodos(lst, kMaxNodos) : 0);
                 avanzar(fi);
                 lst.lista.push_back(std::move(v));
                 break;

@@ -398,11 +398,73 @@ PRUEBA("exportar: Para ascendente, con paso y descendente") {
     p.instrucciones.push_back(para("j", num(10), num(1), num(-3), {escribir({var("j")})}));
     p.instrucciones.push_back(para("k", num(0), num(10), num(5), {escribir({var("k")})}));
     std::string c = exportarCpp(p), y = exportarPython(p);
-    ESPERAR(tiene(c, "for (i = 1; i <= 3; ++i) {"));
-    ESPERAR(tiene(c, "j >= 1"));
+    ESPERAR(tiene(c, "al_k"));
     ESPERAR(tiene(y, "for i in range(1, 4):"));
     ESPERAR(tiene(y, "range(10, 0, -3)"));
     ejecutaAmbos("para", p, "", "1\n2\n3\n10\n7\n4\n1\n0\n5\n10\n");
+}
+
+PRUEBA("exportar: regresion - bucles como el interprete") {
+    // el contador queda con el ultimo valor que tomo (3), no 4
+    {
+        Programa p;
+        p.instrucciones.push_back(para("i", num(1), num(3), nullptr, {}));
+        p.instrucciones.push_back(escribir({var("i")}));
+        ejecutaAmbos("reg_para_fin", p, "", "3\n");
+    }
+    // modificar el contador en el cuerpo no cambia el numero de vueltas
+    {
+        Programa p;
+        p.instrucciones.push_back(para("i", num(1), num(3), nullptr,
+                                       {escribir({var("i")}), asignar("i", bin("+", var("i"), num(10)))}));
+        ejecutaAmbos("reg_para_mod", p, "", "1\n2\n3\n");
+    }
+    // pasos decimales: 0, 0.1, 0.2, 0.3 (4 vueltas, con tolerancia)
+    {
+        Programa p;
+        p.instrucciones.push_back(para("x", num(0), num(0.3), num(0.1), {escribir({var("x")})}));
+        ejecutaAmbos("reg_para_dec", p, "", "0\n0.1\n0.2\n0.3\n");
+    }
+    // Repetir 2.5 veces: 2 vueltas
+    {
+        Programa p;
+        p.instrucciones.push_back(veces(num(2.5), {escribir({txt("x")})}));
+        ejecutaAmbos("reg_veces_dec", p, "", "x\nx\n");
+    }
+    {
+        Programa p;
+        p.instrucciones.push_back(asignar("n", num(2.5)));
+        p.instrucciones.push_back(veces(var("n"), {escribir({txt("y")})}));
+        ejecutaAmbos("reg_veces_var", p, "", "y\ny\n");
+    }
+}
+
+PRUEBA("exportar: regresion - aleatorio con un argumento") {
+    Programa p;
+    p.instrucciones.push_back(para("i", num(1), num(20), nullptr,
+                                   {si(bin("o", bin("<", llam("aleatorio", {num(1)}), num(1)),
+                                           bin(">", llam("aleatorio", {num(1)}), num(1))),
+                                       {escribir({txt("mal")})})}));
+    p.instrucciones.push_back(escribir({txt("ok")}));
+    ejecutaAmbos("reg_aleatorio1", p, "", "ok\n");
+}
+
+PRUEBA("exportar: regresion - entrada con coma decimal") {
+    Programa p;
+    p.instrucciones.push_back(leer("x"));
+    p.instrucciones.push_back(escribir({bin("+", var("x"), num(1))}));
+    ejecutaAmbos("reg_coma", p, "3,5\n", "4.5\n");
+    ejecutaAmbos("reg_coma_esp", p, "  2,5 \n", "3.5\n");
+}
+
+PRUEBA("exportar: regresion - textos UTF-8") {
+    Programa p;
+    p.instrucciones.push_back(asignar("t", txt("a\xC3\xB1o")));
+    p.instrucciones.push_back(escribir({lon(var("t"))}));
+    p.instrucciones.push_back(escribir({elem(var("t"), num(2))}));
+    p.instrucciones.push_back(escribir({llam("mayusculas", {var("t")})}));
+    p.instrucciones.push_back(escribir({llam("minusculas", {txt("\xC3\x81RBOL \xC3\x91")})}));
+    ejecutaAmbos("reg_utf8", p, "", "3\n\xC3\xB1\nA\xC3\x91O\n\xC3\xA1rbol \xC3\xB1\n");
 }
 
 PRUEBA("exportar: Para con limites y paso variables") {

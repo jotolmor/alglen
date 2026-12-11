@@ -1,4 +1,5 @@
 // Pruebas del analizador (Task 2)
+#include <chrono>
 #include <cstdio>
 #include <set>
 #include <string>
@@ -978,4 +979,79 @@ PRUEBA("parser: frases extra del manual (comparaciones sueltas, indices, llamada
     };
     for (const auto& c : casos) ESPERAR_IGUAL(d1(c.f), std::string(c.esperado));
     ESPERAR_IGUAL(d1("Definir función f:\n    Devolver 0.\n"), std::string("\nfn DefinirFuncion f {Devolver [0]}"));
+}
+
+// ------------------------------------------------------------------ robustez (revision independiente)
+namespace {
+std::string repetir(const std::string& s, int n) {
+    std::string r;
+    r.reserve(s.size() * static_cast<size_t>(n));
+    for (int i = 0; i < n; ++i) r += s;
+    return r;
+}
+bool hayMensaje(const R& r, const std::string& trozo) {
+    for (const auto& d : r.diag)
+        if (d.mensaje.find(trozo) != std::string::npos) return true;
+    return false;
+}
+double segundos(std::chrono::steady_clock::time_point a) {
+    return std::chrono::duration<double>(std::chrono::steady_clock::now() - a).count();
+}
+}  // namespace
+
+PRUEBA("parser: expresiones planas larguisimas dan un error claro (sin desbordar la pila)") {
+    const char* ops[] = {" + 1", " - 1", " * 1", " / 1", " & 1", " mas 1"};
+    for (const char* op : ops) {
+        R r = analizar("Poner x en 1" + repetir(op, 6000) + "\n");
+        ESPERAR(r.errores() > 0);
+        ESPERAR(hayMensaje(r, "demasiado larga"));
+    }
+    R y = analizar("Poner x en verdadero" + repetir(" y verdadero", 6000) + "\n");
+    ESPERAR(hayMensaje(y, "demasiado larga"));
+    R o = analizar("Poner x en falso" + repetir(" o falso", 6000) + "\n");
+    ESPERAR(hayMensaje(o, "demasiado larga"));
+    // una expresion larga pero razonable sigue funcionando, y el contador se reinicia en cada linea
+    R ok = analizar(repetir("Poner x en 1" + repetir(" + 1", 250) + "\n", 5));
+    ESPERAR_IGUAL(ok.errores(), 0);
+    ESPERAR_IGUAL(ok.prog.instrucciones.size(), static_cast<size_t>(5));
+}
+
+PRUEBA("parser: cadenas largas de «Si no, si» se cortan con un mensaje que sugiere Según") {
+    std::string f = "Si x es 0, mostrar 0.\n";
+    for (int i = 1; i < 2000; ++i) f += "Si no, si x es " + std::to_string(i) + ", mostrar " + std::to_string(i) + ".\n";
+    R r = analizar(f);
+    ESPERAR(r.errores() > 0);
+    ESPERAR(hayMensaje(r, "Según"));
+    std::string g = "Si x es 0, mostrar 0.\n";
+    for (int i = 1; i < 200; ++i) g += "Si no, si x es " + std::to_string(i) + ", mostrar " + std::to_string(i) + ".\n";
+    ESPERAR_IGUAL(analizar(g).errores(), 0);
+}
+
+PRUEBA("parser: miles de lineas erroneas y lineas gigantes no hacen lento a sugerir()") {
+    auto t0 = std::chrono::steady_clock::now();
+    R r = analizar(repetir("blah bleh bluh 12345\n", 5000));
+    ESPERAR_IGUAL(r.errores(), 5000);
+    int con = 0;
+    for (const auto& d : r.diag)
+        if (!d.sugerencia.empty()) ++con;
+    ESPERAR(con <= 20);
+    ESPERAR(segundos(t0) < 2.0);
+    t0 = std::chrono::steady_clock::now();
+    std::string s = sugerir("mostar " + repetir("abcde ", 60000));
+    ESPERAR(segundos(t0) < 1.0);
+    ESPERAR(!s.empty());  // la primera palabra se parece a «Mostrar»
+}
+
+PRUEBA("parser: una funcion llamada como una predefinida avisa (sin ser error)") {
+    const char* nombres[] = {"len", "largo", "tamano", "resto", "potencia", "longitud", "raiz"};
+    for (const char* nm : nombres) {
+        R r = analizar(std::string("Definir función ") + nm + " con a:\n    Devolver a.\n");
+        ESPERAR_IGUAL(r.errores(), 0);
+        bool aviso = false;
+        for (const auto& d : r.diag)
+            if (!d.esError && d.mensaje.find("coincide con una función predefinida") != std::string::npos) aviso = true;
+        ESPERAR(aviso);
+    }
+    R normal = analizar("Definir función doble con a:\n    Devolver a * 2.\n");
+    ESPERAR(normal.diag.empty());
 }
