@@ -40,3 +40,6 @@ mingw32-make alglen    # genera build/alglen.exe
 - `tools/` — generador del icono.
 
 Versión actual: 0.2.
+
+## Licencia
+MIT (ver [LICENSE](LICENSE)).
