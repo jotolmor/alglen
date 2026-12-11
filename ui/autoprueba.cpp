@@ -63,17 +63,34 @@ bool esperar(Ventana& v, bool (*cond)(Ventana&), int ms) {
     return cond(v);
 }
 
-std::wstring textoEditor(Ventana& v) { return aAncha(v.editor_.texto()); }
+std::wstring textoEditor(Ventana& v) { return aAncha(v.editor().texto()); }
 
 void ponerCodigo(Ventana& v, const char* utf8) {
-    v.editor_.ponerTexto(utf8);
+    v.editor().ponerTexto(utf8);
     v.analizar();
+}
+
+// Crea el bloque DROPFILES (rutas separadas por NUL y doble NUL final) que recibe WM_DROPFILES.
+HGLOBAL crearDrop(const std::vector<std::wstring>& rutas) {
+    size_t chars = 1;
+    for (const auto& r : rutas) chars += r.size() + 1;
+    HGLOBAL g = GlobalAlloc(GHND, sizeof(DROPFILES) + chars * sizeof(wchar_t));
+    DROPFILES* df = reinterpret_cast<DROPFILES*>(GlobalLock(g));
+    df->pFiles = sizeof(DROPFILES);
+    df->fWide = TRUE;
+    wchar_t* p = reinterpret_cast<wchar_t*>(reinterpret_cast<char*>(df) + sizeof(DROPFILES));
+    for (const auto& r : rutas) {
+        memcpy(p, r.c_str(), r.size() * sizeof(wchar_t));
+        p += r.size() + 1;
+    }
+    GlobalUnlock(g);
+    return g;
 }
 
 }  // namespace
 
 int ejecutarAutoprueba(const std::wstring& salida) {
-    Ventana* pv = Ventana::crear(SW_SHOWNORMAL, L"");
+    Ventana* pv = Ventana::crear(SW_SHOWNORMAL, {});
     if (!pv) return 2;
     Ventana& v = *pv;
     v.procesarMensajes(500);
@@ -106,20 +123,20 @@ int ejecutarAutoprueba(const std::wstring& salida) {
     foto("promedio_editado");
 
     // 2. el resaltado no ensucia el historial de deshacer
-    v.editor_.ponerTexto("Mostrar 1");
+    v.editor().ponerTexto("Mostrar 1");
     v.procesarMensajes(300);
-    SendMessageW(v.editor_.edicion(), EM_SETSEL, 9, 9);
-    SendMessageW(v.editor_.edicion(), EM_REPLACESEL, TRUE, (LPARAM)L"2");
+    SendMessageW(v.editor().edicion(), EM_SETSEL, 9, 9);
+    SendMessageW(v.editor().edicion(), EM_REPLACESEL, TRUE, (LPARAM)L"2");
     v.procesarMensajes(500);   // deja pasar el repintado con colores
     marca(textoEditor(v) == L"Mostrar 12", "texto tras escribir = Mostrar 12");
-    v.editor_.deshacer();
+    v.editor().deshacer();
     v.procesarMensajes(100);
     marca(textoEditor(v) == L"Mostrar 1", "deshacer revierte lo escrito (no solo el formato)");
-    marca(v.editor_.texto() == "Mostrar 1", "texto UTF-8 sin saltos sobrantes");
+    marca(v.editor().texto() == "Mostrar 1", "texto UTF-8 sin saltos sobrantes");
 
     // 3. tildes y enie sobreviven al viaje editor -> UTF-8
-    v.editor_.ponerTexto("Mostrar \"a\xC3\xB1o \xC3\xA1\xC3\xA9\xC3\xAD\xC3\xB3\xC3\xBA\".\n");
-    marca(v.editor_.texto() == "Mostrar \"a\xC3\xB1o \xC3\xA1\xC3\xA9\xC3\xAD\xC3\xB3\xC3\xBA\".\n", "UTF-8 con tildes y enie intacto");
+    v.editor().ponerTexto("Mostrar \"a\xC3\xB1o \xC3\xA1\xC3\xA9\xC3\xAD\xC3\xB3\xC3\xBA\".\n");
+    marca(v.editor().texto() == "Mostrar \"a\xC3\xB1o \xC3\xA1\xC3\xA9\xC3\xAD\xC3\xB3\xC3\xBA\".\n", "UTF-8 con tildes y enie intacto");
 
     // 4. ejecutar con entrada (F5)
     ponerCodigo(v, "Pedir al usuario \"Nombre:\" y guardarlo en n.\nMostrar \"Hola\", n.\n");
@@ -164,25 +181,25 @@ int ejecutarAutoprueba(const std::wstring& salida) {
     bool hayError = false;
     for (const auto& d : v.diagnosticos()) hayError = hayError || d.esError;
     marca(hayError, "frase desconocida produce un diagnostico");
-    marca(!v.editor_.mensajeDeLinea(2).empty(), "la linea 2 queda marcada en el editor");
+    marca(!v.editor().mensajeDeLinea(2).empty(), "la linea 2 queda marcada en el editor");
     v.comandoEjecutar();
     v.procesarMensajes(300);
     marca(v.consola_.textoPlano().find(L"Línea 2") != std::wstring::npos, "la consola muestra el error con su linea");
     foto("error");
 
     // 8. autocompletado
-    v.editor_.ponerTexto("Mos");
-    SetFocus(v.editor_.edicion());
-    SendMessageW(v.editor_.edicion(), EM_SETSEL, 3, 3);
-    v.editor_.autocompletar();
+    v.editor().ponerTexto("Mos");
+    SetFocus(v.editor().edicion());
+    SendMessageW(v.editor().edicion(), EM_SETSEL, 3, 3);
+    v.editor().autocompletar();
     v.procesarMensajes(150);
-    marca(v.editor_.popupVisible(), "Ctrl+Espacio abre la lista de autocompletado");
+    marca(v.editor().popupVisible(), "Ctrl+Espacio abre la lista de autocompletado");
     {
         std::wstring r = salida + L".autocompletar_lista.png";
-        marca(v.editor_.popup() && capturar(v.editor_.popup(), r), "captura de la lista emergente");
+        marca(v.editor().popup() && capturar(v.editor().popup(), r), "captura de la lista emergente");
     }
-    SendMessageW(v.editor_.edicion(), WM_KEYDOWN, VK_ESCAPE, 0);
-    marca(!v.editor_.popupVisible(), "Esc cierra la lista");
+    SendMessageW(v.editor().edicion(), WM_KEYDOWN, VK_ESCAPE, 0);
+    marca(!v.editor().popupVisible(), "Esc cierra la lista");
 
     // 9. exportar PNG
     ponerCodigo(v, "Poner x en 1.\nSi x es mayor que 0, mostrar \"positivo\".\n");
@@ -208,59 +225,52 @@ int ejecutarAutoprueba(const std::wstring& salida) {
     {
         std::wstring tmp = salida + L".tmp.alg";
         const char* codigo = "Algoritmo: a\xC3\xB1o \xC3\xA1\xC3\xA9\xC3\xAD\xC3\xB3\xC3\xBA\nMostrar \"ni\xC3\xB1o\".\n";
-        v.editor_.ponerTexto(codigo);
+        v.editor().ponerTexto(codigo);
         marca(v.guardarEn(tmp), "guardar escribe el archivo");
-        v.editor_.ponerTexto("");
+        marca(v.cerrarPestana(v.indiceActivo(), false) && v.numPestanas() == 1 && v.rutaActiva().empty(),
+              "cerrar la unica pestana deja una 'Sin titulo' vacia");
         marca(v.abrirArchivo(tmp), "abrir lee el archivo");
-        marca(v.editor_.texto() == codigo, "guardar y abrir conserva tildes y enie (UTF-8)");
+        marca(v.editor().texto() == codigo, "guardar y abrir conserva tildes y enie (UTF-8)");
+        marca(v.numPestanas() == 1, "abrir reutiliza la 'Sin titulo' vacia (sigue habiendo 1 pestana)");
         DeleteFileW(tmp.c_str());
     }
 
     // 12b. arrastrar y soltar un .alg: sobre la ventana (WM_DROPFILES) y sobre el editor (EN_DROPFILES)
     {
         std::wstring tmp = salida + L".drop.alg";
-        marca(v.guardarEn(tmp), "soltar: preparar archivo");   // deja el editor limpio
-        auto crearDrop = [&](const std::wstring& ruta) {
-            size_t bytes = sizeof(DROPFILES) + (ruta.size() + 2) * sizeof(wchar_t);
-            HGLOBAL g = GlobalAlloc(GHND, bytes);
-            DROPFILES* df = reinterpret_cast<DROPFILES*>(GlobalLock(g));
-            df->pFiles = sizeof(DROPFILES);
-            df->fWide = TRUE;
-            memcpy(reinterpret_cast<char*>(df) + sizeof(DROPFILES), ruta.c_str(), ruta.size() * sizeof(wchar_t));
-            GlobalUnlock(g);
-            return g;
-        };
-        v.editor_.ponerTexto("");
-        v.editor_.marcarLimpio();
-        SendMessageW(v.hwnd_, WM_DROPFILES, (WPARAM)crearDrop(tmp), 0);
-        marca(v.editor_.texto().find("Mostrar") != std::string::npos, "soltar sobre la ventana abre el archivo");
+        v.editor().ponerTexto("Mostrar \"soltado\".\n");
+        marca(v.guardarEn(tmp), "soltar: preparar archivo");
+        v.cerrarPestana(v.indiceActivo(), false);   // queda una 'Sin titulo' vacia
+        SendMessageW(v.hwnd_, WM_DROPFILES, (WPARAM)crearDrop({tmp}), 0);
+        marca(v.editor().texto().find("Mostrar") != std::string::npos && v.rutaActiva() == tmp,
+              "soltar sobre la ventana abre el archivo");
 
-        v.editor_.ponerTexto("");
-        v.editor_.marcarLimpio();
-        HGLOBAL g2 = crearDrop(tmp);
+        v.cerrarPestana(v.indiceActivo(), false);
+        HGLOBAL g2 = crearDrop({tmp});
         ENDROPFILES nd = {};
-        nd.nmhdr.hwndFrom = v.editor_.edicion();
+        nd.nmhdr.hwndFrom = v.editor().edicion();
         nd.nmhdr.idFrom = 1;
         nd.nmhdr.code = EN_DROPFILES;
         nd.hDrop = (HANDLE)g2;
-        LRESULT r = SendMessageW(v.editor_.hwnd(), WM_NOTIFY, 1, (LPARAM)&nd);
+        LRESULT r = SendMessageW(v.editor().hwnd(), WM_NOTIFY, 1, (LPARAM)&nd);
         v.procesarMensajes(300);
         marca(r == 1, "soltar sobre el editor: se gestiona (el control no inserta la ruta)");
-        marca(v.editor_.texto().find("Mostrar") != std::string::npos, "soltar sobre el editor abre el archivo");
+        marca(v.editor().texto().find("Mostrar") != std::string::npos, "soltar sobre el editor abre el archivo");
         GlobalFree(g2);
+        v.cerrarPestana(v.indiceActivo(), false);
         DeleteFileW(tmp.c_str());
     }
 
     // 13. divisor arrastrable
     {
         RECT antes, despues;
-        GetWindowRect(v.editor_.hwnd(), &antes);
+        GetWindowRect(v.editor().hwnd(), &antes);
         RECT d = v.divisorVertical();
         LPARAM inicio = MAKELPARAM(d.left + 2, d.top + 60);
         SendMessageW(v.hwnd_, WM_LBUTTONDOWN, MK_LBUTTON, inicio);
         SendMessageW(v.hwnd_, WM_MOUSEMOVE, MK_LBUTTON, MAKELPARAM(d.left + 202, d.top + 60));
         SendMessageW(v.hwnd_, WM_LBUTTONUP, 0, MAKELPARAM(d.left + 202, d.top + 60));
-        GetWindowRect(v.editor_.hwnd(), &despues);
+        GetWindowRect(v.editor().hwnd(), &despues);
         marca(despues.right - despues.left > antes.right - antes.left + 100, "arrastrar el divisor ensancha el editor");
     }
 
@@ -296,13 +306,14 @@ int ejecutarAutoprueba(const std::wstring& salida) {
         if (h != INVALID_HANDLE_VALUE) {
             do {
                 ++n;
-                v.abrirArchivo(dir + fd.cFileName);
+                v.abrirArchivo(dir + fd.cFileName);   // abre en una pestana (la vacia se reutiliza)
                 bool err = false;
                 for (const auto& d : v.diagnosticos()) err = err || d.esError;
                 if (err) {
                     ++malos;
                     g_log += "       con errores: " + aUtf8(fd.cFileName) + "\n";
                 }
+                v.cerrarPestana(v.indiceActivo(), false);
             } while (FindNextFileW(h, &fd));
             FindClose(h);
         }
@@ -311,13 +322,13 @@ int ejecutarAutoprueba(const std::wstring& salida) {
 
     // 17. buscar y reemplazar (dialogo no modal, F3, deshacer, mayusculas/tildes)
     {
-        auto sel = [&]() { return v.editor_.seleccion(); };
-        auto lineaCursor = [&]() { int l = 0, c = 0; v.editor_.posicion(l, c); return l; };
+        auto sel = [&]() { return v.editor().seleccion(); };
+        auto lineaCursor = [&]() { int l = 0, c = 0; v.editor().posicion(l, c); return l; };
         auto contiene = [](const std::wstring& t, const wchar_t* s) { return t.find(s) != std::wstring::npos; };
         Buscador& B = v.buscador_;
 
-        v.editor_.ponerTexto("Hola mundo\nhola de nuevo\nHOLA otra vez\nAdi\xC3\xB3s\n");
-        SendMessageW(v.editor_.edicion(), EM_SETSEL, 0, 0);
+        v.editor().ponerTexto("Hola mundo\nhola de nuevo\nHOLA otra vez\nAdi\xC3\xB3s\n");
+        SendMessageW(v.editor().edicion(), EM_SETSEL, 0, 0);
         v.comandoMenu(ID_EDITAR_BUSCAR);
         v.procesarMensajes(150);
         HWND dlg = FindWindowW(L"AlglenBuscar", nullptr);
@@ -346,68 +357,68 @@ int ejecutarAutoprueba(const std::wstring& salida) {
 
         // distinguir mayusculas
         B.establecer(L"hola", L"", true, false);
-        marca(v.editor_.contarCoincidencias(L"hola", OpcionesBusqueda{true, false}) == 1, "Coincidir mayusculas: solo 'hola' minuscula");
-        SendMessageW(v.editor_.edicion(), EM_SETSEL, 0, 0);
+        marca(v.editor().contarCoincidencias(L"hola", OpcionesBusqueda{true, false}) == 1, "Coincidir mayusculas: solo 'hola' minuscula");
+        SendMessageW(v.editor().edicion(), EM_SETSEL, 0, 0);
         B.pulsar(ID_BUS_SIGUIENTE);
         marca(sel() == L"hola" && lineaCursor() == 2, "Coincidir mayusculas: salta a la unica coincidencia");
 
         // palabra completa
-        v.editor_.ponerTexto("casa casas casaca\ncasa");
-        marca(v.editor_.contarCoincidencias(L"casa", OpcionesBusqueda{false, false}) == 4, "sin palabra completa: 4 'casa'");
-        marca(v.editor_.contarCoincidencias(L"casa", OpcionesBusqueda{false, true}) == 2, "palabra completa: solo 2 'casa'");
+        v.editor().ponerTexto("casa casas casaca\ncasa");
+        marca(v.editor().contarCoincidencias(L"casa", OpcionesBusqueda{false, false}) == 4, "sin palabra completa: 4 'casa'");
+        marca(v.editor().contarCoincidencias(L"casa", OpcionesBusqueda{false, true}) == 2, "palabra completa: solo 2 'casa'");
 
         // tildes y enie
-        v.editor_.ponerTexto("\xC3\x91" "and\xC3\xBA \xC3\xB1" "and\xC3\xBA \xC3\x81RBOL \xC3\xA1rbol\n\xC3\xA1rbol\n");
-        marca(v.editor_.contarCoincidencias(L"\u00F1and\u00FA", OpcionesBusqueda{false, false}) == 2, "sin mayusculas: 'ñandú' encuentra 'Ñandú' y 'ñandú'");
-        marca(v.editor_.contarCoincidencias(L"\u00D1AND\u00DA", OpcionesBusqueda{false, false}) == 2, "sin mayusculas: 'ÑANDÚ' tambien");
-        marca(v.editor_.contarCoincidencias(L"\u00C1RBOL", OpcionesBusqueda{false, false}) == 3, "sin mayusculas: 'ÁRBOL' encuentra 'árbol' (3)");
-        marca(v.editor_.contarCoincidencias(L"\u00E1rbol", OpcionesBusqueda{true, false}) == 2, "con mayusculas: 'árbol' solo las minusculas (2)");
-        marca(v.editor_.contarCoincidencias(L"arbol", OpcionesBusqueda{false, false}) == 0, "las tildes si cuentan: 'arbol' no es 'árbol'");
-        SendMessageW(v.editor_.edicion(), EM_SETSEL, 0, 0);
+        v.editor().ponerTexto("\xC3\x91" "and\xC3\xBA \xC3\xB1" "and\xC3\xBA \xC3\x81RBOL \xC3\xA1rbol\n\xC3\xA1rbol\n");
+        marca(v.editor().contarCoincidencias(L"\u00F1and\u00FA", OpcionesBusqueda{false, false}) == 2, "sin mayusculas: 'ñandú' encuentra 'Ñandú' y 'ñandú'");
+        marca(v.editor().contarCoincidencias(L"\u00D1AND\u00DA", OpcionesBusqueda{false, false}) == 2, "sin mayusculas: 'ÑANDÚ' tambien");
+        marca(v.editor().contarCoincidencias(L"\u00C1RBOL", OpcionesBusqueda{false, false}) == 3, "sin mayusculas: 'ÁRBOL' encuentra 'árbol' (3)");
+        marca(v.editor().contarCoincidencias(L"\u00E1rbol", OpcionesBusqueda{true, false}) == 2, "con mayusculas: 'árbol' solo las minusculas (2)");
+        marca(v.editor().contarCoincidencias(L"arbol", OpcionesBusqueda{false, false}) == 0, "las tildes si cuentan: 'arbol' no es 'árbol'");
+        SendMessageW(v.editor().edicion(), EM_SETSEL, 0, 0);
         B.establecer(L"\u00F1and\u00FA", L"", false, false);
         B.pulsar(ID_BUS_SIGUIENTE);
         marca(sel() == L"\u00D1and\u00FA", "el dialogo encuentra 'Ñandú' escribiendo 'ñandú'");
 
         // reemplazar una
         const char* base = "uno dos uno tres uno";
-        v.editor_.ponerTexto(base);
+        v.editor().ponerTexto(base);
         v.procesarMensajes(400);
-        SendMessageW(v.editor_.edicion(), EM_SETSEL, 0, 0);
+        SendMessageW(v.editor().edicion(), EM_SETSEL, 0, 0);
         B.establecer(L"uno", L"1", false, false);
         B.pulsar(ID_BUS_SIGUIENTE);
         B.pulsar(ID_BUS_REEMPLAZAR);
         marca(textoEditor(v) == L"1 dos uno tres uno", "Reemplazar cambia solo la coincidencia actual");
         marca(sel() == L"uno" && contiene(B.etiqueta(), L"Reemplazada"), "Reemplazar pasa a la siguiente coincidencia");
         v.procesarMensajes(500);
-        v.editor_.deshacer();
+        v.editor().deshacer();
         marca(textoEditor(v) == L"uno dos uno tres uno", "Ctrl+Z revierte el reemplazo de una coincidencia");
 
         // reemplazar todo = una sola operacion de deshacer
-        v.editor_.ponerTexto(base);
+        v.editor().ponerTexto(base);
         v.procesarMensajes(400);
         B.establecer(L"uno", L"X", false, false);
         B.pulsar(ID_BUS_REEMPLAZAR_TODO);
         marca(textoEditor(v) == L"X dos X tres X", "Reemplazar todo cambia las 3");
         marca(contiene(B.etiqueta(), L"3 coincidencias"), "Reemplazar todo: la etiqueta dice cuantas");
         v.procesarMensajes(500);   // deja pasar el repintado con colores
-        v.editor_.deshacer();
+        v.editor().deshacer();
         marca(textoEditor(v) == L"uno dos uno tres uno", "UN solo Ctrl+Z revierte todo el Reemplazar todo");
         v.procesarMensajes(300);
         marca(textoEditor(v) == L"uno dos uno tres uno", "el texto sigue intacto tras repintar");
 
         // reemplazar todo con tildes/enie y UTF-8 de vuelta
-        v.editor_.ponerTexto("A\xC3\xB1o A\xC3\x91O ano");
+        v.editor().ponerTexto("A\xC3\xB1o A\xC3\x91O ano");
         B.establecer(L"\u00F1", L"n", false, false);
         B.pulsar(ID_BUS_REEMPLAZAR_TODO);
-        marca(v.editor_.texto() == "Ano AnO ano", "Reemplazar todo: 'ñ' -> 'n' sin distinguir mayusculas");
-        v.editor_.ponerTexto("a b a");
+        marca(v.editor().texto() == "Ano AnO ano", "Reemplazar todo: 'ñ' -> 'n' sin distinguir mayusculas");
+        v.editor().ponerTexto("a b a");
         B.establecer(L"a", L"\u00E1\u00F1", false, false);
         B.pulsar(ID_BUS_REEMPLAZAR_TODO);
-        marca(v.editor_.texto() == "\xC3\xA1\xC3\xB1 b \xC3\xA1\xC3\xB1", "Reemplazar todo con tildes y enie en el reemplazo (UTF-8)");
+        marca(v.editor().texto() == "\xC3\xA1\xC3\xB1 b \xC3\xA1\xC3\xB1", "Reemplazar todo con tildes y enie en el reemplazo (UTF-8)");
 
         // F3 / Mayus+F3 sin tener el dialogo a la vista
-        v.editor_.ponerTexto("uno\ndos\nuno");
-        SendMessageW(v.editor_.edicion(), EM_SETSEL, 0, 0);
+        v.editor().ponerTexto("uno\ndos\nuno");
+        SendMessageW(v.editor().edicion(), EM_SETSEL, 0, 0);
         B.establecer(L"uno", L"", false, false);
         if (dlg) SendMessageW(dlg, WM_CLOSE, 0, 0);
         marca(!B.visible(), "Esc / cerrar oculta el dialogo");
@@ -419,8 +430,8 @@ int ejecutarAutoprueba(const std::wstring& salida) {
         marca(lineaCursor() == 1, "Mayus+F3 retrocede");
 
         // precarga de la seleccion
-        v.editor_.ponerTexto("alfa beta gamma");
-        SendMessageW(v.editor_.edicion(), EM_SETSEL, 5, 9);
+        v.editor().ponerTexto("alfa beta gamma");
+        SendMessageW(v.editor().edicion(), EM_SETSEL, 5, 9);
         v.comandoMenu(ID_EDITAR_REEMPLAZAR);
         v.procesarMensajes(100);
         marca(B.termino() == L"beta", "Ctrl+H precarga la seleccion actual en 'Buscar'");
@@ -434,22 +445,22 @@ int ejecutarAutoprueba(const std::wstring& salida) {
         v.comandoEjecutar();
         marca(esperar(v, [](Ventana& x) { return x.consola_.esperandoEntrada(); }, 4000), "F5 con Leer: queda esperando el dato");
         v.procesarMensajes(200);
-        int le = v.editor_.lineaMarcada(), ld = v.diagrama_.lineaResaltada();
+        int le = v.editor().lineaMarcada(), ld = v.diagrama_.lineaResaltada();
         marca(le == 2, "F5: durante la lectura hay una linea marcada en el editor (linea " + std::to_string(le) + ")");
         marca(ld > 0, "F5: durante la lectura hay una figura marcada en el diagrama (linea " + std::to_string(ld) + ")");
         foto("f5_linea_marcada");
         SetWindowTextW(v.consola_.campo(), L"7");
         SendMessageW(v.consola_.campo(), WM_CHAR, L'\r', 0);
         marca(esperar(v, [](Ventana& x) { return !x.hayEjecucion(); }, 4000), "F5: termina tras responder");
-        marca(v.editor_.lineaMarcada() == 0 && v.diagrama_.lineaResaltada() == 0, "al terminar se quita la marca de linea");
+        marca(v.editor().lineaMarcada() == 0 && v.diagrama_.lineaResaltada() == 0, "al terminar se quita la marca de linea");
 
         // al detener tambien se quita
         v.comandoEjecutar();
         esperar(v, [](Ventana& x) { return x.consola_.esperandoEntrada(); }, 4000);
         v.procesarMensajes(150);
-        bool habia = v.editor_.lineaMarcada() > 0;
+        bool habia = v.editor().lineaMarcada() > 0;
         v.detener(true);
-        marca(habia && v.editor_.lineaMarcada() == 0 && v.diagrama_.lineaResaltada() == 0, "Detener quita la marca de linea");
+        marca(habia && v.editor().lineaMarcada() == 0 && v.diagrama_.lineaResaltada() == 0, "Detener quita la marca de linea");
 
         // programa que corre sin pedir datos: la marca aparece mientras corre (se observa cada 15 ms)
         ponerCodigo(v, "Poner x en 0.\nMientras verdadero:\n    Sumar 1 a x.\n");
@@ -457,7 +468,7 @@ int ejecutarAutoprueba(const std::wstring& salida) {
         bool vista = false, diagVista = false;
         for (int i = 0; i < 40 && v.hayEjecucion(); ++i) {
             v.procesarMensajes(15);
-            if (v.hayEjecucion() && v.ejecucionContinua() && v.editor_.lineaMarcada() > 0) vista = true;
+            if (v.hayEjecucion() && v.ejecucionContinua() && v.editor().lineaMarcada() > 0) vista = true;
             if (v.hayEjecucion() && v.ejecucionContinua() && v.diagrama_.lineaResaltada() > 0) diagVista = true;
         }
         if (vista || v.hayEjecucion()) {
@@ -468,7 +479,7 @@ int ejecutarAutoprueba(const std::wstring& salida) {
         }
         if (v.hayEjecucion()) {
             v.detener(false);
-            marca(v.editor_.lineaMarcada() == 0, "tras detener no queda linea marcada");
+            marca(v.editor().lineaMarcada() == 0, "tras detener no queda linea marcada");
         }
         esperar(v, [](Ventana& x) { return !x.hayEjecucion(); }, 15000);
     }
@@ -498,8 +509,430 @@ int ejecutarAutoprueba(const std::wstring& salida) {
         DeleteFileW(rf.c_str());
     }
 
-    // 16. cerrar
-    v.editor_.marcarLimpio();
+    // 20. pestanas (v0.3): varios documentos abiertos a la vez
+    {
+        auto contiene = [](const std::wstring& t, const wchar_t* s) { return t.find(s) != std::wstring::npos; };
+        auto escribir = [&](Ventana& w, const char* utf8) {   // simula teclear al principio del texto
+            HWND ed = w.editor().edicion();
+            SendMessageW(ed, EM_SETSEL, 0, 0);
+            SendMessageW(ed, EM_REPLACESEL, TRUE, (LPARAM)aAncha(utf8).c_str());
+            w.procesarMensajes(250);
+        };
+        auto leerBytes = [](const std::wstring& ruta) {
+            std::string r;
+            if (FILE* f = _wfopen(ruta.c_str(), L"rb")) {
+                char b[4096];
+                size_t n;
+                while ((n = fread(b, 1, sizeof b, f)) > 0) r.append(b, n);
+                fclose(f);
+            }
+            return r;
+        };
+        auto centro = [](RECT r) { return MAKELPARAM((r.left + r.right) / 2, (r.top + r.bottom) / 2); };
+        std::wstring tA = salida + L".pa.alg", tB = salida + L".pb.alg", tC = salida + L".pc.alg", tD = salida + L".pd.alg";
+        const char* textoA = "Algoritmo: A\nMostrar \"uno\".\n";
+        const char* textoB = "Algoritmo: B\nMostrar \"dos\".\nMostrar \"tres\".\n";
+        int avisos = 0;
+        v.ganchoAviso = [&](const std::wstring&, const std::wstring&) { ++avisos; };
+
+        v.cerrarTodas(false);
+        marca(v.numPestanas() == 1 && v.tituloPestana(0) == L"Sin título" && v.barra_.cantidad() == 1,
+              "pestanas: tras cerrar todas queda una 'Sin titulo' en la barra");
+
+        // atajos presentes en la tabla de aceleradores
+        {
+            int n = CopyAcceleratorTableW(v.aceleradores(), nullptr, 0);
+            std::vector<ACCEL> t((size_t)n);
+            CopyAcceleratorTableW(v.aceleradores(), t.data(), n);
+            auto hay = [&](BYTE fl, WORD tecla, WORD cmd) {
+                for (const ACCEL& a : t)
+                    if (a.cmd == cmd && a.key == tecla && (a.fVirt & (FCONTROL | FSHIFT)) == fl) return true;
+                return false;
+            };
+            bool todos = hay(FCONTROL, 'W', ID_ARCHIVO_CERRAR) && hay(FCONTROL, VK_TAB, ID_PESTANA_SIGUIENTE) &&
+                         hay(FCONTROL | FSHIFT, VK_TAB, ID_PESTANA_ANTERIOR) && hay(FCONTROL, 'N', ID_ARCHIVO_NUEVO) &&
+                         hay(FCONTROL, 'O', ID_ARCHIVO_ABRIR);
+            for (int k = 0; k < 9; ++k) todos = todos && hay(FCONTROL, (WORD)('1' + k), (WORD)(ID_PESTANA_1 + k));
+            marca(todos, "atajos: Ctrl+N/O/W, Ctrl+Tab, Ctrl+Mayus+Tab y Ctrl+1..9 estan en la tabla");
+        }
+
+        // dos pestanas con contenidos distintos conservan su texto al alternar
+        v.editor().ponerTexto(textoA);
+        int b = v.nuevaPestana();
+        marca(b == 1 && v.numPestanas() == 2 && v.indiceActivo() == 1, "Ctrl+N: crea una pestana nueva y la activa");
+        marca(v.tituloPestana(0) == L"Sin título" && v.tituloPestana(1) == L"Sin título 2", "titulos 'Sin titulo' y 'Sin titulo 2'");
+        marca(v.barra_.cantidad() == 2 && v.barra_.seleccion() == 1, "la barra de pestanas refleja las 2 pestanas y la activa");
+        v.editor().ponerTexto(textoB);
+        v.activar(0);
+        marca(v.editor().texto() == textoA, "pestana A conserva su texto al volver");
+        v.activar(1);
+        marca(v.editor().texto() == textoB, "pestana B conserva su texto");
+        marca(IsWindowVisible(v.editorPestana(1).hwnd()) && !IsWindowVisible(v.editorPestana(0).hwnd()),
+              "solo se ve el editor de la pestana activa");
+
+        // deshacer independiente por pestana
+        v.activar(0);
+        escribir(v, "x");
+        v.activar(1);
+        escribir(v, "y");
+        marca(v.modificadaPestana(0) && v.modificadaPestana(1), "escribir marca la pestana como modificada");
+        marca(v.barra_.titulo(0).find(L'•') != std::wstring::npos && v.barra_.titulo(1).find(L'•') != std::wstring::npos,
+              "la pestana modificada muestra el punto en su titulo");
+        v.activar(0);
+        marca(textoEditor(v).substr(0, 1) == L"x", "A: el texto escrito esta en A");
+        v.editor().deshacer();
+        v.procesarMensajes(150);
+        marca(v.editor().texto() == textoA, "deshacer en A revierte lo de A");
+        marca(v.editorPestana(1).texto() == std::string("y") + textoB, "...y no toca el texto de B");
+        v.activar(1);
+        v.editor().deshacer();
+        v.procesarMensajes(150);
+        marca(v.editor().texto() == textoB, "deshacer en B revierte lo de B (historial propio)");
+        v.activar(0);
+        v.editor().rehacer();
+        v.procesarMensajes(100);
+        marca(v.editor().texto() == std::string("x") + textoA, "rehacer en A conserva su propio historial tras cambiar de pestana");
+        v.editor().deshacer();
+
+        // guardar quita la marca; archivos para las pruebas siguientes
+        v.activar(0);
+        marca(v.guardarEn(tA) && !v.modificadaPestana(0) && v.barra_.titulo(0).find(L'•') == std::wstring::npos,
+              "guardar quita la marca de modificado (pestana y titulo)");
+        v.activar(1);
+        marca(v.guardarEn(tB) && v.tituloPestana(1) == nombreDeArchivo(tB), "el titulo pasa a ser el nombre del archivo");
+        marca(contiene(v.barra_.titulo(1), L"pb.alg"), "la barra muestra solo el nombre del archivo (sin ruta)");
+        marca(!v.guardarEn(tA) && v.rutaPestana(1) == tB && avisos == 1, "guardar en una ruta ya abierta en otra pestana se rechaza con aviso (sin duplicar)");
+        {
+            std::wstring ventana(256, L'\0');
+            int n = GetWindowTextW(v.hwnd_, &ventana[0], 256);
+            ventana.resize((size_t)n);
+            marca(contiene(ventana, L"pb.alg") && contiene(ventana, L"Alglen"), "el titulo de la ventana muestra el archivo activo");
+        }
+
+        // abrir el mismo archivo dos veces no duplica
+        v.activar(1);
+        marca(v.abrirArchivo(tA) && v.numPestanas() == 2 && v.indiceActivo() == 0, "abrir un archivo ya abierto solo cambia a su pestana");
+        marca(v.abrirArchivo(tA) && v.numPestanas() == 2, "abrirlo otra vez tampoco duplica");
+
+        // reutilizar la 'Sin titulo' vacia; y no reutilizar si la activa tiene contenido
+        escribirArchivoTexto(tC, "Mostrar \"ce\".\n");
+        escribirArchivoTexto(tD, "Mostrar \"de\".\n");
+        v.nuevaPestana();
+        marca(v.numPestanas() == 3, "pestana vacia nueva (3 pestanas)");
+        marca(v.abrirArchivo(tC) && v.numPestanas() == 3 && v.indiceActivo() == 2 && v.rutaActiva() == tC,
+              "abrir con la 'Sin titulo' vacia activa la reutiliza");
+        marca(v.abrirArchivo(tD) && v.numPestanas() == 4 && v.indiceActivo() == 3, "con la activa ya ocupada se abre una pestana nueva");
+        marca(v.tituloPestana(3) == nombreDeArchivo(tD), "la pestana nueva se titula con el nombre del archivo");
+        v.nuevaPestana();
+        escribir(v, "contenido");   // 'Sin titulo' con texto: NO se reutiliza
+        marca(v.numPestanas() == 5, "pestana vacia con texto escrito (5 pestanas)");
+        {
+            std::wstring tE = salida + L".pe.alg";
+            escribirArchivoTexto(tE, "Mostrar \"e\".\n");
+            marca(v.abrirArchivo(tE) && v.numPestanas() == 6, "una 'Sin titulo' con texto no se reutiliza");
+            DeleteFileW(tE.c_str());
+            v.cerrarPestana(5, false);
+        }
+        v.cerrarPestana(4, false);
+        marca(v.numPestanas() == 4, "cerrar pestanas (vuelven a 4)");
+
+        // navegacion: Ctrl+Tab, Ctrl+Mayus+Tab (con vuelta), Ctrl+1..9
+        v.activar(3);
+        v.comandoMenu(ID_PESTANA_SIGUIENTE);
+        marca(v.indiceActivo() == 0, "Ctrl+Tab en la ultima vuelve a la primera");
+        v.comandoMenu(ID_PESTANA_ANTERIOR);
+        marca(v.indiceActivo() == 3, "Ctrl+Mayus+Tab en la primera va a la ultima");
+        v.comandoMenu(ID_PESTANA_1 + 1);
+        marca(v.indiceActivo() == 1, "Ctrl+2 va a la pestana 2");
+        v.comandoMenu(ID_PESTANA_1 + 8);
+        marca(v.indiceActivo() == 1, "Ctrl+9 sin pestana 9 no hace nada");
+        v.comandoMenu(ID_PESTANA_1);
+        marca(v.indiceActivo() == 0, "Ctrl+1 va a la primera");
+
+        // clics reales en la barra: seleccionar, boton x, boton central, arrastrar para reordenar
+        {
+            HWND bar = v.barra_.hwnd();
+            SendMessageW(bar, WM_LBUTTONDOWN, MK_LBUTTON, centro(v.barra_.rectPestana(2)));
+            SendMessageW(bar, WM_LBUTTONUP, 0, centro(v.barra_.rectPestana(2)));
+            v.procesarMensajes(100);
+            marca(v.indiceActivo() == 2, "clic en una pestana la activa");
+            marca(GetFocus() == v.editor().edicion(), "tras el clic el foco vuelve al editor");
+
+            // arrastrar la pestana 0 sobre la 2: se reordena (A,B,C,D -> B,C,A,D) y el documento se mueve con ella
+            std::wstring antes0 = v.tituloPestana(0);
+            SendMessageW(bar, WM_LBUTTONDOWN, MK_LBUTTON, centro(v.barra_.rectPestana(0)));
+            SendMessageW(bar, WM_MOUSEMOVE, MK_LBUTTON, MAKELPARAM(LOWORD(centro(v.barra_.rectPestana(2))), HIWORD(centro(v.barra_.rectPestana(2)))));
+            SendMessageW(bar, WM_LBUTTONUP, 0, centro(v.barra_.rectPestana(2)));
+            v.procesarMensajes(100);
+            marca(v.tituloPestana(2) == antes0 && v.tituloPestana(0) == nombreDeArchivo(tB) && v.indiceActivo() == 2,
+                  "arrastrar una pestana la reordena (y la activa sigue siendo la arrastrada)");
+            marca(v.barra_.titulo(2).find(antes0) == 0 && v.editor().texto() == textoA, "el editor y la barra siguen alineados tras reordenar");
+
+            // x de la pestana 3 (tD)
+            RECT cx = v.barra_.rectCerrar(3);
+            SendMessageW(bar, WM_LBUTTONDOWN, MK_LBUTTON, centro(cx));
+            SendMessageW(bar, WM_LBUTTONUP, 0, centro(cx));
+            v.procesarMensajes(150);
+            marca(v.numPestanas() == 3, "clic en la x cierra la pestana");
+            // boton central sobre la pestana 1
+            std::wstring nombre1 = v.tituloPestana(1);
+            SendMessageW(bar, WM_MBUTTONUP, 0, centro(v.barra_.rectPestana(1)));
+            v.procesarMensajes(150);
+            marca(v.numPestanas() == 2 && v.tituloPestana(0) != nombre1 && v.tituloPestana(1) != nombre1, "boton central cierra la pestana");
+            // el boton "+"
+            SendMessageW(bar, WM_LBUTTONDOWN, MK_LBUTTON, centro(v.barra_.rectNueva()));
+            SendMessageW(bar, WM_LBUTTONUP, 0, centro(v.barra_.rectNueva()));
+            v.procesarMensajes(150);
+            marca(v.numPestanas() == 3 && v.rutaActiva().empty(), "el boton + crea una pestana nueva");
+            v.cerrarPestana(2, false);
+        }
+
+        // cerrar la activa pasa a la vecina de la derecha
+        v.cerrarTodas(false);
+        v.abrirArchivo(tA);
+        v.abrirArchivo(tB);
+        v.abrirArchivo(tC);
+        v.activar(1);
+        v.cerrarPestana(1, false);
+        marca(v.numPestanas() == 2 && v.rutaActiva() == tC && v.indiceActivo() == 1, "cerrar la pestana activa pasa a la vecina de la derecha");
+        v.cerrarPestana(1, false);
+        marca(v.numPestanas() == 1 && v.rutaActiva() == tA, "cerrar la ultima de la fila pasa a la anterior");
+        v.cerrarPestana(0, false);
+        marca(v.numPestanas() == 1 && v.rutaActiva().empty() && v.editor().texto().empty() && v.tituloPestana(0) == L"Sin título",
+              "cerrar la ultima pestana deja una 'Sin titulo' vacia");
+
+        // soltar varios archivos: cada uno en su pestana (la vacia se reutiliza; los ya abiertos no se duplican)
+        SendMessageW(v.hwnd_, WM_DROPFILES, (WPARAM)crearDrop({tA, tB, tC}), 0);
+        v.procesarMensajes(200);
+        marca(v.numPestanas() == 3 && v.indiceActivo() == 2 && v.rutaPestana(0) == tA && v.rutaPestana(1) == tB,
+              "soltar 3 archivos abre 3 pestanas (la ultima queda activa)");
+        SendMessageW(v.hwnd_, WM_DROPFILES, (WPARAM)crearDrop({tB, tD, tA}), 0);
+        v.procesarMensajes(200);
+        marca(v.numPestanas() == 4 && v.rutaPestana(3) == tD, "soltar archivos ya abiertos no los duplica (solo se anade el nuevo)");
+        {
+            // soltar dos archivos inexistentes junto a uno valido: un unico aviso y el valido se abre igual
+            int n = v.numPestanas(), a0 = avisos;
+            std::wstring tE = salida + L".pe.alg";
+            escribirArchivoTexto(tE, "Mostrar \"e\".\n");
+            SendMessageW(v.hwnd_, WM_DROPFILES, (WPARAM)crearDrop({salida + L".no1.alg", tE, salida + L".no2.alg"}), 0);
+            v.procesarMensajes(200);
+            marca(avisos == a0 + 1 && v.numPestanas() == n + 1 && v.rutaActiva() == tE, "soltar archivos ilegibles: un solo aviso, y se abre el resto");
+            DeleteFileW(tE.c_str());
+        }
+        // editor / consola: cada archivo soltado llega como WM_APP_ABRIR y se abre en su pestana
+        v.cerrarTodas(false);
+        PostMessageW(v.hwnd_, WM_APP_ABRIR, 0, (LPARAM) new std::wstring(tA));
+        PostMessageW(v.hwnd_, WM_APP_ABRIR, 0, (LPARAM) new std::wstring(tB));
+        v.procesarMensajes(300);
+        marca(v.numPestanas() == 2 && v.rutaActiva() == tB, "soltar sobre el editor/consola: cada archivo en su pestana");
+        v.activar(0);
+        escribir(v, "cambio");
+        foto("pestanas_2");
+
+        // ejecutar en una pestana y cambiar a otra detiene la ejecucion
+        v.cerrarTodas(false);
+        ponerCodigo(v, "Poner x en 0.\nMientras verdadero:\n    Pedir al usuario \"Dato:\" y guardarlo en d.\n    Sumar 1 a x.\n");
+        v.nuevaPestana();
+        ponerCodigo(v, "Mostrar 1.\n");
+        v.activar(0);
+        v.comandoEjecutar();
+        marca(esperar(v, [](Ventana& x) { return x.consola_.esperandoEntrada(); }, 4000), "ejecucion en la pestana 1 esperando un dato");
+        v.activar(1);
+        marca(!v.hayEjecucion() && !v.consola_.esperandoEntrada(), "cambiar de pestana detiene la ejecucion en curso");
+        marca(contiene(v.textoEstado(), L"detenida") && contiene(v.textoEstado(), L"pesta"), "la barra de estado avisa de la ejecucion detenida");
+        marca(!contiene(v.consola_.textoPlano(), L"Dato") && ListView_GetItemCount(v.variables_.lista()) == 0,
+              "al cambiar de pestana se limpian la consola y la tabla de variables");
+        marca(v.editorPestana(0).lineaMarcada() == 0 && v.diagrama_.lineaResaltada() == 0, "no queda marca de linea en la pestana abandonada");
+
+        // el diagrama cambia con la pestana
+        v.activar(0);
+        v.editor().ponerTexto("Algoritmo: Alfa\nMostrar 1.\n");
+        v.analizar();
+        v.activar(1);
+        v.editor().ponerTexto("Algoritmo: Beta\nPoner x en 1.\nMostrar x.\nMostrar 2.\nMostrar 3.\n");
+        v.analizar();
+        std::wstring pngA = salida + L".dA.png", pngB = salida + L".dB.png", pngA2 = salida + L".dA2.png";
+        v.activar(0);
+        marca(contiene(aAncha(v.programa().titulo), L"Alfa"), "el analisis es el de la pestana activa (Alfa)");
+        bool e1 = v.diagrama_.exportarPNG(pngA);
+        v.activar(1);
+        marca(contiene(aAncha(v.programa().titulo), L"Beta"), "el analisis es el de la pestana activa (Beta)");
+        bool e2 = v.diagrama_.exportarPNG(pngB);
+        v.activar(0);
+        bool e3 = v.diagrama_.exportarPNG(pngA2);
+        std::string ba = leerBytes(pngA), bb = leerBytes(pngB), ba2 = leerBytes(pngA2);
+        marca(e1 && e2 && e3 && !ba.empty() && ba != bb && ba == ba2, "el diagrama cambia con la pestana (y vuelve igual)");
+        DeleteFileW(pngA.c_str());
+        DeleteFileW(pngB.c_str());
+        DeleteFileW(pngA2.c_str());
+
+        // buscar y reemplazar actua sobre la pestana activa aunque se cambie con el dialogo abierto
+        {
+            Buscador& B = v.buscador_;
+            v.activar(0);
+            v.editor().ponerTexto("hola");
+            v.activar(1);
+            v.editor().ponerTexto("adios hola hola hola");
+            B.establecer(L"hola", L"", false, false);
+            marca(contiene(B.etiqueta(), L"3"), "buscar: con la pestana 2 activa cuenta sus 3 coincidencias");
+            SendMessageW(v.editor().edicion(), EM_SETSEL, 0, 0);
+            B.pulsar(ID_BUS_SIGUIENTE);
+            marca(v.editor().seleccion() == L"hola", "buscar selecciona en el editor de la pestana activa");
+            v.activar(0);
+            marca(!contiene(B.etiqueta(), L"3"), "al cambiar de pestana el dialogo recalcula (ahora 1 coincidencia)");
+            SendMessageW(v.editor().edicion(), EM_SETSEL, 0, 0);
+            B.establecer(L"hola", L"adios", false, false);
+            B.pulsar(ID_BUS_SIGUIENTE);
+            B.pulsar(ID_BUS_REEMPLAZAR);
+            marca(v.editor().texto() == "adios" && v.editorPestana(1).texto() == "adios hola hola hola",
+                  "reemplazar actua solo sobre la pestana activa");
+            if (HWND d = B.hwnd()) SendMessageW(d, WM_CLOSE, 0, 0);
+        }
+
+        // cerrar con cambios sin guardar: pregunta (gancho en lugar del dialogo modal)
+        {
+            int preguntas = 0;
+            std::wstring ultimo;
+            std::vector<RespuestaGuardar> respuestas;
+            RespuestaGuardar porDefecto = RespuestaGuardar::Cancelar;
+            v.ganchoPregunta = [&](const std::wstring& n) {
+                ++preguntas;
+                ultimo = n;
+                if (!respuestas.empty()) {
+                    RespuestaGuardar r = respuestas.front();
+                    respuestas.erase(respuestas.begin());
+                    return r;
+                }
+                return porDefecto;
+            };
+            bool guardarComoLlamado = false;
+            std::wstring rutaGuardarComo;
+            v.ganchoGuardarComo = [&](const std::wstring&, std::wstring& r) {
+                guardarComoLlamado = true;
+                if (rutaGuardarComo.empty()) return false;
+                r = rutaGuardarComo;
+                return true;
+            };
+
+            v.cerrarTodas(false);
+            escribir(v, "zz");
+            marca(v.modificadaPestana(0), "cerrar: la pestana tiene cambios");
+            porDefecto = RespuestaGuardar::Cancelar;
+            marca(!v.cerrarPestana(0, true) && preguntas == 1 && v.numPestanas() == 1, "cerrar con cambios pregunta; Cancelar no cierra");
+            marca(ultimo == L"Sin título" && v.editor().texto().find("zz") == 0, "la pregunta nombra la pestana y el texto sigue intacto");
+            porDefecto = RespuestaGuardar::Guardar;
+            marca(!v.cerrarPestana(0, true) && guardarComoLlamado && v.numPestanas() == 1 && v.modificadaPestana(0),
+                  "Guardar sin ruta abre 'Guardar como'; si se cancela, la pestana NO se cierra");
+            rutaGuardarComo = tD;
+            guardarComoLlamado = false;
+            marca(v.cerrarPestana(0, true) && guardarComoLlamado, "Guardar con 'Guardar como' aceptado cierra la pestana");
+            {
+                std::string guardado;
+                marca(leerArchivoTexto(tD, guardado) && guardado.find("zz") == 0, "...y el texto se guardo en el archivo (nada se pierde)");
+            }
+            rutaGuardarComo.clear();
+            marca(v.numPestanas() == 1 && v.rutaActiva().empty(), "tras cerrar la unica pestana queda una vacia");
+
+            // No guardar descarta; con ruta, Guardar escribe sobre el archivo
+            escribir(v, "qq");
+            porDefecto = RespuestaGuardar::NoGuardar;
+            int antes = preguntas;
+            marca(v.cerrarPestana(0, true) && preguntas == antes + 1, "No guardar cierra sin guardar");
+            v.abrirArchivo(tD);
+            escribir(v, "WW");
+            porDefecto = RespuestaGuardar::Guardar;
+            marca(v.cerrarPestana(0, true), "Guardar con ruta cierra la pestana");
+            {
+                std::string guardado;
+                marca(leerArchivoTexto(tD, guardado) && guardado.find("WW") == 0, "...y escribio los cambios en su archivo");
+            }
+
+            // cerrar todas: pregunta por cada modificada; Cancelar aborta y no cierra nada
+            v.cerrarTodas(false);
+            escribir(v, "m1");
+            v.nuevaPestana();
+            v.nuevaPestana();
+            escribir(v, "m3");
+            v.activar(0);
+            marca(v.numPestanas() == 3 && v.modificadaPestana(0) && !v.modificadaPestana(1) && v.modificadaPestana(2), "3 pestanas: 2 modificadas");
+            preguntas = 0;
+            respuestas = {RespuestaGuardar::NoGuardar, RespuestaGuardar::Cancelar};
+            marca(!v.cerrarTodas(true) && preguntas == 2 && v.numPestanas() == 3, "cerrar todas: pregunta por cada modificada y Cancelar aborta");
+            marca(v.editorPestana(2).texto().find("m3") == 0, "...sin perder el texto de ninguna pestana");
+            preguntas = 0;
+            respuestas.clear();
+            porDefecto = RespuestaGuardar::NoGuardar;
+            marca(v.cerrarTodas(true) && preguntas == 2 && v.numPestanas() == 1, "cerrar todas: responde por las 2 modificadas y deja una vacia");
+
+            // cerrar las demas
+            v.cerrarTodas(false);
+            v.abrirArchivo(tA);
+            v.abrirArchivo(tB);
+            v.abrirArchivo(tC);
+            v.activar(1);
+            marca(v.cerrarLasDemas(1, true) && v.numPestanas() == 1 && v.rutaActiva() == tB, "Cerrar las demas deja solo la elegida");
+
+            // cerrar la ventana: pregunta por CADA modificada; Cancelar la mantiene abierta
+            v.cerrarTodas(false);
+            escribir(v, "c1");
+            v.nuevaPestana();
+            escribir(v, "c2");
+            preguntas = 0;
+            respuestas = {RespuestaGuardar::NoGuardar, RespuestaGuardar::Cancelar};
+            SendMessageW(v.hwnd_, WM_CLOSE, 0, 0);
+            marca(IsWindow(v.hwnd_) && preguntas == 2 && v.numPestanas() == 2, "cerrar la ventana: Cancelar en un documento la mantiene abierta");
+            v.ganchoGuardarComo = nullptr;
+        }
+
+        // 30 pestanas: la barra desborda, la activa siempre es visible, sin fugas de ventanas ni degradacion
+        {
+            v.cerrarTodas(false);
+            v.ganchoPregunta = nullptr;
+            v.procesarMensajes(100);
+            DWORD objAntes = GetGuiResources(GetCurrentProcess(), GR_USEROBJECTS);
+            ULONGLONG t0 = GetTickCount64();
+            for (int k = 0; k < 30; ++k) {
+                if (k > 0) v.nuevaPestana();
+                v.editor().ponerTexto("Algoritmo: pestana " + std::to_string(k) + "\nMostrar " + std::to_string(k) + ".\n");
+            }
+            marca(v.numPestanas() == 30 && v.barra_.cantidad() == 30, "30 pestanas abiertas");
+            foto("pestanas_30");
+            marca(v.barra_.hayDesbordamiento() && v.barra_.desplazamiento() > 0, "la fila de pestanas desborda y se desplaza");
+            RECT cb;
+            GetClientRect(v.barra_.hwnd(), &cb);
+            RECT ra = v.barra_.rectPestana(29);
+            marca(ra.right <= cb.right && ra.left >= 0, "la pestana activa (la 30) queda visible");
+            for (int k = 0; k < 30; ++k) v.activar(k);
+            v.activar(0);
+            RECT r0 = v.barra_.rectPestana(0);
+            marca(r0.left >= 0 && v.barra_.desplazamiento() == 0, "al ir a la primera la fila vuelve al principio");
+            bool ok = true;
+            for (int k : {0, 7, 15, 22, 29}) {
+                v.activar(k);
+                ok = ok && v.editor().texto() == "Algoritmo: pestana " + std::to_string(k) + "\nMostrar " + std::to_string(k) + ".\n";
+            }
+            marca(ok, "cada una de las 30 pestanas conserva su texto");
+            ULONGLONG ms = GetTickCount64() - t0;
+            marca(ms < 20000, "crear 30 pestanas y recorrerlas es rapido (" + std::to_string(ms) + " ms)");
+            ULONGLONG t1 = GetTickCount64();
+            for (int k = 0; k < 30; ++k) v.activar(k % 2 ? 29 : 0);
+            ULONGLONG ms2 = GetTickCount64() - t1;
+            marca(ms2 < 5000, "con 30 abiertas cambiar de pestana no se degrada (" + std::to_string(ms2) + " ms para 30 cambios)");
+            v.cerrarTodas(false);
+            v.procesarMensajes(200);
+            DWORD objDespues = GetGuiResources(GetCurrentProcess(), GR_USEROBJECTS);
+            marca(v.numPestanas() == 1 && objDespues <= objAntes + 3,
+                  "cerrar las 30 no deja ventanas ni objetos USER colgando (" + std::to_string(objAntes) + " -> " + std::to_string(objDespues) + ")");
+        }
+        DeleteFileW(tA.c_str());
+        DeleteFileW(tB.c_str());
+        DeleteFileW(tC.c_str());
+        DeleteFileW(tD.c_str());
+    }
+
+    // 16. cerrar (sin cambios pendientes: no pregunta)
+    v.ganchoPregunta = [](const std::wstring&) { return RespuestaGuardar::Cancelar; };
+    v.cerrarTodas(false);
     SendMessageW(v.hwnd_, WM_CLOSE, 0, 0);
     v.procesarMensajes(200);
     marca(!IsWindow(v.hwnd_), "la ventana se cierra");

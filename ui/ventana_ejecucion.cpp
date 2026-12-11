@@ -22,7 +22,7 @@ void Ventana::iniciarEjecucion(bool pasoAPaso) {
     analizar();
     consola_.limpiar();
     variables_.limpiar();
-    editor_.marcarLineaActual(0);
+    editor().marcarLineaActual(0);
     diagrama_.resaltarLinea(0);
     bool hayErrores = false;
     for (const auto& d : diag_) hayErrores = hayErrores || d.esError;
@@ -78,7 +78,7 @@ void Ventana::detener(bool avisar) {
     ejec_.reset();   // espera a que el hilo termine
     hayLineaPend_ = false;
     consola_.ocultarEntrada();
-    editor_.marcarLineaActual(0);
+    editor().marcarLineaActual(0);
     diagrama_.resaltarLinea(0);
     if (avisar) {
         consola_.escribir(L"Ejecución detenida.", Consola::Tipo::Info);
@@ -90,7 +90,7 @@ void Ventana::detener(bool avisar) {
 void Ventana::aplicarInstantanea(const Instantanea& f, bool resaltar) {
     variables_.actualizar(f.vars);
     if (resaltar) {
-        editor_.marcarLineaActual(f.linea);
+        editor().marcarLineaActual(f.linea);
         diagrama_.resaltarLinea(f.linea);
     }
 }
@@ -109,18 +109,18 @@ void Ventana::finalizarEjecucion(const Instantanea& f, bool cancelada) {
         // marca la linea en el editor junto con los errores del analisis
         std::vector<alglen::Diagnostico> todos = diag_;
         todos.push_back(d);
-        editor_.marcarErrores(todos);
-        editor_.marcarLineaActual(d.linea);
+        editor().marcarErrores(todos);
+        editor().marcarLineaActual(d.linea);
         diagrama_.resaltarLinea(d.linea);
         ponerEstado(L"Error durante la ejecución");
     } else if (cancelada) {
         consola_.escribir(L"Ejecución detenida.", Consola::Tipo::Info);
-        editor_.marcarLineaActual(0);
+        editor().marcarLineaActual(0);
         diagrama_.resaltarLinea(0);
         ponerEstado(L"Detenido");
     } else {
         consola_.escribir(L"— El programa terminó —", Consola::Tipo::Info);
-        editor_.marcarLineaActual(0);
+        editor().marcarLineaActual(0);
         diagrama_.resaltarLinea(0);
         ponerEstado(L"Terminó correctamente");
     }
@@ -147,7 +147,7 @@ void Ventana::sondearEjecucion() {
         bool continuo = ejec_->corriendo() && !ejec_->esperandoEntrada() && !n.pidioEntrada;
         ULONGLONG ahora = GetTickCount64();
         if (!continuo || ahora - ultimoResalte_ >= 100) {
-            editor_.marcarLineaActual(lineaPend_);
+            editor().marcarLineaActual(lineaPend_);
             diagrama_.resaltarLinea(lineaPend_);
             ultimoResalte_ = ahora;
             hayLineaPend_ = false;

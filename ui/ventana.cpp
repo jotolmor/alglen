@@ -23,7 +23,7 @@ static const wchar_t* kTextoInicial =
 
 // ---------------------------------------------------------------- arranque
 
-Ventana* Ventana::crear(int mostrar, const std::wstring& archivoInicial) {
+Ventana* Ventana::crear(int mostrar, const std::vector<std::wstring>& archivosIniciales) {
     static Ventana v;   // vive hasta el final del proceso
     WNDCLASSEXW wc = {};
     wc.cbSize = sizeof wc;
@@ -36,6 +36,7 @@ Ventana* Ventana::crear(int mostrar, const std::wstring& archivoInicial) {
     wc.hIconSm = crearIcono(16);
     RegisterClassExW(&wc);
     Editor::registrarClases();
+    BarraPestanas::registrarClase();
     PanelDiagrama::registrarClase();
     Consola::registrarClase();
     PanelVariables::registrarClase();
@@ -52,7 +53,8 @@ Ventana* Ventana::crear(int mostrar, const std::wstring& archivoInicial) {
                              nullptr, instancia(), &v);
     if (!h) return nullptr;
     DragAcceptFiles(h, TRUE);   // soltar un .alg sobre la ventana lo abre (WM_DROPFILES)
-    if (!archivoInicial.empty()) v.abrirArchivo(archivoInicial);
+    for (const auto& a : archivosIniciales)
+        if (!a.empty()) v.abrirEnPestana(a, false);
     ShowWindow(h, mostrar);
     UpdateWindow(h);
     return &v;
@@ -108,10 +110,13 @@ HMENU Ventana::crearMenu() {
         return m;
     };
     HMENU a = sub(L"&Archivo");
-    item(a, ID_ARCHIVO_NUEVO, L"&Nuevo\tCtrl+N");
-    item(a, ID_ARCHIVO_ABRIR, L"&Abrir...\tCtrl+O");
+    item(a, ID_ARCHIVO_NUEVO, L"&Nueva pestaña\tCtrl+N");
+    item(a, ID_ARCHIVO_ABRIR, L"&Abrir en pestaña nueva...\tCtrl+O");
     item(a, ID_ARCHIVO_GUARDAR, L"&Guardar\tCtrl+S");
     item(a, ID_ARCHIVO_GUARDARCOMO, L"Guardar &como...\tCtrl+Mayús+S");
+    sep(a);
+    item(a, ID_ARCHIVO_CERRAR, L"&Cerrar pestaña\tCtrl+W");
+    item(a, ID_ARCHIVO_CERRARTODAS, L"Cerrar &todas las pestañas");
     sep(a);
     item(a, ID_ARCHIVO_SALIR, L"&Salir\tAlt+F4");
     HMENU e = sub(L"&Editar");
@@ -146,6 +151,9 @@ HMENU Ventana::crearMenu() {
     item(x, ID_EXPORTAR_PYTHON, L"Exportar a &Python...");
     HMENU v = sub(L"&Ver");
     item(v, ID_VER_TEMA_OSCURO, L"Tema &oscuro");
+    sep(v);
+    item(v, ID_PESTANA_SIGUIENTE, L"Pestaña &siguiente\tCtrl+Tab");
+    item(v, ID_PESTANA_ANTERIOR, L"Pestaña &anterior\tCtrl+Mayús+Tab");
     HMENU y = sub(L"A&yuda");
     item(y, ID_AYUDA_MANUAL, L"&Manual\tF1");
     item(y, ID_AYUDA_FRASES, L"&Frases disponibles");
@@ -159,6 +167,18 @@ HACCEL Ventana::crearAceleradores() {
         {FCONTROL | FVIRTKEY, 'N', ID_ARCHIVO_NUEVO},
         {FCONTROL | FVIRTKEY, 'O', ID_ARCHIVO_ABRIR},
         {FCONTROL | FVIRTKEY, 'S', ID_ARCHIVO_GUARDAR},
+        {FCONTROL | FVIRTKEY, 'W', ID_ARCHIVO_CERRAR},
+        {FCONTROL | FVIRTKEY, VK_TAB, ID_PESTANA_SIGUIENTE},
+        {FCONTROL | FSHIFT | FVIRTKEY, VK_TAB, ID_PESTANA_ANTERIOR},
+        {FCONTROL | FVIRTKEY, '1', ID_PESTANA_1},
+        {FCONTROL | FVIRTKEY, '2', ID_PESTANA_1 + 1},
+        {FCONTROL | FVIRTKEY, '3', ID_PESTANA_1 + 2},
+        {FCONTROL | FVIRTKEY, '4', ID_PESTANA_1 + 3},
+        {FCONTROL | FVIRTKEY, '5', ID_PESTANA_1 + 4},
+        {FCONTROL | FVIRTKEY, '6', ID_PESTANA_1 + 5},
+        {FCONTROL | FVIRTKEY, '7', ID_PESTANA_1 + 6},
+        {FCONTROL | FVIRTKEY, '8', ID_PESTANA_1 + 7},
+        {FCONTROL | FVIRTKEY, '9', ID_PESTANA_1 + 8},
         {FCONTROL | FSHIFT | FVIRTKEY, 'S', ID_ARCHIVO_GUARDARCOMO},
         {FVIRTKEY, VK_F5, ID_EJECUTAR_EJECUTAR},
         {FVIRTKEY, VK_F10, ID_EJECUTAR_PASO},
@@ -181,12 +201,12 @@ HACCEL Ventana::crearAceleradores() {
 }
 
 void Ventana::crearBarra() {
-    barra_ = CreateWindowExW(0, TOOLBARCLASSNAMEW, L"", WS_CHILD | WS_VISIBLE | TBSTYLE_FLAT | TBSTYLE_LIST |
+    barraHerr_ = CreateWindowExW(0, TOOLBARCLASSNAMEW, L"", WS_CHILD | WS_VISIBLE | TBSTYLE_FLAT | TBSTYLE_LIST |
                              TBSTYLE_TOOLTIPS | CCS_NODIVIDER | CCS_TOP, 0, 0, 0, 0, hwnd_,
                              (HMENU)(INT_PTR)ID_CTL_BARRA, instancia(), nullptr);
-    SendMessageW(barra_, TB_BUTTONSTRUCTSIZE, sizeof(TBBUTTON), 0);
-    SendMessageW(barra_, TB_SETEXTENDEDSTYLE, 0, TBSTYLE_EX_MIXEDBUTTONS);
-    SendMessageW(barra_, WM_SETFONT, (WPARAM)fuenteUI(), TRUE);
+    SendMessageW(barraHerr_, TB_BUTTONSTRUCTSIZE, sizeof(TBBUTTON), 0);
+    SendMessageW(barraHerr_, TB_SETEXTENDEDSTYLE, 0, TBSTYLE_EX_MIXEDBUTTONS);
+    SendMessageW(barraHerr_, WM_SETFONT, (WPARAM)fuenteUI(), TRUE);
     struct B { int id; const wchar_t* texto; };
     const B botones[] = {
         {ID_ARCHIVO_NUEVO, L"Nuevo"}, {ID_ARCHIVO_ABRIR, L"Abrir"}, {ID_ARCHIVO_GUARDAR, L"Guardar"}, {0, nullptr},
@@ -207,9 +227,9 @@ void Ventana::crearBarra() {
             t.fsStyle = BTNS_BUTTON | BTNS_AUTOSIZE | BTNS_SHOWTEXT;
             t.iString = (INT_PTR)b.texto;
         }
-        SendMessageW(barra_, TB_ADDBUTTONSW, 1, (LPARAM)&t);
+        SendMessageW(barraHerr_, TB_ADDBUTTONSW, 1, (LPARAM)&t);
     }
-    SendMessageW(barra_, TB_AUTOSIZE, 0, 0);
+    SendMessageW(barraHerr_, TB_AUTOSIZE, 0, 0);
 }
 
 bool Ventana::alCrear() {
@@ -222,48 +242,47 @@ bool Ventana::alCrear() {
     estado_ = CreateWindowExW(0, STATUSCLASSNAMEW, L"", WS_CHILD | WS_VISIBLE | SBARS_SIZEGRIP, 0, 0, 0, 0, hwnd_,
                               (HMENU)(INT_PTR)ID_CTL_ESTADO, instancia(), nullptr);
     SendMessageW(estado_, WM_SETFONT, (WPARAM)fuenteUI(), TRUE);
-    editor_.crear(hwnd_, ID_CTL_EDITOR);
+    barra_.crear(hwnd_, ID_CTL_PESTANAS);
     diagrama_.crear(hwnd_, ID_CTL_DIAGRAMA);
     consola_.crear(hwnd_, ID_CTL_CONSOLA);
     variables_.crear(hwnd_, ID_CTL_VARIABLES);
-    if (!editor_.edicion()) {
-        mensaje(hwnd_, L"Alglen", L"No se pudo crear el editor (falta Msftedit.dll).", true);
-        return false;
-    }
     consola_.alEnviar = [this](const std::string& texto) {
         consola_.escribir(L"> " + aAncha(texto), Consola::Tipo::Entrada);
         consola_.ocultarEntrada();
         if (ejec_) ejec_->responder(texto);
     };
-    buscador_.iniciar(hwnd_, &editor_, [this](const std::wstring& t) { ponerEstado(t); });
-    editor_.ponerTexto(aUtf8(kTextoInicial));
-    actualizarTitulo();
+    int primero = crearDocumento();
+    if (primero < 0) {
+        mensaje(hwnd_, L"Alglen", L"No se pudo crear el editor (falta Msftedit.dll).", true);
+        return false;
+    }
+    docs_[primero]->editor->ponerTexto(aUtf8(kTextoInicial));   // texto de bienvenida (sin modificar: se reutiliza al abrir un archivo)
+    buscador_.iniciar(hwnd_, docs_[primero]->editor.get(), [this](const std::wstring& t) { ponerEstado(t); });
+    activar(primero);
     actualizarMenus();
-    analizar();
-    actualizarPosicion();
     ponerEstado(L"Listo. Escribe tu algoritmo y pulsa F5.");
-    SetFocus(editor_.edicion());
     return true;
 }
 
 void Ventana::aplicarFuentes() {
-    SendMessageW(barra_, WM_SETFONT, (WPARAM)fuenteUI(), TRUE);
+    SendMessageW(barraHerr_, WM_SETFONT, (WPARAM)fuenteUI(), TRUE);
     SendMessageW(estado_, WM_SETFONT, (WPARAM)fuenteUI(), TRUE);
-    editor_.aplicarFuente();
+    barra_.aplicarFuente();
+    for (auto& d : docs_) d->editor->aplicarFuente();
     consola_.aplicarFuente();
     variables_.aplicarFuente();
-    SendMessageW(barra_, TB_AUTOSIZE, 0, 0);
+    SendMessageW(barraHerr_, TB_AUTOSIZE, 0, 0);
 }
 
 // ---------------------------------------------------------------- distribucion
 
 void Ventana::distribuir() {
     if (!estado_) return;
-    SendMessageW(barra_, TB_AUTOSIZE, 0, 0);
+    SendMessageW(barraHerr_, TB_AUTOSIZE, 0, 0);
     SendMessageW(estado_, WM_SIZE, 0, 0);
     RECT rc, rb, re;
     GetClientRect(hwnd_, &rc);
-    GetWindowRect(barra_, &rb);
+    GetWindowRect(barraHerr_, &rb);
     GetWindowRect(estado_, &re);
     int top = rb.bottom - rb.top, sh = re.bottom - re.top;
     int bottom = rc.bottom - sh;
@@ -274,12 +293,17 @@ void Ventana::distribuir() {
     int sp = esc(5), minW = esc(180), minH = esc(80);
     int xs = (int)(W * splitX_);
     xs = std::max(minW, std::min(xs, W - minW - sp));
-    int yl = std::max(minH, std::min((int)(H * splitYL_), H - minH - sp));
+    int yl = std::max(minH + barra_.altoIdeal(), std::min((int)(H * splitYL_), H - minH - sp));
     int yr = std::max(minH, std::min((int)(H * splitYR_), H - minH - sp));
     sepV_ = {xs, top, xs + sp, bottom};
     sepL_ = {0, top + yl, xs, top + yl + sp};
     sepR_ = {xs + sp, top + yr, W, top + yr + sp};
-    MoveWindow(editor_.hwnd(), 0, top, xs, yl, TRUE);
+    int tabH = barra_.altoIdeal();
+    MoveWindow(barra_.hwnd(), 0, top, xs, tabH, TRUE);
+    rectEditor_ = {0, top + tabH, xs, top + std::max(tabH, yl)};
+    if (activo_ >= 0)
+        MoveWindow(docs_[activo_]->editor->hwnd(), rectEditor_.left, rectEditor_.top, rectEditor_.right - rectEditor_.left,
+                   rectEditor_.bottom - rectEditor_.top, TRUE);
     MoveWindow(consola_.hwnd(), 0, top + yl + sp, xs, std::max(0, H - yl - sp), TRUE);
     MoveWindow(diagrama_.hwnd(), xs + sp, top, W - xs - sp, yr, TRUE);
     MoveWindow(variables_.hwnd(), xs + sp, top + yr + sp, W - xs - sp, std::max(0, H - yr - sp), TRUE);
@@ -351,7 +375,9 @@ LRESULT Ventana::msg(UINT m, WPARAM w, LPARAM l) {
             comando(LOWORD(w));
             return 0;
         case WM_INITMENUPOPUP: actualizarMenus(); return 0;
-        case WM_SETFOCUS: SetFocus(editor_.edicion()); return 0;
+        case WM_SETFOCUS:
+            if (activo_ >= 0) SetFocus(docs_[activo_]->editor->edicion());
+            return 0;
         case WM_LBUTTONDOWN:
             arrastre_ = golpeDivisor(GET_X_LPARAM(l), GET_Y_LPARAM(l));
             if (arrastre_) SetCapture(hwnd_);
@@ -379,11 +405,11 @@ LRESULT Ventana::msg(UINT m, WPARAM w, LPARAM l) {
             break;
         case WM_NOTIFY: {
             NMHDR* n = reinterpret_cast<NMHDR*>(l);
-            if (n->hwndFrom == barra_ && (n->code == TTN_GETDISPINFOW)) {
+            if (n->hwndFrom == barraHerr_ && (n->code == TTN_GETDISPINFOW)) {
                 NMTTDISPINFOW* t = reinterpret_cast<NMTTDISPINFOW*>(l);
                 switch ((int)n->idFrom) {
-                    case ID_ARCHIVO_NUEVO: t->lpszText = const_cast<wchar_t*>(L"Nuevo algoritmo (Ctrl+N)"); break;
-                    case ID_ARCHIVO_ABRIR: t->lpszText = const_cast<wchar_t*>(L"Abrir un archivo .alg (Ctrl+O)"); break;
+                    case ID_ARCHIVO_NUEVO: t->lpszText = const_cast<wchar_t*>(L"Nueva pestaña (Ctrl+N)"); break;
+                    case ID_ARCHIVO_ABRIR: t->lpszText = const_cast<wchar_t*>(L"Abrir un archivo .alg en una pestaña nueva (Ctrl+O)"); break;
                     case ID_ARCHIVO_GUARDAR: t->lpszText = const_cast<wchar_t*>(L"Guardar (Ctrl+S)"); break;
                     case ID_EJECUTAR_EJECUTAR: t->lpszText = const_cast<wchar_t*>(L"Ejecutar todo el algoritmo (F5)"); break;
                     case ID_EJECUTAR_PASO: t->lpszText = const_cast<wchar_t*>(L"Ejecutar una instrucción (F10)"); break;
@@ -402,30 +428,64 @@ LRESULT Ventana::msg(UINT m, WPARAM w, LPARAM l) {
             }
             break;
         }
-        case WM_APP_CAMBIO:
+        case WM_APP_CAMBIO: {
+            int i = w ? indiceDeEditor((HWND)w) : activo_;
+            if (i < 0) return 0;   // el documento ya se cerro
+            refrescarPestana(i);   // marca de modificado en la pestana
+            if (i != activo_) return 0;
             if (ejec_) {   // el texto ya no coincide con lo que se ejecuta
                 detener(false);
-                ponerEstado(L"Ejecuci\u00f3n detenida: el texto cambi\u00f3");
+                ponerEstado(L"Ejecución detenida: el texto cambió");
             }
             SetTimer(hwnd_, kTimerAnalisis, 400, nullptr);
             buscador_.refrescar();
             actualizarTitulo();
             return 0;
+        }
         case WM_DROPFILES: {
             HDROP d = (HDROP)w;
-            wchar_t ruta[MAX_PATH * 4];
             UINT n = DragQueryFileW(d, 0xFFFFFFFF, nullptr, 0);
-            bool hay = n > 0 && DragQueryFileW(d, 0, ruta, (UINT)(sizeof ruta / sizeof ruta[0])) > 0;
+            std::vector<std::wstring> rutas;
+            for (UINT k = 0; k < n; ++k) {
+                wchar_t ruta[MAX_PATH * 4];
+                if (DragQueryFileW(d, k, ruta, (UINT)(sizeof ruta / sizeof ruta[0])) > 0) rutas.push_back(ruta);
+            }
             DragFinish(d);
-            if (hay) abrirSoltado(ruta, n);
+            if (!ocupado_) abrirVarios(rutas);
             return 0;
         }
         case WM_APP_ABRIR: {
             std::unique_ptr<std::wstring> ruta(reinterpret_cast<std::wstring*>(l));
-            if (ruta) abrirSoltado(*ruta, 1);
+            if (ruta && !ocupado_) abrirVarios({*ruta});
             return 0;
         }
-        case WM_APP_POS: actualizarPosicion(); return 0;
+        case WM_APP_PESTANA: {
+            if (ocupado_) return 0;   // hay un dialogo de guardado abierto: se ignora
+            switch (w) {
+                case PEST_SELECCIONAR: activar((int)l); break;
+                case PEST_MOVER: {
+                    int desde = LOWORD(l), hasta = HIWORD(l), n = (int)docs_.size();
+                    if (desde < 0 || desde >= n || hasta < 0 || hasta >= n || desde == hasta) break;
+                    std::unique_ptr<Documento> d = std::move(docs_[desde]);
+                    docs_.erase(docs_.begin() + desde);
+                    docs_.insert(docs_.begin() + hasta, std::move(d));
+                    barra_.mover(desde, hasta);
+                    activo_ = barra_.seleccion();
+                    break;
+                }
+                case PEST_CERRAR: {
+                    int i = indiceDeId((int)l);
+                    if (i >= 0) cerrarPestana(i, true);
+                    break;
+                }
+                case PEST_NUEVA: nuevaPestana(); break;
+                case PEST_MENU: menuDePestana((int)l); break;
+            }
+            return 0;
+        }
+        case WM_APP_POS:
+            if (activo_ >= 0 && (!w || (HWND)w == docs_[activo_]->editor->hwnd())) actualizarPosicion();
+            return 0;
         case WM_APP_ZOOM: {
             wchar_t t[48];
             swprintf(t, 48, L"Zoom %d%%", (int)(diagrama_.zoom() * 100 + 0.5));
@@ -443,7 +503,8 @@ LRESULT Ventana::msg(UINT m, WPARAM w, LPARAM l) {
             }
             return 0;
         case WM_CLOSE:
-            if (!confirmarCambios()) return 0;
+            if (ocupado_) return 0;
+            if (!confirmarVarios(-1)) return 0;   // pregunta por CADA documento modificado; Cancelar aborta el cierre
             detener(false);
             DestroyWindow(hwnd_);
             return 0;
@@ -451,6 +512,11 @@ LRESULT Ventana::msg(UINT m, WPARAM w, LPARAM l) {
             KillTimer(hwnd_, kTimerAnalisis);
             KillTimer(hwnd_, kTimerSondeo);
             ejec_.reset();
+            // se destruyen los editores antes de soltar sus objetos (no queda ningun HWND ni subclase colgando)
+            for (auto& d : docs_)
+                if (d->editor && IsWindow(d->editor->hwnd())) DestroyWindow(d->editor->hwnd());
+            docs_.clear();
+            activo_ = -1;
             PostQuitMessage(0);
             return 0;
     }
@@ -460,8 +526,9 @@ LRESULT Ventana::msg(UINT m, WPARAM w, LPARAM l) {
 // ---------------------------------------------------------------- estado
 
 void Ventana::actualizarTitulo() {
-    std::wstring t = ruta_.empty() ? L"Sin título" : nombreDeArchivo(ruta_);
-    if (editor_.modificado()) t += L" *";
+    if (activo_ < 0) return;
+    std::wstring t = nombreDoc(doc());
+    if (doc().editor->modificado()) t += L" *";
     t += L" — Alglen";
     SetWindowTextW(hwnd_, t.c_str());
 }
@@ -472,13 +539,14 @@ void Ventana::ponerEstado(const std::wstring& t) {
 }
 
 void Ventana::actualizarPosicion() {
+    if (activo_ < 0) return;
     int l, c;
-    editor_.posicion(l, c);
+    editor().posicion(l, c);
     wchar_t t[64];
     swprintf(t, 64, L"Línea %d, Col %d", l, c);
     SendMessageW(estado_, SB_SETTEXTW, 1, (LPARAM)t);
     if (!ejec_) {
-        std::wstring e = editor_.mensajeDeLinea(l);
+        std::wstring e = editor().mensajeDeLinea(l);
         if (!e.empty()) SendMessageW(estado_, SB_SETTEXTW, 0, (LPARAM)(L"Error en la línea " + std::to_wstring(l) + L": " + e).c_str());
         else SendMessageW(estado_, SB_SETTEXTW, 0, (LPARAM)estadoTexto_.c_str());
     }
@@ -487,104 +555,383 @@ void Ventana::actualizarPosicion() {
 void Ventana::actualizarMenus() {
     bool activa = ejec_ != nullptr;
     EnableMenuItem(menu_, ID_EJECUTAR_DETENER, MF_BYCOMMAND | (activa ? MF_ENABLED : MF_GRAYED));
-    SendMessageW(barra_, TB_ENABLEBUTTON, ID_EJECUTAR_DETENER, activa);
+    SendMessageW(barraHerr_, TB_ENABLEBUTTON, ID_EJECUTAR_DETENER, activa);
     CheckMenuItem(menu_, ID_VER_TEMA_OSCURO, MF_BYCOMMAND | (oscuro_ ? MF_CHECKED : MF_UNCHECKED));
 }
 
-HWND Ventana::objetivoEdicion() const {
+HWND Ventana::objetivoEdicion() {
     HWND f = GetFocus();
-    if (f && (f == editor_.edicion() || f == consola_.campo() || f == consola_.salida())) return f;
-    return editor_.edicion();
+    if (f && (f == editor().edicion() || f == consola_.campo() || f == consola_.salida())) return f;
+    return editor().edicion();
 }
 
 // ---------------------------------------------------------------- analisis
 
 void Ventana::analizar() {
-    std::string fuente = editor_.texto();
+    if (activo_ < 0) return;
+    std::string fuente = editor().texto();
     diag_.clear();
     programa_ = alglen::parsear(fuente, diag_);
     alglen::Diagrama d = alglen::construirDiagrama(programa_);
     std::vector<alglen::Diagrama> subs = alglen::subDiagramas(programa_);
     diagrama_.poner(d, subs);
-    editor_.marcarErrores(diag_);
+    editor().marcarErrores(diag_);
 }
 
-// ---------------------------------------------------------------- comandos
+// ---------------------------------------------------------------- documentos y pestanas
 
-bool Ventana::confirmarCambios() {
-    if (!editor_.modificado()) return true;
-    RespuestaGuardar r = preguntarGuardar(hwnd_, ruta_.empty() ? L"Sin título" : nombreDeArchivo(ruta_));
-    if (r == RespuestaGuardar::Cancelar) return false;
-    if (r == RespuestaGuardar::Guardar) return guardar();
+namespace {
+// Cuenta los dialogos modales abiertos por el cierre/guardado: mientras >0 se ignoran las ordenes que cambiarian la lista de pestanas.
+struct Ocupado {
+    int& n;
+    explicit Ocupado(int& x) : n(x) { ++n; }
+    ~Ocupado() { --n; }
+};
+
+// Ruta comparable: absoluta, nombre largo y sin distinguir mayusculas.
+std::wstring normalizarRuta(const std::wstring& r) {
+    wchar_t buf[MAX_PATH * 4];
+    const DWORD cap = (DWORD)(sizeof buf / sizeof buf[0]);
+    DWORD n = GetFullPathNameW(r.c_str(), cap, buf, nullptr);
+    std::wstring s = (n > 0 && n < cap) ? std::wstring(buf, n) : r;
+    DWORD m = GetLongPathNameW(s.c_str(), buf, cap);
+    if (m > 0 && m < cap) s.assign(buf, m);
+    if (!s.empty()) CharLowerBuffW(&s[0], (DWORD)s.size());
+    return s;
+}
+
+bool soloEspacios(const std::string& t) {
+    for (char c : t)
+        if (c != ' ' && c != '\t' && c != '\n' && c != '\r') return false;
     return true;
 }
+}  // namespace
 
-void Ventana::nuevo() {
-    if (!confirmarCambios()) return;
-    detener(false);
-    editor_.ponerTexto("");
-    ruta_.clear();
-    consola_.limpiar();
-    variables_.limpiar();
-    actualizarTitulo();
-    analizar();
-    ponerEstado(L"Listo");
-    actualizarPosicion();
-    SetFocus(editor_.edicion());
+void Ventana::avisar(const std::wstring& titulo, const std::wstring& texto) {
+    if (ganchoAviso) ganchoAviso(titulo, texto);
+    else mensaje(hwnd_, titulo, texto, true);
 }
 
-bool Ventana::abrirArchivo(const std::wstring& ruta) {
+std::wstring Ventana::nombreDoc(const Documento& d) const {
+    if (!d.ruta.empty()) return nombreDeArchivo(d.ruta);
+    return d.numero <= 1 ? L"Sin título" : L"Sin título " + std::to_wstring(d.numero);
+}
+
+std::wstring Ventana::tituloPestana(int i) const { return nombreDoc(*docs_[i]); }
+
+int Ventana::siguienteNumero() const {
+    for (int n = 1;; ++n) {
+        bool usado = false;
+        for (const auto& d : docs_) usado = usado || (d->ruta.empty() && d->numero == n);
+        if (!usado) return n;
+    }
+}
+
+int Ventana::indiceDeEditor(HWND contenedor) const {
+    for (size_t i = 0; i < docs_.size(); ++i)
+        if (docs_[i]->editor->hwnd() == contenedor) return (int)i;
+    return -1;
+}
+
+int Ventana::indiceDeId(int id) const {
+    for (size_t i = 0; i < docs_.size(); ++i)
+        if (docs_[i]->id == id) return (int)i;
+    return -1;
+}
+
+int Ventana::indiceDeRuta(const std::wstring& ruta) const {
+    std::wstring n = normalizarRuta(ruta);
+    for (size_t i = 0; i < docs_.size(); ++i)
+        if (!docs_[i]->ruta.empty() && normalizarRuta(docs_[i]->ruta) == n) return (int)i;
+    return -1;
+}
+
+void Ventana::refrescarPestana(int i) {
+    if (i < 0 || i >= (int)docs_.size()) return;
+    const Documento& d = *docs_[i];
+    bool mod = d.editor->modificado();
+    std::wstring nombre = nombreDoc(d);
+    barra_.ponerTitulo(i, mod ? nombre + L" •" : nombre, d.ruta.empty() ? nombre + L" (todavía sin guardar)" : d.ruta, mod);
+}
+
+// Anade un documento vacio (oculto) y su pestana al final; no lo activa. -1 si no se pudo crear el editor.
+int Ventana::crearDocumento() {
+    std::unique_ptr<Documento> d(new Documento());
+    d->id = proximoId_++;
+    d->editor.reset(new Editor());
+    d->editor->crear(hwnd_, ID_CTL_EDITOR);
+    if (!d->editor->edicion()) return -1;
+    d->editor->ponerTexto("");   // vacio y SIN modificar (crear el control puede generar un EN_CHANGE de formato)
+    d->numero = siguienteNumero();
+    ShowWindow(d->editor->hwnd(), SW_HIDE);
+    if (rectEditor_.right > rectEditor_.left)
+        MoveWindow(d->editor->hwnd(), rectEditor_.left, rectEditor_.top, rectEditor_.right - rectEditor_.left,
+                   rectEditor_.bottom - rectEditor_.top, FALSE);
+    int id = d->id;
+    docs_.push_back(std::move(d));
+    int idx = (int)docs_.size() - 1;
+    std::wstring nombre = nombreDoc(*docs_[idx]);
+    barra_.agregar(id, nombre, nombre + L" (todavía sin guardar)", false);
+    return idx;
+}
+
+void Ventana::activar(int i) {
+    if (i < 0 || i >= (int)docs_.size()) return;
+    if (i == activo_) {
+        SetFocus(editor().edicion());
+        return;
+    }
+    bool habiaEjecucion = ejec_ != nullptr;
+    if (habiaEjecucion) detener(false);   // quita la marca de linea del editor que se abandona
+    if (activo_ >= 0) {
+        Editor& viejo = *docs_[activo_]->editor;
+        viejo.cerrarLista();
+        ShowWindow(viejo.hwnd(), SW_HIDE);
+    }
+    activo_ = i;
+    KillTimer(hwnd_, kTimerAnalisis);   // un analisis pendiente era del documento anterior
+    Editor& nuevo = *docs_[i]->editor;
+    if (rectEditor_.right > rectEditor_.left)
+        MoveWindow(nuevo.hwnd(), rectEditor_.left, rectEditor_.top, rectEditor_.right - rectEditor_.left,
+                   rectEditor_.bottom - rectEditor_.top, TRUE);
+    ShowWindow(nuevo.hwnd(), SW_SHOW);
+    barra_.seleccionar(i);
+    refrescarPestana(i);
+    buscador_.ponerEditor(&nuevo);
+    consola_.limpiar();
+    variables_.limpiar();
+    diagrama_.resaltarLinea(0);
+    analizar();   // solo el documento activo
+    actualizarTitulo();
+    actualizarMenus();
+    ponerEstado(habiaEjecucion ? L"Ejecución detenida: cambiaste de pestaña" : L"Listo");
+    actualizarPosicion();
+    buscador_.refrescar();
+    SetFocus(nuevo.edicion());
+}
+
+int Ventana::nuevaPestana() {
+    int i = crearDocumento();
+    if (i < 0) {
+        mensaje(hwnd_, L"Alglen", L"No se pudo crear el editor de la pestaña.", true);
+        return -1;
+    }
+    activar(i);
+    ponerEstado(L"Nueva pestaña");
+    return i;
+}
+
+// Un "Sin título" sin cambios y vacio (o con el texto de bienvenida intacto) se reutiliza al abrir un archivo.
+bool Ventana::esReutilizable(Documento& d) {
+    if (!d.ruta.empty() || d.editor->modificado()) return false;
+    std::string t = d.editor->texto();
+    return soloEspacios(t) || t == aUtf8(kTextoInicial);
+}
+
+bool Ventana::abrirEnPestana(const std::wstring& ruta, bool silencioso) {
+    int ya = indiceDeRuta(ruta);
+    if (ya >= 0) {   // ya esta abierto: solo se cambia a su pestana
+        activar(ya);
+        ponerEstado(L"«" + nombreDeArchivo(ruta) + L"» ya estaba abierto");
+        return true;
+    }
     std::string contenido;
     if (!leerArchivoTexto(ruta, contenido)) {
-        mensaje(hwnd_, L"Abrir", L"No se pudo leer el archivo:\n" + ruta, true);
+        if (!silencioso) avisar(L"Abrir", L"No se pudo leer el archivo:\n" + ruta);
         return false;
     }
-    detener(false);
-    editor_.ponerTexto(contenido);
-    ruta_ = ruta;
-    consola_.limpiar();
-    variables_.limpiar();
-    actualizarTitulo();
-    analizar();
+    if (activo_ >= 0 && esReutilizable(doc())) {
+        detener(false);
+        Documento& d = doc();
+        d.editor->ponerTexto(contenido);
+        d.ruta = ruta;
+        d.numero = 0;
+        refrescarPestana(activo_);
+        consola_.limpiar();
+        variables_.limpiar();
+        KillTimer(hwnd_, kTimerAnalisis);
+        analizar();
+        actualizarTitulo();
+        actualizarPosicion();
+        buscador_.refrescar();
+    } else {
+        int i = crearDocumento();
+        if (i < 0) {
+            if (!silencioso) avisar(L"Abrir", L"No se pudo crear el editor de la pestaña.");
+            return false;
+        }
+        Documento& d = *docs_[i];
+        d.editor->ponerTexto(contenido);
+        d.ruta = ruta;
+        d.numero = 0;
+        refrescarPestana(i);
+        activar(i);
+    }
     ponerEstado(L"Abierto: " + nombreDeArchivo(ruta));
-    actualizarPosicion();
     return true;
 }
 
-// Archivo soltado con el raton: abre el primero (pregunta si hay cambios sin guardar).
-void Ventana::abrirSoltado(const std::wstring& ruta, unsigned cuantos) {
-    if (!confirmarCambios()) return;
-    if (abrirArchivo(ruta) && cuantos > 1)
-        ponerEstado(L"Abierto: " + nombreDeArchivo(ruta) + L" (solo se abre un archivo a la vez)");
+bool Ventana::abrirArchivo(const std::wstring& ruta) { return abrirEnPestana(ruta, false); }
+
+// Varios archivos (arrastrar y soltar): cada uno en su pestana; el ultimo queda activo.
+void Ventana::abrirVarios(const std::vector<std::wstring>& rutas) {
+    int abiertos = 0;
+    std::wstring fallos;
+    for (const auto& r : rutas) {
+        if (abrirEnPestana(r, true)) ++abiertos;
+        else fallos += L"\n" + r;
+    }
+    if (!fallos.empty()) avisar(L"Abrir", L"No se pudo leer:" + fallos);
+    if (abiertos > 1) ponerEstado(L"Abiertos " + std::to_wstring(abiertos) + L" archivos");
 }
 
 void Ventana::abrir() {
-    if (!confirmarCambios()) return;
     std::wstring r;
-    if (dialogoAbrir(hwnd_, r)) abrirArchivo(r);
+    if (dialogoAbrir(hwnd_, r)) abrirEnPestana(r, false);
 }
 
-bool Ventana::guardarEn(const std::wstring& ruta) {
-    if (!escribirArchivoTexto(ruta, editor_.texto())) {
-        mensaje(hwnd_, L"Guardar", L"No se pudo guardar el archivo:\n" + ruta, true);
+bool Ventana::guardarDocEn(Documento& d, const std::wstring& ruta) {
+    int otro = indiceDeRuta(ruta);
+    if (otro >= 0 && docs_[otro].get() != &d) {
+        avisar(L"Guardar", L"Ese archivo ya está abierto en otra pestaña (" + nombreDoc(*docs_[otro]) +
+                               L").\nCierra esa pestaña o elige otro nombre.");
         return false;
     }
-    ruta_ = ruta;
-    editor_.marcarLimpio();
-    actualizarTitulo();
+    if (!escribirArchivoTexto(ruta, d.editor->texto())) {
+        avisar(L"Guardar", L"No se pudo guardar el archivo:\n" + ruta);
+        return false;
+    }
+    d.ruta = ruta;
+    d.numero = 0;
+    d.editor->marcarLimpio();
+    for (size_t i = 0; i < docs_.size(); ++i)
+        if (docs_[i].get() == &d) refrescarPestana((int)i);
+    if (activo_ >= 0 && &doc() == &d) actualizarTitulo();
     ponerEstado(L"Guardado: " + nombreDeArchivo(ruta));
     return true;
 }
 
-bool Ventana::guardarComo() {
-    std::wstring r;
-    if (!dialogoGuardar(hwnd_, L"Guardar algoritmo", L"Algoritmos Alglen (*.alg)\0*.alg\0Todos los archivos (*.*)\0*.*\0", L"alg",
-                        ruta_.empty() ? L"algoritmo.alg" : ruta_, r))
-        return false;
-    return guardarEn(r);
+bool Ventana::guardarComoDoc(Documento& d) {
+    Ocupado o(ocupado_);
+    std::wstring sugerido = d.ruta.empty() ? L"algoritmo.alg" : d.ruta, r;
+    bool ok = ganchoGuardarComo ? ganchoGuardarComo(sugerido, r)
+                                : dialogoGuardar(hwnd_, L"Guardar algoritmo",
+                                                 L"Algoritmos Alglen (*.alg)\0*.alg\0Todos los archivos (*.*)\0*.*\0", L"alg", sugerido, r);
+    if (!ok) return false;   // cancelado: el que llama no debe seguir (p. ej. no se cierra la pestana)
+    return guardarDocEn(d, r);
 }
 
-bool Ventana::guardar() { return ruta_.empty() ? guardarComo() : guardarEn(ruta_); }
+bool Ventana::guardarDoc(Documento& d) { return d.ruta.empty() ? guardarComoDoc(d) : guardarDocEn(d, d.ruta); }
+
+bool Ventana::guardarEn(const std::wstring& ruta) { return guardarDocEn(doc(), ruta); }
+bool Ventana::guardarComo() { return guardarComoDoc(doc()); }
+bool Ventana::guardar() { return guardarDoc(doc()); }
+
+// Pregunta Guardar / No guardar / Cancelar si el documento tiene cambios. false = cancelar (o el guardado fallo / se cancelo).
+bool Ventana::confirmarDoc(Documento& d) {
+    if (!d.editor->modificado()) return true;
+    Ocupado o(ocupado_);
+    std::wstring nombre = nombreDoc(d);
+    RespuestaGuardar r = ganchoPregunta ? ganchoPregunta(nombre) : preguntarGuardar(hwnd_, nombre);
+    if (r == RespuestaGuardar::Cancelar) return false;
+    if (r == RespuestaGuardar::Guardar) return guardarDoc(d);
+    return true;
+}
+
+// Recorre TODOS los documentos modificados (salvo el indice "excepto") y pregunta por cada uno; cualquier Cancelar aborta.
+bool Ventana::confirmarVarios(int excepto) {
+    Ocupado o(ocupado_);
+    for (int i = 0; i < (int)docs_.size(); ++i)
+        if (i != excepto && !confirmarDoc(*docs_[i])) return false;
+    return true;
+}
+
+// Destruye una pestana que NO es la activa (su HWND se destruye antes que el objeto: sin fugas).
+void Ventana::quitarDocumento(int i) {
+    if (i < 0 || i >= (int)docs_.size() || i == activo_) return;
+    HWND h = docs_[i]->editor->hwnd();
+    if (IsWindow(h)) DestroyWindow(h);
+    docs_.erase(docs_.begin() + i);
+    barra_.quitar(i);
+    if (i < activo_) --activo_;
+}
+
+// Cierra todo y deja una "Sin título" vacia: la ventana nunca se queda sin documento.
+void Ventana::reiniciarDocumentos() {
+    detener(false);
+    KillTimer(hwnd_, kTimerAnalisis);
+    activo_ = -1;
+    for (auto& d : docs_)
+        if (IsWindow(d->editor->hwnd())) DestroyWindow(d->editor->hwnd());
+    docs_.clear();
+    barra_.limpiar();
+    int i = crearDocumento();
+    if (i >= 0) activar(i);
+}
+
+bool Ventana::cerrarPestana(int i, bool preguntar) {
+    if (i < 0 || i >= (int)docs_.size()) return false;
+    if (preguntar) {
+        Ocupado o(ocupado_);
+        if (!confirmarDoc(*docs_[i])) return false;
+    }
+    if (docs_.size() == 1) {
+        reiniciarDocumentos();
+        return true;
+    }
+    if (i == activo_) activar(i + 1 < (int)docs_.size() ? i + 1 : i - 1);   // pasa a la vecina de la derecha (o la izquierda)
+    quitarDocumento(i);
+    SetFocus(editor().edicion());
+    return true;
+}
+
+bool Ventana::cerrarTodas(bool preguntar) {
+    if (preguntar && !confirmarVarios(-1)) return false;
+    reiniciarDocumentos();
+    return true;
+}
+
+bool Ventana::cerrarLasDemas(int i, bool preguntar) {
+    if (i < 0 || i >= (int)docs_.size()) return false;
+    if (preguntar && !confirmarVarios(i)) return false;
+    activar(i);
+    Documento* conservar = docs_[i].get();
+    for (int j = (int)docs_.size() - 1; j >= 0; --j)
+        if (docs_[j].get() != conservar) quitarDocumento(j);
+    SetFocus(editor().edicion());
+    return true;
+}
+
+void Ventana::menuDePestana(int id) {
+    if (indiceDeId(id) < 0) return;
+    HMENU m = CreatePopupMenu();
+    AppendMenuW(m, MF_STRING, 1, L"Cerrar");
+    AppendMenuW(m, MF_STRING | (docs_.size() > 1 ? 0 : MF_GRAYED), 2, L"Cerrar las demás");
+    AppendMenuW(m, MF_STRING, 3, L"Cerrar todas");
+    if (!docs_[indiceDeId(id)]->ruta.empty()) {
+        AppendMenuW(m, MF_SEPARATOR, 0, nullptr);
+        AppendMenuW(m, MF_STRING, 4, L"Copiar ruta");
+    }
+    POINT p;
+    GetCursorPos(&p);
+    int cmd;
+    {
+        Ocupado o(ocupado_);   // mientras el menu esta abierto no cambia la lista de pestanas
+        cmd = TrackPopupMenu(m, TPM_RETURNCMD | TPM_RIGHTBUTTON, p.x, p.y, 0, hwnd_, nullptr);
+    }
+    DestroyMenu(m);
+    int i = indiceDeId(id);
+    if (i < 0) return;
+    switch (cmd) {
+        case 1: cerrarPestana(i, true); break;
+        case 2: cerrarLasDemas(i, true); break;
+        case 3: cerrarTodas(true); break;
+        case 4: copiarAlPortapapeles(hwnd_, docs_[i]->ruta); break;
+    }
+}
+
+// ---------------------------------------------------------------- comandos
+
 
 void Ventana::exportarCodigo(bool cpp) {
     analizar();
@@ -594,7 +941,7 @@ void Ventana::exportarCodigo(bool cpp) {
             return;
         }
     std::string codigo = cpp ? alglen::exportarCpp(programa_) : alglen::exportarPython(programa_);
-    std::wstring base = ruta_.empty() ? L"algoritmo" : nombreDeArchivo(ruta_);
+    std::wstring base = rutaActiva().empty() ? L"algoritmo" : nombreDeArchivo(rutaActiva());
     size_t p = base.find_last_of(L'.');
     if (p != std::wstring::npos && p > 0) base = base.substr(0, p);
     mostrarCodigo(hwnd_, cpp ? L"Código C++" : L"Código Python", codigo, cpp ? L"cpp" : L"py", base + (cpp ? L".cpp" : L".py"));
@@ -702,7 +1049,8 @@ void Ventana::abrirManual() {
 void Ventana::cambiarTema() {
     oscuro_ = !oscuro_;
     ponerTemaOscuro(oscuro_);
-    editor_.aplicarTema();
+    for (auto& d : docs_) d->editor->aplicarTema();
+    barra_.aplicarTema();
     consola_.aplicarTema();
     variables_.aplicarTema();
     diagrama_.aplicarTema();
@@ -712,10 +1060,14 @@ void Ventana::cambiarTema() {
 
 void Ventana::comando(int id) {
     switch (id) {
-        case ID_ARCHIVO_NUEVO: nuevo(); break;
+        case ID_ARCHIVO_NUEVO: nuevaPestana(); break;
         case ID_ARCHIVO_ABRIR: abrir(); break;
         case ID_ARCHIVO_GUARDAR: guardar(); break;
         case ID_ARCHIVO_GUARDARCOMO: guardarComo(); break;
+        case ID_ARCHIVO_CERRAR: cerrarPestana(activo_, true); break;
+        case ID_ARCHIVO_CERRARTODAS: cerrarTodas(true); break;
+        case ID_PESTANA_SIGUIENTE: activar((activo_ + 1) % (int)docs_.size()); break;
+        case ID_PESTANA_ANTERIOR: activar((activo_ + (int)docs_.size() - 1) % (int)docs_.size()); break;
         case ID_ARCHIVO_SALIR: SendMessageW(hwnd_, WM_CLOSE, 0, 0); break;
 
         case ID_EDITAR_DESHACER: SendMessageW(objetivoEdicion(), EM_UNDO, 0, 0); break;
@@ -723,7 +1075,7 @@ void Ventana::comando(int id) {
         case ID_EDITAR_CORTAR: SendMessageW(objetivoEdicion(), WM_CUT, 0, 0); break;
         case ID_EDITAR_COPIAR: SendMessageW(objetivoEdicion(), WM_COPY, 0, 0); break;
         case ID_EDITAR_PEGAR:
-            if (objetivoEdicion() == editor_.edicion()) editor_.pegar();
+            if (objetivoEdicion() == editor().edicion()) editor().pegar();
             else SendMessageW(objetivoEdicion(), WM_PASTE, 0, 0);
             break;
         case ID_EDITAR_TODO: SendMessageW(objetivoEdicion(), EM_SETSEL, 0, -1); break;
@@ -732,8 +1084,8 @@ void Ventana::comando(int id) {
         case ID_EDITAR_SIGUIENTE: buscador_.siguiente(false); break;
         case ID_EDITAR_ANTERIOR: buscador_.siguiente(true); break;
         case ID_EDITAR_AUTOCOMPLETAR:
-            SetFocus(editor_.edicion());
-            editor_.autocompletar();
+            SetFocus(editor().edicion());
+            editor().autocompletar();
             break;
 
         case ID_EJECUTAR_EJECUTAR: comandoEjecutar(); break;
@@ -752,10 +1104,15 @@ void Ventana::comando(int id) {
 
         case ID_VER_TEMA_OSCURO: cambiarTema(); break;
 
+        case ID_PESTANA_1: case ID_PESTANA_1 + 1: case ID_PESTANA_1 + 2: case ID_PESTANA_1 + 3: case ID_PESTANA_1 + 4:
+        case ID_PESTANA_1 + 5: case ID_PESTANA_1 + 6: case ID_PESTANA_1 + 7: case ID_PESTANA_1 + 8:
+            if (id - ID_PESTANA_1 < (int)docs_.size()) activar(id - ID_PESTANA_1);   // Ctrl+N.o: va a la pestana N
+            break;
+
         case ID_AYUDA_MANUAL: abrirManual(); break;
         case ID_AYUDA_FRASES:
             mostrarFrases(hwnd_, [this](const std::string& ejemplo) {
-                editor_.insertarTexto(aAncha(ejemplo));
+                editor().insertarTexto(aAncha(ejemplo));
             });
             break;
         case ID_AYUDA_ACERCA: mostrarAcercaDe(hwnd_); break;

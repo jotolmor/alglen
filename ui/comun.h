@@ -34,9 +34,10 @@ using std::min;
 
 // Mensajes internos (ventana principal)
 #define WM_APP_EJEC    (WM_APP + 1)  // el hilo de ejecucion tiene novedades
-#define WM_APP_CAMBIO  (WM_APP + 2)  // el texto del editor cambio
-#define WM_APP_POS     (WM_APP + 3)  // el cursor se movio
+#define WM_APP_CAMBIO  (WM_APP + 2)  // el texto de un editor cambio: wParam = HWND del contenedor de ese editor
+#define WM_APP_POS     (WM_APP + 3)  // el cursor se movio: wParam = HWND del contenedor del editor
 #define WM_APP_ZOOM    (WM_APP + 4)  // el zoom del diagrama cambio
+#define WM_APP_PESTANA (WM_APP + 6)  // la barra de pestanas avisa a la ventana (wParam = PEST_*, ver pestanas.h)
 #define WM_APP_ABRIR   (WM_APP + 5)  // se solto un archivo sobre un control: lParam = std::wstring* (con new; lo libera quien recibe)
 
 namespace ui {

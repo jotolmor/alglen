@@ -87,7 +87,6 @@ LRESULT Editor::msgContenedor(UINT m, WPARAM w, LPARAM l) {
                                   ES_AUTOVSCROLL | ES_AUTOHSCROLL | ES_WANTRETURN | ES_NOHIDESEL,
                                   0, 0, 10, 10, cont_, (HMENU)(INT_PTR)1, instancia(), nullptr);
             if (!ed_) return -1;
-            SendMessageW(ed_, EM_SETEVENTMASK, 0, ENM_CHANGE | ENM_SELCHANGE | ENM_SCROLL | ENM_DROPFILES);
             DragAcceptFiles(ed_, TRUE);   // el RichEdit avisa con EN_DROPFILES
             SendMessageW(ed_, EM_SETTARGETDEVICE, 0, 1);   // sin ajuste de linea
             SendMessageW(ed_, EM_SETUNDOLIMIT, 200, 0);
@@ -95,6 +94,8 @@ LRESULT Editor::msgContenedor(UINT m, WPARAM w, LPARAM l) {
             SetWindowSubclass(ed_, &Editor::subEdicion, 1, (DWORD_PTR)this);
             aplicarFuente();
             aplicarTema();
+            // el aviso de cambios se activa al final: el formato inicial no cuenta como una edicion del usuario
+            SendMessageW(ed_, EM_SETEVENTMASK, 0, ENM_CHANGE | ENM_SELCHANGE | ENM_SCROLL | ENM_DROPFILES);
             return 0;
         }
         case WM_SIZE: distribuir(); return 0;
@@ -121,16 +122,18 @@ LRESULT Editor::msgContenedor(UINT m, WPARAM w, LPARAM l) {
         case WM_NOTIFY: {
             NMHDR* n = reinterpret_cast<NMHDR*>(l);
             if (n->hwndFrom == ed_ && n->code == EN_DROPFILES) {
-                // Se suelta un archivo sobre el editor: se abre (el primero), en lugar de ignorarlo.
+                // Se sueltan archivos sobre el editor: cada uno se abre en su pestana (la ventana los recibe en orden).
                 ENDROPFILES* d = reinterpret_cast<ENDROPFILES*>(l);
                 wchar_t ruta[MAX_PATH * 4];
-                if (DragQueryFileW((HDROP)d->hDrop, 0, ruta, (UINT)(sizeof ruta / sizeof ruta[0])) > 0)
-                    PostMessageW(GetParent(cont_), WM_APP_ABRIR, 0, (LPARAM) new std::wstring(ruta));
+                UINT cuantos = DragQueryFileW((HDROP)d->hDrop, 0xFFFFFFFF, nullptr, 0);
+                for (UINT k = 0; k < cuantos; ++k)
+                    if (DragQueryFileW((HDROP)d->hDrop, k, ruta, (UINT)(sizeof ruta / sizeof ruta[0])) > 0)
+                        PostMessageW(GetParent(cont_), WM_APP_ABRIR, 0, (LPARAM) new std::wstring(ruta));
                 return 1;   // ya lo gestionamos: que el control no inserte nada
             }
             if (n->hwndFrom == ed_ && n->code == EN_SELCHANGE && !repintando_) {
                 InvalidateRect(gutter_, nullptr, FALSE);
-                PostMessageW(GetParent(cont_), WM_APP_POS, 0, 0);
+                PostMessageW(GetParent(cont_), WM_APP_POS, (WPARAM)cont_, 0);
             }
             return 0;
         }
@@ -226,12 +229,12 @@ void Editor::ponerTexto(const std::string& utf8) {
     repintar();
     distribuir();
     SendMessageW(ed_, EM_SCROLLCARET, 0, 0);
-    PostMessageW(GetParent(cont_), WM_APP_POS, 0, 0);
+    PostMessageW(GetParent(cont_), WM_APP_POS, (WPARAM)cont_, 0);
 }
 
 void Editor::alCambiar() {
     if (!cargando_) sucio_ = true;
-    PostMessageW(GetParent(cont_), WM_APP_CAMBIO, 0, 0);
+    PostMessageW(GetParent(cont_), WM_APP_CAMBIO, (WPARAM)cont_, 0);
     SetTimer(cont_, kTimerRepintar, 120, nullptr);
     int lineas = (int)SendMessageW(ed_, EM_GETLINECOUNT, 0, 0);
     if (lineas != lineasPrevias_) {

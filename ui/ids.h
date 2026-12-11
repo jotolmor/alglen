@@ -6,6 +6,9 @@
 #define ID_ARCHIVO_GUARDAR      1003
 #define ID_ARCHIVO_GUARDARCOMO  1004
 #define ID_ARCHIVO_SALIR        1005
+#define ID_ARCHIVO_CERRAR       1006   // cerrar la pestana activa
+#define ID_ARCHIVO_CERRARTODAS  1007
+#define ID_PESTANA_CERRAROTRAS  1008   // menu contextual de la pestana
 
 #define ID_EDITAR_DESHACER      1101
 #define ID_EDITAR_REHACER       1102
@@ -35,6 +38,10 @@
 
 #define ID_VER_TEMA_OSCURO      1501
 
+#define ID_PESTANA_SIGUIENTE    1701
+#define ID_PESTANA_ANTERIOR     1702
+#define ID_PESTANA_1            1711   // 1711..1719 = Ctrl+1..Ctrl+9
+
 #define ID_AYUDA_MANUAL         1601
 #define ID_AYUDA_FRASES         1602
 #define ID_AYUDA_ACERCA         1603
@@ -46,6 +53,7 @@
 #define ID_CTL_VARIABLES        2004
 #define ID_CTL_BARRA            2005
 #define ID_CTL_ESTADO           2006
+#define ID_CTL_PESTANAS         2007
 
 // Controles del dialogo Buscar y reemplazar
 #define ID_BUS_TEXTO            3001

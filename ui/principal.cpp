@@ -21,20 +21,21 @@ int WINAPI wWinMain(HINSTANCE hInst, HINSTANCE, PWSTR, int mostrar) {
     Gdiplus::GdiplusStartupInput entrada;
     Gdiplus::GdiplusStartup(&gdiToken, &entrada, nullptr);
 
-    std::wstring archivo, autoprueba;
+    std::wstring autoprueba;
+    std::vector<std::wstring> archivos;
     int argc = 0;
     LPWSTR* argv = CommandLineToArgvW(GetCommandLineW(), &argc);
     for (int i = 1; argv && i < argc; ++i) {
         std::wstring a = argv[i];
         if (a == L"--autoprueba" && i + 1 < argc) autoprueba = argv[++i];
-        else if (archivo.empty()) archivo = a;
+        else archivos.push_back(a);
     }
     if (argv) LocalFree(argv);
 
     int codigo = 1;
     if (!autoprueba.empty()) {
         codigo = ui::ejecutarAutoprueba(autoprueba);
-    } else if (ui::Ventana* v = ui::Ventana::crear(mostrar, archivo)) {
+    } else if (ui::Ventana* v = ui::Ventana::crear(mostrar, archivos)) {
         codigo = v->bucle();
     }
 

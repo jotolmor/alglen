@@ -13,6 +13,7 @@ public:
     static void registrarClase();
     // dueno = ventana principal; estado = funcion para escribir en la barra de estado.
     void iniciar(HWND dueno, Editor* editor, std::function<void(const std::wstring&)> estado);
+    void ponerEditor(Editor* e) { editor_ = e; }   // el editor de la pestana activa (cambia al cambiar de pestana)
 
     void mostrar(bool conReemplazo);        // Ctrl+F (false) / Ctrl+H (true): precarga la seleccion
     void siguiente(bool atras);             // F3 / Mayus+F3 (abre el dialogo si aun no hay nada que buscar)

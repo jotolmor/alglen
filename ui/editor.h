@@ -53,6 +53,7 @@ public:
 
     void autocompletar();   // Ctrl+Espacio
     bool popupVisible() const;
+    void cerrarLista() { cerrarPopup(); }   // al cambiar de pestana
     HWND popup() const { return popup_; }
 
     // internos (usados por los procedimientos de ventana)

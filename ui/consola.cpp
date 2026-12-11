@@ -77,8 +77,10 @@ LRESULT Consola::msg(UINT m, WPARAM w, LPARAM l) {
             if (n->hwndFrom == rich_ && n->code == EN_DROPFILES) {
                 ENDROPFILES* d = reinterpret_cast<ENDROPFILES*>(l);
                 wchar_t ruta[MAX_PATH * 4];
-                if (DragQueryFileW((HDROP)d->hDrop, 0, ruta, (UINT)(sizeof ruta / sizeof ruta[0])) > 0)
-                    PostMessageW(GetParent(cont_), WM_APP_ABRIR, 0, (LPARAM) new std::wstring(ruta));
+                UINT cuantos = DragQueryFileW((HDROP)d->hDrop, 0xFFFFFFFF, nullptr, 0);
+                for (UINT k = 0; k < cuantos; ++k)
+                    if (DragQueryFileW((HDROP)d->hDrop, k, ruta, (UINT)(sizeof ruta / sizeof ruta[0])) > 0)
+                        PostMessageW(GetParent(cont_), WM_APP_ABRIR, 0, (LPARAM) new std::wstring(ruta));
                 return 1;
             }
             return 0;

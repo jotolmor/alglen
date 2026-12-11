@@ -70,8 +70,9 @@ blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid #e0a030;backgroun
 <li><a href="#2-6-ejecutar-detener-y-reiniciar">2.6 Ejecutar, detener y reiniciar</a></li>
 <li><a href="#2-7-abrir-un-ejemplo">2.7 Abrir un ejemplo</a></li>
 <li><a href="#2-8-tema-claro-y-oscuro">2.8 Tema claro y oscuro</a></li>
-<li><a href="#2-9-limitaciones-conocidas">2.9 Limitaciones conocidas</a></li>
-<li><a href="#2-10-ahora-tu">2.10 Ahora tú</a></li>
+<li><a href="#2-9-trabajar-con-varias-pestanas">2.9 Trabajar con varias pestañas</a></li>
+<li><a href="#2-10-limitaciones-conocidas">2.10 Limitaciones conocidas</a></li>
+<li><a href="#2-11-ahora-tu">2.11 Ahora tú</a></li>
 </ul></details></li>
 <li class="cap"><details><summary><a href="#capitulo-3-variables-y-tipos">Capítulo 3. Variables y tipos</a></summary><ul class="sub">
 <li><a href="#3-1-que-es-una-variable">3.1 Qué es una variable</a></li>
@@ -194,6 +195,8 @@ blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid #e0a030;backgroun
 </ul></details></li>
 <li class="cap"><details><summary><a href="#apendice-b-novedades-de-la-version-0-2">Apéndice B. Novedades de la versión 0.2</a></summary><ul class="sub">
 </ul></details></li>
+<li class="cap"><details><summary><a href="#apendice-c-novedades-de-la-version-0-3">Apéndice C. Novedades de la versión 0.3</a></summary><ul class="sub">
+</ul></details></li>
 <li class="cap"><details><summary><a href="#glosario">Glosario</a></summary><ul class="sub">
 </ul></details></li>
 </ul>
@@ -211,7 +214,7 @@ blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid #e0a030;backgroun
 <tr><td>Las herramientas</td><td>10 al 12</td><td>Diagramas de flujo, ejecución paso a paso y exportación a C++ y Python</td></tr>
 <tr><td>Consulta</td><td>13 al 15, apéndice y glosario</td><td>Catálogo de frases, errores comunes, ejercicios resueltos</td></tr>
 </tbody></table></div>
-<p><strong>Contenido:</strong> 1 Instalación y primer algoritmo · 2 Recorrido del IDE · 3 Variables y tipos · 4 Entrada y salida · 5 Operaciones y expresiones · 6 Decisiones · 7 Bucles · 8 Listas · 9 Funciones y recursión · 10 Diagramas de flujo · 11 Ejecución paso a paso y depuración · 12 Exportar a C++ y Python · 13 Catálogo de frases · 14 Errores comunes · 15 Ejercicios resueltos · Apéndice A Novedades de la versión 0.1 · Apéndice B Novedades de la versión 0.2 · Glosario.</p>
+<p><strong>Contenido:</strong> 1 Instalación y primer algoritmo · 2 Recorrido del IDE · 3 Variables y tipos · 4 Entrada y salida · 5 Operaciones y expresiones · 6 Decisiones · 7 Bucles · 8 Listas · 9 Funciones y recursión · 10 Diagramas de flujo · 11 Ejecución paso a paso y depuración · 12 Exportar a C++ y Python · 13 Catálogo de frases · 14 Errores comunes · 15 Ejercicios resueltos · Apéndice A Novedades de la versión 0.1 · Apéndice B Novedades de la versión 0.2 · Apéndice C Novedades de la versión 0.3 · Glosario.</p>
 <p><strong>Cómo leer los ejemplos.</strong> Los bloques de código con este aspecto son algoritmos de Alglen que puedes copiar y pegar en el editor:</p>
 <pre class="bloque alg" data-etiqueta="Alglen"><code><span class="k">Mostrar</span> <span class="s">"Esto es un algoritmo"</span>.</code></pre>
 <p>Y los bloques de "Resultado" muestran lo que aparecería en la consola:</p>
@@ -239,9 +242,9 @@ blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid #e0a030;backgroun
 <p><strong>Para abrir Alglen:</strong> haz doble clic en el acceso directo <strong>Alglen</strong> del Escritorio o directamente en <code>alglen.exe</code>. Se abre la ventana del programa.</p>
 <p><strong>Para abrir un algoritmo ya guardado</strong> tienes tres caminos:</p>
 <ol>
-<li><strong>Doble clic en un archivo <code>.alg</code>.</strong> Se abre en Alglen (explicamos enseguida cómo se configura esto).</li>
-<li><strong>Menú Archivo &gt; Abrir</strong> (o <strong>Ctrl+O</strong>) dentro del programa, y eliges el archivo.</li>
-<li><strong>Arrastrar el archivo <code>.alg</code></strong> encima del icono de <code>alglen.exe</code> (o del acceso directo del Escritorio), o directamente <strong>dentro de la ventana de Alglen</strong> si ya está abierta: la puedes soltar sobre el editor, el diagrama, la consola o cualquier otra zona. Si arrastras varios archivos a la vez, se abre solo el primero. Si tenías cambios sin guardar, Alglen te pregunta antes de reemplazarlos.</li>
+<li><strong>Doble clic en un archivo <code>.alg</code>.</strong> Se abre en Alglen, en una pestaña (explicamos enseguida cómo se configura esto). Cada doble clic desde el Explorador lanza una ventana de Alglen nueva; para tener varios archivos en pestañas de la misma ventana, ábrelos con Ctrl+O o arrástralos a ella.</li>
+<li><strong>Menú Archivo &gt; Abrir</strong> (o <strong>Ctrl+O</strong>) dentro del programa, y eliges el archivo; se abre en una pestaña nueva.</li>
+<li><strong>Arrastrar el archivo <code>.alg</code></strong> encima del icono de <code>alglen.exe</code> (o del acceso directo del Escritorio), o directamente <strong>dentro de la ventana de Alglen</strong> si ya está abierta: la puedes soltar sobre el editor, el diagrama, la consola o cualquier otra zona. Si arrastras varios archivos a la vez, <strong>cada uno se abre en su propia pestaña</strong> (ver el apartado 2.9). Si ya tenías ese archivo abierto, Alglen solo cambia a su pestaña; no lo abre dos veces.</li>
 </ol>
 <p><strong>Para leer este manual dentro del programa</strong>, pulsa <strong>F1</strong> (o el menú <strong>Ayuda &gt; Manual</strong>). Se abre <code>manual.html</code> en tu navegador; Alglen lo busca en la carpeta <code>manual</code> que está junto a <code>alglen.exe</code>.</p>
 <h3 id="asociar-los-archivos-alg-doble-clic">Asociar los archivos .alg (doble clic)<a class="ancla" href="#asociar-los-archivos-alg-doble-clic" aria-label="Enlace a esta seccion">#</a></h3>
@@ -308,6 +311,8 @@ Segunda línea</code></pre>
 | Nuevo Abrir Guardar | &gt; Ejecutar  Paso a paso  Detener  Reiniciar |       |
 |   Acercar Alejar Ajustar | PNG SVG C++ Python | Manual                    |
 +--------------------------------+------------------------------------------+
+| hola.alg x  Sin título • x  +  |                                          |
++--------------------------------+------------------------------------------+
 |  1  Algoritmo: ...             |                                          |
 |  2  Pedir al usuario ...       |   DIAGRAMA DE FLUJO                      |
 |  3  Mostrar ...                |   (se dibuja solo)                       |
@@ -320,6 +325,7 @@ Segunda línea</code></pre>
 +---------------------------------------------------------------------------+</code></pre>
 <p>(La barra de botones real es una sola fila; aquí se ha partido para que quepa.)</p>
 <ul>
+<li><strong>Pestañas (encima del editor).</strong> Una por algoritmo abierto; ver el apartado 2.9.</li>
 <li><strong>Editor (arriba a la izquierda).</strong> Es donde escribes. Tiene numeración de líneas, colores para distinguir las frases (resaltado) y un <strong>autocompletado</strong> que te propone frases (lo verás en 2.5). Si una línea no se entiende, la verás <strong>subrayada con una línea ondulada roja</strong> y con un punto rojo junto a su número.</li>
 <li><strong>Diagrama (arriba a la derecha).</strong> Se genera a partir de tu texto: se redibuja una fracción de segundo (0,4 s) después de que dejas de teclear. En el paso a paso, la figura de la instrucción que toca se <strong>ilumina</strong>.</li>
 <li><strong>Consola (abajo a la izquierda).</strong> Aquí aparece lo que muestra tu algoritmo. Cuando el algoritmo te pide un dato, la consola escribe la pregunta y te da una casilla para la respuesta; al pulsar Intro, tu respuesta queda escrita con un <code>&gt;</code> delante. Los errores salen en rojo.</li>
@@ -327,16 +333,16 @@ Segunda línea</code></pre>
 <li><strong>Barra de estado (abajo del todo).</strong> Tiene cuatro zonas: un mensaje (<code>Listo</code>, <code>Ejecutando...</code>, <code>Terminó correctamente</code>...), la posición del cursor (<code>Línea 3, Col 1</code>), el zoom del diagrama (<code>Zoom 100%</code>) y la codificación de los archivos (<code>UTF-8</code>).</li>
 <li><strong>Los separadores se arrastran.</strong> Hay tres líneas de separación (entre editor y diagrama, entre editor y consola, entre diagrama y variables). Arrástralas con el ratón para dar más sitio a lo que más uses. Ojo: Alglen no recuerda la disposición al cerrarlo.</li>
 </ul>
-<p>El título de la ventana muestra el nombre del archivo y, si has cambiado algo sin guardar, un asterisco: <code>ejemplo.alg * — Alglen</code>. Un algoritmo nuevo se llama <code>Sin título</code>.</p>
+<p>El título de la ventana muestra el nombre del archivo de la pestaña activa y, si has cambiado algo sin guardar, un asterisco: <code>ejemplo.alg * — Alglen</code>. Un algoritmo nuevo se llama <code>Sin título</code>.</p>
 <h2 id="2-2-los-menus">2.2 Los menús<a class="ancla" href="#2-2-los-menus" aria-label="Enlace a esta seccion">#</a></h2>
 <div class="tabla"><table>
 <thead><tr><th>Menú</th><th>Opciones</th></tr></thead><tbody>
-<tr><td><strong>Archivo</strong></td><td>Nuevo (Ctrl+N), Abrir... (Ctrl+O), Guardar (Ctrl+S), Guardar como... (Ctrl+Mayús+S) y Salir (Alt+F4). Los algoritmos se guardan con extensión <code>.alg</code>.</td></tr>
+<tr><td><strong>Archivo</strong></td><td>Nueva pestaña (Ctrl+N), Abrir... en una pestaña nueva (Ctrl+O), Guardar (Ctrl+S), Guardar como... (Ctrl+Mayús+S), Cerrar pestaña (Ctrl+W), Cerrar todas las pestañas y Salir (Alt+F4). Los algoritmos se guardan con extensión <code>.alg</code>.</td></tr>
 <tr><td><strong>Editar</strong></td><td>Deshacer (Ctrl+Z), Rehacer (Ctrl+Y), Cortar (Ctrl+X), Copiar (Ctrl+C), Pegar (Ctrl+V), Seleccionar todo (Ctrl+A), Buscar... (Ctrl+F), Buscar siguiente (F3), Buscar anterior (Mayús+F3), Reemplazar... (Ctrl+H) y Autocompletar (Ctrl+Espacio).</td></tr>
 <tr><td><strong>Ejecutar</strong></td><td>Ejecutar (F5), Paso a paso (F10), Detener (Mayús+F5) y Reiniciar (Ctrl+F5).</td></tr>
 <tr><td><strong>Diagrama</strong></td><td>Acercar (Ctrl++), Alejar (Ctrl+-), Ajustar a la ventana (Ctrl+0), Exportar como PNG... y Exportar como SVG...</td></tr>
 <tr><td><strong>Exportar</strong></td><td>Exportar a C++... y Exportar a Python... (muestran el código en una ventana; ver capítulo 12).</td></tr>
-<tr><td><strong>Ver</strong></td><td>Tema oscuro (activa o desactiva el tema oscuro).</td></tr>
+<tr><td><strong>Ver</strong></td><td>Tema oscuro (activa o desactiva el tema oscuro), Pestaña siguiente (Ctrl+Tab) y Pestaña anterior (Ctrl+Mayús+Tab).</td></tr>
 <tr><td><strong>Ayuda</strong></td><td>Manual (F1), Frases disponibles y Acerca de Alglen.</td></tr>
 </tbody></table></div>
 <h2 id="2-3-atajos-de-teclado">2.3 Atajos de teclado<a class="ancla" href="#2-3-atajos-de-teclado" aria-label="Enlace a esta seccion">#</a></h2>
@@ -347,7 +353,10 @@ Segunda línea</code></pre>
 <tr><td><strong>Mayús+F5</strong></td><td>Detener la ejecución (también cuando está esperando un dato).</td></tr>
 <tr><td><strong>Ctrl+F5</strong></td><td>Reiniciar: vuelve al principio y se queda parado en la primera instrucción, listo para F10.</td></tr>
 <tr><td><strong>F1</strong></td><td>Abrir el manual (este documento) en el navegador.</td></tr>
-<tr><td><strong>Ctrl+N</strong> / <strong>Ctrl+O</strong> / <strong>Ctrl+S</strong></td><td>Nuevo / Abrir / Guardar.</td></tr>
+<tr><td><strong>Ctrl+N</strong> / <strong>Ctrl+O</strong> / <strong>Ctrl+S</strong></td><td>Nueva pestaña / Abrir en una pestaña nueva / Guardar.</td></tr>
+<tr><td><strong>Ctrl+W</strong></td><td>Cerrar la pestaña activa.</td></tr>
+<tr><td><strong>Ctrl+Tab</strong> / <strong>Ctrl+Mayús+Tab</strong></td><td>Pestaña siguiente / anterior (con vuelta).</td></tr>
+<tr><td><strong>Ctrl+1</strong> a <strong>Ctrl+9</strong></td><td>Ir a la pestaña 1 a 9.</td></tr>
 <tr><td><strong>Ctrl+Mayús+S</strong></td><td>Guardar como...</td></tr>
 <tr><td><strong>Ctrl+Espacio</strong></td><td>Autocompletar una frase.</td></tr>
 <tr><td><strong>Ctrl+F</strong></td><td>Buscar texto en el editor (abre el cuadro Buscar y reemplazar).</td></tr>
@@ -435,17 +444,44 @@ Segunda línea</code></pre>
 <p>Si prefieres que el programa avance despacio, abre el mismo ejemplo y pulsa <strong>F10</strong> varias veces (capítulo 11).</p>
 <h2 id="2-8-tema-claro-y-oscuro">2.8 Tema claro y oscuro<a class="ancla" href="#2-8-tema-claro-y-oscuro" aria-label="Enlace a esta seccion">#</a></h2>
 <p>El menú <strong>Ver &gt; Tema oscuro</strong> cambia los colores del editor, la consola, la tabla de variables y el diagrama a una paleta oscura, que cansa menos la vista de noche. El menú, la barra de botones y la barra de título conservan el aspecto claro de Windows. Al exportar el diagrama como PNG se usa siempre la paleta clara con fondo blanco, para que se vea bien en un documento.</p>
-<h2 id="2-9-limitaciones-conocidas">2.9 Limitaciones conocidas<a class="ancla" href="#2-9-limitaciones-conocidas" aria-label="Enlace a esta seccion">#</a></h2>
+<h2 id="2-9-trabajar-con-varias-pestanas">2.9 Trabajar con varias pestañas<a class="ancla" href="#2-9-trabajar-con-varias-pestanas" aria-label="Enlace a esta seccion">#</a></h2>
+<p>Desde la versión 0.3 puedes tener <strong>varios algoritmos abiertos a la vez</strong>, cada uno en su pestaña. Las pestañas están en una fila justo encima del editor.</p>
+<pre class="bloque text" data-etiqueta="Resultado"><code>+------------------------------------------------+
+| hola.alg  x | promedio.alg •  x | Sin título  x | +
++------------------------------------------------+
+|  1  Algoritmo: promedio                        |</code></pre>
+<ul>
+<li><strong>Cada pestaña es un documento independiente</strong>: tiene su propio texto, su propia selección y posición de desplazamiento, y <strong>su propio historial de deshacer</strong>. Si escribes en una pestaña, cambias a otra y vuelves, <strong>Ctrl+Z</strong> deshace lo que escribiste en la primera, nunca lo de la otra.</li>
+<li><strong>El título</strong> es el nombre del archivo, sin la carpeta (<code>promedio.alg</code>). Un algoritmo nuevo se llama <code>Sin título</code>, <code>Sin título 2</code>, <code>Sin título 3</code>... Si la pestaña tiene <strong>cambios sin guardar</strong>, el título lleva un punto (<code>promedio.alg •</code>). Al dejar el ratón sobre una pestaña aparece una ayuda con la <strong>ruta completa</strong> del archivo.</li>
+<li><strong>Crear una pestaña:</strong> <strong>Ctrl+N</strong>, el botón <strong>Nuevo</strong>, el botón <strong>+</strong> de la fila de pestañas o doble clic en un hueco de la fila.</li>
+<li><strong>Abrir un archivo:</strong> <strong>Ctrl+O</strong> (o arrastrarlo a la ventana) lo abre <strong>en una pestaña nueva</strong>. Dos excepciones, pensadas para que no se amontonen pestañas inútiles: si ese archivo <strong>ya está abierto</strong>, Alglen solo cambia a su pestaña; y si la pestaña actual es un <code>Sin título</code> <strong>vacío y sin modificar</strong> (por ejemplo, la que aparece al arrancar), se usa esa en lugar de abrir otra.</li>
+<li><strong>Cerrar una pestaña:</strong> <strong>Ctrl+W</strong>, el menú <strong>Archivo &gt; Cerrar pestaña</strong>, la <strong>x</strong> de la propia pestaña o un clic con el <strong>botón central</strong> del ratón sobre ella. <strong>Archivo &gt; Cerrar todas las pestañas</strong> las cierra todas. Si cierras la última, Alglen deja un <code>Sin título</code> vacío: la ventana nunca se queda sin documento.</li>
+<li><strong>Si hay cambios sin guardar</strong>, Alglen pregunta <strong>Guardar / No guardar / Cancelar</strong> por <strong>cada</strong> pestaña modificada, tanto al cerrar una pestaña como al cerrarlas todas o al cerrar la ventana. Cancelar detiene todo el cierre y no se pierde nada. Si eliges Guardar en un <code>Sin título</code>, se abre "Guardar como"; si cancelas ese cuadro, la pestaña <strong>no</strong> se cierra.</li>
+<li><strong>Moverse entre pestañas:</strong> haz clic en ella, o usa <strong>Ctrl+Tab</strong> (siguiente) y <strong>Ctrl+Mayús+Tab</strong> (anterior); al llegar a la última se vuelve a la primera. <strong>Ctrl+1</strong> a <strong>Ctrl+9</strong> van directamente a la pestaña 1 a 9.</li>
+<li><strong>Si hay muchas pestañas</strong> y no caben, la fila se desplaza: aparecen dos flechas junto al <strong>+</strong>, y también se mueve con la rueda del ratón. La pestaña activa siempre se mantiene a la vista.</li>
+<li><strong>Reordenar:</strong> arrastra una pestaña con el ratón a otra posición.</li>
+<li><strong>Menú de la pestaña:</strong> clic con el botón derecho sobre una pestaña para <strong>Cerrar</strong>, <strong>Cerrar las demás</strong>, <strong>Cerrar todas</strong> o <strong>Copiar ruta</strong>.</li>
+</ul>
+<p><strong>Qué pasa al cambiar de pestaña.</strong> Todo lo que hace Alglen (analizar, dibujar el diagrama, ejecutar, buscar, exportar...) actúa sobre la <strong>pestaña activa</strong>. Al cambiar de una a otra:</p>
+<ol>
+<li>Si había una <strong>ejecución en marcha</strong> (F5, F10 o esperando un dato), se <strong>detiene</strong>, y la barra de estado lo avisa: <code>Ejecución detenida: cambiaste de pestaña</code>. El texto de ninguna pestaña se toca.</li>
+<li>Se <strong>limpian la consola y la tabla de variables</strong>, que pertenecían a la ejecución anterior.</li>
+<li>Se <strong>analiza de nuevo</strong> el texto de la nueva pestaña y se <strong>redibuja el diagrama</strong>; el título de la ventana, los errores subrayados y la posición del cursor pasan a ser los de ella.</li>
+<li>El foco vuelve al editor, listo para escribir.</li>
+</ol>
+<p>El cuadro <strong>Buscar y reemplazar</strong> (Ctrl+F / Ctrl+H) trabaja siempre sobre la pestaña activa: si lo dejas abierto y cambias de pestaña, sigue funcionando sobre la nueva y recalcula su contador de coincidencias.</p>
+<p><strong>Arrastrar varios archivos.</strong> Si arrastras varios archivos <code>.alg</code> a la ventana (sobre el editor, el diagrama, la consola o cualquier otra zona), <strong>cada uno se abre en su pestaña</strong>; la última queda activa. Lo mismo ocurre si escribes varios archivos al lanzar Alglen desde una línea de comandos: <code>alglen.exe uno.alg dos.alg</code>.</p>
+<h2 id="2-10-limitaciones-conocidas">2.10 Limitaciones conocidas<a class="ancla" href="#2-10-limitaciones-conocidas" aria-label="Enlace a esta seccion">#</a></h2>
 <p>Para que no busques lo que no existe, estas son las cosas que Alglen <strong>no</strong> hace en esta versión:</p>
 <ul>
-<li><strong>No hay pestañas</strong>: cada ventana trabaja con un solo algoritmo. Para tener dos a la vez, abre el segundo desde el Explorador con doble clic (se abre en otra ventana de Alglen).</li>
+<li><strong>Las pestañas no se recuerdan</strong>: al cerrar Alglen, la lista de pestañas abiertas no se guarda; la próxima vez empiezas con un <code>Sin título</code>. Y el cuadro Abrir elige un archivo cada vez (para abrir varios de golpe, arrástralos a la ventana).</li>
 <li><strong>El diagrama no se puede editar</strong>, ni se pueden seleccionar figuras con el ratón (solo zoom y desplazamiento).</li>
 <li><strong>El tema oscuro</strong> no cambia el menú, la barra de botones ni la barra de título.</li>
 <li><strong>Ctrl+rueda en el editor</strong> está desactivado a propósito (cambiar el tamaño de la letra descuadraría la numeración).</li>
 <li><strong>No se guarda la disposición</strong> de los paneles al cerrar.</li>
 <li>La pantalla se ajusta a la escala de Windows (DPI), pero solo se ha comprobado con la escala del 100 %.</li>
 </ul>
-<h2 id="2-10-ahora-tu">2.10 Ahora tú<a class="ancla" href="#2-10-ahora-tu" aria-label="Enlace a esta seccion">#</a></h2>
+<h2 id="2-11-ahora-tu">2.11 Ahora tú<a class="ancla" href="#2-11-ahora-tu" aria-label="Enlace a esta seccion">#</a></h2>
 <p>Abre <code>08_tabla_multiplicar.alg</code>, ejecútalo con F5 y escribe <code>9</code> cuando pregunte. Luego cambia en el editor <code>hasta 10</code> por <code>hasta 12</code> y vuelve a ejecutar. ¿Cuántas líneas muestra ahora?</p>
 <p><strong>Solución:</strong> doce líneas, de <code>9 x 1 = 9</code> a <code>9 x 12 = 108</code>.</p>
 <p>Y para practicar con el editor: escribe <code>Mos</code> en una línea nueva, pulsa Ctrl+Espacio y elige <code>Mostrar "Hola mundo"</code> con Intro.</p>
@@ -2273,6 +2309,19 @@ Discos: 5 - movimientos: 31</code></pre>
 <li><strong>Exportar SVG con todos los diagramas</strong> (capítulo 10, apartado "Exportar SVG con funciones"): si el algoritmo tiene funciones, <strong>Diagrama &gt; Exportar como SVG...</strong> ofrece guardar también el diagrama de cada una, en archivos aparte con el nombre <code>principal_funcion.svg</code>.</li>
 </ul>
 <p><strong>Lo que sigue sin tener.</strong> Varios archivos abiertos en pestañas, un diagrama que se pueda editar o seleccionar con el ratón, y recordar la disposición de los paneles al cerrar (capítulo 2, "Limitaciones conocidas").</p>
+<hr>
+<h1 id="apendice-c-novedades-de-la-version-0-3">Apéndice C. Novedades de la versión 0.3<a class="ancla" href="#apendice-c-novedades-de-la-version-0-3" aria-label="Enlace a esta seccion">#</a></h1>
+<p><strong>Versión 0.3.</strong> Esta versión resuelve la limitación más pedida de la 0.2: <strong>varios archivos abiertos a la vez, en pestañas</strong> (capítulo 2, apartado 2.9).</p>
+<ul>
+<li><strong>Una pestaña por algoritmo</strong>, en una fila encima del editor. Cada una conserva su propio texto, selección, posición y <strong>historial de deshacer</strong>. El título es el nombre del archivo (<code>Sin título</code>, <code>Sin título 2</code>... si es nuevo) y lleva un punto si hay cambios sin guardar; al dejar el ratón encima se ve la ruta completa.</li>
+<li><strong>Atajos nuevos:</strong> <strong>Ctrl+N</strong> nueva pestaña, <strong>Ctrl+O</strong> abre en pestaña nueva, <strong>Ctrl+W</strong> cierra la pestaña activa, <strong>Ctrl+Tab</strong> y <strong>Ctrl+Mayús+Tab</strong> pasan a la siguiente y a la anterior (con vuelta) y <strong>Ctrl+1</strong> a <strong>Ctrl+9</strong> van a la pestaña elegida. El menú <strong>Archivo</strong> gana <strong>Cerrar pestaña</strong> y <strong>Cerrar todas las pestañas</strong>, y el menú <strong>Ver</strong>, <strong>Pestaña siguiente</strong> y <strong>Pestaña anterior</strong>.</li>
+<li><strong>Abrir sin duplicar:</strong> si el archivo ya está abierto, solo se cambia a su pestaña; si la pestaña actual es un <code>Sin título</code> vacío y sin modificar, se reutiliza.</li>
+<li><strong>Cerrar sin perder nada:</strong> al cerrar una pestaña, todas las pestañas o la ventana, Alglen pregunta Guardar / No guardar / Cancelar por <strong>cada</strong> pestaña con cambios; Cancelar lo detiene todo. Cerrar la última pestaña deja un <code>Sin título</code> vacío.</li>
+<li><strong>Cierre cómodo:</strong> botón <strong>x</strong> en cada pestaña, clic con el <strong>botón central</strong>, y menú con el botón derecho (Cerrar, Cerrar las demás, Cerrar todas, Copiar ruta). Las pestañas se pueden <strong>reordenar arrastrándolas</strong> y, si no caben, la fila se desplaza con flechas o con la rueda del ratón.</li>
+<li><strong>Todo actúa sobre la pestaña activa:</strong> analizar, diagrama, consola, variables, ejecutar y paso a paso, buscar y reemplazar, exportar a C++, Python, PNG y SVG. <strong>Al cambiar de pestaña se detiene cualquier ejecución en curso</strong> (la barra de estado lo avisa), se limpian la consola y la tabla de variables y se vuelve a dibujar el diagrama del nuevo documento.</li>
+<li><strong>Arrastrar varios archivos:</strong> cada uno se abre en su pestaña (antes solo se abría el primero). Lo mismo si se indican varios archivos al lanzar <code>alglen.exe</code> desde la línea de comandos.</li>
+</ul>
+<p><strong>Lo que sigue sin tener.</strong> Un diagrama que se pueda editar o seleccionar con el ratón, recordar la disposición de los paneles al cerrar y recordar qué pestañas estaban abiertas la última vez (capítulo 2, "Limitaciones conocidas").</p>
 <hr>
 <h1 id="glosario">Glosario<a class="ancla" href="#glosario" aria-label="Enlace a esta seccion">#</a></h1>
 <p><strong>Acumulador.</strong> Variable que va guardando un total vuelta tras vuelta en un bucle (una suma, un producto...).</p>

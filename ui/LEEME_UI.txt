@@ -13,7 +13,8 @@ el hilo de ejecucion usa la API de Windows). Para un .exe suelto, anadir al Make
 
 ARCHIVOS
   principal.cpp          wWinMain: controles comunes, GDI+, linea de comandos (archivo.alg | --autoprueba <res>)
-  ventana.h/.cpp         ventana principal: menus, aceleradores, barra de herramientas, divisores, comandos, DPI
+  ventana.h/.cpp         ventana principal: menus, aceleradores, barra de herramientas, documentos/pestanas, divisores, comandos, DPI
+  pestanas.h/.cpp        barra de pestanas propia (clase AlglenPestanas): una fila con x por pestana, "+", flechas, arrastre, tooltips
   ventana_ejecucion.cpp  F5 / F10 / Detener / Reiniciar, sondeo del hilo, marca de linea (con F5 como mucho cada 100 ms), errores
   ejecucion.h/.cpp       hilo que posee el Interprete; EntradaSalida propia (Leer bloquea el hilo con un evento
                          hasta que el usuario pulsa Enter); instantaneas de variables/linea para la UI
@@ -65,6 +66,47 @@ LO QUE FUNCIONA (verificado con la autoprueba y capturas)
   - Exportar PNG (diagrama completo a 2x, fondo blanco, siempre paleta clara), SVG (diagramaASVG; un archivo por diagrama),
     C++ / Python en ventana con Copiar y Guardar como. F1 abre manual\manual.html junto al exe o en ..\manual.
   - Abrir/guardar .alg en UTF-8 sin BOM (CRLF), pregunta por cambios sin guardar al cerrar/nuevo/abrir.
+  - PESTANAS (v0.3): varios documentos abiertos a la vez. Decisiones de detalle:
+      * Barra propia (pestanas.h/.cpp, clase AlglenPestanas), NO el SysTabControl32: da control total de la "x" por pestana, el boton "+",
+        las flechas de desplazamiento, el arrastre para reordenar y el menu contextual, sin owner-draw a medias. Una sola fila; si no
+        caben salen dos flechas junto al "+" (y funciona la rueda); la pestana activa se mantiene siempre a la vista. Ancho de pestana
+        90..220 px segun el titulo (con "..." si no cabe); tooltip por pestana (una "tool" por pestana, se reconstruyen al cambiar la
+        geometria) con la ruta completa. Colores del tema claro/oscuro; la activa se funde con el editor (franja azul arriba).
+      * Modelo en Ventana: std::vector<std::unique_ptr<Documento>> docs_ (Documento = Editor propio + ruta + numero de "Sin titulo N" + id
+        estable) y activo_. Cada Editor es un RichEdit propio (historial de deshacer, seleccion y scroll propios); solo el activo esta
+        visible, todos son hijos de la ventana principal y tienen el mismo rectangulo (rectEditor_). La barra solo es vista: la ventana
+        la gobierna con agregar/quitar/seleccionar/ponerTitulo/mover y la barra avisa con WM_APP_PESTANA (PEST_SELECCIONAR y PEST_MOVER
+        con SendMessage, sincronos; PEST_CERRAR/NUEVA/MENU con PostMessage, porque pueden abrir dialogos; cerrar se identifica por el id
+        de la pestana, no por el indice, que podria cambiar entre el clic y el proceso). WM_APP_CAMBIO y WM_APP_POS llevan en wParam el
+        HWND del contenedor del editor que los envia (se ignoran los de documentos ya cerrados o no activos).
+      * Titulo de pestana: nombre de archivo sin ruta; "Sin titulo", "Sin titulo 2"... (se reutiliza el numero libre mas bajo; al guardar
+        pierde el numero). Cambios sin guardar: " •" (punto) tras el nombre. El titulo de la ventana sigue usando " *" ("x.alg * - Alglen").
+      * Atajos (tabla de aceleradores): Ctrl+N nueva, Ctrl+O abre, Ctrl+W cierra, Ctrl+Tab / Ctrl+Mayus+Tab con vuelta, Ctrl+1..9 = la
+        pestana N (si no existe, no hace nada; Ctrl+9 NO es "la ultima"). Menu Archivo: "Nueva pestana", "Abrir en pestana nueva...",
+        "Cerrar pestana", "Cerrar todas las pestanas"; menu Ver: "Pestana siguiente/anterior". Clic en la "x", clic central y boton
+        derecho (Cerrar / Cerrar las demas / Cerrar todas / Copiar ruta); doble clic en un hueco de la fila = nueva; arrastrar reordena
+        (con el raton capturado, sin tocar el foco: la barra devuelve MA_NOACTIVATE y la ventana devuelve el foco al editor).
+      * Abrir (abrirArchivo/abrirEnPestana): si la ruta ya esta abierta (ruta absoluta + nombre largo + sin mayusculas) solo se activa su
+        pestana; si no se puede leer no se cambia nada; si la activa es "Sin titulo" SIN modificar y vacia (solo espacios) o con el texto de
+        bienvenida intacto, se reutiliza (asi el archivo de la linea de comandos no deja detras la pestana de bienvenida); si no, pestana
+        nueva. Guardar como sobre una ruta abierta en OTRA pestana se rechaza con aviso (nunca dos pestanas del mismo archivo).
+      * Cerrar: confirmarDoc pregunta Guardar / No guardar / Cancelar POR CADA documento modificado (sin activarlos: el dialogo nombra
+        la pestana) para una pestana, "Cerrar todas", "Cerrar las demas" y la ventana (confirmarVarios recorre todos ANTES de cerrar
+        nada; un Cancelar, o cancelar el "Guardar como" de un Sin titulo, aborta todo: no se pierde texto. Si ya se habia guardado alguno
+        antes del Cancelar, queda guardado y abierto). Al cerrar la activa pasa a la vecina de la DERECHA (o a la izquierda si era la
+        ultima); cerrar la unica deja una "Sin titulo" vacia (reiniciarDocumentos). Cada documento destruye su HWND antes que su objeto;
+        en WM_DESTROY se destruyen todos. ocupado_ ignora ordenes de pestanas/arrastre mientras hay un dialogo modal de cierre abierto.
+      * Cambiar de pestana (activar): detiene la ejecucion (aviso "Ejecucion detenida: cambiaste de pestana" en la barra de estado),
+        cierra la lista de autocompletado, oculta el editor anterior y muestra el nuevo, limpia consola y variables, quita la marca de
+        linea, re-analiza SOLO el documento activo (diagrama, errores, programa_), actualiza titulo/estado/posicion, apunta el
+        buscador a su editor (buscador_.ponerEditor + refrescar) y devuelve el foco al editor. Un analisis pendiente (temporizador de 0,4 s)
+        se cancela al cambiar. Tema, fuentes y DPI se aplican a todos los editores.
+      * Soltar archivos (ventana, editor y consola): cada archivo en su pestana, en orden; el ultimo queda activo; si alguno no se puede
+        leer, un unico aviso al final con la lista. Linea de comandos: todos los argumentos que no son "--autoprueba <ruta>" se abren
+        igual (el ultimo queda activo).
+      * Rendimiento: crear 30 pestanas y recorrerlas tarda ~1 s; cambiar de pestana cuesta ~6 ms con 30 abiertas (solo se analiza el activo).
+  - Ganchos de prueba en Ventana: ganchoPregunta (sustituye al dialogo Guardar/No guardar/Cancelar), ganchoGuardarComo (al cuadro
+    Guardar como) y ganchoAviso (a los MessageBox de error de abrir/guardar). Si estan vacios se usan los dialogos reales.
 
 COMO SE PROBO
   build\alglen.exe --autoprueba <ruta\resultado.txt>
@@ -75,6 +117,12 @@ COMO SE PROBO
   interprete, guardar/abrir, divisor arrastrable, ventanas de codigo y frases, y analiza sin errores todos los
   archivos de ..\ejemplos\*.alg (43). Tambien se lanzo con un .alg como argumento: proceso vivo, cierra con
   codigo 0 por CloseMainWindow.
+  v0.3 anade (seccion 20 de la autoprueba, ~40 comprobaciones): dos pestanas conservan su texto, deshacer/rehacer independiente por pestana,
+  marca de modificado, abrir el mismo archivo dos veces no duplica, reutilizar la "Sin titulo" vacia, cerrar la ultima deja una vacia, cierre con
+  cambios (Guardar / No guardar / Cancelar / Guardar como cancelado, cerrar todas, cerrar las demas, cerrar la ventana), soltar varios archivos,
+  ejecutar y cambiar de pestana detiene la ejecucion, el diagrama cambia con la pestana, buscar/reemplazar sigue la pestana activa,
+  clics reales en la barra (seleccionar, x, boton central, +, arrastrar), 30 pestanas (desborde, visibilidad, tiempo, sin fugas de objetos USER).
+  Las pruebas de guardar/abrir/soltar de v0.2 se adaptaron (el archivo guardado queda abierto: se cierra la pestana antes de reabrirlo).
   v0.2 anade: buscar (siguiente, vuelta, anterior), mayusculas, palabra completa, tildes/enie, reemplazar una, reemplazar todo + un
   solo deshacer, F3 sin dialogo, precarga de la seleccion; F5 con Leer (linea marcada en editor y diagrama = linea del Leer, se quita
   al terminar y al detener), marca visible durante un F5 sin pausas; SVG con una funcion (archivos *_doble.svg con "<svg" y el nombre).
@@ -84,5 +132,6 @@ PENDIENTE / LIMITACIONES CONOCIDAS
   - Tema oscuro: editor, consola, variables y diagrama cambian; menu, barra de titulo y barra de botones
     siguen con el aspecto claro del sistema.
   - El diagrama no es editable ni se pueden seleccionar figuras con el raton (solo zoom y desplazamiento).
-  - Sin pestanas de varios archivos, sin guardar la disposicion de paneles.
+  - Sin guardar la disposicion de paneles ni la lista de pestanas abiertas al cerrar. El cuadro Abrir elige un archivo cada vez
+    (varios: arrastrarlos a la ventana). Doble clic en el Explorador lanza otra ventana (no hay instancia unica).
   - Ctrl+rueda en el editor esta desactivado a proposito (el zoom del RichEdit desalinearia la numeracion).
