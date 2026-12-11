@@ -67,6 +67,8 @@ HFONT fuenteMono(int pt) {
 }
 
 HICON crearIcono(int tam) {
+    // Icono incrustado en el .exe (recurso 100); si no esta, se dibuja en codigo.
+    if (HICON r = (HICON)LoadImageW(instancia(), MAKEINTRESOURCEW(100), IMAGE_ICON, tam, tam, LR_DEFAULTCOLOR)) return r;
     using namespace Gdiplus;
     Bitmap bmp(tam, tam, PixelFormat32bppARGB);
     {

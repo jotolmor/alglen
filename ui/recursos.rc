@@ -3,6 +3,7 @@
 #include <windows.h>
 
 1 RT_MANIFEST "ui/alglen.manifest"
+100 ICON "ui/alglen.ico"
 
 VS_VERSION_INFO VERSIONINFO
  FILEVERSION 0,1,0,0
