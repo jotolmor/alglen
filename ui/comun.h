@@ -1,0 +1,77 @@
+// Alglen UI - cabecera comun: Windows/GDI+, tema, DPI y mensajes internos
+#pragma once
+
+#ifndef UNICODE
+#define UNICODE
+#endif
+#ifndef _UNICODE
+#define _UNICODE
+#endif
+#ifndef _WIN32_WINNT
+#define _WIN32_WINNT 0x0A00
+#endif
+#ifndef WINVER
+#define WINVER 0x0A00
+#endif
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+
+#include <algorithm>
+using std::max;  // gdiplus.h de MinGW usa min/max sin calificar
+using std::min;
+
+#include <windows.h>
+#include <commctrl.h>
+#include <richedit.h>
+#include <gdiplus.h>
+
+#include <string>
+#include <vector>
+
+#include "ids.h"
+#include "utf8.h"
+
+// Mensajes internos (ventana principal)
+#define WM_APP_EJEC    (WM_APP + 1)  // el hilo de ejecucion tiene novedades
+#define WM_APP_CAMBIO  (WM_APP + 2)  // el texto del editor cambio
+#define WM_APP_POS     (WM_APP + 3)  // el cursor se movio
+#define WM_APP_ZOOM    (WM_APP + 4)  // el zoom del diagrama cambio
+
+namespace ui {
+
+struct Tema {
+    bool oscuro;
+    COLORREF fondo, texto;                  // editor y consola
+    COLORREF gutterFondo, gutterTexto;
+    COLORREF verbo, clave, literal, cadena, numero, comentario;
+    COLORREF error, aviso, entrada, info;   // colores de consola / marcas
+    COLORREF lineaEjec;                     // fondo de la linea en ejecucion
+    COLORREF panelFondo;                    // fondo del diagrama
+    COLORREF cabecera, cabeceraTexto;       // franjas de titulo de paneles
+};
+
+const Tema& tema();
+void ponerTemaOscuro(bool oscuro);
+
+// DPI y escala
+int dpi();
+void ponerDpi(int d);
+inline int esc(int px) { return MulDiv(px, dpi(), 96); }
+
+HINSTANCE instancia();
+void ponerInstancia(HINSTANCE h);
+
+// Fuentes (se recrean al cambiar el DPI). pt = tamano en puntos.
+HFONT fuenteUI();
+HFONT fuenteNegrita();
+HFONT fuenteMono(int pt);   // Consolas
+void recrearFuentes();
+
+// Icono de la aplicacion dibujado con GDI+ (diagrama de flujo en miniatura).
+HICON crearIcono(int tam);
+
+// Titulo de panel (franja superior de consola/variables)
+void dibujarCabecera(HDC dc, const RECT& r, const wchar_t* texto);
+
+}  // namespace ui

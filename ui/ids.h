@@ -1,0 +1,44 @@
+// Alglen UI - identificadores de comandos y controles (solo #define: lo usa tambien el .rc)
+#pragma once
+
+#define ID_ARCHIVO_NUEVO        1001
+#define ID_ARCHIVO_ABRIR        1002
+#define ID_ARCHIVO_GUARDAR      1003
+#define ID_ARCHIVO_GUARDARCOMO  1004
+#define ID_ARCHIVO_SALIR        1005
+
+#define ID_EDITAR_DESHACER      1101
+#define ID_EDITAR_REHACER       1102
+#define ID_EDITAR_CORTAR        1103
+#define ID_EDITAR_COPIAR        1104
+#define ID_EDITAR_PEGAR         1105
+#define ID_EDITAR_TODO          1106
+#define ID_EDITAR_AUTOCOMPLETAR 1107
+
+#define ID_EJECUTAR_EJECUTAR    1201
+#define ID_EJECUTAR_PASO        1202
+#define ID_EJECUTAR_DETENER     1203
+#define ID_EJECUTAR_REINICIAR   1204
+
+#define ID_DIAGRAMA_ACERCAR     1301
+#define ID_DIAGRAMA_ALEJAR      1302
+#define ID_DIAGRAMA_AJUSTAR     1303
+#define ID_DIAGRAMA_PNG         1304
+#define ID_DIAGRAMA_SVG         1305
+
+#define ID_EXPORTAR_CPP         1401
+#define ID_EXPORTAR_PYTHON      1402
+
+#define ID_VER_TEMA_OSCURO      1501
+
+#define ID_AYUDA_MANUAL         1601
+#define ID_AYUDA_FRASES         1602
+#define ID_AYUDA_ACERCA         1603
+
+// Controles hijos
+#define ID_CTL_EDITOR           2001
+#define ID_CTL_DIAGRAMA         2002
+#define ID_CTL_CONSOLA          2003
+#define ID_CTL_VARIABLES        2004
+#define ID_CTL_BARRA            2005
+#define ID_CTL_ESTADO           2006

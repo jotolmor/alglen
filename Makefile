@@ -42,6 +42,6 @@ pruebas: | $(BIN)
 # --- aplicacion ---
 alglen: | $(BIN)
 	windres ui/recursos.rc -O coff -o $(BIN)/recursos.o
-	$(CXX) $(CXXFLAGS) -mwindows -municode -o $(BIN)/alglen.exe $(wildcard ui/*.cpp) $(SRC_MOTOR) $(BIN)/recursos.o -lgdiplus -lgdi32 -luser32 -lcomdlg32 -lcomctl32 -lshell32 -lole32
+	$(CXX) $(CXXFLAGS) -mwindows -municode -o $(BIN)/alglen.exe $(wildcard ui/*.cpp) $(SRC_MOTOR) $(BIN)/recursos.o -static-libgcc -static-libstdc++ -lgdiplus -lgdi32 -luser32 -lcomdlg32 -lcomctl32 -lshell32 -lole32
 
 .PHONY: prueba-contratos prueba-parser prueba-interprete prueba-diagrama prueba-exportar pruebas alglen

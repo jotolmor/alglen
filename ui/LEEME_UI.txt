@@ -1,0 +1,71 @@
+ALGLEN - INTERFAZ GRAFICA (ui/)            Win32 + GDI+, sin librerias externas
+=====================================================================================
+
+COMO COMPILAR
+  export PATH="/c/msys64/ucrt64/bin:/c/msys64/usr/bin:$PATH"
+  mingw32-make alglen            -> build/alglen.exe   (usa ui/*.cpp + motor real; 0 warnings con -Wall -Wextra)
+No hace falta ningun archivo "stubs": los .cpp del motor ya existian cuando se termino la UI,
+asi que se enlazo directamente con el motor real. (No hay ui/stubs_temporales.cpp.)
+
+NOTA DE DISTRIBUCION: alglen.exe importa libgcc_s_seh-1.dll y libstdc++-6.dll (no libwinpthread:
+el hilo de ejecucion usa la API de Windows). Para un .exe suelto, anadir al Makefile
+"-static-libgcc -static-libstdc++" (o -static) en el objetivo alglen. No lo toque (Makefile es ajeno).
+
+ARCHIVOS
+  principal.cpp          wWinMain: controles comunes, GDI+, linea de comandos (archivo.alg | --autoprueba <res>)
+  ventana.h/.cpp         ventana principal: menus, aceleradores, barra de herramientas, divisores, comandos, DPI
+  ventana_ejecucion.cpp  F5 / F10 / Detener / Reiniciar, sondeo del hilo, errores en consola y editor
+  ejecucion.h/.cpp       hilo que posee el Interprete; EntradaSalida propia (Leer bloquea el hilo con un evento
+                         hasta que el usuario pulsa Enter); instantaneas de variables/linea para la UI
+  editor.h/.cpp          RichEdit (Consolas) + numeracion de lineas + resaltado + marcas de error + sangria automatica
+  editor_autocompletar.cpp  lista emergente (Ctrl+Espacio) con los ejemplos de catalogo() filtrados
+  resaltado.h/.cpp       tokenizador: verbos (sacados de catalogo()), conectores, cadenas, numeros, comentarios
+  panel_diagrama.*       panel GDI+: zoom (Ctrl+rueda, botones), desplazar (arrastrar / rueda / Shift+rueda), resaltado
+  dibujo_diagrama.*      dibujo de Diagrama (figuras, flechas, etiquetas) y exportacion PNG (encoder GDI+)
+  consola.*              salida coloreada (errores en rojo) + campo de entrada que aparece al ejecutar Leer
+  variables.*            tabla Nombre / Tipo / Valor (ListView virtual; resalta lo que cambio en el ultimo paso)
+  dialogos.*             Abrir/Guardar, "guardar cambios?", ventana de codigo C++/Python (Copiar/Guardar),
+                         ventana "Frases disponibles" (buscador + Insertar), Acerca de
+  archivos.*             lectura/escritura UTF-8 (quita BOM; si no es UTF-8 valido lo lee como Windows-1252)
+  utf8.*  comun.*  ids.h utilidades, tema claro/oscuro, fuentes, icono dibujado con GDI+
+  recursos.rc + alglen.manifest   manifiesto (Common Controls v6, DPI PerMonitorV2, UTF-8) y VERSIONINFO
+  autoprueba.cpp         pruebas automaticas de la UI (ver abajo)
+
+LO QUE FUNCIONA (verificado con la autoprueba y capturas)
+  - Menus: Archivo, Editar, Ejecutar, Diagrama, Exportar, Ver (tema oscuro), Ayuda; atajos Ctrl+N/O/S,
+    Ctrl+Mayus+S, F5, F10, Mayus+F5, Ctrl+F5, F1, Ctrl+Espacio, Ctrl++/-/0. Barra de botones de texto con tooltips.
+  - Disposicion editor | diagrama / consola | variables con 3 divisores arrastrables; barra de estado
+    (estado, linea/columna, zoom, UTF-8).
+  - Editor: numeracion, resaltado, subrayado ondulado rojo + punto rojo en las lineas con error (mensaje en la
+    barra de estado al poner el cursor), deshacer/rehacer correctos (el coloreado no ensucia el historial),
+    Tab = 4 espacios (varias lineas: sangra; Mayus+Tab: quita), Enter conserva la sangria (+4 tras ":" o "entonces"),
+    pegar siempre como texto plano.
+  - Diagrama: se redibuja 0,4 s despues de dejar de teclear; funciones como diagramas aparte debajo del principal.
+  - F5: ejecuta en hilo sin congelar; Leer muestra el campo de entrada; Enter lo envia. F10: primera pulsacion
+    deja la sesion parada en la primera instruccion, luego una instruccion por pulsacion; marca la linea en el
+    editor (fondo amarillo + flecha) y la figura en el diagrama; F5 continua; F10 durante F5 pausa; Detener cancela
+    (tambien si esta esperando un dato). Editar el texto detiene la sesion.
+  - Errores del parser (al ejecutar) y del interprete: consola en rojo con linea y sugerencia; linea marcada en el editor.
+  - Exportar PNG (diagrama completo a 2x, fondo blanco, siempre paleta clara), SVG (diagramaASVG del principal),
+    C++ / Python en ventana con Copiar y Guardar como. F1 abre manual\manual.html junto al exe o en ..\manual.
+  - Abrir/guardar .alg en UTF-8 sin BOM (CRLF), pregunta por cambios sin guardar al cerrar/nuevo/abrir.
+
+COMO SE PROBO
+  build\alglen.exe --autoprueba <ruta\resultado.txt>
+  Abre la ventana real, simula acciones y escribe OK/FALLO por linea (ultima ejecucion: TODO OK, 39 comprobaciones)
+  mas capturas PNG <resultado>.<n>_*.png. Cubre: analisis y diagrama del promedio, deshacer tras resaltar, UTF-8
+  (tildes/enie), F5 con Leer (campo de entrada + Enter), F10 paso a paso (tabla de variables), Detener con
+  lectura pendiente, error con linea marcada, autocompletado, exportar PNG, tema oscuro, limite de pasos del
+  interprete, guardar/abrir, divisor arrastrable, ventanas de codigo y frases, y analiza sin errores todos los
+  archivos de ..\ejemplos\*.alg (43). Tambien se lanzo con un .alg como argumento: proceso vivo, cierra con
+  codigo 0 por CloseMainWindow.
+
+PENDIENTE / LIMITACIONES CONOCIDAS
+  - DPI: todo se escala con GetDpiForWindow y WM_DPICHANGED esta tratado, pero solo se probo a 96 dpi (100%).
+  - Tema oscuro: editor, consola, variables y diagrama cambian; menu, barra de titulo y barra de botones
+    siguen con el aspecto claro del sistema.
+  - Exportar SVG guarda solo el diagrama principal (los de funciones no); PNG si incluye todos.
+  - El diagrama no es editable ni se pueden seleccionar figuras con el raton (solo zoom y desplazamiento).
+  - Mientras corre F5 la linea actual no se resalta (solo variables); se resalta en F10 / pausa.
+  - Sin reemplazar/buscar texto en el editor, sin pestanas de varios archivos, sin guardar la disposicion de paneles.
+  - Ctrl+rueda en el editor esta desactivado a proposito (el zoom del RichEdit desalinearia la numeracion).
