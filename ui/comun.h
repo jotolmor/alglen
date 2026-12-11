@@ -40,6 +40,11 @@ using std::min;
 #define WM_APP_PESTANA (WM_APP + 6)  // la barra de pestanas avisa a la ventana (wParam = PEST_*, ver pestanas.h)
 #define WM_APP_ABRIR   (WM_APP + 5)  // se solto un archivo sobre un control: lParam = std::wstring* (con new; lo libera quien recibe)
 
+// Instancia unica: un Alglen recien lanzado con archivos se los pasa al ya abierto con WM_COPYDATA.
+// dwData = ALGLEN_COPYDATA_ARCHIVOS; lpData = rutas absolutas UTF-16, cada una terminada en L'\0'.
+#define ALGLEN_COPYDATA_ARCHIVOS 0x414C474CUL
+#define ALGLEN_CLASE_VENTANA     L"AlglenVentana"
+
 namespace ui {
 
 struct Tema {

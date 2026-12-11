@@ -738,6 +738,27 @@ int ejecutarAutoprueba(const std::wstring& salida) {
         PostMessageW(v.hwnd_, WM_APP_ABRIR, 0, (LPARAM) new std::wstring(tB));
         v.procesarMensajes(300);
         marca(v.numPestanas() == 2 && v.rutaActiva() == tB, "soltar sobre el editor/consola: cada archivo en su pestana");
+        {
+            // instancia unica: otro Alglen nos envia archivos con WM_COPYDATA (rutas UTF-16 separadas por '\0')
+            std::wstring carga = tC + std::wstring(1, L'\0') + tD + std::wstring(1, L'\0');
+            COPYDATASTRUCT cds = {};
+            cds.dwData = ALGLEN_COPYDATA_ARCHIVOS;
+            cds.cbData = (DWORD)(carga.size() * sizeof(wchar_t));
+            cds.lpData = const_cast<wchar_t*>(carga.data());
+            LRESULT r = SendMessageW(v.hwnd_, WM_COPYDATA, 0, (LPARAM)&cds);
+            v.procesarMensajes(300);
+            marca(r == TRUE && v.numPestanas() == 4 && v.rutaPestana(2) == tC && v.rutaActiva() == tD,
+                  "WM_COPYDATA (otro Alglen): abre los archivos recibidos en pestanas");
+            cds.dwData = 1;   // otro origen: se rechaza y no abre nada
+            int n = v.numPestanas();
+            LRESULT r2 = SendMessageW(v.hwnd_, WM_COPYDATA, 0, (LPARAM)&cds);
+            v.procesarMensajes(100);
+            marca(r2 == FALSE && v.numPestanas() == n, "WM_COPYDATA con otra firma se rechaza");
+            v.cerrarTodas(false);
+            PostMessageW(v.hwnd_, WM_APP_ABRIR, 0, (LPARAM) new std::wstring(tA));
+            PostMessageW(v.hwnd_, WM_APP_ABRIR, 0, (LPARAM) new std::wstring(tB));
+            v.procesarMensajes(300);
+        }
         v.activar(0);
         escribir(v, "cambio");
         foto("pestanas_2");

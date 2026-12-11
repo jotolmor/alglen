@@ -11,7 +11,7 @@
 
 namespace ui {
 
-static const wchar_t* kClaseVentana = L"AlglenVentana";
+static const wchar_t* kClaseVentana = ALGLEN_CLASE_VENTANA;
 static const UINT_PTR kTimerAnalisis = 10;
 static const UINT_PTR kTimerSondeo = 11;
 
@@ -464,6 +464,27 @@ LRESULT Ventana::msg(UINT m, WPARAM w, LPARAM l) {
             DragFinish(d);
             if (!ocupado_) abrirVarios(rutas);
             return 0;
+        }
+        case WM_COPYDATA: {
+            // otro Alglen (lanzado con doble clic en un .alg) nos pasa archivos para abrir en pestanas
+            const COPYDATASTRUCT* cds = reinterpret_cast<const COPYDATASTRUCT*>(l);
+            if (!cds || cds->dwData != ALGLEN_COPYDATA_ARCHIVOS || !cds->lpData || cds->cbData < sizeof(wchar_t)) return FALSE;
+            if (ocupado_) return FALSE;   // hay un dialogo abierto: el que llama abrira su propia ventana
+            const wchar_t* p = static_cast<const wchar_t*>(cds->lpData);
+            size_t n = cds->cbData / sizeof(wchar_t), ini = 0;
+            int cuantos = 0;
+            for (size_t k = 0; k < n && cuantos < 256; ++k) {
+                if (p[k] != 0) continue;
+                if (k > ini) {
+                    PostMessageW(hwnd_, WM_APP_ABRIR, 0, (LPARAM) new std::wstring(p + ini, k - ini));
+                    ++cuantos;
+                }
+                ini = k + 1;
+            }
+            if (cuantos == 0) return FALSE;
+            if (IsIconic(hwnd_)) ShowWindow(hwnd_, SW_RESTORE);
+            SetForegroundWindow(hwnd_);
+            return TRUE;
         }
         case WM_APP_ABRIR: {
             std::unique_ptr<std::wstring> ruta(reinterpret_cast<std::wstring*>(l));

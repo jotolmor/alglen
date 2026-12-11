@@ -65,7 +65,7 @@ Además, en el **Escritorio** hay un acceso directo llamado **Alglen**.
 
 **Para abrir un algoritmo ya guardado** tienes tres caminos:
 
-1. **Doble clic en un archivo `.alg`.** Se abre en Alglen, en una pestaña (explicamos enseguida cómo se configura esto). Cada doble clic desde el Explorador lanza una ventana de Alglen nueva; para tener varios archivos en pestañas de la misma ventana, ábrelos con Ctrl+O o arrástralos a ella.
+1. **Doble clic en un archivo `.alg`.** Se abre en Alglen, en una pestaña (explicamos enseguida cómo se configura esto). Si ya tienes Alglen abierto, el archivo se añade como una pestaña nueva de esa misma ventana (y la ventana pasa al frente); si no, se abre Alglen con él. Así puedes hacer doble clic en varios `.alg` desde el Explorador y acabar con todos en pestañas de una sola ventana. Si la ventana abierta está ocupada con un cuadro de diálogo, o si lanzas `alglen.exe` sin ningún archivo, se abre una ventana nueva.
 2. **Menú Archivo > Abrir** (o **Ctrl+O**) dentro del programa, y eliges el archivo; se abre en una pestaña nueva.
 3. **Arrastrar el archivo `.alg`** encima del icono de `alglen.exe` (o del acceso directo del Escritorio), o directamente **dentro de la ventana de Alglen** si ya está abierta: la puedes soltar sobre el editor, el diagrama, la consola o cualquier otra zona. Si arrastras varios archivos a la vez, **cada uno se abre en su propia pestaña** (ver el apartado 2.9). Si ya tenías ese archivo abierto, Alglen solo cambia a su pestaña; no lo abre dos veces.
 
@@ -3479,6 +3479,8 @@ Mientras n <= 3:
 ```
 
 clic derecho sobre el rombo del `Mientras` > **Insertar dentro > Decisiones** abre un `Si ...:` con su línea hija como primera sentencia del bucle, y **Editar frase** te deja completarlo.
+
+**Una sola ventana al abrir archivos.** Un cambio pequeño de comodidad que llegó después: cuando Alglen ya está abierto y haces doble clic en un `.alg` en el Explorador (o ejecutas `alglen.exe archivo.alg`), el archivo se abre como pestaña en la ventana existente en lugar de lanzar otra. Sin archivos, o con un cuadro de diálogo abierto, se abre una ventana nueva como antes.
 
 **Lo que sigue sin tener.** Arrastrar figuras para reordenarlas, seleccionar varias figuras a la vez, un portapapeles de sentencias completas (solo se copia la frase), figura propia para los casos de un `Según` y para `Definir función` (se editan desde el texto), insertar `Si no` salvo después de un `Si` abierto, y que un comentario escrito justo encima de una sentencia viaje con ella al moverla. Siguen pendientes también recordar la disposición de los paneles y las pestañas abiertas al cerrar (capítulo 2, "Limitaciones conocidas").
 

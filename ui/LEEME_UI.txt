@@ -195,5 +195,10 @@ PENDIENTE / LIMITACIONES CONOCIDAS
     siguen con el aspecto claro del sistema.
   - Diagrama: desde la v0.4 se edita el texto desde el diagrama (ver EDICION DESDE EL DIAGRAMA); siguen sin poder arrastrarse figuras ni seleccionarse varias.
   - Sin guardar la disposicion de paneles ni la lista de pestanas abiertas al cerrar. El cuadro Abrir elige un archivo cada vez
-    (varios: arrastrarlos a la ventana). Doble clic en el Explorador lanza otra ventana (no hay instancia unica).
+    (varios: arrastrarlos a la ventana).
+  - Instancia "casi unica": al lanzar alglen.exe con archivos, principal.cpp busca una ventana de clase AlglenVentana y le envia
+    las rutas absolutas con WM_COPYDATA (dwData = ALGLEN_COPYDATA_ARCHIVOS, UTF-16 separadas por '\0'; SendMessageTimeout 3 s).
+    La ventana receptora (Ventana::msg, WM_COPYDATA) las pone en cola como WM_APP_ABRIR, la restaura y la lleva al frente; el
+    proceso nuevo termina. Si no hay ventana, no responde, o esta ocupada con un dialogo (ocupado_), se abre una ventana nueva.
+    Sin archivos siempre se abre ventana nueva. Con varias ventanas abiertas gana la primera que da FindWindow (la de mas arriba).
   - Ctrl+rueda en el editor esta desactivado a proposito (el zoom del RichEdit desalinearia la numeracion).
