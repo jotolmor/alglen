@@ -16,6 +16,9 @@ ARCHIVOS
   ventana.h/.cpp         ventana principal: menus, aceleradores, barra de herramientas, documentos/pestanas, divisores, comandos, DPI
   pestanas.h/.cpp        barra de pestanas propia (clase AlglenPestanas): una fila con x por pestana, "+", flechas, arrastre, tooltips
   ventana_ejecucion.cpp  F5 / F10 / Detener / Reiniciar, sondeo del hilo, marca de linea (con F5 como mucho cada 100 ms), errores
+  ventana_edicion.cpp    (v0.4) edicion desde el diagrama: seleccion, Editar frase, menu contextual, insertar/mover/eliminar/copiar sobre el texto del editor activo
+  edicion_diagrama.h/.cpp (v0.4) dialogo modal "Editar frase" (validacion con el parser, "Aplicar de todos modos")
+  ../motor/edicion.h/.cpp (v0.4, del motor) transformaciones puras del texto fuente (insertar, mover, eliminar, reemplazar frase); sin Windows
   ejecucion.h/.cpp       hilo que posee el Interprete; EntradaSalida propia (Leer bloquea el hilo con un evento
                          hasta que el usuario pulsa Enter); instantaneas de variables/linea para la UI
   editor.h/.cpp          RichEdit (Consolas) + numeracion de lineas + resaltado + marcas de error + sangria automatica
@@ -108,6 +111,64 @@ LO QUE FUNCIONA (verificado con la autoprueba y capturas)
   - Ganchos de prueba en Ventana: ganchoPregunta (sustituye al dialogo Guardar/No guardar/Cancelar), ganchoGuardarComo (al cuadro
     Guardar como) y ganchoAviso (a los MessageBox de error de abrir/guardar). Si estan vacios se usan los dialogos reales.
 
+EDICION DESDE EL DIAGRAMA (v0.4)
+  Principio: el TEXTO sigue siendo la unica fuente de verdad. El diagrama se genera del texto y toda accion en el diagrama es una
+  transformacion del texto del editor de la pestana activa (motor/edicion.*, modulo puro y portable, sin Windows) que se aplica con UNA
+  sola operacion de deshacer (un EM_REPLACESEL sobre el RichEdit: Ctrl+Z la revierte entera, Ctrl+Y la rehace), marca el documento como
+  modificado y despues se re-analiza. Si hay una ejecucion en curso, editar el texto la detiene (comportamiento ya existente).
+  Decisiones:
+    * Seleccion: clic izquierdo en una figura (sin arrastre) la selecciona: contorno azul grueso en TODAS las figuras de la misma linea
+      (Para y Repetir N veces generan varias figuras por linea) y el editor selecciona esa linea y la lleva a la vista; el foco se queda
+      en el diagrama para poder usar Supr / F2. Clic en vacio, en una flecha, en Inicio/Fin/conectores o Esc deseleccionan. Arrastrar
+      sigue desplazando. La seleccion se mantiene tras re-analizar si la linea sigue teniendo figura; si no, se limpia; al cambiar de
+      pestana se limpia. Sincronia inversa: la figura de la linea del cursor del editor se marca con un contorno tenue. Cursor de mano
+      sobre las figuras. Funciona con zoom, desplazamiento, tema claro/oscuro y en cualquier pestana.
+    * Editar frase: doble clic, F2, Intro (con figura seleccionada) o menu "Editar frase...". Dialogo modal (ui/edicion_diagrama.*) con un
+      campo de una linea con la FRASE ORIGINAL (sin sangria, sin punto final, sin los ":" de cabecera ni el comentario //; esos se
+      conservan al reescribir y los ":" tecleados no se duplican). Al aceptar se valida con el parser: si la linea editada da un error
+      se muestra el mensaje y la sugerencia "Quisiste decir..." en el dialogo y NO se aplica; aparece "Aplicar de todos modos" que fuerza
+      el cambio. Si la frase no cambia no se toca el historial. En Repetir:/Hasta que la figura de decision es la condicion: F2 edita
+      la linea "Hasta que ...".
+    * Menu contextual (clic derecho sobre una figura; la selecciona): Editar frase (F2), Insertar antes, Insertar despues, Insertar dentro
+      (al principio del bloque; solo cabeceras de bloque: Si, Mientras, Para, Repetir, Segun, funciones...), Mover arriba, Mover abajo,
+      Eliminar (Supr), Copiar frase. Los submenus de insertar listan las plantillas del catalogo por categoria (Entrada y salida,
+      Variables, Operaciones, Decisiones, Bucles, Listas, Funciones, Otros) con la descripcion corta y, a la derecha, el ejemplo. Se
+      inserta una linea nueva con el ejemplo y la sangria correcta; si la plantilla abre bloque se inserta la cabecera mas UNA linea hija
+      Mostrar "texto". (Segun inserta un caso "Si es 1:" con su hija; Repetir: inserta ademas su "Hasta que x >= 10" de cierre). La linea
+      insertada queda seleccionada y se abre "Editar frase" para completar los datos; si se cancela, la insercion se mantiene (Ctrl+Z).
+      "Insertar despues" de una cabecera inserta tras el bloque entero (y tras toda la cadena Si / Si no); "Insertar dentro" como primera
+      linea hija; "Insertar antes" justo antes de la linea con su sangria.
+    * Que plantillas se ofrecen: contexto normal = todo el catalogo MENOS los fragmentos de expresion (ids expr_*), "Algoritmo:", el
+      comentario, "Hasta que", los "Si no..." y los casos de Segun. Dentro de un Segun (dentro, o antes/despues de uno de sus casos) solo
+      los casos "Si es...", "Cuando es...", "Caso..." y "En otro caso:" (este ultimo solo si el Segun no tiene ya uno). Tras un Si con la
+      cadena abierta (sin "Si no:" final) se ofrecen ademas las tres formas de "Si no" (una linea, bloque, "Si no, si..."). Las lineas
+      "Si no" y "Hasta que" no admiten insertar antes/despues (deshabilitado); "Insertar dentro" no se ofrece en sentencias simples.
+    * Flechas: clic derecho en una flecha ofrece "Insertar aqui" solo en estos casos: flecha sin etiqueta que sale de una sentencia simple
+      (Leer, Mostrar, Poner, Llamar...) -> despues de esa sentencia (dentro de su bloque; incluye la flecha de retorno de un bucle desde
+      la ultima sentencia del cuerpo); sin etiqueta desde Inicio o un conector hacia la primera figura de una sentencia -> antes de ella;
+      flecha "Si" desde la decision de un Si/Mientras/Para/Repetir N veces con bloque -> dentro, al principio; flecha "No" desde la
+      decision de un Mientras/Para/Repetir N veces -> despues del bucle; flecha "Si" de un Repetir...Hasta que -> despues del bloque.
+      NO se ofrece en: la rama "No" de un Si, las ramas de un Segun, ni las flechas internas de un Para / Repetir N veces.
+      Tolerancia de acierto ~6 px de pantalla.
+    * Eliminar (Supr o menu): borra la sentencia; si es cabecera (Si, Mientras, Para, Repetir N veces, Repetir:/Hasta que, Segun, Definir
+      funcion) borra el bloque entero (en un Si toda su cadena Si no, si / Si no:; en Repetir: tambien su Hasta que). Pide confirmacion
+      (Si/No) si va a borrar mas de una linea. Eliminar la ultima linea hija deja el bloque vacio (solo un aviso del analizador).
+      Eliminar la rama "Si no" seleccionada borra solo esa rama.
+    * Mover arriba/abajo: intercambia la sentencia (con su bloque como unidad; una cadena Si/Si no es una sola unidad; Repetir: +
+      Hasta que tambien) con la hermana anterior/siguiente de la misma sangria y el mismo bloque padre; sin hermana no hace nada (el menu
+      lo muestra deshabilitado). No se mueven por separado "Si no" ni "Hasta que", ni se pasa por encima del titulo "Algoritmo:"; los
+      casos de un Segun se mueven entre si. Lineas en blanco y comentarios entre dos sentencias se quedan en su sitio. La seleccion
+      sigue a la sentencia movida.
+    * Copiar frase: copia la frase original al portapapeles.
+    * Motor (motor/edicion.*): tolera CRLF/LF, tabs (= 4 espacios), BOM, ultima linea sin salto final y sangria de 2 o 4 espacios; la
+      edicion es minima (un solo reemplazo = una entrada de undo).
+  Limites conocidos: no se arrastran figuras para reordenarlas; no se seleccionan varias figuras; no hay portapapeles de sentencias
+  completas (solo copiar la frase); las lineas de un Segun (casos) no tienen figura propia (se editan insertando dentro del Segun o
+  desde el editor); la cabecera "Definir funcion" no tiene figura (se borra/mueve desde el texto); "Insertar" no cubre "Si no" salvo
+  despues de un Si abierto; un comentario justo encima de una sentencia no se mueve con ella.
+  Pruebas: pruebas/t_edicion.cpp (68 pruebas del motor, incluidos los 43 ejemplos movidos/insertados/eliminados) y la seccion 21 de la
+  autoprueba de la UI.
+
 COMO SE PROBO
   build\alglen.exe --autoprueba <ruta\resultado.txt>
   Abre la ventana real, simula acciones y escribe OK/FALLO por linea (ultima ejecucion: TODO OK, ~96 comprobaciones)
@@ -117,6 +178,7 @@ COMO SE PROBO
   interprete, guardar/abrir, divisor arrastrable, ventanas de codigo y frases, y analiza sin errores todos los
   archivos de ..\ejemplos\*.alg (43). Tambien se lanzo con un .alg como argumento: proceso vivo, cierra con
   codigo 0 por CloseMainWindow.
+  v0.4 anade la seccion 21 de la autoprueba (~90 comprobaciones; total ~275) para la edicion desde el diagrama; el motor se prueba aparte en pruebas/t_edicion.cpp.
   v0.3 anade (seccion 20 de la autoprueba, ~40 comprobaciones): dos pestanas conservan su texto, deshacer/rehacer independiente por pestana,
   marca de modificado, abrir el mismo archivo dos veces no duplica, reutilizar la "Sin titulo" vacia, cerrar la ultima deja una vacia, cierre con
   cambios (Guardar / No guardar / Cancelar / Guardar como cancelado, cerrar todas, cerrar las demas, cerrar la ventana), soltar varios archivos,
@@ -131,7 +193,7 @@ PENDIENTE / LIMITACIONES CONOCIDAS
   - DPI: todo se escala con GetDpiForWindow y WM_DPICHANGED esta tratado, pero solo se probo a 96 dpi (100%).
   - Tema oscuro: editor, consola, variables y diagrama cambian; menu, barra de titulo y barra de botones
     siguen con el aspecto claro del sistema.
-  - El diagrama no es editable ni se pueden seleccionar figuras con el raton (solo zoom y desplazamiento).
+  - Diagrama: desde la v0.4 se edita el texto desde el diagrama (ver EDICION DESDE EL DIAGRAMA); siguen sin poder arrastrarse figuras ni seleccionarse varias.
   - Sin guardar la disposicion de paneles ni la lista de pestanas abiertas al cerrar. El cuadro Abrir elige un archivo cada vez
     (varios: arrastrarlos a la ventana). Doble clic en el Explorador lanza otra ventana (no hay instancia unica).
   - Ctrl+rueda en el editor esta desactivado a proposito (el zoom del RichEdit desalinearia la numeracion).

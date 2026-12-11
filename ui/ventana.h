@@ -7,6 +7,7 @@
 
 #include "../motor/ast.h"
 #include "../motor/diagnostico.h"
+#include "../motor/edicion.h"
 #include "comun.h"
 #include "buscar.h"
 #include "consola.h"
@@ -63,6 +64,27 @@ public:
     std::function<bool(const std::wstring& sugerido, std::wstring& ruta)> ganchoGuardarComo;
     std::function<void(const std::wstring& titulo, const std::wstring& texto)> ganchoAviso;   // avisos de error de abrir/guardar
 
+    // --- edicion desde el diagrama (v0.4; ventana_edicion.cpp) ---
+    // Ganchos de prueba: sustituyen a los dialogos / menus modales.
+    std::function<bool(const std::string& original, std::string& nueva, bool& aplicarAunqueError)> ganchoFrase;   // true = aceptar
+    std::function<bool(const std::wstring& pregunta)> ganchoConfirmar;                                            // true = Si
+    std::function<int(HMENU)> ganchoMenu;                                                                         // devuelve el id elegido (0 = nada)
+    void seleccionarLinea(int linea, bool llevarEditor = true);   // 0 = deseleccionar
+    int lineaSeleccionada() const { return diagrama_.lineaSeleccionada(); }
+    bool editarFrase(int linea);                                  // dialogo (o gancho) + validacion + aplicar; true si cambio el texto
+    bool editarSeleccion() { return lineaSeleccionada() > 0 && editarFrase(lineaSeleccionada()); }
+    bool eliminarSeleccion();                                     // pide confirmacion si borra mas de una linea
+    bool moverSeleccion(bool arriba);
+    bool copiarFraseSeleccion();
+    // Inserta la plantilla (id del catalogo) respecto a la linea y abre "Editar frase" sobre la linea nueva.
+    bool insertarPlantilla(int linea, alglen::PosicionInsercion pos, const std::string& idPlantilla);
+    bool insertarEnSeleccion(alglen::PosicionInsercion pos, const std::string& id) {
+        return lineaSeleccionada() > 0 && insertarPlantilla(lineaSeleccionada(), pos, id);
+    }
+    void menuDiagrama(const GolpeDiagrama& g, POINT pantalla);
+    void alClicDiagrama(const GolpeDiagrama& g);
+    bool alTeclaDiagrama(UINT vk);
+
     // acciones
     void analizar();                       // parsea el editor activo, actualiza diagrama y marcas
     void iniciarEjecucion(bool pasoAPaso);
@@ -89,6 +111,15 @@ private:
     LRESULT msg(UINT, WPARAM, LPARAM);
 
     // construccion
+    bool aplicarEdicion(const alglen::ResultadoEdicion& r);   // aplica en el editor activo con UN paso de deshacer y re-analiza
+    void asegurarAnalisis();                                   // si hay un analisis pendiente (temporizador) lo hace ya
+    std::string validarFrase(const std::string& texto, int linea, const std::string& nueva, std::string& sugerencia);
+    HMENU crearMenuFigura(int linea);
+    HMENU crearMenuFlecha(int linea, alglen::PosicionInsercion pos);
+    HMENU submenuInsertar(int linea, alglen::PosicionInsercion pos);
+    void ejecutarIdInsertar(int id);
+    int insLinea_ = 0;
+    std::vector<const alglen::Plantilla*> insLista_[3];
     bool alCrear();
     HMENU crearMenu();
     HACCEL crearAceleradores();

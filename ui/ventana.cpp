@@ -144,6 +144,8 @@ HMENU Ventana::crearMenu() {
     item(d, ID_DIAGRAMA_ALEJAR, L"A&lejar\tCtrl+-");
     item(d, ID_DIAGRAMA_AJUSTAR, L"A&justar a la ventana\tCtrl+0");
     sep(d);
+    item(d, ID_DIAG_EDITAR, L"&Editar frase de la figura seleccionada\tF2");
+    sep(d);
     item(d, ID_DIAGRAMA_PNG, L"Exportar como &PNG...");
     item(d, ID_DIAGRAMA_SVG, L"Exportar como &SVG...");
     HMENU x = sub(L"E&xportar");
@@ -185,6 +187,7 @@ HACCEL Ventana::crearAceleradores() {
         {FSHIFT | FVIRTKEY, VK_F5, ID_EJECUTAR_DETENER},
         {FCONTROL | FVIRTKEY, VK_F5, ID_EJECUTAR_REINICIAR},
         {FVIRTKEY, VK_F1, ID_AYUDA_MANUAL},
+        {FVIRTKEY, VK_F2, ID_DIAG_EDITAR},
         {FCONTROL | FVIRTKEY, VK_SPACE, ID_EDITAR_AUTOCOMPLETAR},
         {FCONTROL | FVIRTKEY, 'F', ID_EDITAR_BUSCAR},
         {FCONTROL | FVIRTKEY, 'H', ID_EDITAR_REEMPLAZAR},
@@ -246,6 +249,14 @@ bool Ventana::alCrear() {
     diagrama_.crear(hwnd_, ID_CTL_DIAGRAMA);
     consola_.crear(hwnd_, ID_CTL_CONSOLA);
     variables_.crear(hwnd_, ID_CTL_VARIABLES);
+    diagrama_.alClic = [this](const GolpeDiagrama& g) { alClicDiagrama(g); };
+    diagrama_.alDobleClic = [this](const GolpeDiagrama& g) {
+        asegurarAnalisis();
+        seleccionarLinea(g.linea);
+        editarFrase(g.linea);
+    };
+    diagrama_.alMenu = [this](const GolpeDiagrama& g, POINT p) { menuDiagrama(g, p); };
+    diagrama_.alTecla = [this](UINT vk) { return alTeclaDiagrama(vk); };
     consola_.alEnviar = [this](const std::string& texto) {
         consola_.escribir(L"> " + aAncha(texto), Consola::Tipo::Entrada);
         consola_.ocultarEntrada();
@@ -542,6 +553,7 @@ void Ventana::actualizarPosicion() {
     if (activo_ < 0) return;
     int l, c;
     editor().posicion(l, c);
+    diagrama_.ponerLineaSuave(l);   // sincronia inversa: la figura de la linea del cursor se marca con un contorno tenue
     wchar_t t[64];
     swprintf(t, 64, L"Línea %d, Col %d", l, c);
     SendMessageW(estado_, SB_SETTEXTW, 1, (LPARAM)t);
@@ -700,6 +712,7 @@ void Ventana::activar(int i) {
     buscador_.ponerEditor(&nuevo);
     consola_.limpiar();
     variables_.limpiar();
+    diagrama_.seleccionarLinea(0);
     diagrama_.resaltarLinea(0);
     analizar();   // solo el documento activo
     actualizarTitulo();
@@ -1099,6 +1112,13 @@ void Ventana::comando(int id) {
         case ID_DIAGRAMA_PNG: exportarPNG(); break;
         case ID_DIAGRAMA_SVG: exportarSVG(); break;
 
+        case ID_DIAG_EDITAR: editarSeleccion(); break;
+        case ID_DIAG_ELIMINAR: eliminarSeleccion(); break;
+        case ID_DIAG_SUBIR: moverSeleccion(true); break;
+        case ID_DIAG_BAJAR: moverSeleccion(false); break;
+        case ID_DIAG_COPIAR: copiarFraseSeleccion(); break;
+        case ID_DIAG_DESELECCIONAR: diagrama_.seleccionarLinea(0); break;
+
         case ID_EXPORTAR_CPP: exportarCodigo(true); break;
         case ID_EXPORTAR_PYTHON: exportarCodigo(false); break;
 
@@ -1116,6 +1136,9 @@ void Ventana::comando(int id) {
             });
             break;
         case ID_AYUDA_ACERCA: mostrarAcercaDe(hwnd_); break;
+        default:
+            if (id >= ID_DIAG_INS_BASE && id < ID_DIAG_INS_BASE + 3000) ejecutarIdInsertar(id);
+            break;
     }
 }
 

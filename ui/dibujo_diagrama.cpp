@@ -37,14 +37,16 @@ Paleta paletaClara() {
     return {Color(255, 255, 255), Color(255, 70, 80, 100), Color(255, 30, 36, 50), Color(255, 70, 80, 100),
             Color(255, 255, 213, 79), Color(255, 230, 120, 0),
             Color(255, 200, 235, 205), Color(255, 205, 225, 250), Color(255, 255, 232, 190),
-            Color(255, 255, 248, 200), Color(255, 225, 215, 245), Color(255, 240, 240, 240)};
+            Color(255, 255, 248, 200), Color(255, 225, 215, 245), Color(255, 240, 240, 240),
+            Color(255, 20, 110, 230), Color(150, 90, 150, 230)};
 }
 
 Paleta paletaOscura() {
     return {Color(255, 37, 37, 38), Color(255, 150, 160, 180), Color(255, 235, 235, 235), Color(255, 160, 170, 190),
             Color(255, 190, 150, 0), Color(255, 255, 170, 40),
             Color(255, 40, 90, 60), Color(255, 40, 70, 115), Color(255, 120, 80, 30),
-            Color(255, 110, 100, 40), Color(255, 80, 60, 120), Color(255, 70, 70, 75)};
+            Color(255, 110, 100, 40), Color(255, 80, 60, 120), Color(255, 70, 70, 75),
+            Color(255, 90, 170, 255), Color(150, 110, 160, 230)};
 }
 
 static std::wstring a16(const std::string& s) { return aAncha(s); }
@@ -133,13 +135,22 @@ static void dibujarFlecha(Graphics& g, const Flecha& fl, const Paleta& p, const 
     }
 }
 
-static void dibujarFigura(Graphics& g, const Figura& f, const Paleta& p, bool resaltada, const Font& fuente) {
+static void dibujarFigura(Graphics& g, const Figura& f, const Paleta& p, bool resaltada, int marca, const Font& fuente) {
     std::unique_ptr<GraphicsPath> ruta(rutaFigura(f));
     SolidBrush relleno(resaltada ? p.resalte : colorFigura(f, p));
     Pen borde(resaltada ? p.resalteBorde : p.borde, resaltada ? 3.0f : 1.5f);
     borde.SetLineJoin(LineJoinRound);
     g.FillPath(&relleno, ruta.get());
     g.DrawPath(&borde, ruta.get());
+    if (marca == 1) {   // linea del cursor del editor: contorno suave
+        Pen suave(p.suave, 2.5f);
+        suave.SetLineJoin(LineJoinRound);
+        g.DrawPath(&suave, ruta.get());
+    } else if (marca == 2) {   // seleccionada: contorno azul grueso
+        Pen sel(p.seleccion, 4.0f);
+        sel.SetLineJoin(LineJoinRound);
+        g.DrawPath(&sel, ruta.get());
+    }
     if (f.tipo == Figura::Tipo::Subproceso) {
         double x0 = f.x - f.w / 2, y0 = f.y - f.h / 2;
         Pen fino(resaltada ? p.resalteBorde : p.borde, 1.2f);
@@ -167,7 +178,7 @@ static void dibujarFigura(Graphics& g, const Figura& f, const Paleta& p, bool re
                  RectF((REAL)(f.x - tw / 2), (REAL)(f.y - th / 2), (REAL)tw, (REAL)th), &sf, &txt);
 }
 
-void dibujarCompuesto(Graphics& g, const Compuesto& c, const Paleta& p, int lineaResaltada) {
+void dibujarCompuesto(Graphics& g, const Compuesto& c, const Paleta& p, int lineaResaltada, int lineaSeleccion, int lineaSuave) {
     FontFamily fam(L"Segoe UI");
     Font fuente(&fam, 13.0f, FontStyleRegular, UnitPixel);
     Font fuenteEt(&fam, 12.0f, FontStyleBold, UnitPixel);
@@ -188,7 +199,8 @@ void dibujarCompuesto(Graphics& g, const Compuesto& c, const Paleta& p, int line
         }
         for (const auto& fl : d.flechas) dibujarFlecha(g, fl, p, fuenteEt, centro);
         for (const auto& f : d.figuras)
-            dibujarFigura(g, f, p, lineaResaltada > 0 && f.linea == lineaResaltada, fuente);
+            dibujarFigura(g, f, p, lineaResaltada > 0 && f.linea == lineaResaltada,
+                          f.linea > 0 && f.linea == lineaSeleccion ? 2 : (f.linea > 0 && f.linea == lineaSuave ? 1 : 0), fuente);
         g.Restore(estado);
     }
 }

@@ -65,3 +65,17 @@
 #define ID_BUS_REEMPLAZAR       3007
 #define ID_BUS_REEMPLAZAR_TODO  3008
 #define ID_BUS_RESULTADO        3009
+
+// Edicion desde el diagrama (v0.4)
+#define ID_DIAG_EDITAR          1801
+#define ID_DIAG_ELIMINAR        1802
+#define ID_DIAG_SUBIR           1803
+#define ID_DIAG_BAJAR           1804
+#define ID_DIAG_COPIAR          1805
+#define ID_DIAG_DESELECCIONAR   1806
+#define ID_DIAG_INS_BASE        4000   // 4000 + 1000*posicion (0 antes, 1 despues, 2 dentro) + indice en la lista ofrecida
+
+// Controles del dialogo "Editar frase"
+#define ID_FRA_TEXTO            3101
+#define ID_FRA_ERROR            3102
+#define ID_FRA_FORZAR           3103

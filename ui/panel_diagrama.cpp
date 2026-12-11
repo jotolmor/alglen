@@ -3,7 +3,10 @@
 #include <windowsx.h>
 
 #include <cmath>
+#include <cstdlib>
 #include <memory>
+
+#include "../motor/edicion.h"
 
 namespace ui {
 
@@ -43,6 +46,7 @@ LRESULT CALLBACK PanelDiagrama::proc(HWND h, UINT m, WPARAM w, LPARAM l) {
 void PanelDiagrama::poner(const alglen::Diagrama& principal, const std::vector<alglen::Diagrama>& subs) {
     comp_ = componer(principal, subs);
     if (comp_.items.size() == 1 && comp_.items[0].figuras.empty()) comp_ = Compuesto();
+    if (sel_ > 0 && !hayFiguraDeLinea(sel_)) sel_ = 0;   // la linea seleccionada ya no existe
     if (autoAjuste_) ajustar();
     else {
         limitar();
@@ -169,7 +173,7 @@ void PanelDiagrama::pintar() {
                 g.SetTextRenderingHint(TextRenderingHintAntiAlias);
                 g.TranslateTransform((REAL)offX_, (REAL)offY_);
                 g.ScaleTransform((REAL)zoom_, (REAL)zoom_);
-                dibujarCompuesto(g, comp_, tema().oscuro ? paletaOscura() : paletaClara(), linea_);
+                dibujarCompuesto(g, comp_, tema().oscuro ? paletaOscura() : paletaClara(), linea_, sel_, suave_);
             }
         }
         BitBlt(dc, 0, 0, w, h, mem, 0, 0, SRCCOPY);
@@ -209,11 +213,20 @@ LRESULT PanelDiagrama::msg(UINT m, WPARAM w, LPARAM l) {
             SetFocus(hwnd_);
             SetCapture(hwnd_);
             arrastrando_ = true;
-            ultimo_ = {GET_X_LPARAM(l), GET_Y_LPARAM(l)};
+            movido_ = false;
+            botonIzq_ = (m == WM_LBUTTONDOWN);
+            ultimo_ = inicio_ = {GET_X_LPARAM(l), GET_Y_LPARAM(l)};
+            return 0;
+        case WM_RBUTTONDOWN:
+            SetFocus(hwnd_);
             return 0;
         case WM_MOUSEMOVE:
             if (arrastrando_) {
                 POINT p = {GET_X_LPARAM(l), GET_Y_LPARAM(l)};
+                if (!movido_) {
+                    if (std::abs(p.x - inicio_.x) <= 3 && std::abs(p.y - inicio_.y) <= 3) return 0;   // un clic, no un arrastre
+                    movido_ = true;
+                }
                 offX_ += p.x - ultimo_.x;
                 offY_ += p.y - ultimo_.y;
                 ultimo_ = p;
@@ -226,18 +239,48 @@ LRESULT PanelDiagrama::msg(UINT m, WPARAM w, LPARAM l) {
         case WM_MBUTTONUP:
         case WM_CAPTURECHANGED:
             if (arrastrando_) {
+                const bool clic = !movido_ && botonIzq_ && m == WM_LBUTTONUP;
                 arrastrando_ = false;
                 if (m != WM_CAPTURECHANGED) ReleaseCapture();
+                if (clic && alClic) alClic(golpe(GET_X_LPARAM(l), GET_Y_LPARAM(l)));
             }
             return 0;
-        case WM_LBUTTONDBLCLK: ajustar(); return 0;
+        case WM_LBUTTONDBLCLK: {
+            GolpeDiagrama g = golpe(GET_X_LPARAM(l), GET_Y_LPARAM(l));
+            if (g.tipo == GolpeDiagrama::Tipo::Figura && g.linea > 0 && alDobleClic) alDobleClic(g);
+            else ajustar();
+            return 0;
+        }
+        case WM_CONTEXTMENU: {
+            POINT p = {GET_X_LPARAM(l), GET_Y_LPARAM(l)};
+            GolpeDiagrama g;
+            if (p.x == -1 && p.y == -1) {   // menu desde el teclado: sobre la figura seleccionada
+                int x, y;
+                if (!puntoDeFigura(sel_, x, y)) return 0;
+                p = {x, y};
+                g = golpe(x, y);
+                ClientToScreen(hwnd_, &p);
+            } else {
+                POINT c = p;
+                ScreenToClient(hwnd_, &c);
+                g = golpe(c.x, c.y);
+            }
+            if (alMenu) alMenu(g, p);
+            return 0;
+        }
         case WM_SETCURSOR:
             if (LOWORD(l) == HTCLIENT) {
-                SetCursor(LoadCursor(nullptr, arrastrando_ ? IDC_SIZEALL : IDC_HAND));
+                POINT c;
+                GetCursorPos(&c);
+                ScreenToClient(hwnd_, &c);
+                GolpeDiagrama g = golpe(c.x, c.y);
+                const bool sobreFigura = g.tipo == GolpeDiagrama::Tipo::Figura && g.linea > 0;
+                SetCursor(LoadCursor(nullptr, arrastrando_ && movido_ ? IDC_SIZEALL : sobreFigura ? IDC_HAND : IDC_ARROW));
                 return TRUE;
             }
             break;
         case WM_KEYDOWN:
+            if (alTecla && alTecla((UINT)w)) return 0;
             if (w == VK_ADD || w == VK_OEM_PLUS) acercar();
             else if (w == VK_SUBTRACT || w == VK_OEM_MINUS) alejar();
             else if (w == VK_UP || w == VK_DOWN || w == VK_PRIOR || w == VK_NEXT) {
@@ -252,6 +295,75 @@ LRESULT PanelDiagrama::msg(UINT m, WPARAM w, LPARAM l) {
             return 0;
     }
     return DefWindowProcW(hwnd_, m, w, l);
+}
+
+// ---------------------------------------------------------------- seleccion y hit-test (v0.4)
+
+bool PanelDiagrama::hayFiguraDeLinea(int linea) const {
+    if (linea <= 0) return false;
+    for (const auto& d : comp_.items)
+        for (const auto& f : d.figuras)
+            if (f.linea == linea) return true;
+    return false;
+}
+
+bool PanelDiagrama::seleccionarLinea(int linea) {
+    int nueva = (linea > 0 && hayFiguraDeLinea(linea)) ? linea : 0;
+    if (nueva != sel_) {
+        sel_ = nueva;
+        InvalidateRect(hwnd_, nullptr, FALSE);
+    }
+    return nueva == linea;
+}
+
+void PanelDiagrama::ponerLineaSuave(int linea) {
+    if (linea == suave_) return;
+    suave_ = linea;
+    InvalidateRect(hwnd_, nullptr, FALSE);
+}
+
+void PanelDiagrama::desplazarA(double ox, double oy) {
+    autoAjuste_ = false;
+    offX_ = ox;
+    offY_ = oy;
+    limitar();
+    InvalidateRect(hwnd_, nullptr, FALSE);
+}
+
+GolpeDiagrama PanelDiagrama::golpe(int px, int py) const {
+    GolpeDiagrama g;
+    if (comp_.vacio() || zoom_ <= 0) return g;
+    const double cx = (px - offX_) / zoom_, cy = (py - offY_) / zoom_;   // coordenadas del compuesto
+    for (size_t i = 0; i < comp_.items.size(); ++i) {
+        const double x = cx - comp_.ox[i], y = cy - comp_.oy[i];
+        int f = alglen::figuraEn(comp_.items[i], x, y);
+        if (f >= 0) {
+            g.tipo = GolpeDiagrama::Tipo::Figura;
+            g.diagrama = (int)i;
+            g.indice = f;
+            g.linea = comp_.items[i].figuras[(size_t)f].linea;
+            return g;
+        }
+    }
+    for (size_t i = 0; i < comp_.items.size(); ++i) {
+        const double x = cx - comp_.ox[i], y = cy - comp_.oy[i];
+        int a = alglen::flechaEn(comp_.items[i], x, y, 6.0 / zoom_);   // 6 px de pantalla
+        if (a >= 0) {
+            g.tipo = GolpeDiagrama::Tipo::Flecha;
+            g.diagrama = (int)i;
+            g.indice = a;
+            return g;
+        }
+    }
+    return g;
+}
+
+bool PanelDiagrama::puntoDeFigura(int linea, int& x, int& y) const {
+    double cx, cy, w, h;
+    if (!centroDeLinea(comp_, linea, cx, cy, w, h)) return false;
+    x = (int)(offX_ + cx * zoom_);
+    y = (int)(offY_ + cy * zoom_);
+    return true;
 }
 
 }  // namespace ui

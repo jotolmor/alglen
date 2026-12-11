@@ -5,6 +5,7 @@
 #include <vector>
 
 #include "../motor/diagnostico.h"
+#include "../motor/edicion.h"
 #include "busqueda.h"
 #include "comun.h"
 
@@ -32,6 +33,8 @@ public:
     void posicion(int& linea, int& columna) const;
     void irALinea(int linea);
     void insertarTexto(const std::wstring& t);  // en el cursor (reemplaza la seleccion)
+    // Aplica un Edit del motor (offsets sobre texto() tal como estaba) con UNA sola operacion de deshacer.
+    void aplicarEdit(const std::string& textoActual, const alglen::Edit& e);
 
     void deshacer();
     void rehacer();

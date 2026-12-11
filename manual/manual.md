@@ -10,10 +10,10 @@ Cómo está organizado:
 |---|---|---|
 | Empezar | 1 y 2 | Instalar, escribir tu primer algoritmo y conocer la ventana |
 | El lenguaje | 3 al 9 | Variables, entrada y salida, operaciones, decisiones, bucles, listas y funciones |
-| Las herramientas | 10 al 12 | Diagramas de flujo, ejecución paso a paso y exportación a C++ y Python |
-| Consulta | 13 al 15, apéndice y glosario | Catálogo de frases, errores comunes, ejercicios resueltos |
+| Las herramientas | 10 al 12 | Diagramas de flujo (también para editar el algoritmo), ejecución paso a paso y exportación a C++ y Python |
+| Consulta | 13 al 15, apéndices y glosario | Catálogo de frases, errores comunes, ejercicios resueltos |
 
-**Contenido:** 1 Instalación y primer algoritmo · 2 Recorrido del IDE · 3 Variables y tipos · 4 Entrada y salida · 5 Operaciones y expresiones · 6 Decisiones · 7 Bucles · 8 Listas · 9 Funciones y recursión · 10 Diagramas de flujo · 11 Ejecución paso a paso y depuración · 12 Exportar a C++ y Python · 13 Catálogo de frases · 14 Errores comunes · 15 Ejercicios resueltos · Apéndice A Novedades de la versión 0.1 · Apéndice B Novedades de la versión 0.2 · Apéndice C Novedades de la versión 0.3 · Glosario.
+**Contenido:** 1 Instalación y primer algoritmo · 2 Recorrido del IDE · 3 Variables y tipos · 4 Entrada y salida · 5 Operaciones y expresiones · 6 Decisiones · 7 Bucles · 8 Listas · 9 Funciones y recursión · 10 Diagramas de flujo · 11 Ejecución paso a paso y depuración · 12 Exportar a C++ y Python · 13 Catálogo de frases · 14 Errores comunes · 15 Ejercicios resueltos · Apéndice A Novedades de la versión 0.1 · Apéndice B Novedades de la versión 0.2 · Apéndice C Novedades de la versión 0.3 · Apéndice D Novedades de la versión 0.4 · Glosario.
 
 **Cómo leer los ejemplos.** Los bloques de código con este aspecto son algoritmos de Alglen que puedes copiar y pegar en el editor:
 
@@ -243,6 +243,12 @@ El título de la ventana muestra el nombre del archivo de la pestaña activa y, 
 | **F3** / **Mayús+F3** | Ir a la coincidencia siguiente / anterior. |
 | **Ctrl+H** | Buscar y reemplazar (abre el mismo cuadro, con el cursor en "Reemplazar por"). |
 | **Ctrl++**, **Ctrl+-**, **Ctrl+0** | Acercar, alejar y ajustar el diagrama a la ventana. |
+| **F2** | Editar la frase de la figura seleccionada en el diagrama (abre el cuadro **Editar frase**). |
+| **Intro** | Con una figura seleccionada en el diagrama, lo mismo que F2. |
+| **Supr** | Eliminar la sentencia seleccionada en el diagrama (con todo su bloque, si lo tiene). |
+| **Esc** | Quitar la selección de la figura del diagrama. |
+| **Doble clic** en una figura | Editar su frase. (Doble clic en un espacio vacío del diagrama sigue siendo **Ajustar**.) |
+| **Clic derecho** en una figura o flecha | Menú contextual: editar, insertar, mover, eliminar y copiar la frase (apartado 10.8). |
 | **Tab** / **Mayús+Tab** | Sangrar / quitar sangría (también con varias líneas seleccionadas). |
 | **Alt+F4** | Salir. |
 
@@ -312,7 +318,9 @@ Debajo de los botones, una etiqueta te dice cuántas coincidencias hay: `3 coinc
 - **Ajustar:** **doble clic** en el diagrama, el botón **Ajustar** o **Ctrl+0** encajan el dibujo entero en el panel.
 - **Exportar:** **PNG** (imagen) o **SVG** (dibujo vectorial) desde el menú **Diagrama** o desde los botones de la barra. Lo vemos en el capítulo 10.
 
-El diagrama es solo para mirar: no se puede editar ni seleccionar figuras con el ratón. Para cambiarlo, cambia el texto.
+- **Seleccionar y editar:** desde la versión 0.4 el diagrama también sirve para **cambiar el algoritmo**. Un clic en una figura la selecciona (contorno azul grueso, y su línea queda marcada en el editor); con **F2** o doble clic editas su frase, con **Supr** la eliminas, y con el **clic derecho** abres un menú para insertar, mover o copiar. Todo se explica en el apartado 10.8.
+
+El texto sigue siendo la única fuente de verdad: lo que haces en el diagrama se convierte en un cambio en el texto del editor, y el diagrama se vuelve a dibujar a partir de él. Por eso cada acción se puede deshacer con **Ctrl+Z**.
 
 ## 2.6 Ejecutar, detener y reiniciar
 
@@ -377,7 +385,7 @@ El cuadro **Buscar y reemplazar** (Ctrl+F / Ctrl+H) trabaja siempre sobre la pes
 Para que no busques lo que no existe, estas son las cosas que Alglen **no** hace en esta versión:
 
 - **Las pestañas no se recuerdan**: al cerrar Alglen, la lista de pestañas abiertas no se guarda; la próxima vez empiezas con un `Sin título`. Y el cuadro Abrir elige un archivo cada vez (para abrir varios de golpe, arrástralos a la ventana).
-- **El diagrama no se puede editar**, ni se pueden seleccionar figuras con el ratón (solo zoom y desplazamiento).
+- **En el diagrama no se arrastran figuras** para reordenarlas, no se pueden seleccionar varias a la vez y no hay portapapeles de sentencias completas (solo se copia la frase). El resto de límites de la edición desde el diagrama está en el apartado 10.8.
 - **El tema oscuro** no cambia el menú, la barra de botones ni la barra de título.
 - **Ctrl+rueda en el editor** está desactivado a propósito (cambiar el tamaño de la letra descuadraría la numeración).
 - **No se guarda la disposición** de los paneles al cerrar.
@@ -1492,7 +1500,7 @@ Mostrar suma_hasta(4).
 
 Un **diagrama de flujo** es el dibujo de un algoritmo: figuras unidas por flechas que indican el orden de los pasos. Es como el plano de un metro: no te dice cómo es cada estación por dentro, pero te enseña por dónde puedes ir y dónde hay bifurcaciones.
 
-En Alglen **no tienes que dibujarlo**: el panel de la derecha lo genera solo a partir del texto, y siempre corresponde con tu código. Se actualiza unas décimas de segundo después de que dejas de teclear.
+En Alglen **no tienes que dibujarlo**: el panel de la derecha lo genera solo a partir del texto, y siempre corresponde con tu código. Se actualiza unas décimas de segundo después de que dejas de teclear.  Desde la versión 0.4 además puedes **editar el algoritmo desde el propio diagrama** (apartado 10.8): seleccionar figuras, cambiar su frase, insertar, mover y eliminar sentencias con el ratón.
 
 ## 10.1 Los símbolos
 
@@ -1653,13 +1661,14 @@ El diagrama es una ayuda visual, y tiene algunas simplificaciones que conviene c
 - **`Terminar` corta solo esa rama.** Se dibuja un óvalo `Detener` sin flecha de salida; lo que va después de él en esa rama no se dibuja. Las demás ramas siguen hasta el `Fin` normal.
 - **`Devolver` no corta el flujo en el dibujo.** Dentro de una función, `Devolver 1` es un rectángulo y el dibujo **continúa** con lo siguiente, aunque en la ejecución real la función termina ahí. Es solo una simplificación del dibujo; el programa se comporta bien.
 - **Los algoritmos con muchas estructuras anidadas salen anchos y altos** (un `Para` dentro de otro `Para` con un `Si` dentro, por ejemplo). Usa **Ajustar** (doble clic en el diagrama) o el zoom para verlos enteros, o exporta la imagen y ábrela en otro programa.
-- **No se puede editar** ni seleccionar figuras con el ratón: para cambiar el dibujo, cambia el texto.
+- **El dibujo no se modifica directamente:** puedes seleccionar figuras y editar el algoritmo desde el diagrama (apartado 10.8), pero lo que cambia es siempre el texto; no se arrastran ni se redimensionan figuras. Algunas líneas (los casos de un `Según` o `Definir función`) no tienen figura propia.
 - **Si el algoritmo tiene errores de escritura**, el diagrama se dibuja con lo que Alglen ha podido entender.
 
 ## 10.7 Controles del panel de diagrama
 
 - **Acercar y alejar** con **Ctrl+rueda del ratón**, los botones **Acercar** y **Alejar** o los atajos **Ctrl++** y **Ctrl+-**.
-- **Desplazar** arrastrando con el ratón (también con la rueda y con Mayús+rueda).
+- **Desplazar** arrastrando con el ratón (también con la rueda y con Mayús+rueda). Arrastrar sigue desplazando aunque empieces sobre una figura; solo un clic sin arrastre la selecciona.
+- **Seleccionar** una figura con un clic (contorno azul grueso); **editar** con F2 o doble clic; **eliminar** con Supr; **menú contextual** con el clic derecho. Se explica en el apartado 10.8.
 - **Ajustar a la ventana:** doble clic en el diagrama, el botón **Ajustar** o **Ctrl+0**.
 - **Figura resaltada** durante la ejecución: la figura de la instrucción que se ejecuta (con **F5**) o que toca ejecutar (con **F10** o en pausa) se rellena de amarillo con borde naranja. Con **F5** la marca se refresca unas diez veces por segundo y desaparece al terminar o detener.
 - **Exportar** el diagrama como imagen **PNG** o como dibujo vectorial **SVG** (menú **Diagrama** o botones **PNG** y **SVG**), para ponerlo en un documento o presentación. El **PNG** incluye todos los diagramas (el principal y los de las funciones), a doble resolución y con fondo blanco. El **SVG** guarda un archivo por diagrama (ver más abajo).
@@ -1678,7 +1687,266 @@ Mostrar r.
 
 al exportar como `mi_algoritmo.svg` y responder Sí se crean `mi_algoritmo.svg` (el principal) y `mi_algoritmo_doble.svg` (la función, con el título `Función doble(n)`). Si ya existían, se sobrescriben. Si respondes **No**, solo se guarda el principal. Cada archivo es un SVG completo e independiente, y abre bien en un navegador o en un programa de dibujo vectorial.
 
-## 10.8 Ahora tú
+## 10.8 Editar el algoritmo desde el diagrama
+
+Desde la versión 0.4 el diagrama no es solo para mirar: también sirve para **cambiar el algoritmo**. Haces clic en una figura, y puedes editar su frase, insertar una sentencia nueva antes, después o dentro, moverla arriba o abajo, eliminarla o copiarla.
+
+La idea clave es esta: **el texto sigue siendo la única fuente de verdad**. El diagrama se genera del texto, y cada acción que haces en el diagrama es, en realidad, un cambio en el texto del editor de la pestaña activa. Después, Alglen vuelve a analizar el texto y a dibujar el diagrama. Por eso:
+
+- Cada acción es **una sola operación de deshacer**: **Ctrl+Z** la revierte entera y **Ctrl+Y** la rehace, igual que si la hubieras escrito a mano.
+- El documento queda **marcado como modificado** (punto en la pestaña, asterisco en el título) hasta que lo guardes.
+- Si había una ejecución en marcha, **se detiene** (es lo que ocurre siempre que cambia el texto).
+- Funciona con cualquier zoom, con el diagrama desplazado, con el tema claro y el oscuro, y en cualquier pestaña.
+
+### Seleccionar una figura
+
+Haz **clic izquierdo** sobre una figura (sin arrastrar). Pasa esto:
+
+- La figura se rodea de un **contorno azul grueso**. Como algunas sentencias generan varias figuras (un `Para` o un `Repetir N veces` dibujan la preparación, la pregunta y el avance), el contorno se pone en **todas las figuras de esa línea**.
+- En el editor se **selecciona esa línea** y se lleva a la vista, aunque el algoritmo sea largo.
+- El **foco se queda en el diagrama**, para que puedas pulsar enseguida **Supr** o **F2** sin volver a hacer clic.
+
+Para **quitar la selección**: clic en un espacio vacío del diagrama, clic en una flecha, clic en `Inicio`, `Fin` o en un conector, o pulsa **Esc**. **Arrastrar** sigue desplazando el diagrama (un clic con arrastre no selecciona nada). El cursor se convierte en una **mano** al pasar sobre una figura que se puede seleccionar.
+
+La selección se mantiene mientras la línea siga teniendo figura tras volver a analizar (por ejemplo, al editar su frase); si deja de tenerla, se limpia, y también al cambiar de pestaña.
+
+También funciona al revés: la figura de la **línea donde está el cursor del editor** se marca con un contorno tenue, para que veas qué parte del diagrama corresponde a lo que estás escribiendo.
+
+### Editar la frase de una figura
+
+Selecciona la figura y pulsa **F2** (o **Intro**), haz **doble clic** sobre ella, o elige **Editar frase...** en su menú contextual. Se abre un cuadro con un campo de una línea que contiene **tu frase original**, tal como la escribiste, sin sangría, sin el punto final, sin los dos puntos de las cabeceras de bloque y sin el comentario `//` (esas partes se conservan al reescribir la línea; si tú tecleas los `:` no se duplican).
+
+```text
++-----------------------------------------------------+
+|  Editar frase (línea 4)                             |
+|  +-----------------------------------------------+  |
+|  | Calcular promedio como (a + b) / 2            |  |
+|  +-----------------------------------------------+  |
+|                          [ Aceptar ]  [ Cancelar ]  |
++-----------------------------------------------------+
+```
+
+Al pulsar **Aceptar**, Alglen **comprueba la frase con el analizador**:
+
+- Si está bien, sustituye la línea del texto y vuelve a dibujar el diagrama.
+- Si la línea nueva produce un **error**, el cuadro muestra el mensaje y la sugerencia `¿Quisiste decir...?` y **no aplica nada**. Aparece entonces un botón **Aplicar de todos modos** que fuerza el cambio (por si quieres dejar la línea a medias para terminarla en el editor).
+- Si no cambiaste la frase, no se toca el texto ni el historial de deshacer.
+
+En un bucle `Repetir: ... Hasta que`, la figura de decisión es la condición, así que **F2 sobre ese rombo edita la línea `Hasta que ...`**.
+
+### Insertar una sentencia nueva (menú contextual)
+
+**Clic derecho** sobre una figura: la selecciona y abre este menú.
+
+```text
+  Editar frase...                 F2
+  Insertar antes             >
+  Insertar después           >
+  Insertar dentro (al principio del bloque)  >   (solo en cabeceras de bloque)
+  --------------------------
+  Mover arriba
+  Mover abajo
+  --------------------------
+  Eliminar                      Supr
+  Copiar frase
+```
+
+- **Insertar antes** pone la nueva línea justo encima de la sentencia, con su misma sangría.
+- **Insertar después** la pone debajo. Si la sentencia abre un bloque (`Si`, `Mientras`, `Para`...), se inserta **tras el bloque entero**, y en un `Si` tras toda su cadena `Si no, si` / `Si no`.
+- **Insertar dentro** la pone como **primera línea del bloque**. Solo se ofrece en cabeceras de bloque: `Si`, `Mientras`, `Para`, `Repetir`, `Según`, funciones... No existe en una sentencia simple como `Mostrar`.
+
+Cada submenú lista las plantillas del **catálogo** (capítulo 13) por categoría: **Entrada y salida**, **Variables**, **Operaciones**, **Decisiones**, **Bucles**, **Listas**, **Funciones** y **Otros**. De cada una ves la **descripción corta** y, a la derecha, el **ejemplo**. Al elegir una:
+
+1. Se inserta una **línea nueva con el ejemplo** y la sangría correcta.
+2. Si la plantilla abre un bloque (por ejemplo `Si nota < 5:`), se inserta la cabecera **más una línea hija** `Mostrar "texto".`, para que el bloque no quede vacío. Un `Según` inserta un caso `Si es 1:` con su hija; `Repetir:` inserta además su `Hasta que x >= 10` de cierre.
+3. La línea insertada **queda seleccionada** y se abre automáticamente **Editar frase** para que completes los datos. Si cancelas ese cuadro, **la inserción se mantiene**: con **Ctrl+Z** la deshaces.
+
+**Qué plantillas se ofrecen.** Para no proponer frases que no tendrían sentido en ese sitio:
+
+| Dónde insertas | Qué se ofrece |
+|---|---|
+| Un lugar normal | Todas las sentencias del catálogo, **menos** los fragmentos que solo sirven dentro de una expresión (`longitud de ...`, `elemento 1 de ...`), el título `Algoritmo:`, el comentario, `Hasta que` y los `Si no` y los casos de `Según`. |
+| Dentro de un `Según`, o antes o después de uno de sus casos | Solo los casos: `Si es...`, `Cuando es...`, `Caso...` y `En otro caso:` (este último, únicamente si el `Según` no tiene ya uno). |
+| Después de un `Si` cuya cadena sigue abierta (sin `Si no:` final) | Lo normal, y además las tres formas de `Si no`: en una línea, en bloque y `Si no, si...`. |
+
+Las líneas `Si no` y `Hasta que` **no admiten insertar antes ni después** (la entrada aparece deshabilitada, en gris): son parte de la sentencia a la que cierran.
+
+### Insertar desde una flecha
+
+También puedes hacer **clic derecho en una flecha**. Si el sitio tiene sentido, el menú ofrece **Insertar aquí**, con los mismos submenús, y la sentencia se inserta justo donde apunta la flecha:
+
+| La flecha... | Inserta |
+|---|---|
+| Sin etiqueta, sale de una sentencia simple (`Leer`, `Mostrar`, `Poner`, `Llamar`...) | **Después** de esa sentencia, dentro de su bloque. Incluye la flecha que vuelve a un bucle desde la última sentencia del cuerpo. |
+| Sin etiqueta, sale de `Inicio` o de un conector hacia la primera figura de una sentencia | **Antes** de esa sentencia. |
+| **Sí** de la decisión de un `Si`, `Mientras`, `Para` o `Repetir N veces` con bloque | **Dentro**, al principio del bloque. |
+| **No** de la decisión de un `Mientras`, `Para` o `Repetir N veces` | **Después** del bucle. |
+| **Sí** de un `Repetir ... Hasta que` | **Después** del bloque. |
+
+**No** se ofrece en la rama **No** de un `Si`, en las ramas de un `Según` ni en las flechas internas de un `Para` o un `Repetir N veces` (las del contador): ahí lo más seguro es editar el texto. Para acertar con una flecha tienes unos 6 píxeles de margen en pantalla.
+
+### Eliminar
+
+Selecciona la figura y pulsa **Supr** (o elige **Eliminar** en el menú). Se borra la sentencia, y si es una **cabecera** se borra **el bloque entero**:
+
+- `Si`: todo el `Si` con su cadena `Si no, si` / `Si no`.
+- `Mientras`, `Para`, `Repetir N veces`: la cabecera con su cuerpo.
+- `Repetir: ... Hasta que`: el bloque y también su `Hasta que`.
+- `Según` y `Definir función`: la cabecera con todo lo que contienen.
+
+Si se van a borrar **más de una línea**, Alglen pregunta antes: **Sí / No**. Si seleccionas solo la rama `Si no`, se borra únicamente esa rama. Si eliminas la última línea de un bloque, el bloque queda vacío (el analizador te lo advertirá con un aviso, no con un error).
+
+### Mover arriba y abajo
+
+**Mover arriba** y **Mover abajo** intercambian la sentencia, **con su bloque como una sola unidad**, con la hermana anterior o siguiente: la que tiene la **misma sangría y el mismo bloque padre**. Una cadena `Si` / `Si no` es una sola unidad, y `Repetir:` junto con su `Hasta que` también. Detalles:
+
+- Si no hay hermana en esa dirección, no ocurre nada, y la entrada del menú aparece **deshabilitada**.
+- No se mueven por separado un `Si no` ni un `Hasta que`, ni se puede pasar por encima del título `Algoritmo:`. Los casos de un `Según` se mueven entre sí.
+- Las **líneas en blanco y los comentarios** que hay entre dos sentencias se quedan en su sitio.
+- La **selección sigue a la sentencia** movida: puedes repetir **Mover abajo** varias veces.
+
+### Copiar frase
+
+**Copiar frase** pone en el portapapeles la frase original de la figura (la misma que ves al editar), lista para pegarla donde quieras, por ejemplo en otra línea del editor.
+
+### Un ejemplo completo, paso a paso
+
+Vamos a cambiar un algoritmo sin escribir en el editor. Copia este texto en una pestaña nueva:
+
+```alg
+Algoritmo: promedio de notas
+Pedir al usuario "Nota 1:" y guardarla en a.
+Pedir al usuario "Nota 2:" y guardarla en b.
+Calcular promedio como (a + b) / 2.
+Si promedio es mayor o igual que 5, mostrar "Aprobado".
+Si no, mostrar "Suspenso".
+```
+
+**Paso 1. Seleccionar.** Haz clic en el rectángulo `promedio ← (a + b) / 2`. Lo que verás (captura descrita en texto):
+
+```text
+ EDITOR                                    DIAGRAMA
+  1  Algoritmo: promedio de notas               (  Inicio  )
+  2  Pedir al usuario "Nota 1:" ...                  |
+  3  Pedir al usuario "Nota 2:" ...             / Leer a /
+ [4] Calcular promedio como (a + b) / 2.            |
+  5  Si promedio es mayor o igual ...           / Leer b /
+  6  Si no, mostrar "Suspenso".                     |
+                                              ##########################
+                                              # promedio ← (a + b) / 2 #   <- contorno azul grueso
+                                              ##########################
+                                                    |
+                                               < ¿promedio ≥ 5? >
+                                                     ...
+ ([4] = línea resaltada y a la vista; el foco sigue en el diagrama)
+```
+
+**Paso 2. Editar la frase con un error.** Con la figura seleccionada pulsa **F2**. El cuadro muestra `Calcular promedio como (a + b) / 2`. Imagina que al cambiarla escribes mal el verbo (`Calculer promedio como (a + b) / 2`) y pulsas **Aceptar**: el cuadro no cierra, te enseña el mensaje de error y la sugerencia `¿Quisiste decir...?`, y aparece el botón **Aplicar de todos modos**. Corrige el verbo y pulsa **Aceptar** otra vez. Como la frase vuelve a ser válida, se aplica sin más avisos.
+
+**Paso 3. Insertar después.** Haz **clic derecho** sobre la misma figura y elige **Insertar después > Entrada y salida** y, en la lista, la entrada «Muestra un valor o un texto en pantalla.» (a su derecha ves el ejemplo `Mostrar "Hola mundo"`). Alglen inserta la línea 5, la deja seleccionada y abre **Editar frase**. Escribe `Mostrar "El promedio es", promedio` y pulsa **Aceptar**. El algoritmo queda así:
+
+```alg
+Algoritmo: promedio de notas
+Pedir al usuario "Nota 1:" y guardarla en a.
+Pedir al usuario "Nota 2:" y guardarla en b.
+Calcular promedio como (a + b) / 2.
+Mostrar "El promedio es", promedio.
+Si promedio es mayor o igual que 5, mostrar "Aprobado".
+Si no, mostrar "Suspenso".
+```
+
+**Paso 4. Cambiar la condición.** Haz doble clic en el rombo `¿promedio ≥ 5?` (o selecciona su figura y pulsa **F2**). El cuadro muestra `Si promedio es mayor o igual que 5, mostrar "Aprobado"`, y tú cambias el 5 por un 6:
+
+```alg
+Algoritmo: promedio de notas
+Pedir al usuario "Nota 1:" y guardarla en a.
+Pedir al usuario "Nota 2:" y guardarla en b.
+Calcular promedio como (a + b) / 2.
+Mostrar "El promedio es", promedio.
+Si promedio es mayor o igual que 6, mostrar "Aprobado".
+Si no, mostrar "Suspenso".
+```
+
+**Paso 5. Mover.** Selecciona la figura `Mostrar "El promedio es", promedio` y, en su menú contextual, elige **Mover abajo**. Se intercambia con la sentencia siguiente, que es el `Si` con su `Si no`, como una sola unidad, y la selección sigue a la figura movida:
+
+```alg
+Algoritmo: promedio de notas
+Pedir al usuario "Nota 1:" y guardarla en a.
+Pedir al usuario "Nota 2:" y guardarla en b.
+Calcular promedio como (a + b) / 2.
+Si promedio es mayor o igual que 6, mostrar "Aprobado".
+Si no, mostrar "Suspenso".
+Mostrar "El promedio es", promedio.
+```
+
+Para comprobar que es una sola operación, pulsa **Ctrl+Z**: todo vuelve a como estaba antes del movimiento. **Ctrl+Y** lo rehace. Déjalo movido para el paso siguiente.
+
+**Paso 6. Eliminar.** Selecciona la figura de la decisión (el `Si`) y pulsa **Supr**. Como se va a borrar más de una línea (el `Si` y su `Si no`), Alglen pregunta: `Se van a eliminar 2 líneas (de la 5 a la 6), con todo su bloque. ¿Quieres continuar? (Ctrl+Z lo deshace)`. Si respondes **Sí**, desaparecen las dos y queda:
+
+```alg
+Algoritmo: promedio de notas
+Pedir al usuario "Nota 1:" y guardarla en a.
+Pedir al usuario "Nota 2:" y guardarla en b.
+Calcular promedio como (a + b) / 2.
+Mostrar "El promedio es", promedio.
+```
+
+(Con **Ctrl+Z** recuperas el `Si`.)
+
+**Paso 7. Insertar dentro de un bloque.** Con este otro algoritmo:
+
+```alg
+Poner n en 1.
+Mientras n <= 3:
+    Mostrar n.
+    Poner n en n + 1.
+```
+
+haz clic derecho sobre el rombo `¿n ≤ 3?` y elige **Insertar dentro > Decisiones** y, en la lista, la entrada «Si se cumple la condición, ejecuta el bloque (sin "entonces")» (ejemplo `Si nota < 5:`). Se inserta la cabecera con una hija de relleno, como primera línea del cuerpo, y se abre **Editar frase** sobre la cabecera:
+
+```alg
+Poner n en 1.
+Mientras n <= 3:
+    Si nota < 5:
+        Mostrar "texto".
+    Mostrar n.
+    Poner n en n + 1.
+```
+
+Escribe `Si n es impar:` y pulsa **Aceptar** (los dos puntos se conservan aunque no los teclees). Después selecciona `Mostrar "texto"` y cámbialo con **F2** por `Mostrar "impar"`:
+
+```alg
+Poner n en 1.
+Mientras n <= 3:
+    Si n es impar:
+        Mostrar "impar".
+    Mostrar n.
+    Poner n en n + 1.
+```
+
+El mismo resultado se consigue con el clic derecho sobre la flecha **Sí** que sale del rombo, con **Insertar aquí**.
+
+Y un último detalle: si insertas la plantilla `Repetir:` obtienes el bloque completo, con su condición de cierre ya escrita para que la edites:
+
+```alg
+Repetir:
+    Mostrar "texto".
+Hasta que x >= 10
+```
+
+### Lo que no se puede hacer con el diagrama
+
+Para que no busques lo que no existe:
+
+- **No se arrastran figuras** para reordenarlas (usa **Mover arriba / abajo**) y **no se pueden seleccionar varias** figuras a la vez.
+- **No hay portapapeles de sentencias completas**: **Copiar frase** copia solo la frase.
+- Las líneas de los **casos de un `Según`** no tienen figura propia: se editan insertando dentro del `Según` o desde el editor. Tampoco tiene figura la cabecera **`Definir función`**: se elimina o se mueve desde el texto.
+- **Insertar** no cubre `Si no`, salvo después de un `Si` que aún no está cerrado.
+- Un **comentario** escrito justo encima de una sentencia **no se mueve con ella**.
+
+El motor de edición tolera finales de línea CRLF o LF, tabuladores (cuentan como 4 espacios), la marca BOM, una última línea sin salto final y sangrías de 2 o 4 espacios. Los cambios son mínimos: Alglen reemplaza solo el trozo de texto necesario, sin reescribir el resto del archivo.
+
+## 10.9 Ahora tú
 
 Dibuja en papel el diagrama de este algoritmo y luego compáralo con el que genera Alglen:
 
@@ -1689,6 +1957,10 @@ Si no, mostrar "Impar".
 ```
 
 **Solución:** Inicio, un paralelogramo `Leer n`, un rombo `¿n mod 2 = 0?`, un paralelogramo `Mostrar "Par"` en la rama **Sí**, otro `Mostrar "Impar"` en la rama **No**, un conector donde se unen las dos ramas, y Fin.
+
+Y ahora, con el ratón: en ese mismo algoritmo, cambia sin escribir en el editor el texto `"Par"` por `"Es par"` y añade al final una línea `Mostrar "Fin"`.
+
+**Solución:** haz clic en el rombo `¿n mod 2 = 0?` (o en la figura `Mostrar "Par"`: las dos pertenecen a la misma línea) y pulsa **F2**. El cuadro muestra la frase de toda la línea, `Si n es par, mostrar "Par"`; cámbiala a `Si n es par, mostrar "Es par"` y pulsa **Aceptar**. Después, con la misma figura seleccionada, haz clic derecho y elige **Insertar después > Entrada y salida**, la entrada de `Mostrar`, y escribe `Mostrar "Fin"` en el cuadro. Como `Si` abre una cadena con `Si no`, la línea nueva se inserta tras toda la cadena, no entre las dos. Con **Ctrl+Z** dos veces vuelves al original.
 
 ---
 
@@ -3183,6 +3455,35 @@ Estas cosas no están en la versión 0.1 (capítulo 2, "Limitaciones conocidas")
 
 ---
 
+# Apéndice D. Novedades de la versión 0.4
+
+**Versión 0.4: editar el texto desde el diagrama.** Esta versión resuelve la limitación que arrastraban las anteriores: un diagrama que solo se podía mirar. Ahora puedes **seleccionar figuras y modificar el algoritmo desde el diagrama** (capítulo 10, apartado 10.8). El principio no cambia: **el texto sigue siendo la única fuente de verdad**; cada acción en el diagrama es un cambio en el texto del editor de la pestaña activa, y el diagrama se vuelve a dibujar a partir de él.
+
+- **Seleccionar figuras.** Un clic izquierdo en una figura la rodea con un **contorno azul grueso** (en todas las figuras de su línea) y selecciona esa línea en el editor, llevándola a la vista. Clic en un espacio vacío, en una flecha, en `Inicio`, `Fin` o en un conector, o **Esc**, quitan la selección. Arrastrar sigue desplazando el diagrama. El cursor del editor marca además, con un contorno tenue, la figura de su línea.
+- **Editar la frase** con **F2**, **Intro**, doble clic o el menú contextual. Un cuadro con tu frase original; al aceptar se **valida con el analizador** y, si hay error, muestra el mensaje y la sugerencia `¿Quisiste decir...?` y ofrece **Aplicar de todos modos**.
+- **Menú contextual** (clic derecho): **Editar frase...**, **Insertar antes / después / dentro**, **Mover arriba**, **Mover abajo**, **Eliminar** y **Copiar frase**. Los submenús de insertar listan las plantillas del catálogo por categoría, con su descripción y su ejemplo; la sentencia nueva se inserta con la sangría correcta, queda seleccionada y se abre **Editar frase** para completarla. Las plantillas que abren bloque se insertan con una línea hija de relleno.
+- **Insertar desde una flecha:** clic derecho en una flecha ofrece **Insertar aquí** en los sitios donde tiene sentido (después de una sentencia simple, antes de la primera figura de una sentencia, dentro o después de un bucle...).
+- **Eliminar con Supr**, con el bloque entero si la figura es una cabecera (y confirmación si borra más de una línea); **mover** sentencias con su bloque como una unidad, y **copiar la frase** al portapapeles.
+- **Un solo paso de deshacer.** Cada acción se aplica como una única operación: **Ctrl+Z** la revierte entera y **Ctrl+Y** la rehace; el documento queda marcado como modificado.
+- **Atajos nuevos:** **F2** (editar), **Supr** (eliminar la sentencia seleccionada), **Intro** (editar) y **Esc** (deseleccionar), además del doble clic y el clic derecho en el diagrama.
+- **Funciona** con zoom, con el diagrama desplazado, con el tema claro y el oscuro, y en cualquier pestaña (al cambiar de pestaña se limpia la selección).
+- **Por dentro.** La edición del texto la hace un módulo propio del motor, probado de forma independiente (68 pruebas del motor, que incluyen 43 ejemplos movidos, insertados y eliminados), y la autoprueba de la interfaz gana la sección 21, con unas 90 comprobaciones (275 en total). Tolera finales de línea CRLF y LF, tabuladores, BOM, última línea sin salto final y sangrías de 2 o 4 espacios.
+
+Un ejemplo rápido de lo que se puede hacer sin escribir una sola tecla en el editor: con este algoritmo,
+
+```alg
+Poner n en 1.
+Mientras n <= 3:
+    Mostrar n.
+    Poner n en n + 1.
+```
+
+clic derecho sobre el rombo del `Mientras` > **Insertar dentro > Decisiones** abre un `Si ...:` con su línea hija como primera sentencia del bucle, y **Editar frase** te deja completarlo.
+
+**Lo que sigue sin tener.** Arrastrar figuras para reordenarlas, seleccionar varias figuras a la vez, un portapapeles de sentencias completas (solo se copia la frase), figura propia para los casos de un `Según` y para `Definir función` (se editan desde el texto), insertar `Si no` salvo después de un `Si` abierto, y que un comentario escrito justo encima de una sentencia viaje con ella al moverla. Siguen pendientes también recordar la disposición de los paneles y las pestañas abiertas al cerrar (capítulo 2, "Limitaciones conocidas").
+
+---
+
 # Glosario
 
 **Acumulador.** Variable que va guardando un total vuelta tras vuelta en un bucle (una suma, un producto...).
@@ -3235,6 +3536,8 @@ Estas cosas no están en la versión 0.1 (capítulo 2, "Limitaciones conocidas")
 
 **Lógico.** Tipo de dato con solo dos valores: `verdadero` y `falso`.
 
+**Menú contextual.** Menú que aparece al hacer clic con el botón derecho sobre algo; en el diagrama ofrece editar, insertar, mover, eliminar y copiar la frase de una figura (apartado 10.8).
+
 **Parámetro.** Variable de una función que recibe un dato cuando la llaman.
 
 **Recursión.** Técnica en la que una función se llama a sí misma con un problema más pequeño.
@@ -3244,6 +3547,8 @@ Estas cosas no están en la versión 0.1 (capítulo 2, "Limitaciones conocidas")
 **Salida.** Lo que el algoritmo muestra al usuario.
 
 **Sangría.** Espacios (o Tab) al principio de una línea que indican a qué bloque pertenece.
+
+**Selección (de una figura).** Clic en una figura del diagrama para marcarla con un contorno azul grueso; permite editar, mover o eliminar la sentencia correspondiente (apartado 10.8).
 
 **Subproceso.** Figura del diagrama que representa la llamada a una función.
 

@@ -21,13 +21,15 @@ Compuesto componer(const alglen::Diagrama& principal, const std::vector<alglen::
 struct Paleta {
     Gdiplus::Color fondo, borde, texto, flecha, resalte, resalteBorde;
     Gdiplus::Color inicio, proceso, entradaSalida, decision, subproceso, conector;
+    Gdiplus::Color seleccion, suave;   // contorno de la figura seleccionada / de la linea del cursor del editor
 };
 Paleta paletaClara();
 Paleta paletaOscura();
 
 // Dibuja todo en coordenadas del Compuesto (el llamador aplica traslacion/escala).
 // lineaResaltada > 0 resalta las figuras cuyo Figura::linea coincide.
-void dibujarCompuesto(Gdiplus::Graphics& g, const Compuesto& c, const Paleta& p, int lineaResaltada);
+void dibujarCompuesto(Gdiplus::Graphics& g, const Compuesto& c, const Paleta& p, int lineaResaltada, int lineaSeleccion = 0,
+                      int lineaSuave = 0);
 
 // Busca la figura de esa linea; devuelve su centro en coordenadas del Compuesto.
 bool centroDeLinea(const Compuesto& c, int linea, double& x, double& y, double& w, double& h);

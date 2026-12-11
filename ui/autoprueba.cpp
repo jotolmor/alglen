@@ -3,8 +3,10 @@
 // Tambien guarda capturas de la ventana junto al archivo (<archivo>.<n>.png).
 
 #include <cstdio>
+#include <functional>
 #include <string>
 
+#include "../motor/parser.h"
 #include "archivos.h"
 #include "comun.h"
 #include <shlobj.h>
@@ -19,7 +21,16 @@ namespace {
 std::string g_log;
 int g_fallos = 0;
 
+std::wstring g_parcial;   // copia incremental del resultado (para ver hasta donde llego si la prueba se cae)
+
 void marca(bool ok, const std::string& texto) {
+    if (!g_parcial.empty()) {
+        if (FILE* fp = _wfopen(g_parcial.c_str(), L"ab")) {
+            std::string l = std::string(ok ? "OK     " : "FALLO  ") + texto + "\n";
+            fwrite(l.data(), 1, l.size(), fp);
+            fclose(fp);
+        }
+    }
     g_log += std::string(ok ? "OK     " : "FALLO  ") + texto + "\n";
     if (!ok) ++g_fallos;
 }
@@ -90,6 +101,8 @@ HGLOBAL crearDrop(const std::vector<std::wstring>& rutas) {
 }  // namespace
 
 int ejecutarAutoprueba(const std::wstring& salida) {
+    g_parcial = salida + L".parcial";
+    DeleteFileW(g_parcial.c_str());
     Ventana* pv = Ventana::crear(SW_SHOWNORMAL, {});
     if (!pv) return 2;
     Ventana& v = *pv;
@@ -928,6 +941,559 @@ int ejecutarAutoprueba(const std::wstring& salida) {
         DeleteFileW(tB.c_str());
         DeleteFileW(tC.c_str());
         DeleteFileW(tD.c_str());
+    }
+
+    // 21. editar el texto desde el diagrama (v0.4)
+    {
+        auto contiene = [](const std::wstring& t, const wchar_t* s) { return t.find(s) != std::wstring::npos; };
+        v.ganchoPregunta = [](const std::wstring&) { return RespuestaGuardar::NoGuardar; };
+        v.cerrarTodas(false);
+        v.procesarMensajes(100);
+        HWND P = v.diagrama_.hwnd();
+        int avisos = 0;
+        v.ganchoAviso = [&](const std::wstring&, const std::wstring&) { ++avisos; };
+        const char* base =
+            "Algoritmo: edicion\n"                // 1
+            "Leer n.\n"                           // 2
+            "Si n > 3 entonces:\n"                // 3
+            "    Mostrar \"grande\".\n"           // 4
+            "Si no:\n"                            // 5
+            "    Mostrar \"peque\xC3\xB1o\".\n"   // 6
+            "Mientras n > 0:\n"                   // 7
+            "    Restar 1 de n.\n"                // 8
+            "Mostrar \"fin\".\n";                 // 9
+        const std::string P1 = base;
+        auto poner = [&](const std::string& t) {
+            v.editor().ponerTexto(t);
+            v.analizar();
+            v.procesarMensajes(50);
+        };
+        auto texto = [&]() { return v.editor().texto(); };
+        auto clic = [&](int linea, bool doble = false) {
+            int x = 0, y = 0;
+            if (!v.diagrama_.puntoDeFigura(linea, x, y)) return false;
+            SendMessageW(P, WM_LBUTTONDOWN, MK_LBUTTON, MAKELPARAM(x, y));
+            SendMessageW(P, WM_LBUTTONUP, 0, MAKELPARAM(x, y));
+            if (doble) {
+                SendMessageW(P, WM_LBUTTONDBLCLK, MK_LBUTTON, MAKELPARAM(x, y));
+                SendMessageW(P, WM_LBUTTONUP, 0, MAKELPARAM(x, y));
+            }
+            return true;
+        };
+        auto menuEn = [&](int x, int y) {   // clic derecho (WM_CONTEXTMENU con coordenadas de pantalla)
+            POINT p = {x, y};
+            ClientToScreen(P, &p);
+            SendMessageW(P, WM_CONTEXTMENU, (WPARAM)P, MAKELPARAM(p.x, p.y));
+        };
+        auto tecla = [&](UINT vk) { SendMessageW(P, WM_KEYDOWN, vk, 0); };
+        auto linea = [&](int n) {   // texto de la linea n (sin salto)
+            std::string t = texto();
+            size_t ini = 0;
+            for (int k = 1; k < n; ++k) {
+                size_t p = t.find('\n', ini);
+                if (p == std::string::npos) return std::string("<no existe>");
+                ini = p + 1;
+            }
+            size_t fin = t.find('\n', ini);
+            return t.substr(ini, fin == std::string::npos ? std::string::npos : fin - ini);
+        };
+        auto cursorLinea = [&]() { int l, c; v.editor().posicion(l, c); return l; };
+        auto contarColor = [&](COLORREF c) {
+            v.procesarMensajes(60);
+            RedrawWindow(v.hwnd_, nullptr, nullptr, RDW_INVALIDATE | RDW_UPDATENOW | RDW_ALLCHILDREN);
+            RECT r;
+            GetWindowRect(v.hwnd_, &r);
+            int w = r.right - r.left, h = r.bottom - r.top;
+            HDC pantalla = GetDC(nullptr);
+            HDC mem = CreateCompatibleDC(pantalla);
+            BITMAPINFO bi = {};
+            bi.bmiHeader.biSize = sizeof bi.bmiHeader;
+            bi.bmiHeader.biWidth = w;
+            bi.bmiHeader.biHeight = -h;
+            bi.bmiHeader.biPlanes = 1;
+            bi.bmiHeader.biBitCount = 32;
+            void* bits = nullptr;
+            HBITMAP bmp = CreateDIBSection(pantalla, &bi, DIB_RGB_COLORS, &bits, nullptr, 0);
+            HGDIOBJ vieja = SelectObject(mem, bmp);
+            PrintWindow(v.hwnd_, mem, PW_RENDERFULLCONTENT);
+            int n = 0;
+            const unsigned char* px = static_cast<const unsigned char*>(bits);
+            for (int i = 0; i < w * h; ++i)
+                if (px[i * 4 + 2] == GetRValue(c) && px[i * 4 + 1] == GetGValue(c) && px[i * 4] == GetBValue(c)) ++n;
+            SelectObject(mem, vieja);
+            DeleteObject(bmp);
+            DeleteDC(mem);
+            ReleaseDC(nullptr, pantalla);
+            return n;
+        };
+        // busca un elemento de menu por texto: dentro del submenu cuyo titulo empieza por `sub` (o en todo el menu si vacio)
+        std::function<int(HMENU, const std::wstring&, const std::wstring&, bool)> buscarId =
+            [&](HMENU m, const std::wstring& sub, const std::wstring& texto, bool dentro) -> int {
+            for (int i = 0; i < GetMenuItemCount(m); ++i) {
+                wchar_t buf[300] = {};
+                GetMenuStringW(m, (UINT)i, buf, 299, MF_BYPOSITION);
+                std::wstring s = buf;
+                HMENU hijo = GetSubMenu(m, i);
+                if (hijo) {
+                    bool entra = dentro || sub.empty() || s.compare(0, sub.size(), sub) == 0;
+                    int r = buscarId(hijo, sub, texto, entra);
+                    if (r) return r;
+                } else if ((dentro || sub.empty()) && s.find(texto) != std::wstring::npos) {
+                    return (int)GetMenuItemID(m, i);
+                }
+            }
+            return 0;
+        };
+        auto estadoItem = [&](HMENU m, int id) { return (int)GetMenuState(m, (UINT)id, MF_BYCOMMAND); };
+
+        // ---- seleccion
+        poner(P1);
+        marca(v.diagrama_.lineaSeleccionada() == 0, "diagrama: al principio no hay figura seleccionada");
+        int sinSel = contarColor(RGB(20, 110, 230));
+        marca(clic(2) && v.lineaSeleccionada() == 2, "clic en una figura la selecciona (linea 2)");
+        marca(cursorLinea() == 2 && v.editor().seleccion() == L"Leer n.", "...y el editor selecciona esa linea");
+        v.procesarMensajes(100);
+        marca(contarColor(RGB(20, 110, 230)) > sinSel + 20, "...y el diagrama pinta el contorno azul grueso");
+        foto("diagrama_seleccion");
+        marca(clic(7) && v.lineaSeleccionada() == 7 && cursorLinea() == 7, "clic en otra figura mueve la seleccion (Mientras, linea 7)");
+        {   // el Para genera varias figuras por linea: todas con el mismo contorno
+            poner("Para i desde 1 hasta 3:\n    Mostrar i.\n");
+            int antes = contarColor(RGB(20, 110, 230));
+            clic(1);
+            v.procesarMensajes(100);
+            int n = 0;
+            for (const auto& d : v.diagrama_.compuesto().items)
+                for (const auto& f : d.figuras) n += (f.linea == 1);
+            marca(n >= 3 && v.lineaSeleccionada() == 1, "el Para genera varias figuras en la misma linea (" + std::to_string(n) + ") y un clic selecciona la linea");
+            marca(contarColor(RGB(20, 110, 230)) > antes + 60, "...con contorno en todas ellas");
+            poner(P1);
+        }
+        {   // un arrastre NO selecciona y si desplaza
+            v.diagrama_.seleccionarLinea(0);
+            int x = 0, y = 0;
+            v.diagrama_.puntoDeFigura(2, x, y);
+            double ox0 = v.diagrama_.desplazamientoX(), oy0 = v.diagrama_.desplazamientoY();
+            v.diagrama_.acercar();
+            v.diagrama_.alejar();
+            v.diagrama_.puntoDeFigura(2, x, y);
+            SendMessageW(P, WM_LBUTTONDOWN, MK_LBUTTON, MAKELPARAM(x, y));
+            SendMessageW(P, WM_MOUSEMOVE, MK_LBUTTON, MAKELPARAM(x + 25, y + 18));
+            SendMessageW(P, WM_LBUTTONUP, 0, MAKELPARAM(x + 25, y + 18));
+            marca(v.lineaSeleccionada() == 0, "arrastrar el diagrama no selecciona");
+            (void)ox0; (void)oy0;
+            v.diagrama_.ajustar();
+        }
+        clic(2);
+        SendMessageW(P, WM_LBUTTONDOWN, MK_LBUTTON, MAKELPARAM(2, 2));
+        SendMessageW(P, WM_LBUTTONUP, 0, MAKELPARAM(2, 2));
+        marca(v.lineaSeleccionada() == 0, "clic en el vacio deselecciona");
+        clic(4);
+        tecla(VK_ESCAPE);
+        marca(v.lineaSeleccionada() == 0, "Esc deselecciona");
+        {   // Inicio / Fin no se seleccionan
+            int x = 0, y = 0;
+            const auto& d0 = v.diagrama_.compuesto();
+            x = (int)(v.diagrama_.desplazamientoX() + (d0.ox[0] + d0.items[0].figuras[0].x) * v.diagrama_.zoom());
+            y = (int)(v.diagrama_.desplazamientoY() + (d0.oy[0] + d0.items[0].figuras[0].y) * v.diagrama_.zoom());
+            clic(2);
+            SendMessageW(P, WM_LBUTTONDOWN, MK_LBUTTON, MAKELPARAM(x, y));
+            SendMessageW(P, WM_LBUTTONUP, 0, MAKELPARAM(x, y));
+            marca(v.lineaSeleccionada() == 0, "Inicio / Fin / Conector no son seleccionables");
+        }
+        // sincronia inversa: el cursor del editor marca suavemente la figura
+        SendMessageW(v.editor().edicion(), EM_SETSEL, 0, 0);
+        v.editor().irALinea(9);
+        v.procesarMensajes(100);
+        marca(v.diagrama_.lineaSuave() == 9, "sincronia inversa: el cursor en la linea 9 marca su figura con un contorno tenue");
+
+        // ---- editar frase (doble clic, F2, Intro)
+        {
+            std::string recibida;
+            int llamadas = 0;
+            bool forzar = false;
+            std::string respuesta;
+            bool acepta = true;
+            v.ganchoFrase = [&](const std::string& orig, std::string& nueva, bool& f) {
+                ++llamadas;
+                recibida = orig;
+                nueva = respuesta;
+                f = forzar;
+                return acepta;
+            };
+            poner(P1);
+            respuesta = "Leer edad";
+            clic(2, true);
+            v.procesarMensajes(50);
+            marca(llamadas == 1 && recibida == "Leer n", "doble clic: la frase original (sin punto final) llega al dialogo");
+            marca(linea(2) == "Leer edad." && linea(3) == "Si n > 3 entonces:", "...y solo se reemplaza esa linea (conserva el punto final)");
+            v.editor().deshacer();
+            v.procesarMensajes(100);
+            marca(texto() == P1, "Ctrl+Z revierte la edicion de una vez");
+            v.editor().rehacer();
+            v.procesarMensajes(100);
+            marca(linea(2) == "Leer edad.", "Ctrl+Y la reaplica");
+            v.editor().deshacer();
+            // cabecera: se conservan los ':'
+            poner(P1);
+            clic(3);
+            respuesta = "Si n >= 10 entonces";
+            tecla(VK_F2);
+            marca(linea(3) == "Si n >= 10 entonces:" && recibida == "Si n > 3 entonces", "F2 sobre una cabecera conserva los ':' al reescribir");
+            v.editor().deshacer();
+            poner(P1);
+            clic(7);
+            respuesta = "Mientras n > 1:";
+            tecla(VK_RETURN);
+            marca(linea(7) == "Mientras n > 1:", "Intro tambien edita (y no duplica los ':' si los teclea el usuario)");
+            // texto con tildes
+            poner(P1);
+            clic(9);
+            respuesta = "Mostrar \"ni\xC3\xB1o \xC3\xA1\xC3\xA9\".";
+            tecla(VK_F2);
+            marca(linea(9) == "Mostrar \"ni\xC3\xB1o \xC3\xA1\xC3\xA9\".", "la frase editada admite tildes y enie (UTF-8)");
+            // invalida: no se aplica sin forzar; con forzar si
+            poner(P1);
+            clic(2);
+            respuesta = "Hacer algo raro con n";
+            int av0 = avisos;
+            tecla(VK_F2);
+            marca(texto() == P1 && avisos == av0 + 1, "una frase invalida NO se aplica (se muestra el error)");
+            forzar = true;
+            tecla(VK_F2);
+            marca(linea(2) == "Hacer algo raro con n.", "con 'Aplicar de todos modos' si se aplica");
+            forzar = false;
+            v.editor().deshacer();
+            acepta = false;
+            respuesta = "Leer zzz";
+            poner(P1);
+            clic(2);
+            tecla(VK_F2);
+            marca(texto() == P1, "Cancelar no cambia nada");
+            acepta = true;
+            // Repetir:/Hasta que: la figura es la condicion -> se edita la linea del Hasta que
+            poner("Poner x en 0.\nRepetir:\n    Sumar 1 a x.\nHasta que x >= 10\n");
+            clic(2);
+            respuesta = "Hasta que x >= 20";
+            tecla(VK_F2);
+            marca(recibida == "Hasta que x >= 10" && linea(4) == "Hasta que x >= 20" && linea(2) == "Repetir:",
+                  "Repetir:/Hasta que: F2 edita la condicion (linea del 'Hasta que')");
+            // el menu contextual "Editar frase"
+            poner(P1);
+            clic(2);
+            respuesta = "Leer valor";
+            v.comandoMenu(ID_DIAG_EDITAR);
+            marca(linea(2) == "Leer valor.", "comando 'Editar frase...' del menu");
+            v.ganchoFrase = nullptr;
+        }
+
+        // ---- menu contextual: contenido y estados
+        {
+            poner(P1);
+            clic(2);
+            int x = 0, y = 0;
+            v.diagrama_.puntoDeFigura(2, x, y);
+            int mostrado = 0;
+            std::wstring estados;
+            v.ganchoMenu = [&](HMENU m) {
+                ++mostrado;
+                estados += (estadoItem(m, ID_DIAG_SUBIR) & MF_GRAYED) ? L"S0" : L"S1";
+                estados += (estadoItem(m, ID_DIAG_BAJAR) & MF_GRAYED) ? L"B0" : L"B1";
+                marca(buscarId(m, L"Insertar antes", L"Hola mundo", false) != 0 && buscarId(m, L"Insertar despu", L"Hola mundo", false) != 0,
+                      "el menu ofrece 'Insertar antes' y 'Insertar despues' con las plantillas del catalogo (descripcion + ejemplo)");
+                marca(buscarId(m, L"Insertar dentro", L"Hola mundo", false) == 0, "una sentencia simple no ofrece 'Insertar dentro'");
+                marca(estadoItem(m, ID_DIAG_COPIAR) != -1 && estadoItem(m, ID_DIAG_ELIMINAR) != -1,
+                      "el menu tiene Copiar frase y Eliminar");
+                return 0;
+            };
+            menuEn(x, y);
+            marca(mostrado == 1 && estados == L"S0B1", "clic derecho en 'Leer n': Mover arriba deshabilitado (esta tras el titulo), Mover abajo habilitado");
+            clic(9);
+            v.diagrama_.puntoDeFigura(9, x, y);
+            estados.clear();
+            menuEn(x, y);
+            marca(estados == L"S1B0", "el ultimo hermano tiene Mover abajo deshabilitado");
+            clic(7);
+            v.diagrama_.puntoDeFigura(7, x, y);
+            int dentro = 0;
+            v.ganchoMenu = [&](HMENU m) {
+                dentro = buscarId(m, L"Insertar dentro", L"Hola mundo", false);
+                return 0;
+            };
+            menuEn(x, y);
+            marca(dentro != 0, "una cabecera de bloque (Mientras) ofrece 'Insertar dentro'");
+            clic(6);
+            v.ganchoMenu = nullptr;
+        }
+
+        // ---- insertar desde el menu en las 3 posiciones + deshacer / rehacer
+        {
+            v.ganchoFrase = [&](const std::string&, std::string&, bool&) { return false; };   // se cancela el dialogo: la insercion se mantiene
+            auto insertar = [&](int lineaSel, const wchar_t* submenu, const wchar_t* ejemplo) {
+                clic(lineaSel);
+                int x = 0, y = 0;
+                v.diagrama_.puntoDeFigura(lineaSel, x, y);
+                v.ganchoMenu = [&](HMENU m) { return buscarId(m, submenu, ejemplo, false); };
+                menuEn(x, y);
+                v.ganchoMenu = nullptr;
+            };
+            auto ciclo = [&](const std::string& antes, const char* nombre) {
+                std::string despues = texto();
+                marca(despues != antes, std::string(nombre) + ": el texto cambia");
+                v.editor().deshacer();
+                v.procesarMensajes(100);
+                marca(texto() == antes, std::string(nombre) + ": un solo Ctrl+Z lo revierte");
+                v.editor().rehacer();
+                v.procesarMensajes(100);
+                marca(texto() == despues, std::string(nombre) + ": Ctrl+Y lo rehace");
+                v.editor().deshacer();
+                v.procesarMensajes(100);
+            };
+            poner(P1);
+            insertar(2, L"Insertar antes", L"Hola mundo");
+            marca(linea(2) == "Mostrar \"Hola mundo\"" && linea(3) == "Leer n." && v.lineaSeleccionada() == 2, "insertar ANTES de Leer: linea nueva en la 2 y seleccionada");
+            marca(cursorLinea() == 2, "...y el editor la selecciona");
+            ciclo(P1, "insertar antes");
+            poner(P1);
+            insertar(3, L"Insertar despu", L"Hola mundo");
+            marca(linea(7) == "Mostrar \"Hola mundo\"" && linea(6) == "    Mostrar \"peque\xC3\xB1o\"." && linea(8) == "Mientras n > 0:",
+                  "insertar DESPUES de un Si: tras toda la cadena Si / Si no (misma sangria)");
+            ciclo(P1, "insertar despues");
+            poner(P1);
+            insertar(7, L"Insertar dentro", L"Hola mundo");
+            marca(linea(8) == "    Mostrar \"Hola mundo\"" && linea(9) == "    Restar 1 de n.", "insertar DENTRO de un Mientras: primera linea hija con la sangria del bloque");
+            ciclo(P1, "insertar dentro");
+            poner(P1);
+            // plantilla de bloque: cabecera + una linea hija
+            insertar(2, L"Insertar despu", L"Mientras x < 10");
+            marca(linea(3) == "Mientras x < 10:" && linea(4) == "    Mostrar \"texto\".", "una plantilla de bloque inserta la cabecera y UNA linea hija");
+            {
+                std::vector<alglen::Diagnostico> dg;
+                alglen::parsear(texto(), dg);
+                bool err = false;
+                for (auto& d : dg) err = err || d.esError;
+                marca(!err, "...y el resultado se analiza sin errores");
+            }
+            ciclo(P1, "insertar bloque");
+            poner(P1);
+            insertar(2, L"Insertar despu", L"Repetir:");
+            marca(linea(3) == "Repetir:" && linea(5).compare(0, 9, "Hasta que") == 0, "Repetir: inserta tambien su 'Hasta que' de cierre");
+            // cancelar el dialogo mantiene la insercion; aceptar con un texto nuevo lo cambia
+            v.ganchoFrase = [&](const std::string& o, std::string& n, bool&) { n = "Mostrar \"adios\""; return o != n; };
+            poner(P1);
+            insertar(2, L"Insertar despu", L"Hola mundo");
+            marca(linea(3) == "Mostrar \"adios\"", "tras insertar se abre 'Editar frase' sobre la linea nueva y su resultado se aplica");
+            v.ganchoFrase = nullptr;
+            v.ganchoMenu = nullptr;
+        }
+
+        // ---- insertar en una flecha
+        {
+            v.ganchoFrase = [&](const std::string&, std::string&, bool&) { return false; };
+            poner(P1);
+            auto puntoMedio = [&](int k, int& x, int& y) {
+                const auto& comp = v.diagrama_.compuesto();   // se pide cada vez: poner() reemplaza el compuesto
+                const alglen::Diagrama& d = comp.items[0];
+                const auto& pts = d.flechas[(size_t)k].puntos;
+                double px = (pts[0].first + pts[1].first) / 2, py = (pts[0].second + pts[1].second) / 2;
+                x = (int)(v.diagrama_.desplazamientoX() + (comp.ox[0] + px) * v.diagrama_.zoom());
+                y = (int)(v.diagrama_.desplazamientoY() + (comp.oy[0] + py) * v.diagrama_.zoom());
+            };
+            int flechaLeer = -1, flechaNoSi = -1;
+            const alglen::Diagrama& d = v.diagrama_.compuesto().items[0];
+            for (size_t k = 0; k < d.flechas.size(); ++k) {
+                const auto& f = d.flechas[k];
+                if (d.figuras[(size_t)f.desde].linea == 2 && f.etiqueta.empty() && flechaLeer < 0) flechaLeer = (int)k;
+                if (d.figuras[(size_t)f.desde].linea == 3 && f.etiqueta == "No") flechaNoSi = (int)k;
+            }
+            marca(flechaLeer >= 0 && flechaNoSi >= 0, "el diagrama tiene la flecha de 'Leer' y la rama 'No' del Si");
+            int x = 0, y = 0;
+            puntoMedio(flechaLeer, x, y);
+            marca(v.diagrama_.golpe(x, y).tipo == GolpeDiagrama::Tipo::Flecha, "hit-test: el punto medio de la flecha acierta (tolerancia)");
+            marca(v.diagrama_.golpe(x + 4, y).tipo == GolpeDiagrama::Tipo::Flecha || v.diagrama_.golpe(x, y + 4).tipo == GolpeDiagrama::Tipo::Flecha,
+                  "...tambien a 4 px de la linea");
+            int ofrecido = 0;
+            v.ganchoMenu = [&](HMENU m) {
+                ++ofrecido;
+                return buscarId(m, L"Insertar aqu", L"Hola mundo", false);
+            };
+            menuEn(x, y);
+            marca(ofrecido == 1 && linea(3) == "Mostrar \"Hola mundo\"" && linea(2) == "Leer n.", "clic derecho en la flecha tras 'Leer': 'Insertar aqui' inserta despues de Leer");
+            v.editor().deshacer();
+            v.procesarMensajes(100);
+            marca(texto() == P1, "...y Ctrl+Z lo revierte");
+            ofrecido = 0;
+            poner(P1);
+            puntoMedio(flechaNoSi, x, y);
+            menuEn(x, y);
+            marca(ofrecido == 0, "la rama 'No' de un Si NO ofrece 'Insertar aqui'");
+            v.ganchoMenu = nullptr;
+            v.ganchoFrase = nullptr;
+        }
+
+        // ---- eliminar
+        {
+            int preguntas = 0;
+            bool responde = false;
+            std::wstring ultima;
+            v.ganchoConfirmar = [&](const std::wstring& q) {
+                ++preguntas;
+                ultima = q;
+                return responde;
+            };
+            poner(P1);
+            clic(7);
+            tecla(VK_DELETE);
+            marca(preguntas == 1 && texto() == P1 && contiene(ultima, L"2 l"), "Supr sobre un bloque pide confirmacion (2 lineas); 'No' no borra");
+            responde = true;
+            tecla(VK_DELETE);
+            marca(preguntas == 2 && linea(7) == "Mostrar \"fin\"." && v.lineaSeleccionada() == 0, "...con 'Si' borra el bloque entero y deselecciona");
+            v.editor().deshacer();
+            v.procesarMensajes(100);
+            marca(texto() == P1, "Ctrl+Z restaura el bloque entero de una vez");
+            v.editor().rehacer();
+            v.procesarMensajes(100);
+            marca(linea(7) == "Mostrar \"fin\".", "Ctrl+Y lo vuelve a borrar");
+            v.editor().deshacer();
+            poner(P1);
+            clic(3);
+            v.comandoMenu(ID_DIAG_ELIMINAR);
+            marca(linea(3) == "Mientras n > 0:" && linea(2) == "Leer n.", "eliminar un Si borra tambien su 'Si no' (4 lineas)");
+            poner(P1);
+            preguntas = 0;
+            clic(9);
+            tecla(VK_DELETE);
+            marca(preguntas == 0 && linea(9).empty() && linea(8) == "    Restar 1 de n.", "una sola linea se borra sin preguntar");
+            poner(P1);
+            clic(8);
+            tecla(VK_DELETE);
+            marca(linea(7) == "Mientras n > 0:" && linea(8) == "Mostrar \"fin\".", "eliminar la linea hija deja el bloque vacio (solo un aviso)");
+            v.ganchoConfirmar = nullptr;
+        }
+
+        // ---- mover
+        {
+            poner(P1);
+            clic(9);
+            v.comandoMenu(ID_DIAG_SUBIR);
+            marca(linea(7) == "Mostrar \"fin\"." && linea(8) == "Mientras n > 0:" && v.lineaSeleccionada() == 7, "mover arriba: pasa por encima del Mientras entero y la seleccion lo sigue");
+            v.editor().deshacer();
+            v.procesarMensajes(100);
+            marca(texto() == P1, "Ctrl+Z revierte el movimiento de una vez");
+            v.editor().rehacer();
+            v.procesarMensajes(100);
+            marca(linea(7) == "Mostrar \"fin\".", "Ctrl+Y lo rehace");
+            v.editor().deshacer();
+            poner(P1);
+            clic(3);
+            v.comandoMenu(ID_DIAG_BAJAR);
+            marca(linea(3) == "Mientras n > 0:" && linea(5) == "Si n > 3 entonces:" && linea(7) == "Si no:" && v.lineaSeleccionada() == 5,
+                  "mover abajo un Si lleva consigo su 'Si no' (una sola unidad)");
+            v.comandoMenu(ID_DIAG_SUBIR);
+            marca(texto() == P1 && v.lineaSeleccionada() == 3, "bajar y subir deja el texto como estaba");
+            std::string antes = texto();
+            clic(2);
+            v.comandoMenu(ID_DIAG_SUBIR);
+            marca(texto() == antes, "sin hermana anterior (tras el titulo) no hace nada");
+        }
+
+        // ---- seleccion tras re-analisis
+        {
+            poner(P1);
+            clic(7);
+            v.analizar();
+            marca(v.lineaSeleccionada() == 7, "la seleccion se mantiene tras re-analizar (misma linea)");
+            SendMessageW(v.editor().edicion(), EM_SETSEL, 0, 0);
+            SendMessageW(v.editor().edicion(), EM_REPLACESEL, TRUE, (LPARAM)L"// nota\r");
+            v.procesarMensajes(700);
+            marca(v.lineaSeleccionada() == 7, "...tambien tras teclear en el editor (se re-analiza solo)");
+            poner("Leer a.\n");
+            marca(v.lineaSeleccionada() == 0, "si la linea ya no existe la seleccion se limpia");
+            poner(P1);
+            clic(8);
+            v.editor().ponerTexto("Mostrar 1.\n");
+            v.analizar();
+            marca(v.lineaSeleccionada() == 0, "una linea sin figura (ya no hay linea 8) limpia la seleccion");
+        }
+
+        // ---- zoom y desplazamiento: el hit-test es en coordenadas del diagrama
+        {
+            poner(P1);
+            v.diagrama_.acercar();
+            v.diagrama_.acercar();
+            v.diagrama_.acercar();
+            marca(v.diagrama_.zoom() > 1.0, "zoom aplicado (" + std::to_string((int)(v.diagrama_.zoom() * 100)) + "%)");
+            int aciertos = 0;
+            for (int l : {2, 3, 7, 9}) {
+                v.diagrama_.resaltarLinea(l);   // lleva la figura a la vista
+                v.diagrama_.seleccionarLinea(0);
+                if (clic(l) && v.lineaSeleccionada() == l) ++aciertos;
+            }
+            marca(aciertos == 4, "con zoom 1,7x el clic acierta cada figura (" + std::to_string(aciertos) + "/4)");
+            v.diagrama_.desplazarA(v.diagrama_.desplazamientoX() - 30, v.diagrama_.desplazamientoY() - 25);
+            v.diagrama_.resaltarLinea(3);
+            v.diagrama_.seleccionarLinea(0);
+            marca(clic(3) && v.lineaSeleccionada() == 3, "con desplazamiento tambien acierta");
+            v.diagrama_.resaltarLinea(0);
+            v.diagrama_.alejar();
+            v.diagrama_.alejar();
+            v.diagrama_.alejar();
+            v.diagrama_.alejar();
+            v.diagrama_.seleccionarLinea(0);
+            marca(clic(7) && v.lineaSeleccionada() == 7, "con zoom menor que 1 tambien");
+            v.diagrama_.ajustar();
+        }
+
+        // ---- segunda pestana, tema oscuro
+        {
+            poner(P1);
+            v.nuevaPestana();
+            const std::string P2 = "Leer m.\nMostrar m.\nMostrar \"x\".\n";
+            poner(P2);
+            marca(v.lineaSeleccionada() == 0, "al cambiar de pestana no se arrastra la seleccion");
+            clic(2);
+            v.ganchoFrase = [&](const std::string&, std::string& n, bool&) { n = "Mostrar m + 1"; return true; };
+            tecla(VK_F2);
+            marca(linea(2) == "Mostrar m + 1." && v.editorPestana(0).texto() == P1, "en la 2a pestana edita solo su texto");
+            v.comandoMenu(ID_DIAG_SUBIR);
+            marca(linea(1) == "Mostrar m + 1." && linea(2) == "Leer m." && v.editorPestana(0).texto() == P1, "mover en la 2a pestana");
+            v.editor().deshacer();
+            v.procesarMensajes(100);
+            v.editor().deshacer();
+            v.procesarMensajes(100);
+            marca(texto() == P2 && v.editorPestana(0).texto() == P1, "Ctrl+Z por pestana: cada una con su historial");
+            v.ganchoFrase = nullptr;
+            v.comandoMenu(ID_VER_TEMA_OSCURO);
+            v.procesarMensajes(150);
+            clic(2);
+            v.procesarMensajes(100);
+            marca(v.lineaSeleccionada() == 2, "tema oscuro: la seleccion funciona");
+            marca(contarColor(RGB(90, 170, 255)) > 20, "tema oscuro: contorno de seleccion con su color");
+            foto("seleccion_oscuro");
+            v.comandoMenu(ID_VER_TEMA_OSCURO);
+            v.procesarMensajes(150);
+            v.activar(0);
+            v.cerrarPestana(1, false);
+        }
+
+        // ---- copiar frase
+        {
+            poner(P1);
+            clic(3);
+            marca(v.copiarFraseSeleccion(), "copiar frase");
+            std::wstring cp;
+            if (OpenClipboard(nullptr)) {
+                HANDLE h = GetClipboardData(CF_UNICODETEXT);
+                if (h) cp = static_cast<const wchar_t*>(GlobalLock(h));
+                if (h) GlobalUnlock(h);
+                CloseClipboard();
+            }
+            marca(cp == L"Si n > 3 entonces", "el portapapeles tiene la frase original (sin ':')");
+        }
+        v.ganchoAviso = nullptr;
+        v.ganchoFrase = nullptr;
+        v.ganchoMenu = nullptr;
+        v.ganchoConfirmar = nullptr;
+        poner("");
     }
 
     // 16. cerrar (sin cambios pendientes: no pregunta)

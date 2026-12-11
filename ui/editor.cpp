@@ -727,3 +727,19 @@ LRESULT Editor::msgEdicion(HWND h, UINT m, WPARAM w, LPARAM l) {
 }
 
 }  // namespace ui
+
+namespace ui {
+
+void Editor::aplicarEdit(const std::string& textoActual, const alglen::Edit& e) {
+    if (e.inicio > textoActual.size() || e.borrados > textoActual.size() - e.inicio) return;
+    // texto() usa '\n' y el RichEdit '\r': ambos ocupan un caracter, asi que el desplazamiento UTF-16 es directo.
+    const LONG a = (LONG)aAncha(textoActual.substr(0, e.inicio)).size();
+    const LONG n = (LONG)aAncha(textoActual.substr(e.inicio, e.borrados)).size();
+    CHARRANGE rg = {a, a + n};
+    SendMessageW(ed_, EM_EXSETSEL, 0, (LPARAM)&rg);
+    // TRUE = se puede deshacer; la sustitucion entera es UNA sola entrada del historial.
+    SendMessageW(ed_, EM_REPLACESEL, TRUE, (LPARAM)saltosARichEdit(aAncha(e.nuevo)).c_str());
+    InvalidateRect(gutter_, nullptr, FALSE);
+}
+
+}  // namespace ui
