@@ -5,6 +5,7 @@
 #include <vector>
 
 #include "../motor/diagnostico.h"
+#include "busqueda.h"
 #include "comun.h"
 
 namespace ui {
@@ -27,6 +28,7 @@ public:
     // Mensaje (con sugerencia) del primer error de esa linea, o "".
     std::wstring mensajeDeLinea(int linea) const;
     void marcarLineaActual(int linea);          // 0 = ninguna; la lleva a la vista
+    int lineaMarcada() const { return lineaEjec_; }   // linea resaltada por la ejecucion (0 = ninguna)
     void posicion(int& linea, int& columna) const;
     void irALinea(int linea);
     void insertarTexto(const std::wstring& t);  // en el cursor (reemplaza la seleccion)
@@ -37,6 +39,18 @@ public:
     void copiar();
     void pegar();
     void seleccionarTodo();
+    // --- buscar y reemplazar (la seleccion del editor es la coincidencia actual) ---
+    std::wstring seleccion() const;             // texto seleccionado ("" si no hay)
+    // Cuenta las coincidencias; "actual" = n.o (desde 1) de la que esta seleccionada, 0 si ninguna.
+    int contarCoincidencias(const std::wstring& q, const OpcionesBusqueda& op, int* actual = nullptr) const;
+    // Selecciona la siguiente/anterior coincidencia (dando la vuelta al llegar al final/principio) y la
+    // hace visible. incluirSeleccion: parte del inicio de la seleccion (busqueda mientras se escribe).
+    bool buscar(const std::wstring& q, const OpcionesBusqueda& op, bool atras, bool incluirSeleccion, bool* dioVuelta = nullptr);
+    // Si la seleccion es una coincidencia la sustituye por r (true); si no, no hace nada.
+    bool reemplazarActual(const std::wstring& q, const std::wstring& r, const OpcionesBusqueda& op);
+    // Sustituye todas las coincidencias en UNA sola operacion de deshacer. Devuelve cuantas.
+    int reemplazarTodo(const std::wstring& q, const std::wstring& r, const OpcionesBusqueda& op);
+
     void autocompletar();   // Ctrl+Espacio
     bool popupVisible() const;
     HWND popup() const { return popup_; }
@@ -60,6 +74,7 @@ private:
     void formato(int ini, int fin, DWORD mascara, DWORD efectos, COLORREF color, COLORREF fondo = 0,
                  bool ondulado = false);
     void alCambiar();
+    void mostrarLinea(int linea);          // desplaza lo justo para que la linea (desde 1) sea visible
     void sangriaAutomatica();
     void insertarEspacios();
 

@@ -14,6 +14,10 @@
 #define ID_EDITAR_PEGAR         1105
 #define ID_EDITAR_TODO          1106
 #define ID_EDITAR_AUTOCOMPLETAR 1107
+#define ID_EDITAR_BUSCAR        1108
+#define ID_EDITAR_SIGUIENTE     1109
+#define ID_EDITAR_ANTERIOR      1110
+#define ID_EDITAR_REEMPLAZAR    1111
 
 #define ID_EJECUTAR_EJECUTAR    1201
 #define ID_EJECUTAR_PASO        1202
@@ -42,3 +46,14 @@
 #define ID_CTL_VARIABLES        2004
 #define ID_CTL_BARRA            2005
 #define ID_CTL_ESTADO           2006
+
+// Controles del dialogo Buscar y reemplazar
+#define ID_BUS_TEXTO            3001
+#define ID_BUS_REEMPLAZO        3002
+#define ID_BUS_MAYUSCULAS       3003
+#define ID_BUS_PALABRA          3004
+#define ID_BUS_ANTERIOR         3005
+#define ID_BUS_SIGUIENTE        3006
+#define ID_BUS_REEMPLAZAR       3007
+#define ID_BUS_REEMPLAZAR_TODO  3008
+#define ID_BUS_RESULTADO        3009

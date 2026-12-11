@@ -62,7 +62,7 @@ public:
 private:
     static DWORD WINAPI hiloThunk(LPVOID p);
     void hilo();
-    void fotografiar();
+    void fotografiar(int forzarLinea = 0);   // forzarLinea > 0: usa esa linea (la instruccion en curso) en vez de la proxima
     void avisar();
 
     alglen::Programa programa_;
@@ -93,6 +93,7 @@ private:
     bool finNotificado_ = false;
 
     alglen::Interprete* interprete_ = nullptr;   // solo lo toca el hilo
+    std::atomic<int> lineaEnCurso_{0};   // linea de la instruccion que se esta ejecutando (la que pide un dato)
 };
 
 }  // namespace ui

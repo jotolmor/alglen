@@ -33,6 +33,8 @@ void Ventana::iniciarEjecucion(bool pasoAPaso) {
         return;
     }
     ultimoModoPaso_ = pasoAPaso;
+    hayLineaPend_ = false;
+    ultimoResalte_ = 0;
     ejec_.reset(new Ejecucion(programa_, hwnd_, WM_APP_EJEC));
     ejec_->iniciar();
     SetTimer(hwnd_, kTimerSondeo, 40, nullptr);
@@ -74,6 +76,7 @@ void Ventana::detener(bool avisar) {
     KillTimer(hwnd_, kTimerSondeo);
     ejec_->cancelar();
     ejec_.reset();   // espera a que el hilo termine
+    hayLineaPend_ = false;
     consola_.ocultarEntrada();
     editor_.marcarLineaActual(0);
     diagrama_.resaltarLinea(0);
@@ -134,10 +137,25 @@ void Ventana::sondearEjecucion() {
     }
     bool terminada = n.termino;
     if (n.hayInstantanea && !terminada) {
-        bool resaltar = !ejec_->corriendo();
-        aplicarInstantanea(n.instantanea, resaltar);
-        if (resaltar && n.instantanea.linea > 0 && !ejec_->esperandoEntrada())
-            ponerEstado(L"Paso a paso: próxima instrucción en la línea " + std::to_wstring(n.instantanea.linea) + L" (F10 avanza, F5 continúa)");
+        aplicarInstantanea(n.instantanea, false);   // variables
+        lineaPend_ = n.instantanea.linea;
+        hayLineaPend_ = true;
+    }
+    if (hayLineaPend_ && !terminada) {
+        // En pausa / paso a paso / esperando un dato, la linea se marca al instante. Con F5 corriendo se
+        // marca como mucho cada ~100 ms: recolorear el editor en cada foto (cada 60 ms) lo ralentizaria.
+        bool continuo = ejec_->corriendo() && !ejec_->esperandoEntrada() && !n.pidioEntrada;
+        ULONGLONG ahora = GetTickCount64();
+        if (!continuo || ahora - ultimoResalte_ >= 100) {
+            editor_.marcarLineaActual(lineaPend_);
+            diagrama_.resaltarLinea(lineaPend_);
+            ultimoResalte_ = ahora;
+            hayLineaPend_ = false;
+            if (lineaPend_ > 0 && !ejec_->esperandoEntrada()) {
+                if (continuo) ponerEstado(L"Ejecutando... línea " + std::to_wstring(lineaPend_));
+                else ponerEstado(L"Paso a paso: próxima instrucción en la línea " + std::to_wstring(lineaPend_) + L" (F10 avanza, F5 continúa)");
+            }
+        }
     }
     if (n.pidioEntrada && !terminada) {
         if (!n.pregunta.empty()) consola_.escribir(aAncha(n.pregunta), Consola::Tipo::Normal);

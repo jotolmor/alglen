@@ -13,7 +13,7 @@ Cómo está organizado:
 | Las herramientas | 10 al 12 | Diagramas de flujo, ejecución paso a paso y exportación a C++ y Python |
 | Consulta | 13 al 15, apéndice y glosario | Catálogo de frases, errores comunes, ejercicios resueltos |
 
-**Contenido:** 1 Instalación y primer algoritmo · 2 Recorrido del IDE · 3 Variables y tipos · 4 Entrada y salida · 5 Operaciones y expresiones · 6 Decisiones · 7 Bucles · 8 Listas · 9 Funciones y recursión · 10 Diagramas de flujo · 11 Ejecución paso a paso y depuración · 12 Exportar a C++ y Python · 13 Catálogo de frases · 14 Errores comunes · 15 Ejercicios resueltos · Apéndice A Novedades de la versión 0.1 · Glosario.
+**Contenido:** 1 Instalación y primer algoritmo · 2 Recorrido del IDE · 3 Variables y tipos · 4 Entrada y salida · 5 Operaciones y expresiones · 6 Decisiones · 7 Bucles · 8 Listas · 9 Funciones y recursión · 10 Diagramas de flujo · 11 Ejecución paso a paso y depuración · 12 Exportar a C++ y Python · 13 Catálogo de frases · 14 Errores comunes · 15 Ejercicios resueltos · Apéndice A Novedades de la versión 0.1 · Apéndice B Novedades de la versión 0.2 · Glosario.
 
 **Cómo leer los ejemplos.** Los bloques de código con este aspecto son algoritmos de Alglen que puedes copiar y pegar en el editor:
 
@@ -214,7 +214,7 @@ El título de la ventana muestra el nombre del archivo y, si has cambiado algo s
 | Menú | Opciones |
 |---|---|
 | **Archivo** | Nuevo (Ctrl+N), Abrir... (Ctrl+O), Guardar (Ctrl+S), Guardar como... (Ctrl+Mayús+S) y Salir (Alt+F4). Los algoritmos se guardan con extensión `.alg`. |
-| **Editar** | Deshacer (Ctrl+Z), Rehacer (Ctrl+Y), Cortar (Ctrl+X), Copiar (Ctrl+C), Pegar (Ctrl+V), Seleccionar todo (Ctrl+A) y Autocompletar (Ctrl+Espacio). |
+| **Editar** | Deshacer (Ctrl+Z), Rehacer (Ctrl+Y), Cortar (Ctrl+X), Copiar (Ctrl+C), Pegar (Ctrl+V), Seleccionar todo (Ctrl+A), Buscar... (Ctrl+F), Buscar siguiente (F3), Buscar anterior (Mayús+F3), Reemplazar... (Ctrl+H) y Autocompletar (Ctrl+Espacio). |
 | **Ejecutar** | Ejecutar (F5), Paso a paso (F10), Detener (Mayús+F5) y Reiniciar (Ctrl+F5). |
 | **Diagrama** | Acercar (Ctrl++), Alejar (Ctrl+-), Ajustar a la ventana (Ctrl+0), Exportar como PNG... y Exportar como SVG... |
 | **Exportar** | Exportar a C++... y Exportar a Python... (muestran el código en una ventana; ver capítulo 12). |
@@ -233,6 +233,9 @@ El título de la ventana muestra el nombre del archivo y, si has cambiado algo s
 | **Ctrl+N** / **Ctrl+O** / **Ctrl+S** | Nuevo / Abrir / Guardar. |
 | **Ctrl+Mayús+S** | Guardar como... |
 | **Ctrl+Espacio** | Autocompletar una frase. |
+| **Ctrl+F** | Buscar texto en el editor (abre el cuadro Buscar y reemplazar). |
+| **F3** / **Mayús+F3** | Ir a la coincidencia siguiente / anterior. |
+| **Ctrl+H** | Buscar y reemplazar (abre el mismo cuadro, con el cursor en "Reemplazar por"). |
 | **Ctrl++**, **Ctrl+-**, **Ctrl+0** | Acercar, alejar y ajustar el diagrama a la ventana. |
 | **Tab** / **Mayús+Tab** | Sangrar / quitar sangría (también con varias líneas seleccionadas). |
 | **Alt+F4** | Salir. |
@@ -275,6 +278,27 @@ La lista aparece **solo cuando la pides** con Ctrl+Espacio; no salta sola mientr
 
 El menú **Ayuda > Frases disponibles** abre una ventana con todo el catálogo: tres columnas (**Categoría**, **Ejemplo** y **Qué hace**), un buscador arriba (`Buscar una frase...`) y un contador (`153 frases`, o las que coincidan con tu búsqueda). Selecciona una y pulsa **Insertar en el editor** para escribirla en tu algoritmo.
 
+### Buscar y reemplazar
+
+Pulsa **Ctrl+F** (o **Editar > Buscar...**) para buscar texto en tu algoritmo, o **Ctrl+H** (**Editar > Reemplazar...**) para buscar y cambiar. Se abre un cuadro flotante, **Buscar y reemplazar**, que no bloquea la ventana: puedes dejarlo abierto mientras sigues escribiendo.
+
+| Elemento | Para qué sirve |
+|---|---|
+| **Buscar** | El texto que quieres encontrar. Si tenías algo seleccionado en el editor (en una sola línea), se copia aquí automáticamente. Mientras escribes, Alglen ya salta a la primera coincidencia. |
+| **Reemplazar por** | El texto nuevo. Puede quedar vacío para borrar lo encontrado. |
+| **Coincidir mayúsculas** | Si la marcas, `hola` y `Hola` son distintos. Si no, da igual cómo estén escritas las mayúsculas: `ñ` es lo mismo que `Ñ`, y `á` lo mismo que `Á`. Las tildes sí cuentan: `arbol` no encuentra `árbol`. |
+| **Palabra completa** | Solo cuenta si lo encontrado es una palabra entera: al buscar `casa` no coincide con `casas` ni con `casaca`. |
+| **Anterior** / **Siguiente** | Selecciona la coincidencia anterior o siguiente, y la lleva a la vista. Al llegar al final del texto, da la vuelta y sigue por el principio (y te lo avisa). |
+| **Reemplazar** | Cambia la coincidencia que está seleccionada y salta a la siguiente. Si no había ninguna seleccionada, solo te lleva a la primera. |
+| **Reemplazar todo** | Cambia todas las coincidencias de una vez. |
+
+Debajo de los botones, una etiqueta te dice cuántas coincidencias hay: `3 coincidencias`, `2 de 3 coincidencias` (cuando la seleccionada es la segunda) o `Sin resultados`.
+
+- **F3** y **Mayús+F3** van a la siguiente y a la anterior coincidencia **sin abrir el cuadro**, aunque lo hayas cerrado (usan lo último que buscaste). Si todavía no has buscado nada, abren el cuadro.
+- **Intro** en el campo "Buscar" equivale a **Siguiente** (con **Mayús+Intro**, a **Anterior**). **Esc** cierra el cuadro.
+- **Reemplazar todo se deshace de una vez:** un solo **Ctrl+Z** devuelve el texto a como estaba antes de reemplazar. Lo mismo con **Reemplazar** de una en una: cada Ctrl+Z deshace un reemplazo.
+- Buscar y reemplazar trabaja sobre el editor; el resto de la ventana no cambia. Si reemplazas mientras se está ejecutando el algoritmo, la ejecución se detiene (como cuando cambias el texto).
+
 ## 2.5 El diagrama
 
 - **Zoom:** con **Ctrl+rueda del ratón** sobre el diagrama, con los botones **Acercar** y **Alejar** o con **Ctrl++** y **Ctrl+-**. El zoom va del 10 % al 400 % y se ve en la barra de estado.
@@ -286,7 +310,7 @@ El diagrama es solo para mirar: no se puede editar ni seleccionar figuras con el
 
 ## 2.6 Ejecutar, detener y reiniciar
 
-- **F5** ejecuta de una vez. El algoritmo corre en segundo plano, así que la ventana no se congela; en la tabla de variables ves los valores. Si pide un dato, la consola muestra la pregunta y la casilla de entrada.
+- **F5** ejecuta de una vez. El algoritmo corre en segundo plano, así que la ventana no se congela; en la tabla de variables ves los valores, y la **línea que se está ejecutando** se marca en el editor (fondo amarillo y flecha naranja) y en el diagrama (figura iluminada). Con F5 esa marca se actualiza unas diez veces por segundo, así que en un bucle rápido verás "saltar" la marca entre las líneas del bucle, sin ralentizar el programa. Al terminar o detener, la marca desaparece. Si pide un dato, la consola muestra la pregunta y la casilla de entrada.
 - **F10** ejecuta una sola instrucción por pulsación. La primera vez deja el programa **parado en la primera instrucción sin ejecutarla**. A partir de ahí cada F10 ejecuta una. La línea que se va a ejecutar a continuación se marca en el editor con un **fondo amarillo y una flecha naranja**, y su figura se ilumina en el diagrama.
 - **Mayús+F5** detiene todo en cualquier momento. Escribe en la consola `Ejecución detenida.`
 - **Ctrl+F5** empieza de nuevo, en modo paso a paso.
@@ -313,12 +337,9 @@ El menú **Ver > Tema oscuro** cambia los colores del editor, la consola, la tab
 
 Para que no busques lo que no existe, estas son las cosas que Alglen **no** hace en esta versión:
 
-- **No hay buscar ni reemplazar** texto en el editor.
 - **No hay pestañas**: cada ventana trabaja con un solo algoritmo. Para tener dos a la vez, abre el segundo desde el Explorador con doble clic (se abre en otra ventana de Alglen).
-- **Con F5 no se resalta la línea actual**: durante una ejecución normal solo se actualiza la tabla de variables. La línea y la figura se resaltan con **F10** o cuando la ejecución está en pausa.
 - **El diagrama no se puede editar**, ni se pueden seleccionar figuras con el ratón (solo zoom y desplazamiento).
 - **El tema oscuro** no cambia el menú, la barra de botones ni la barra de título.
-- **Exportar SVG** guarda solo el diagrama del programa principal, sin los de las funciones; **PNG** sí incluye todos.
 - **Ctrl+rueda en el editor** está desactivado a propósito (cambiar el tamaño de la letra descuadraría la numeración).
 - **No se guarda la disposición** de los paneles al cerrar.
 - La pantalla se ajusta a la escala de Windows (DPI), pero solo se ha comprobado con la escala del 100 %.
@@ -1601,8 +1622,22 @@ El diagrama es una ayuda visual, y tiene algunas simplificaciones que conviene c
 - **Acercar y alejar** con **Ctrl+rueda del ratón**, los botones **Acercar** y **Alejar** o los atajos **Ctrl++** y **Ctrl+-**.
 - **Desplazar** arrastrando con el ratón (también con la rueda y con Mayús+rueda).
 - **Ajustar a la ventana:** doble clic en el diagrama, el botón **Ajustar** o **Ctrl+0**.
-- **Figura resaltada** cuando avanzas con **F10** o cuando la ejecución está en pausa: la figura de la instrucción que toca se rellena de amarillo con borde naranja. Con **F5** no se resalta.
-- **Exportar** el diagrama como imagen **PNG** o como dibujo vectorial **SVG** (menú **Diagrama** o botones **PNG** y **SVG**), para ponerlo en un documento o presentación. El **PNG** incluye todos los diagramas (el principal y los de las funciones), a doble resolución y con fondo blanco. El **SVG** guarda solo el diagrama del programa principal.
+- **Figura resaltada** durante la ejecución: la figura de la instrucción que se ejecuta (con **F5**) o que toca ejecutar (con **F10** o en pausa) se rellena de amarillo con borde naranja. Con **F5** la marca se refresca unas diez veces por segundo y desaparece al terminar o detener.
+- **Exportar** el diagrama como imagen **PNG** o como dibujo vectorial **SVG** (menú **Diagrama** o botones **PNG** y **SVG**), para ponerlo en un documento o presentación. El **PNG** incluye todos los diagramas (el principal y los de las funciones), a doble resolución y con fondo blanco. El **SVG** guarda un archivo por diagrama (ver más abajo).
+
+### Exportar SVG con funciones
+
+**Diagrama > Exportar como SVG...** guarda siempre el diagrama del programa principal en el archivo que elijas (por ejemplo `mi_algoritmo.svg`). Si el algoritmo tiene **funciones**, Alglen te lo pregunta: *¿Quieres guardar también el diagrama de cada función, en la misma carpeta?* y te enseña la lista de archivos que va a crear. Si respondes **Sí**, guarda **un archivo SVG por función**, con el nombre del principal más un guion bajo y el nombre de la función. Por ejemplo, con un programa que define `doble`:
+
+```alg
+Definir función doble que recibe n:
+    Devolver n * 2.
+
+Llamar a doble con 4 y guardar el resultado en r.
+Mostrar r.
+```
+
+al exportar como `mi_algoritmo.svg` y responder Sí se crean `mi_algoritmo.svg` (el principal) y `mi_algoritmo_doble.svg` (la función, con el título `Función doble(n)`). Si ya existían, se sobrescriben. Si respondes **No**, solo se guarda el principal. Cada archivo es un SVG completo e independiente, y abre bien en un navegador o en un programa de dibujo vectorial.
 
 ## 10.8 Ahora tú
 
@@ -1622,7 +1657,7 @@ Si no, mostrar "Impar".
 
 ## 11.1 Dos maneras de ejecutar
 
-- **F5, Ejecutar:** corre el algoritmo de una vez hasta el final.
+- **F5, Ejecutar:** corre el algoritmo de una vez hasta el final. Mientras corre, la línea que se está ejecutando se marca en el editor y en el diagrama (la marca se refresca unas diez veces por segundo, y si el programa se para a esperar un dato, queda sobre la línea que lo pide). Al terminar o detener, se quita.
 - **F10, Paso a paso:** ejecuta **una sola instrucción** cada vez que lo pulsas. Es como ver una película fotograma a fotograma.
 
 Los dos modos se pueden mezclar: en pleno paso a paso, **F5** continúa a toda velocidad hasta el final; y si pulsas **F10** mientras un F5 está corriendo, la ejecución **se pausa** y a partir de ahí avanzas de una en una.
@@ -3078,6 +3113,18 @@ Esta es la primera versión pública de Alglen. Esto es lo que incluye, para que
 **Lo que todavía no tiene**
 
 Estas cosas no están en la versión 0.1 (capítulo 2, "Limitaciones conocidas"): buscar y reemplazar, varios archivos abiertos en pestañas, resaltado de la línea actual al ejecutar con F5 (solo con F10), un diagrama que se pueda editar con el ratón, y exportar a SVG todos los diagramas de las funciones.
+
+---
+
+# Apéndice B. Novedades de la versión 0.2
+
+**Versión 0.2.** Esta versión resuelve tres de las limitaciones de la 0.1 (las del apartado "Lo que todavía no tiene" del apéndice anterior):
+
+- **Buscar y reemplazar** en el editor (capítulo 2, apartado "Buscar y reemplazar"): **Ctrl+F** para buscar, **F3** y **Mayús+F3** para ir a la coincidencia siguiente y anterior, **Ctrl+H** para reemplazar. Un cuadro flotante con las casillas "Coincidir mayúsculas" y "Palabra completa", los botones Anterior, Siguiente, Reemplazar y Reemplazar todo, y una etiqueta con el número de coincidencias. La búsqueda sin distinguir mayúsculas entiende las tildes y la eñe (`ñ` = `Ñ`, `á` = `Á`), y **Reemplazar todo se deshace con un solo Ctrl+Z**. El menú **Editar** tiene las cuatro entradas nuevas con sus atajos.
+- **Línea actual también con F5** (capítulos 2, 10 y 11): mientras el algoritmo corre con F5, la línea que se ejecuta se marca en el editor y su figura en el diagrama, sin congelar la ventana ni ralentizar el programa; al terminar o detener, la marca se quita. Si el programa espera un dato, la marca queda en la línea que lo pide.
+- **Exportar SVG con todos los diagramas** (capítulo 10, apartado "Exportar SVG con funciones"): si el algoritmo tiene funciones, **Diagrama > Exportar como SVG...** ofrece guardar también el diagrama de cada una, en archivos aparte con el nombre `principal_funcion.svg`.
+
+**Lo que sigue sin tener.** Varios archivos abiertos en pestañas, un diagrama que se pueda editar o seleccionar con el ratón, y recordar la disposición de los paneles al cerrar (capítulo 2, "Limitaciones conocidas").
 
 ---
 

@@ -192,6 +192,8 @@ blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid #e0a030;backgroun
 </ul></details></li>
 <li class="cap"><details><summary><a href="#apendice-a-novedades-de-la-version-0-1">Apéndice A. Novedades de la versión 0.1</a></summary><ul class="sub">
 </ul></details></li>
+<li class="cap"><details><summary><a href="#apendice-b-novedades-de-la-version-0-2">Apéndice B. Novedades de la versión 0.2</a></summary><ul class="sub">
+</ul></details></li>
 <li class="cap"><details><summary><a href="#glosario">Glosario</a></summary><ul class="sub">
 </ul></details></li>
 </ul>
@@ -209,7 +211,7 @@ blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid #e0a030;backgroun
 <tr><td>Las herramientas</td><td>10 al 12</td><td>Diagramas de flujo, ejecución paso a paso y exportación a C++ y Python</td></tr>
 <tr><td>Consulta</td><td>13 al 15, apéndice y glosario</td><td>Catálogo de frases, errores comunes, ejercicios resueltos</td></tr>
 </tbody></table></div>
-<p><strong>Contenido:</strong> 1 Instalación y primer algoritmo · 2 Recorrido del IDE · 3 Variables y tipos · 4 Entrada y salida · 5 Operaciones y expresiones · 6 Decisiones · 7 Bucles · 8 Listas · 9 Funciones y recursión · 10 Diagramas de flujo · 11 Ejecución paso a paso y depuración · 12 Exportar a C++ y Python · 13 Catálogo de frases · 14 Errores comunes · 15 Ejercicios resueltos · Apéndice A Novedades de la versión 0.1 · Glosario.</p>
+<p><strong>Contenido:</strong> 1 Instalación y primer algoritmo · 2 Recorrido del IDE · 3 Variables y tipos · 4 Entrada y salida · 5 Operaciones y expresiones · 6 Decisiones · 7 Bucles · 8 Listas · 9 Funciones y recursión · 10 Diagramas de flujo · 11 Ejecución paso a paso y depuración · 12 Exportar a C++ y Python · 13 Catálogo de frases · 14 Errores comunes · 15 Ejercicios resueltos · Apéndice A Novedades de la versión 0.1 · Apéndice B Novedades de la versión 0.2 · Glosario.</p>
 <p><strong>Cómo leer los ejemplos.</strong> Los bloques de código con este aspecto son algoritmos de Alglen que puedes copiar y pegar en el editor:</p>
 <pre class="bloque alg" data-etiqueta="Alglen"><code><span class="k">Mostrar</span> <span class="s">"Esto es un algoritmo"</span>.</code></pre>
 <p>Y los bloques de "Resultado" muestran lo que aparecería en la consola:</p>
@@ -330,7 +332,7 @@ Segunda línea</code></pre>
 <div class="tabla"><table>
 <thead><tr><th>Menú</th><th>Opciones</th></tr></thead><tbody>
 <tr><td><strong>Archivo</strong></td><td>Nuevo (Ctrl+N), Abrir... (Ctrl+O), Guardar (Ctrl+S), Guardar como... (Ctrl+Mayús+S) y Salir (Alt+F4). Los algoritmos se guardan con extensión <code>.alg</code>.</td></tr>
-<tr><td><strong>Editar</strong></td><td>Deshacer (Ctrl+Z), Rehacer (Ctrl+Y), Cortar (Ctrl+X), Copiar (Ctrl+C), Pegar (Ctrl+V), Seleccionar todo (Ctrl+A) y Autocompletar (Ctrl+Espacio).</td></tr>
+<tr><td><strong>Editar</strong></td><td>Deshacer (Ctrl+Z), Rehacer (Ctrl+Y), Cortar (Ctrl+X), Copiar (Ctrl+C), Pegar (Ctrl+V), Seleccionar todo (Ctrl+A), Buscar... (Ctrl+F), Buscar siguiente (F3), Buscar anterior (Mayús+F3), Reemplazar... (Ctrl+H) y Autocompletar (Ctrl+Espacio).</td></tr>
 <tr><td><strong>Ejecutar</strong></td><td>Ejecutar (F5), Paso a paso (F10), Detener (Mayús+F5) y Reiniciar (Ctrl+F5).</td></tr>
 <tr><td><strong>Diagrama</strong></td><td>Acercar (Ctrl++), Alejar (Ctrl+-), Ajustar a la ventana (Ctrl+0), Exportar como PNG... y Exportar como SVG...</td></tr>
 <tr><td><strong>Exportar</strong></td><td>Exportar a C++... y Exportar a Python... (muestran el código en una ventana; ver capítulo 12).</td></tr>
@@ -348,6 +350,9 @@ Segunda línea</code></pre>
 <tr><td><strong>Ctrl+N</strong> / <strong>Ctrl+O</strong> / <strong>Ctrl+S</strong></td><td>Nuevo / Abrir / Guardar.</td></tr>
 <tr><td><strong>Ctrl+Mayús+S</strong></td><td>Guardar como...</td></tr>
 <tr><td><strong>Ctrl+Espacio</strong></td><td>Autocompletar una frase.</td></tr>
+<tr><td><strong>Ctrl+F</strong></td><td>Buscar texto en el editor (abre el cuadro Buscar y reemplazar).</td></tr>
+<tr><td><strong>F3</strong> / <strong>Mayús+F3</strong></td><td>Ir a la coincidencia siguiente / anterior.</td></tr>
+<tr><td><strong>Ctrl+H</strong></td><td>Buscar y reemplazar (abre el mismo cuadro, con el cursor en "Reemplazar por").</td></tr>
 <tr><td><strong>Ctrl++</strong>, <strong>Ctrl+-</strong>, <strong>Ctrl+0</strong></td><td>Acercar, alejar y ajustar el diagrama a la ventana.</td></tr>
 <tr><td><strong>Tab</strong> / <strong>Mayús+Tab</strong></td><td>Sangrar / quitar sangría (también con varias líneas seleccionadas).</td></tr>
 <tr><td><strong>Alt+F4</strong></td><td>Salir.</td></tr>
@@ -383,6 +388,25 @@ Segunda línea</code></pre>
 <p>La lista aparece <strong>solo cuando la pides</strong> con Ctrl+Espacio; no salta sola mientras escribes.</p>
 <h3 id="ver-todas-las-frases">Ver todas las frases<a class="ancla" href="#ver-todas-las-frases" aria-label="Enlace a esta seccion">#</a></h3>
 <p>El menú <strong>Ayuda &gt; Frases disponibles</strong> abre una ventana con todo el catálogo: tres columnas (<strong>Categoría</strong>, <strong>Ejemplo</strong> y <strong>Qué hace</strong>), un buscador arriba (<code>Buscar una frase...</code>) y un contador (<code>153 frases</code>, o las que coincidan con tu búsqueda). Selecciona una y pulsa <strong>Insertar en el editor</strong> para escribirla en tu algoritmo.</p>
+<h3 id="buscar-y-reemplazar">Buscar y reemplazar<a class="ancla" href="#buscar-y-reemplazar" aria-label="Enlace a esta seccion">#</a></h3>
+<p>Pulsa <strong>Ctrl+F</strong> (o <strong>Editar &gt; Buscar...</strong>) para buscar texto en tu algoritmo, o <strong>Ctrl+H</strong> (<strong>Editar &gt; Reemplazar...</strong>) para buscar y cambiar. Se abre un cuadro flotante, <strong>Buscar y reemplazar</strong>, que no bloquea la ventana: puedes dejarlo abierto mientras sigues escribiendo.</p>
+<div class="tabla"><table>
+<thead><tr><th>Elemento</th><th>Para qué sirve</th></tr></thead><tbody>
+<tr><td><strong>Buscar</strong></td><td>El texto que quieres encontrar. Si tenías algo seleccionado en el editor (en una sola línea), se copia aquí automáticamente. Mientras escribes, Alglen ya salta a la primera coincidencia.</td></tr>
+<tr><td><strong>Reemplazar por</strong></td><td>El texto nuevo. Puede quedar vacío para borrar lo encontrado.</td></tr>
+<tr><td><strong>Coincidir mayúsculas</strong></td><td>Si la marcas, <code>hola</code> y <code>Hola</code> son distintos. Si no, da igual cómo estén escritas las mayúsculas: <code>ñ</code> es lo mismo que <code>Ñ</code>, y <code>á</code> lo mismo que <code>Á</code>. Las tildes sí cuentan: <code>arbol</code> no encuentra <code>árbol</code>.</td></tr>
+<tr><td><strong>Palabra completa</strong></td><td>Solo cuenta si lo encontrado es una palabra entera: al buscar <code>casa</code> no coincide con <code>casas</code> ni con <code>casaca</code>.</td></tr>
+<tr><td><strong>Anterior</strong> / <strong>Siguiente</strong></td><td>Selecciona la coincidencia anterior o siguiente, y la lleva a la vista. Al llegar al final del texto, da la vuelta y sigue por el principio (y te lo avisa).</td></tr>
+<tr><td><strong>Reemplazar</strong></td><td>Cambia la coincidencia que está seleccionada y salta a la siguiente. Si no había ninguna seleccionada, solo te lleva a la primera.</td></tr>
+<tr><td><strong>Reemplazar todo</strong></td><td>Cambia todas las coincidencias de una vez.</td></tr>
+</tbody></table></div>
+<p>Debajo de los botones, una etiqueta te dice cuántas coincidencias hay: <code>3 coincidencias</code>, <code>2 de 3 coincidencias</code> (cuando la seleccionada es la segunda) o <code>Sin resultados</code>.</p>
+<ul>
+<li><strong>F3</strong> y <strong>Mayús+F3</strong> van a la siguiente y a la anterior coincidencia <strong>sin abrir el cuadro</strong>, aunque lo hayas cerrado (usan lo último que buscaste). Si todavía no has buscado nada, abren el cuadro.</li>
+<li><strong>Intro</strong> en el campo "Buscar" equivale a <strong>Siguiente</strong> (con <strong>Mayús+Intro</strong>, a <strong>Anterior</strong>). <strong>Esc</strong> cierra el cuadro.</li>
+<li><strong>Reemplazar todo se deshace de una vez:</strong> un solo <strong>Ctrl+Z</strong> devuelve el texto a como estaba antes de reemplazar. Lo mismo con <strong>Reemplazar</strong> de una en una: cada Ctrl+Z deshace un reemplazo.</li>
+<li>Buscar y reemplazar trabaja sobre el editor; el resto de la ventana no cambia. Si reemplazas mientras se está ejecutando el algoritmo, la ejecución se detiene (como cuando cambias el texto).</li>
+</ul>
 <h2 id="2-5-el-diagrama">2.5 El diagrama<a class="ancla" href="#2-5-el-diagrama" aria-label="Enlace a esta seccion">#</a></h2>
 <ul>
 <li><strong>Zoom:</strong> con <strong>Ctrl+rueda del ratón</strong> sobre el diagrama, con los botones <strong>Acercar</strong> y <strong>Alejar</strong> o con <strong>Ctrl++</strong> y <strong>Ctrl+-</strong>. El zoom va del 10 % al 400 % y se ve en la barra de estado.</li>
@@ -393,7 +417,7 @@ Segunda línea</code></pre>
 <p>El diagrama es solo para mirar: no se puede editar ni seleccionar figuras con el ratón. Para cambiarlo, cambia el texto.</p>
 <h2 id="2-6-ejecutar-detener-y-reiniciar">2.6 Ejecutar, detener y reiniciar<a class="ancla" href="#2-6-ejecutar-detener-y-reiniciar" aria-label="Enlace a esta seccion">#</a></h2>
 <ul>
-<li><strong>F5</strong> ejecuta de una vez. El algoritmo corre en segundo plano, así que la ventana no se congela; en la tabla de variables ves los valores. Si pide un dato, la consola muestra la pregunta y la casilla de entrada.</li>
+<li><strong>F5</strong> ejecuta de una vez. El algoritmo corre en segundo plano, así que la ventana no se congela; en la tabla de variables ves los valores, y la <strong>línea que se está ejecutando</strong> se marca en el editor (fondo amarillo y flecha naranja) y en el diagrama (figura iluminada). Con F5 esa marca se actualiza unas diez veces por segundo, así que en un bucle rápido verás "saltar" la marca entre las líneas del bucle, sin ralentizar el programa. Al terminar o detener, la marca desaparece. Si pide un dato, la consola muestra la pregunta y la casilla de entrada.</li>
 <li><strong>F10</strong> ejecuta una sola instrucción por pulsación. La primera vez deja el programa <strong>parado en la primera instrucción sin ejecutarla</strong>. A partir de ahí cada F10 ejecuta una. La línea que se va a ejecutar a continuación se marca en el editor con un <strong>fondo amarillo y una flecha naranja</strong>, y su figura se ilumina en el diagrama.</li>
 <li><strong>Mayús+F5</strong> detiene todo en cualquier momento. Escribe en la consola <code>Ejecución detenida.</code></li>
 <li><strong>Ctrl+F5</strong> empieza de nuevo, en modo paso a paso.</li>
@@ -414,12 +438,9 @@ Segunda línea</code></pre>
 <h2 id="2-9-limitaciones-conocidas">2.9 Limitaciones conocidas<a class="ancla" href="#2-9-limitaciones-conocidas" aria-label="Enlace a esta seccion">#</a></h2>
 <p>Para que no busques lo que no existe, estas son las cosas que Alglen <strong>no</strong> hace en esta versión:</p>
 <ul>
-<li><strong>No hay buscar ni reemplazar</strong> texto en el editor.</li>
 <li><strong>No hay pestañas</strong>: cada ventana trabaja con un solo algoritmo. Para tener dos a la vez, abre el segundo desde el Explorador con doble clic (se abre en otra ventana de Alglen).</li>
-<li><strong>Con F5 no se resalta la línea actual</strong>: durante una ejecución normal solo se actualiza la tabla de variables. La línea y la figura se resaltan con <strong>F10</strong> o cuando la ejecución está en pausa.</li>
 <li><strong>El diagrama no se puede editar</strong>, ni se pueden seleccionar figuras con el ratón (solo zoom y desplazamiento).</li>
 <li><strong>El tema oscuro</strong> no cambia el menú, la barra de botones ni la barra de título.</li>
-<li><strong>Exportar SVG</strong> guarda solo el diagrama del programa principal, sin los de las funciones; <strong>PNG</strong> sí incluye todos.</li>
 <li><strong>Ctrl+rueda en el editor</strong> está desactivado a propósito (cambiar el tamaño de la letra descuadraría la numeración).</li>
 <li><strong>No se guarda la disposición</strong> de los paneles al cerrar.</li>
 <li>La pantalla se ajusta a la escala de Windows (DPI), pero solo se ha comprobado con la escala del 100 %.</li>
@@ -1206,9 +1227,17 @@ Mover disco 1 de B a C</code></pre>
 <li><strong>Acercar y alejar</strong> con <strong>Ctrl+rueda del ratón</strong>, los botones <strong>Acercar</strong> y <strong>Alejar</strong> o los atajos <strong>Ctrl++</strong> y <strong>Ctrl+-</strong>.</li>
 <li><strong>Desplazar</strong> arrastrando con el ratón (también con la rueda y con Mayús+rueda).</li>
 <li><strong>Ajustar a la ventana:</strong> doble clic en el diagrama, el botón <strong>Ajustar</strong> o <strong>Ctrl+0</strong>.</li>
-<li><strong>Figura resaltada</strong> cuando avanzas con <strong>F10</strong> o cuando la ejecución está en pausa: la figura de la instrucción que toca se rellena de amarillo con borde naranja. Con <strong>F5</strong> no se resalta.</li>
-<li><strong>Exportar</strong> el diagrama como imagen <strong>PNG</strong> o como dibujo vectorial <strong>SVG</strong> (menú <strong>Diagrama</strong> o botones <strong>PNG</strong> y <strong>SVG</strong>), para ponerlo en un documento o presentación. El <strong>PNG</strong> incluye todos los diagramas (el principal y los de las funciones), a doble resolución y con fondo blanco. El <strong>SVG</strong> guarda solo el diagrama del programa principal.</li>
+<li><strong>Figura resaltada</strong> durante la ejecución: la figura de la instrucción que se ejecuta (con <strong>F5</strong>) o que toca ejecutar (con <strong>F10</strong> o en pausa) se rellena de amarillo con borde naranja. Con <strong>F5</strong> la marca se refresca unas diez veces por segundo y desaparece al terminar o detener.</li>
+<li><strong>Exportar</strong> el diagrama como imagen <strong>PNG</strong> o como dibujo vectorial <strong>SVG</strong> (menú <strong>Diagrama</strong> o botones <strong>PNG</strong> y <strong>SVG</strong>), para ponerlo en un documento o presentación. El <strong>PNG</strong> incluye todos los diagramas (el principal y los de las funciones), a doble resolución y con fondo blanco. El <strong>SVG</strong> guarda un archivo por diagrama (ver más abajo).</li>
 </ul>
+<h3 id="exportar-svg-con-funciones">Exportar SVG con funciones<a class="ancla" href="#exportar-svg-con-funciones" aria-label="Enlace a esta seccion">#</a></h3>
+<p><strong>Diagrama &gt; Exportar como SVG...</strong> guarda siempre el diagrama del programa principal en el archivo que elijas (por ejemplo <code>mi_algoritmo.svg</code>). Si el algoritmo tiene <strong>funciones</strong>, Alglen te lo pregunta: <em>¿Quieres guardar también el diagrama de cada función, en la misma carpeta?</em> y te enseña la lista de archivos que va a crear. Si respondes <strong>Sí</strong>, guarda <strong>un archivo SVG por función</strong>, con el nombre del principal más un guion bajo y el nombre de la función. Por ejemplo, con un programa que define <code>doble</code>:</p>
+<pre class="bloque alg" data-etiqueta="Alglen"><code><span class="k">Definir función</span> doble que recibe n:
+    <span class="k">Devolver</span> n * 2.
+
+<span class="k">Llamar a</span> doble con 4 y guardar el resultado en r.
+<span class="k">Mostrar</span> r.</code></pre>
+<p>al exportar como <code>mi_algoritmo.svg</code> y responder Sí se crean <code>mi_algoritmo.svg</code> (el principal) y <code>mi_algoritmo_doble.svg</code> (la función, con el título <code>Función doble(n)</code>). Si ya existían, se sobrescriben. Si respondes <strong>No</strong>, solo se guarda el principal. Cada archivo es un SVG completo e independiente, y abre bien en un navegador o en un programa de dibujo vectorial.</p>
 <h2 id="10-8-ahora-tu">10.8 Ahora tú<a class="ancla" href="#10-8-ahora-tu" aria-label="Enlace a esta seccion">#</a></h2>
 <p>Dibuja en papel el diagrama de este algoritmo y luego compáralo con el que genera Alglen:</p>
 <pre class="bloque alg" data-etiqueta="Alglen"><code><span class="k">Pedir</span> al usuario <span class="s">"Número:"</span> y guardarlo en n.
@@ -1219,7 +1248,7 @@ Mover disco 1 de B a C</code></pre>
 <h1 id="capitulo-11-ejecucion-paso-a-paso-y-depuracion">Capítulo 11. Ejecución paso a paso y depuración<a class="ancla" href="#capitulo-11-ejecucion-paso-a-paso-y-depuracion" aria-label="Enlace a esta seccion">#</a></h1>
 <h2 id="11-1-dos-maneras-de-ejecutar">11.1 Dos maneras de ejecutar<a class="ancla" href="#11-1-dos-maneras-de-ejecutar" aria-label="Enlace a esta seccion">#</a></h2>
 <ul>
-<li><strong>F5, Ejecutar:</strong> corre el algoritmo de una vez hasta el final.</li>
+<li><strong>F5, Ejecutar:</strong> corre el algoritmo de una vez hasta el final. Mientras corre, la línea que se está ejecutando se marca en el editor y en el diagrama (la marca se refresca unas diez veces por segundo, y si el programa se para a esperar un dato, queda sobre la línea que lo pide). Al terminar o detener, se quita.</li>
 <li><strong>F10, Paso a paso:</strong> ejecuta <strong>una sola instrucción</strong> cada vez que lo pulsas. Es como ver una película fotograma a fotograma.</li>
 </ul>
 <p>Los dos modos se pueden mezclar: en pleno paso a paso, <strong>F5</strong> continúa a toda velocidad hasta el final; y si pulsas <strong>F10</strong> mientras un F5 está corriendo, la ejecución <strong>se pausa</strong> y a partir de ahí avanzas de una en una.</p>
@@ -2235,6 +2264,15 @@ Discos: 5 - movimientos: 31</code></pre>
 </ul>
 <p><strong>Lo que todavía no tiene</strong></p>
 <p>Estas cosas no están en la versión 0.1 (capítulo 2, "Limitaciones conocidas"): buscar y reemplazar, varios archivos abiertos en pestañas, resaltado de la línea actual al ejecutar con F5 (solo con F10), un diagrama que se pueda editar con el ratón, y exportar a SVG todos los diagramas de las funciones.</p>
+<hr>
+<h1 id="apendice-b-novedades-de-la-version-0-2">Apéndice B. Novedades de la versión 0.2<a class="ancla" href="#apendice-b-novedades-de-la-version-0-2" aria-label="Enlace a esta seccion">#</a></h1>
+<p><strong>Versión 0.2.</strong> Esta versión resuelve tres de las limitaciones de la 0.1 (las del apartado "Lo que todavía no tiene" del apéndice anterior):</p>
+<ul>
+<li><strong>Buscar y reemplazar</strong> en el editor (capítulo 2, apartado "Buscar y reemplazar"): <strong>Ctrl+F</strong> para buscar, <strong>F3</strong> y <strong>Mayús+F3</strong> para ir a la coincidencia siguiente y anterior, <strong>Ctrl+H</strong> para reemplazar. Un cuadro flotante con las casillas "Coincidir mayúsculas" y "Palabra completa", los botones Anterior, Siguiente, Reemplazar y Reemplazar todo, y una etiqueta con el número de coincidencias. La búsqueda sin distinguir mayúsculas entiende las tildes y la eñe (<code>ñ</code> = <code>Ñ</code>, <code>á</code> = <code>Á</code>), y <strong>Reemplazar todo se deshace con un solo Ctrl+Z</strong>. El menú <strong>Editar</strong> tiene las cuatro entradas nuevas con sus atajos.</li>
+<li><strong>Línea actual también con F5</strong> (capítulos 2, 10 y 11): mientras el algoritmo corre con F5, la línea que se ejecuta se marca en el editor y su figura en el diagrama, sin congelar la ventana ni ralentizar el programa; al terminar o detener, la marca se quita. Si el programa espera un dato, la marca queda en la línea que lo pide.</li>
+<li><strong>Exportar SVG con todos los diagramas</strong> (capítulo 10, apartado "Exportar SVG con funciones"): si el algoritmo tiene funciones, <strong>Diagrama &gt; Exportar como SVG...</strong> ofrece guardar también el diagrama de cada una, en archivos aparte con el nombre <code>principal_funcion.svg</code>.</li>
+</ul>
+<p><strong>Lo que sigue sin tener.</strong> Varios archivos abiertos en pestañas, un diagrama que se pueda editar o seleccionar con el ratón, y recordar la disposición de los paneles al cerrar (capítulo 2, "Limitaciones conocidas").</p>
 <hr>
 <h1 id="glosario">Glosario<a class="ancla" href="#glosario" aria-label="Enlace a esta seccion">#</a></h1>
 <p><strong>Acumulador.</strong> Variable que va guardando un total vuelta tras vuelta en un bucle (una suma, un producto...).</p>

@@ -22,6 +22,7 @@ public:
     double zoom() const { return zoom_; }
     bool exportarPNG(const std::wstring& ruta) const;
     bool hayDiagrama() const { return !comp_.vacio(); }
+    int lineaResaltada() const { return linea_; }   // linea marcada ahora (0 = ninguna)
     void aplicarTema();
 
 private:

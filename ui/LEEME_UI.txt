@@ -14,10 +14,14 @@ el hilo de ejecucion usa la API de Windows). Para un .exe suelto, anadir al Make
 ARCHIVOS
   principal.cpp          wWinMain: controles comunes, GDI+, linea de comandos (archivo.alg | --autoprueba <res>)
   ventana.h/.cpp         ventana principal: menus, aceleradores, barra de herramientas, divisores, comandos, DPI
-  ventana_ejecucion.cpp  F5 / F10 / Detener / Reiniciar, sondeo del hilo, errores en consola y editor
+  ventana_ejecucion.cpp  F5 / F10 / Detener / Reiniciar, sondeo del hilo, marca de linea (con F5 como mucho cada 100 ms), errores
   ejecucion.h/.cpp       hilo que posee el Interprete; EntradaSalida propia (Leer bloquea el hilo con un evento
                          hasta que el usuario pulsa Enter); instantaneas de variables/linea para la UI
   editor.h/.cpp          RichEdit (Consolas) + numeracion de lineas + resaltado + marcas de error + sangria automatica
+                         + buscar/reemplazar (seleccion = coincidencia actual; "reemplazar todo" = una sola operacion de deshacer)
+  busqueda.h/.cpp        logica pura de busqueda en UTF-16: mayusculas con tildes/enie (CharLowerW), palabra completa
+  buscar.h/.cpp          dialogo flotante no modal "Buscar y reemplazar" (clase AlglenBuscar): campos, casillas, botones, etiqueta;
+                         su teclado (Tab, Intro, Esc, F3, Ctrl+F/H) se trata en Buscador::procesarTecla desde los bucles de mensajes
   editor_autocompletar.cpp  lista emergente (Ctrl+Espacio) con los ejemplos de catalogo() filtrados
   resaltado.h/.cpp       tokenizador: verbos (sacados de catalogo()), conectores, cadenas, numeros, comentarios
   panel_diagrama.*       panel GDI+: zoom (Ctrl+rueda, botones), desplazar (arrastrar / rueda / Shift+rueda), resaltado
@@ -33,7 +37,8 @@ ARCHIVOS
 
 LO QUE FUNCIONA (verificado con la autoprueba y capturas)
   - Menus: Archivo, Editar, Ejecutar, Diagrama, Exportar, Ver (tema oscuro), Ayuda; atajos Ctrl+N/O/S,
-    Ctrl+Mayus+S, F5, F10, Mayus+F5, Ctrl+F5, F1, Ctrl+Espacio, Ctrl++/-/0. Barra de botones de texto con tooltips.
+    Ctrl+Mayus+S, F5, F10, Mayus+F5, Ctrl+F5, F1, Ctrl+Espacio, Ctrl++/-/0, Ctrl+F, F3, Mayus+F3, Ctrl+H.
+    Barra de botones de texto con tooltips.
   - Disposicion editor | diagrama / consola | variables con 3 divisores arrastrables; barra de estado
     (estado, linea/columna, zoom, UTF-8).
   - Editor: numeracion, resaltado, subrayado ondulado rojo + punto rojo en las lineas con error (mensaje en la
@@ -45,27 +50,39 @@ LO QUE FUNCIONA (verificado con la autoprueba y capturas)
     deja la sesion parada en la primera instruccion, luego una instruccion por pulsacion; marca la linea en el
     editor (fondo amarillo + flecha) y la figura en el diagrama; F5 continua; F10 durante F5 pausa; Detener cancela
     (tambien si esta esperando un dato). Editar el texto detiene la sesion.
+  - BUSCAR Y REEMPLAZAR (v0.2): Ctrl+F / Ctrl+H abren el dialogo flotante (precarga la seleccion de una linea en "Buscar");
+    busca mientras se escribe; Siguiente/Anterior dan la vuelta; etiqueta "N coincidencias" / "k de N coincidencias" / "Sin resultados";
+    "Coincidir mayusculas" y "Palabra completa"; sin mayusculas se pliega con CharLowerW (n~=N~, a-acento = A-acento; las tildes SI cuentan);
+    F3 / Mayus+F3 buscan con el dialogo cerrado; Intro = Siguiente, Esc = cerrar. Reemplazar todo sustituye el tramo
+    primera..ultima coincidencia con un unico EM_REPLACESEL: un solo Ctrl+Z lo revierte (probado tras el repintado de colores).
+  - LINEA ACTUAL CON F5 (v0.2): sondearEjecucion aplica siempre la linea de la ultima foto (cada ~60 ms desde el hilo);
+    con F5 corriendo se limita a 1 recoloreado cada 100 ms (Ventana::lineaPend_/ultimoResalte_) y Editor::marcarLineaActual ya no
+    repinta si la linea no cambia. Al pedir un dato (Leer) la marca queda en la linea del Leer (Ejecucion::lineaEnCurso_), no en la
+    siguiente. Al terminar/detener se quita.
+  - EXPORTAR SVG (v0.2): Diagrama > SVG guarda el principal y, si hay funciones, pregunta (Si/No, con la lista de archivos) y guarda un
+    SVG por funcion como <ruta sin .svg>_<funcion>.svg (nombre saneado). Ventana::exportarSVGEn(ruta, conFunciones,   - Errores del parser (al ejecutar) y del interprete:lista) es el nucleo.
   - Errores del parser (al ejecutar) y del interprete: consola en rojo con linea y sugerencia; linea marcada en el editor.
-  - Exportar PNG (diagrama completo a 2x, fondo blanco, siempre paleta clara), SVG (diagramaASVG del principal),
+  - Exportar PNG (diagrama completo a 2x, fondo blanco, siempre paleta clara), SVG (diagramaASVG; un archivo por diagrama),
     C++ / Python en ventana con Copiar y Guardar como. F1 abre manual\manual.html junto al exe o en ..\manual.
   - Abrir/guardar .alg en UTF-8 sin BOM (CRLF), pregunta por cambios sin guardar al cerrar/nuevo/abrir.
 
 COMO SE PROBO
   build\alglen.exe --autoprueba <ruta\resultado.txt>
-  Abre la ventana real, simula acciones y escribe OK/FALLO por linea (ultima ejecucion: TODO OK, 39 comprobaciones)
+  Abre la ventana real, simula acciones y escribe OK/FALLO por linea (ultima ejecucion: TODO OK, ~96 comprobaciones)
   mas capturas PNG <resultado>.<n>_*.png. Cubre: analisis y diagrama del promedio, deshacer tras resaltar, UTF-8
   (tildes/enie), F5 con Leer (campo de entrada + Enter), F10 paso a paso (tabla de variables), Detener con
   lectura pendiente, error con linea marcada, autocompletado, exportar PNG, tema oscuro, limite de pasos del
   interprete, guardar/abrir, divisor arrastrable, ventanas de codigo y frases, y analiza sin errores todos los
   archivos de ..\ejemplos\*.alg (43). Tambien se lanzo con un .alg como argumento: proceso vivo, cierra con
   codigo 0 por CloseMainWindow.
+  v0.2 anade: buscar (siguiente, vuelta, anterior), mayusculas, palabra completa, tildes/enie, reemplazar una, reemplazar todo + un
+  solo deshacer, F3 sin dialogo, precarga de la seleccion; F5 con Leer (linea marcada en editor y diagrama = linea del Leer, se quita
+  al terminar y al detener), marca visible durante un F5 sin pausas; SVG con una funcion (archivos *_doble.svg con "<svg" y el nombre).
 
 PENDIENTE / LIMITACIONES CONOCIDAS
   - DPI: todo se escala con GetDpiForWindow y WM_DPICHANGED esta tratado, pero solo se probo a 96 dpi (100%).
   - Tema oscuro: editor, consola, variables y diagrama cambian; menu, barra de titulo y barra de botones
     siguen con el aspecto claro del sistema.
-  - Exportar SVG guarda solo el diagrama principal (los de funciones no); PNG si incluye todos.
   - El diagrama no es editable ni se pueden seleccionar figuras con el raton (solo zoom y desplazamiento).
-  - Mientras corre F5 la linea actual no se resalta (solo variables); se resalta en F10 / pausa.
-  - Sin reemplazar/buscar texto en el editor, sin pestanas de varios archivos, sin guardar la disposicion de paneles.
+  - Sin pestanas de varios archivos, sin guardar la disposicion de paneles.
   - Ctrl+rueda en el editor esta desactivado a proposito (el zoom del RichEdit desalinearia la numeracion).

@@ -381,29 +381,118 @@ std::wstring Editor::mensajeDeLinea(int linea) const {
     return it == errores_.end() ? std::wstring() : it->second;
 }
 
+void Editor::mostrarLinea(int linea) {
+    int primera = (int)SendMessageW(ed_, EM_GETFIRSTVISIBLELINE, 0, 0);
+    RECT r;
+    GetClientRect(ed_, &r);
+    int ini0 = (int)SendMessageW(ed_, EM_LINEINDEX, 0, 0);
+    int ini1 = (int)SendMessageW(ed_, EM_LINEINDEX, 1, 0);
+    POINTL p0 = {0, 0}, p1 = {0, 0};
+    SendMessageW(ed_, EM_POSFROMCHAR, (WPARAM)&p0, ini0);
+    SendMessageW(ed_, EM_POSFROMCHAR, (WPARAM)&p1, ini1 < 0 ? ini0 : ini1);
+    int alto = p1.y - p0.y;
+    if (alto <= 0) alto = esc(18);
+    int visibles = std::max(1, (int)(r.bottom / alto) - 1);
+    int idx = linea - 1;
+    if (idx < primera) SendMessageW(ed_, EM_LINESCROLL, 0, idx - primera - visibles / 3);
+    else if (idx >= primera + visibles) SendMessageW(ed_, EM_LINESCROLL, 0, idx - primera - visibles * 2 / 3);
+}
+
 void Editor::marcarLineaActual(int linea) {
-    if (linea == lineaEjec_) {
-        if (linea <= 0) return;
-    }
+    if (linea == lineaEjec_) return;   // nada que cambiar: evita recolorear todo el texto sin necesidad
     lineaEjec_ = linea;
     repintar();
-    if (linea > 0) {
-        int primera = (int)SendMessageW(ed_, EM_GETFIRSTVISIBLELINE, 0, 0);
-        RECT r;
-        GetClientRect(ed_, &r);
-        int ini0 = (int)SendMessageW(ed_, EM_LINEINDEX, 0, 0);
-        int ini1 = (int)SendMessageW(ed_, EM_LINEINDEX, 1, 0);
-        POINTL p0 = {0, 0}, p1 = {0, 0};
-        SendMessageW(ed_, EM_POSFROMCHAR, (WPARAM)&p0, ini0);
-        SendMessageW(ed_, EM_POSFROMCHAR, (WPARAM)&p1, ini1 < 0 ? ini0 : ini1);
-        int alto = p1.y - p0.y;
-        if (alto <= 0) alto = esc(18);
-        int visibles = std::max(1, (int)(r.bottom / alto) - 1);
-        int idx = linea - 1;
-        if (idx < primera) SendMessageW(ed_, EM_LINESCROLL, 0, idx - primera - visibles / 3);
-        else if (idx >= primera + visibles) SendMessageW(ed_, EM_LINESCROLL, 0, idx - primera - visibles * 2 / 3);
-    }
+    if (linea > 0) mostrarLinea(linea);
     InvalidateRect(gutter_, nullptr, FALSE);
+}
+
+// ---------------------------------------------------------------- buscar y reemplazar
+
+std::wstring Editor::seleccion() const {
+    CHARRANGE sel;
+    SendMessageW(ed_, EM_EXGETSEL, 0, (LPARAM)&sel);
+    if (sel.cpMax <= sel.cpMin) return std::wstring();
+    std::wstring t = textoAncho();
+    if ((size_t)sel.cpMin >= t.size()) return std::wstring();
+    return t.substr((size_t)sel.cpMin, (size_t)(sel.cpMax - sel.cpMin));
+}
+
+int Editor::contarCoincidencias(const std::wstring& q, const OpcionesBusqueda& op, int* actual) const {
+    if (actual) *actual = 0;
+    if (q.empty()) return 0;
+    auto todas = todasLasCoincidencias(textoAncho(), q, op);
+    if (actual) {
+        CHARRANGE sel;
+        SendMessageW(ed_, EM_EXGETSEL, 0, (LPARAM)&sel);
+        for (size_t i = 0; i < todas.size(); ++i)
+            if (todas[i].first == sel.cpMin && todas[i].second == sel.cpMax) *actual = (int)i + 1;
+    }
+    return (int)todas.size();
+}
+
+bool Editor::buscar(const std::wstring& q, const OpcionesBusqueda& op, bool atras, bool incluirSeleccion, bool* dioVuelta) {
+    if (dioVuelta) *dioVuelta = false;
+    if (q.empty()) return false;
+    std::wstring t = textoAncho();
+    CHARRANGE sel;
+    SendMessageW(ed_, EM_EXGETSEL, 0, (LPARAM)&sel);
+    int ini;
+    if (!atras) {
+        ini = buscarDesde(t, q, op, incluirSeleccion ? (int)sel.cpMin : (int)sel.cpMax);
+        if (ini < 0) {
+            ini = buscarDesde(t, q, op, 0);
+            if (ini >= 0 && dioVuelta) *dioVuelta = true;
+        }
+    } else {
+        ini = buscarAntes(t, q, op, (int)sel.cpMin);
+        if (ini < 0) {
+            ini = buscarAntes(t, q, op, (int)t.size());
+            if (ini >= 0 && dioVuelta) *dioVuelta = true;
+        }
+    }
+    if (ini < 0) return false;
+    CHARRANGE r = {ini, ini + (LONG)q.size()};
+    SendMessageW(ed_, EM_EXSETSEL, 0, (LPARAM)&r);
+    mostrarLinea((int)SendMessageW(ed_, EM_EXLINEFROMCHAR, 0, ini) + 1);
+    SendMessageW(ed_, EM_SCROLLCARET, 0, 0);
+    InvalidateRect(gutter_, nullptr, FALSE);
+    return true;
+}
+
+bool Editor::reemplazarActual(const std::wstring& q, const std::wstring& r, const OpcionesBusqueda& op) {
+    if (q.empty()) return false;
+    CHARRANGE sel;
+    SendMessageW(ed_, EM_EXGETSEL, 0, (LPARAM)&sel);
+    if ((size_t)(sel.cpMax - sel.cpMin) != q.size() || !coincideEn(textoAncho(), (size_t)sel.cpMin, q, op)) return false;
+    SendMessageW(ed_, EM_REPLACESEL, TRUE, (LPARAM)saltosARichEdit(r).c_str());
+    return true;
+}
+
+int Editor::reemplazarTodo(const std::wstring& q, const std::wstring& r, const OpcionesBusqueda& op) {
+    std::wstring t = textoAncho();
+    auto todas = todasLasCoincidencias(t, q, op);
+    if (todas.empty()) return 0;
+    std::wstring rep = saltosARichEdit(r);
+    // Se sustituye de una vez el tramo que va de la primera a la ultima coincidencia: una sola
+    // operacion en el historial, asi un Ctrl+Z lo deshace todo.
+    int a = todas.front().first, b = todas.back().second;
+    std::wstring nuevo;
+    int pos = a;
+    for (const auto& p : todas) {
+        nuevo.append(t, (size_t)pos, (size_t)(p.first - pos));
+        nuevo += rep;
+        pos = p.second;
+    }
+    int prim = (int)SendMessageW(ed_, EM_GETFIRSTVISIBLELINE, 0, 0);
+    CHARRANGE rg = {a, b};
+    SendMessageW(ed_, EM_EXSETSEL, 0, (LPARAM)&rg);
+    SendMessageW(ed_, EM_REPLACESEL, TRUE, (LPARAM)nuevo.c_str());
+    CHARRANGE fin = {a, a + (LONG)rep.size()};
+    SendMessageW(ed_, EM_EXSETSEL, 0, (LPARAM)&fin);
+    int ahora = (int)SendMessageW(ed_, EM_GETFIRSTVISIBLELINE, 0, 0);
+    if (ahora != prim) SendMessageW(ed_, EM_LINESCROLL, 0, prim - ahora);
+    InvalidateRect(gutter_, nullptr, FALSE);
+    return (int)todas.size();
 }
 
 // ---------------------------------------------------------------- gutter

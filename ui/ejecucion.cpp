@@ -41,10 +41,10 @@ void Ejecucion::avisar() {
     if (!avisoPendiente_.exchange(true)) PostMessageW(destino_, mensaje_, 0, 0);
 }
 
-void Ejecucion::fotografiar() {
+void Ejecucion::fotografiar(int forzarLinea) {
     Interprete* in = interprete_;
     Instantanea f;
-    f.linea = in->lineaActual();
+    f.linea = forzarLinea > 0 ? forzarLinea : in->lineaActual();
     for (const auto& kv : in->variables()) f.vars.emplace_back(kv.first, kv.second);
     f.termino = in->termino();
     f.error = in->huboError();
@@ -82,6 +82,7 @@ void Ejecucion::hilo() {
             if (o == 0) continue;
             bool fin = false;
             if (o == 1) {
+                lineaEnCurso_ = interp.lineaActual();
                 interp.paso();
                 fin = interp.termino() || interp.huboError();
                 fotografiar();
@@ -92,6 +93,7 @@ void Ejecucion::hilo() {
                 // cancelacion cooperativa: se consulta cancelar_ entre instrucciones; como el
                 // interprete limita textos y listas, ninguna instruccion se queda bloqueada mucho rato
                 while (!cancelar_) {
+                    lineaEnCurso_ = interp.lineaActual();
                     bool ok = interp.paso();
                     if (!ok || interp.termino() || interp.huboError()) {
                         fin = true;
@@ -153,7 +155,7 @@ void Ejecucion::responder(const std::string& texto) {
 
 bool Ejecucion::leer(const std::string& pregunta, std::string& respuesta) {
     if (cancelar_) return false;
-    fotografiar();   // para que la tabla muestre los valores actuales mientras se espera
+    fotografiar(lineaEnCurso_);   // tabla de variables al dia y linea de la instruccion que pide el dato
     EnterCriticalSection(&cs_);
     pregunta_ = pregunta;
     pidioEntrada_ = true;

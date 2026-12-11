@@ -7,6 +7,7 @@
 #include "../motor/ast.h"
 #include "../motor/diagnostico.h"
 #include "comun.h"
+#include "buscar.h"
 #include "consola.h"
 #include "editor.h"
 #include "ejecucion.h"
@@ -28,6 +29,7 @@ public:
     PanelDiagrama diagrama_;
     Consola consola_;
     PanelVariables variables_;
+    Buscador buscador_;
 
     // acciones
     void analizar();                       // parsea el editor, actualiza diagrama y marcas
@@ -40,7 +42,10 @@ public:
     bool guardarEn(const std::wstring& ruta);
     const std::vector<alglen::Diagnostico>& diagnosticos() const { return diag_; }
     bool hayEjecucion() const { return ejec_ != nullptr; }
+    bool ejecucionContinua() const { return ejec_ && ejec_->corriendo(); }
     const alglen::Programa& programa() const { return programa_; }
+    // Guarda el diagrama principal en ruta (.svg) y, si conFunciones, el de cada funcion en <ruta sin .svg>_<funcion>.svg.
+    bool exportarSVGEn(const std::wstring& ruta, bool conFunciones, std::vector<std::wstring>* generados);
     std::wstring textoEstado() const { return estadoTexto_; }
     RECT divisorVertical() const { return sepV_; }
     void comandoMenu(int id) { comando(id); }
@@ -92,6 +97,9 @@ private:
     std::vector<alglen::Diagnostico> diag_;
     std::unique_ptr<Ejecucion> ejec_;
     bool ultimoModoPaso_ = false;
+    int lineaPend_ = 0;              // ultima linea de la ejecucion pendiente de resaltar
+    bool hayLineaPend_ = false;
+    ULONGLONG ultimoResalte_ = 0;
     bool oscuro_ = false;
 
     double splitX_ = 0.46, splitYL_ = 0.72, splitYR_ = 0.70;

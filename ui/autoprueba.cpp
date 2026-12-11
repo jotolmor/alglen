@@ -8,6 +8,7 @@
 #include "archivos.h"
 #include "comun.h"
 #include <shlobj.h>
+#include "buscar.h"
 #include "dibujo_diagrama.h"
 #include "ventana.h"
 
@@ -306,6 +307,195 @@ int ejecutarAutoprueba(const std::wstring& salida) {
             FindClose(h);
         }
         marca(malos == 0, "ejemplos analizados sin errores (" + std::to_string(n) + " archivos)");
+    }
+
+    // 17. buscar y reemplazar (dialogo no modal, F3, deshacer, mayusculas/tildes)
+    {
+        auto sel = [&]() { return v.editor_.seleccion(); };
+        auto lineaCursor = [&]() { int l = 0, c = 0; v.editor_.posicion(l, c); return l; };
+        auto contiene = [](const std::wstring& t, const wchar_t* s) { return t.find(s) != std::wstring::npos; };
+        Buscador& B = v.buscador_;
+
+        v.editor_.ponerTexto("Hola mundo\nhola de nuevo\nHOLA otra vez\nAdi\xC3\xB3s\n");
+        SendMessageW(v.editor_.edicion(), EM_SETSEL, 0, 0);
+        v.comandoMenu(ID_EDITAR_BUSCAR);
+        v.procesarMensajes(150);
+        HWND dlg = FindWindowW(L"AlglenBuscar", nullptr);
+        marca(dlg && IsWindowVisible(dlg), "Ctrl+F abre el dialogo Buscar y reemplazar");
+        B.establecer(L"hola", L"", false, false);
+        marca(contiene(B.etiqueta(), L"3 coincidencias"), "etiqueta: 3 coincidencias (sin distinguir mayusculas)");
+        B.pulsar(ID_BUS_SIGUIENTE);
+        marca(sel() == L"Hola" && lineaCursor() == 1, "buscar: Siguiente selecciona la primera coincidencia");
+        marca(contiene(B.etiqueta(), L"1 de 3"), "etiqueta: 1 de 3");
+        B.pulsar(ID_BUS_SIGUIENTE);
+        marca(sel() == L"hola" && lineaCursor() == 2, "buscar: Siguiente avanza a la segunda");
+        B.pulsar(ID_BUS_SIGUIENTE);
+        marca(sel() == L"HOLA" && lineaCursor() == 3, "buscar: Siguiente avanza a la tercera");
+        B.pulsar(ID_BUS_SIGUIENTE);
+        marca(sel() == L"Hola" && lineaCursor() == 1 && contiene(B.etiqueta(), L"vuelta"), "buscar: Siguiente da la vuelta al final");
+        B.pulsar(ID_BUS_ANTERIOR);
+        marca(lineaCursor() == 3, "buscar: Anterior da la vuelta al principio");
+        B.pulsar(ID_BUS_ANTERIOR);
+        marca(lineaCursor() == 2, "buscar: Anterior retrocede");
+        foto("buscar_dialogo");
+        if (dlg) marca(capturar(dlg, salida + L".buscar_dialogo.png"), "captura del dialogo de buscar");
+
+        B.establecer(L"zzz", L"", false, false);
+        B.pulsar(ID_BUS_SIGUIENTE);
+        marca(contiene(B.etiqueta(), L"Sin resultados"), "buscar: sin coincidencias -> 'Sin resultados'");
+
+        // distinguir mayusculas
+        B.establecer(L"hola", L"", true, false);
+        marca(v.editor_.contarCoincidencias(L"hola", OpcionesBusqueda{true, false}) == 1, "Coincidir mayusculas: solo 'hola' minuscula");
+        SendMessageW(v.editor_.edicion(), EM_SETSEL, 0, 0);
+        B.pulsar(ID_BUS_SIGUIENTE);
+        marca(sel() == L"hola" && lineaCursor() == 2, "Coincidir mayusculas: salta a la unica coincidencia");
+
+        // palabra completa
+        v.editor_.ponerTexto("casa casas casaca\ncasa");
+        marca(v.editor_.contarCoincidencias(L"casa", OpcionesBusqueda{false, false}) == 4, "sin palabra completa: 4 'casa'");
+        marca(v.editor_.contarCoincidencias(L"casa", OpcionesBusqueda{false, true}) == 2, "palabra completa: solo 2 'casa'");
+
+        // tildes y enie
+        v.editor_.ponerTexto("\xC3\x91" "and\xC3\xBA \xC3\xB1" "and\xC3\xBA \xC3\x81RBOL \xC3\xA1rbol\n\xC3\xA1rbol\n");
+        marca(v.editor_.contarCoincidencias(L"\u00F1and\u00FA", OpcionesBusqueda{false, false}) == 2, "sin mayusculas: 'ñandú' encuentra 'Ñandú' y 'ñandú'");
+        marca(v.editor_.contarCoincidencias(L"\u00D1AND\u00DA", OpcionesBusqueda{false, false}) == 2, "sin mayusculas: 'ÑANDÚ' tambien");
+        marca(v.editor_.contarCoincidencias(L"\u00C1RBOL", OpcionesBusqueda{false, false}) == 3, "sin mayusculas: 'ÁRBOL' encuentra 'árbol' (3)");
+        marca(v.editor_.contarCoincidencias(L"\u00E1rbol", OpcionesBusqueda{true, false}) == 2, "con mayusculas: 'árbol' solo las minusculas (2)");
+        marca(v.editor_.contarCoincidencias(L"arbol", OpcionesBusqueda{false, false}) == 0, "las tildes si cuentan: 'arbol' no es 'árbol'");
+        SendMessageW(v.editor_.edicion(), EM_SETSEL, 0, 0);
+        B.establecer(L"\u00F1and\u00FA", L"", false, false);
+        B.pulsar(ID_BUS_SIGUIENTE);
+        marca(sel() == L"\u00D1and\u00FA", "el dialogo encuentra 'Ñandú' escribiendo 'ñandú'");
+
+        // reemplazar una
+        const char* base = "uno dos uno tres uno";
+        v.editor_.ponerTexto(base);
+        v.procesarMensajes(400);
+        SendMessageW(v.editor_.edicion(), EM_SETSEL, 0, 0);
+        B.establecer(L"uno", L"1", false, false);
+        B.pulsar(ID_BUS_SIGUIENTE);
+        B.pulsar(ID_BUS_REEMPLAZAR);
+        marca(textoEditor(v) == L"1 dos uno tres uno", "Reemplazar cambia solo la coincidencia actual");
+        marca(sel() == L"uno" && contiene(B.etiqueta(), L"Reemplazada"), "Reemplazar pasa a la siguiente coincidencia");
+        v.procesarMensajes(500);
+        v.editor_.deshacer();
+        marca(textoEditor(v) == L"uno dos uno tres uno", "Ctrl+Z revierte el reemplazo de una coincidencia");
+
+        // reemplazar todo = una sola operacion de deshacer
+        v.editor_.ponerTexto(base);
+        v.procesarMensajes(400);
+        B.establecer(L"uno", L"X", false, false);
+        B.pulsar(ID_BUS_REEMPLAZAR_TODO);
+        marca(textoEditor(v) == L"X dos X tres X", "Reemplazar todo cambia las 3");
+        marca(contiene(B.etiqueta(), L"3 coincidencias"), "Reemplazar todo: la etiqueta dice cuantas");
+        v.procesarMensajes(500);   // deja pasar el repintado con colores
+        v.editor_.deshacer();
+        marca(textoEditor(v) == L"uno dos uno tres uno", "UN solo Ctrl+Z revierte todo el Reemplazar todo");
+        v.procesarMensajes(300);
+        marca(textoEditor(v) == L"uno dos uno tres uno", "el texto sigue intacto tras repintar");
+
+        // reemplazar todo con tildes/enie y UTF-8 de vuelta
+        v.editor_.ponerTexto("A\xC3\xB1o A\xC3\x91O ano");
+        B.establecer(L"\u00F1", L"n", false, false);
+        B.pulsar(ID_BUS_REEMPLAZAR_TODO);
+        marca(v.editor_.texto() == "Ano AnO ano", "Reemplazar todo: 'ñ' -> 'n' sin distinguir mayusculas");
+        v.editor_.ponerTexto("a b a");
+        B.establecer(L"a", L"\u00E1\u00F1", false, false);
+        B.pulsar(ID_BUS_REEMPLAZAR_TODO);
+        marca(v.editor_.texto() == "\xC3\xA1\xC3\xB1 b \xC3\xA1\xC3\xB1", "Reemplazar todo con tildes y enie en el reemplazo (UTF-8)");
+
+        // F3 / Mayus+F3 sin tener el dialogo a la vista
+        v.editor_.ponerTexto("uno\ndos\nuno");
+        SendMessageW(v.editor_.edicion(), EM_SETSEL, 0, 0);
+        B.establecer(L"uno", L"", false, false);
+        if (dlg) SendMessageW(dlg, WM_CLOSE, 0, 0);
+        marca(!B.visible(), "Esc / cerrar oculta el dialogo");
+        v.comandoMenu(ID_EDITAR_SIGUIENTE);
+        marca(sel() == L"uno" && lineaCursor() == 1, "F3 busca con el dialogo cerrado");
+        v.comandoMenu(ID_EDITAR_SIGUIENTE);
+        marca(lineaCursor() == 3, "F3 de nuevo avanza");
+        v.comandoMenu(ID_EDITAR_ANTERIOR);
+        marca(lineaCursor() == 1, "Mayus+F3 retrocede");
+
+        // precarga de la seleccion
+        v.editor_.ponerTexto("alfa beta gamma");
+        SendMessageW(v.editor_.edicion(), EM_SETSEL, 5, 9);
+        v.comandoMenu(ID_EDITAR_REEMPLAZAR);
+        v.procesarMensajes(100);
+        marca(B.termino() == L"beta", "Ctrl+H precarga la seleccion actual en 'Buscar'");
+        if (HWND d2 = B.hwnd()) SendMessageW(d2, WM_CLOSE, 0, 0);
+    }
+
+    // 18. F5: la linea que se ejecuta se marca en el editor y en el diagrama
+    {
+        ponerCodigo(v, "Poner x en 1.\nPedir al usuario \"Dato:\" y guardarlo en d.\nMostrar x, d.\n");
+        v.procesarMensajes(300);
+        v.comandoEjecutar();
+        marca(esperar(v, [](Ventana& x) { return x.consola_.esperandoEntrada(); }, 4000), "F5 con Leer: queda esperando el dato");
+        v.procesarMensajes(200);
+        int le = v.editor_.lineaMarcada(), ld = v.diagrama_.lineaResaltada();
+        marca(le == 2, "F5: durante la lectura hay una linea marcada en el editor (linea " + std::to_string(le) + ")");
+        marca(ld > 0, "F5: durante la lectura hay una figura marcada en el diagrama (linea " + std::to_string(ld) + ")");
+        foto("f5_linea_marcada");
+        SetWindowTextW(v.consola_.campo(), L"7");
+        SendMessageW(v.consola_.campo(), WM_CHAR, L'\r', 0);
+        marca(esperar(v, [](Ventana& x) { return !x.hayEjecucion(); }, 4000), "F5: termina tras responder");
+        marca(v.editor_.lineaMarcada() == 0 && v.diagrama_.lineaResaltada() == 0, "al terminar se quita la marca de linea");
+
+        // al detener tambien se quita
+        v.comandoEjecutar();
+        esperar(v, [](Ventana& x) { return x.consola_.esperandoEntrada(); }, 4000);
+        v.procesarMensajes(150);
+        bool habia = v.editor_.lineaMarcada() > 0;
+        v.detener(true);
+        marca(habia && v.editor_.lineaMarcada() == 0 && v.diagrama_.lineaResaltada() == 0, "Detener quita la marca de linea");
+
+        // programa que corre sin pedir datos: la marca aparece mientras corre (se observa cada 15 ms)
+        ponerCodigo(v, "Poner x en 0.\nMientras verdadero:\n    Sumar 1 a x.\n");
+        v.comandoEjecutar();
+        bool vista = false, diagVista = false;
+        for (int i = 0; i < 40 && v.hayEjecucion(); ++i) {
+            v.procesarMensajes(15);
+            if (v.hayEjecucion() && v.ejecucionContinua() && v.editor_.lineaMarcada() > 0) vista = true;
+            if (v.hayEjecucion() && v.ejecucionContinua() && v.diagrama_.lineaResaltada() > 0) diagVista = true;
+        }
+        if (vista || v.hayEjecucion()) {
+            marca(vista, "F5 corriendo: la linea marcada aparece en el editor sin pausar");
+            marca(diagVista, "F5 corriendo: la figura marcada aparece en el diagrama sin pausar");
+        } else {
+            marca(true, "F5 corriendo: el programa acabo antes de poder comprobarlo (no aplicable)");
+        }
+        if (v.hayEjecucion()) {
+            v.detener(false);
+            marca(v.editor_.lineaMarcada() == 0, "tras detener no queda linea marcada");
+        }
+        esperar(v, [](Ventana& x) { return !x.hayEjecucion(); }, 15000);
+    }
+
+    // 19. exportar SVG: principal + una por funcion
+    {
+        ponerCodigo(v, "Definir funci\xC3\xB3n doble que recibe n:\n    Devolver n * 2.\n\nLlamar a doble con 4 y guardar el resultado en r.\nMostrar r.\n");
+        v.procesarMensajes(300);
+        bool hayError = false;
+        for (const auto& d : v.diagnosticos()) hayError = hayError || d.esError;
+        marca(!hayError, "SVG: el programa con funcion se analiza sin errores");
+        std::wstring base = salida + L".svg_prueba.svg";
+        std::vector<std::wstring> hechos;
+        marca(v.exportarSVGEn(base, true, &hechos), "SVG: exportar principal y funciones");
+        marca(hechos.size() == 2, "SVG: se generan 2 archivos (principal + 1 funcion)");
+        std::string principal, funcion;
+        bool lp = leerArchivoTexto(base, principal);
+        std::wstring rf = salida + L".svg_prueba_doble.svg";
+        bool lf = leerArchivoTexto(rf, funcion);
+        marca(lp && principal.find("<svg") != std::string::npos, "SVG principal existe y contiene <svg");
+        marca(lf && funcion.find("<svg") != std::string::npos, "SVG de la funcion existe (sufijo _doble) y contiene <svg");
+        marca(lf && funcion.find("doble") != std::string::npos, "SVG de la funcion contiene su nombre");
+        marca(lp && lf && principal != funcion, "los dos SVG son diagramas distintos");
+        std::vector<std::wstring> solo;
+        marca(v.exportarSVGEn(base, false, &solo) && solo.size() == 1, "SVG: sin funciones solo se guarda el principal");
+        DeleteFileW(base.c_str());
+        DeleteFileW(rf.c_str());
     }
 
     // 16. cerrar

@@ -40,6 +40,7 @@ Ventana* Ventana::crear(int mostrar, const std::wstring& archivoInicial) {
     Consola::registrarClase();
     PanelVariables::registrarClase();
     registrarClasesDialogos();
+    Buscador::registrarClase();
 
     int ancho = esc(1280), alto = esc(800);
     RECT area;
@@ -63,6 +64,7 @@ void Ventana::procesarMensajes(int ms) {
     do {
         while (PeekMessageW(&m, nullptr, 0, 0, PM_REMOVE)) {
             if (m.message == WM_QUIT) return;
+            if (buscador_.procesarTecla(&m)) continue;
             if (GetAncestor(m.hwnd, GA_ROOT) == hwnd_ && TranslateAcceleratorW(hwnd_, aceleradores_, &m)) continue;
             TranslateMessage(&m);
             DispatchMessageW(&m);
@@ -74,6 +76,7 @@ void Ventana::procesarMensajes(int ms) {
 int Ventana::bucle() {
     MSG m;
     while (GetMessageW(&m, nullptr, 0, 0) > 0) {
+        if (buscador_.procesarTecla(&m)) continue;
         if (GetAncestor(m.hwnd, GA_ROOT) == hwnd_ && TranslateAcceleratorW(hwnd_, aceleradores_, &m)) continue;
         TranslateMessage(&m);
         DispatchMessageW(&m);
@@ -120,6 +123,11 @@ HMENU Ventana::crearMenu() {
     item(e, ID_EDITAR_PEGAR, L"&Pegar\tCtrl+V");
     item(e, ID_EDITAR_TODO, L"Seleccionar &todo\tCtrl+A");
     sep(e);
+    item(e, ID_EDITAR_BUSCAR, L"&Buscar...\tCtrl+F");
+    item(e, ID_EDITAR_SIGUIENTE, L"Buscar &siguiente\tF3");
+    item(e, ID_EDITAR_ANTERIOR, L"Buscar &anterior\tMayús+F3");
+    item(e, ID_EDITAR_REEMPLAZAR, L"R&eemplazar...\tCtrl+H");
+    sep(e);
     item(e, ID_EDITAR_AUTOCOMPLETAR, L"Auto&completar\tCtrl+Espacio");
     HMENU j = sub(L"E&jecutar");
     item(j, ID_EJECUTAR_EJECUTAR, L"&Ejecutar\tF5");
@@ -158,6 +166,10 @@ HACCEL Ventana::crearAceleradores() {
         {FCONTROL | FVIRTKEY, VK_F5, ID_EJECUTAR_REINICIAR},
         {FVIRTKEY, VK_F1, ID_AYUDA_MANUAL},
         {FCONTROL | FVIRTKEY, VK_SPACE, ID_EDITAR_AUTOCOMPLETAR},
+        {FCONTROL | FVIRTKEY, 'F', ID_EDITAR_BUSCAR},
+        {FCONTROL | FVIRTKEY, 'H', ID_EDITAR_REEMPLAZAR},
+        {FVIRTKEY, VK_F3, ID_EDITAR_SIGUIENTE},
+        {FSHIFT | FVIRTKEY, VK_F3, ID_EDITAR_ANTERIOR},
         {FCONTROL | FVIRTKEY, VK_OEM_PLUS, ID_DIAGRAMA_ACERCAR},
         {FCONTROL | FVIRTKEY, VK_ADD, ID_DIAGRAMA_ACERCAR},
         {FCONTROL | FVIRTKEY, VK_OEM_MINUS, ID_DIAGRAMA_ALEJAR},
@@ -223,6 +235,7 @@ bool Ventana::alCrear() {
         consola_.ocultarEntrada();
         if (ejec_) ejec_->responder(texto);
     };
+    buscador_.iniciar(hwnd_, &editor_, [this](const std::wstring& t) { ponerEstado(t); });
     editor_.ponerTexto(aUtf8(kTextoInicial));
     actualizarTitulo();
     actualizarMenus();
@@ -380,7 +393,7 @@ LRESULT Ventana::msg(UINT m, WPARAM w, LPARAM l) {
                     case ID_DIAGRAMA_ALEJAR: t->lpszText = const_cast<wchar_t*>(L"Alejar el diagrama (Ctrl+-)"); break;
                     case ID_DIAGRAMA_AJUSTAR: t->lpszText = const_cast<wchar_t*>(L"Ajustar el diagrama a la ventana (Ctrl+0)"); break;
                     case ID_DIAGRAMA_PNG: t->lpszText = const_cast<wchar_t*>(L"Guardar el diagrama como imagen PNG"); break;
-                    case ID_DIAGRAMA_SVG: t->lpszText = const_cast<wchar_t*>(L"Guardar el diagrama como SVG"); break;
+                    case ID_DIAGRAMA_SVG: t->lpszText = const_cast<wchar_t*>(L"Guardar el diagrama como SVG (y los de las funciones, si hay)"); break;
                     case ID_EXPORTAR_CPP: t->lpszText = const_cast<wchar_t*>(L"Ver el algoritmo como código C++"); break;
                     case ID_EXPORTAR_PYTHON: t->lpszText = const_cast<wchar_t*>(L"Ver el algoritmo como código Python"); break;
                     case ID_AYUDA_MANUAL: t->lpszText = const_cast<wchar_t*>(L"Abrir el manual (F1)"); break;
@@ -395,6 +408,7 @@ LRESULT Ventana::msg(UINT m, WPARAM w, LPARAM l) {
                 ponerEstado(L"Ejecuci\u00f3n detenida: el texto cambi\u00f3");
             }
             SetTimer(hwnd_, kTimerAnalisis, 400, nullptr);
+            buscador_.refrescar();
             actualizarTitulo();
             return 0;
         case WM_DROPFILES: {
@@ -597,6 +611,54 @@ void Ventana::exportarPNG() {
     else ponerEstado(L"Diagrama guardado: " + nombreDeArchivo(r));
 }
 
+// Escribe el SVG tal cual (UTF-8, sin BOM).
+static bool escribirBytes(const std::wstring& ruta, const std::string& datos) {
+    HANDLE h = CreateFileW(ruta.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (h == INVALID_HANDLE_VALUE) return false;
+    DWORD n = 0;
+    bool ok = WriteFile(h, datos.data(), (DWORD)datos.size(), &n, nullptr) && n == datos.size();
+    CloseHandle(h);
+    return ok;
+}
+
+// Nombre de las funciones del programa, en el mismo orden que subDiagramas().
+static std::vector<std::wstring> nombresDeFunciones(const alglen::Programa& p) {
+    std::vector<std::wstring> r;
+    for (const auto& kv : p.funciones) {
+        std::wstring n = aAncha(kv.second.nombre.empty() ? kv.first : kv.second.nombre);
+        for (wchar_t& c : n)
+            if (!(c == L'_' || c == L'-' || IsCharAlphaNumericW(c))) c = L'_';   // valido en un nombre de archivo
+        r.push_back(n.empty() ? L"funcion" : n);
+    }
+    return r;
+}
+
+// "dir\x.svg" + "area" -> "dir\x_area.svg"
+static std::wstring rutaDeFuncion(const std::wstring& ruta, const std::wstring& nombre) {
+    std::wstring base = ruta;
+    if (base.size() > 4 && _wcsicmp(base.c_str() + base.size() - 4, L".svg") == 0) base.resize(base.size() - 4);
+    return base + L"_" + nombre + L".svg";
+}
+
+bool Ventana::exportarSVGEn(const std::wstring& ruta, bool conFunciones, std::vector<std::wstring>* generados) {
+    if (generados) generados->clear();
+    if (!escribirBytes(ruta, alglen::diagramaASVG(alglen::construirDiagrama(programa_)))) return false;
+    if (generados) generados->push_back(ruta);
+    if (!conFunciones) return true;
+    std::vector<alglen::Diagrama> subs = alglen::subDiagramas(programa_);
+    std::vector<std::wstring> nombres = nombresDeFunciones(programa_);
+    bool ok = true;
+    for (size_t i = 0; i < subs.size() && i < nombres.size(); ++i) {
+        std::wstring r = rutaDeFuncion(ruta, nombres[i]);
+        if (escribirBytes(r, alglen::diagramaASVG(subs[i]))) {
+            if (generados) generados->push_back(r);
+        } else {
+            ok = false;
+        }
+    }
+    return ok;
+}
+
 void Ventana::exportarSVG() {
     analizar();
     if (!diagrama_.hayDiagrama()) {
@@ -605,14 +667,24 @@ void Ventana::exportarSVG() {
     }
     std::wstring r;
     if (!dialogoGuardar(hwnd_, L"Exportar diagrama como SVG", L"Imagen SVG (*.svg)\0*.svg\0", L"svg", L"diagrama.svg", r)) return;
-    std::string svg = alglen::diagramaASVG(alglen::construirDiagrama(programa_));
-    // el SVG se escribe tal cual (UTF-8, sin BOM)
-    HANDLE h = CreateFileW(r.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
-    DWORD n = 0;
-    bool ok = h != INVALID_HANDLE_VALUE && WriteFile(h, svg.data(), (DWORD)svg.size(), &n, nullptr) && n == svg.size();
-    if (h != INVALID_HANDLE_VALUE) CloseHandle(h);
-    if (!ok) mensaje(hwnd_, L"Exportar SVG", L"No se pudo guardar el archivo.", true);
-    else ponerEstado(L"Diagrama guardado: " + nombreDeArchivo(r));
+    // Si hay funciones se ofrece guardar tambien su diagrama: un archivo SVG por funcion, junto al principal
+    bool conFunciones = false;
+    std::vector<std::wstring> nombres = nombresDeFunciones(programa_);
+    if (!nombres.empty()) {
+        std::wstring lista;
+        for (const auto& n : nombres) lista += L"\n    " + nombreDeArchivo(rutaDeFuncion(r, n));
+        std::wstring texto = L"Este algoritmo tiene " + std::to_wstring(nombres.size()) +
+                             (nombres.size() == 1 ? L" función." : L" funciones.") +
+                             L"\n\n¿Quieres guardar también el diagrama de cada función, en la misma carpeta?\n"
+                             L"Se crearán estos archivos (si ya existen, se sobrescriben):" + lista;
+        conFunciones = MessageBoxW(hwnd_, texto.c_str(), L"Exportar SVG", MB_YESNO | MB_ICONQUESTION) == IDYES;
+    }
+    std::vector<std::wstring> hechos;
+    bool ok = exportarSVGEn(r, conFunciones, &hechos);
+    if (!ok) mensaje(hwnd_, L"Exportar SVG", L"No se pudo guardar alguno de los archivos.", true);
+    if (!hechos.empty())
+        ponerEstado(hechos.size() == 1 ? L"Diagrama guardado: " + nombreDeArchivo(hechos[0])
+                                       : L"Guardados " + std::to_wstring(hechos.size()) + L" diagramas SVG (principal y funciones)");
 }
 
 void Ventana::abrirManual() {
@@ -655,6 +727,10 @@ void Ventana::comando(int id) {
             else SendMessageW(objetivoEdicion(), WM_PASTE, 0, 0);
             break;
         case ID_EDITAR_TODO: SendMessageW(objetivoEdicion(), EM_SETSEL, 0, -1); break;
+        case ID_EDITAR_BUSCAR: buscador_.mostrar(false); break;
+        case ID_EDITAR_REEMPLAZAR: buscador_.mostrar(true); break;
+        case ID_EDITAR_SIGUIENTE: buscador_.siguiente(false); break;
+        case ID_EDITAR_ANTERIOR: buscador_.siguiente(true); break;
         case ID_EDITAR_AUTOCOMPLETAR:
             SetFocus(editor_.edicion());
             editor_.autocompletar();
