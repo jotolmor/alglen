@@ -1,11 +1,13 @@
 // Alglen UI - autoprueba de la interfaz (alglen.exe --autoprueba <archivo-resultado>)
 // Abre la ventana, simula acciones del usuario y escribe OK/FALLO en el archivo indicado.
 // Tambien guarda capturas de la ventana junto al archivo (<archivo>.<n>.png).
+
 #include <cstdio>
 #include <string>
 
 #include "archivos.h"
 #include "comun.h"
+#include <shlobj.h>
 #include "dibujo_diagrama.h"
 #include "ventana.h"
 
@@ -210,6 +212,41 @@ int ejecutarAutoprueba(const std::wstring& salida) {
         v.editor_.ponerTexto("");
         marca(v.abrirArchivo(tmp), "abrir lee el archivo");
         marca(v.editor_.texto() == codigo, "guardar y abrir conserva tildes y enie (UTF-8)");
+        DeleteFileW(tmp.c_str());
+    }
+
+    // 12b. arrastrar y soltar un .alg: sobre la ventana (WM_DROPFILES) y sobre el editor (EN_DROPFILES)
+    {
+        std::wstring tmp = salida + L".drop.alg";
+        marca(v.guardarEn(tmp), "soltar: preparar archivo");   // deja el editor limpio
+        auto crearDrop = [&](const std::wstring& ruta) {
+            size_t bytes = sizeof(DROPFILES) + (ruta.size() + 2) * sizeof(wchar_t);
+            HGLOBAL g = GlobalAlloc(GHND, bytes);
+            DROPFILES* df = reinterpret_cast<DROPFILES*>(GlobalLock(g));
+            df->pFiles = sizeof(DROPFILES);
+            df->fWide = TRUE;
+            memcpy(reinterpret_cast<char*>(df) + sizeof(DROPFILES), ruta.c_str(), ruta.size() * sizeof(wchar_t));
+            GlobalUnlock(g);
+            return g;
+        };
+        v.editor_.ponerTexto("");
+        v.editor_.marcarLimpio();
+        SendMessageW(v.hwnd_, WM_DROPFILES, (WPARAM)crearDrop(tmp), 0);
+        marca(v.editor_.texto().find("Mostrar") != std::string::npos, "soltar sobre la ventana abre el archivo");
+
+        v.editor_.ponerTexto("");
+        v.editor_.marcarLimpio();
+        HGLOBAL g2 = crearDrop(tmp);
+        ENDROPFILES nd = {};
+        nd.nmhdr.hwndFrom = v.editor_.edicion();
+        nd.nmhdr.idFrom = 1;
+        nd.nmhdr.code = EN_DROPFILES;
+        nd.hDrop = (HANDLE)g2;
+        LRESULT r = SendMessageW(v.editor_.hwnd(), WM_NOTIFY, 1, (LPARAM)&nd);
+        v.procesarMensajes(300);
+        marca(r == 1, "soltar sobre el editor: se gestiona (el control no inserta la ruta)");
+        marca(v.editor_.texto().find("Mostrar") != std::string::npos, "soltar sobre el editor abre el archivo");
+        GlobalFree(g2);
         DeleteFileW(tmp.c_str());
     }
 

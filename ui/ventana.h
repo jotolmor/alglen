@@ -59,6 +59,7 @@ private:
     // comandos
     void comando(int id);
     bool confirmarCambios();
+    void abrirSoltado(const std::wstring& ruta, unsigned cuantos);
     void nuevo();
     void abrir();
     bool guardar();

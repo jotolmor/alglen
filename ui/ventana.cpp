@@ -50,6 +50,7 @@ Ventana* Ventana::crear(int mostrar, const std::wstring& archivoInicial) {
     HWND h = CreateWindowExW(0, kClaseVentana, L"Alglen", WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN, x, y, ancho, alto, nullptr,
                              nullptr, instancia(), &v);
     if (!h) return nullptr;
+    DragAcceptFiles(h, TRUE);   // soltar un .alg sobre la ventana lo abre (WM_DROPFILES)
     if (!archivoInicial.empty()) v.abrirArchivo(archivoInicial);
     ShowWindow(h, mostrar);
     UpdateWindow(h);
@@ -396,6 +397,20 @@ LRESULT Ventana::msg(UINT m, WPARAM w, LPARAM l) {
             SetTimer(hwnd_, kTimerAnalisis, 400, nullptr);
             actualizarTitulo();
             return 0;
+        case WM_DROPFILES: {
+            HDROP d = (HDROP)w;
+            wchar_t ruta[MAX_PATH * 4];
+            UINT n = DragQueryFileW(d, 0xFFFFFFFF, nullptr, 0);
+            bool hay = n > 0 && DragQueryFileW(d, 0, ruta, (UINT)(sizeof ruta / sizeof ruta[0])) > 0;
+            DragFinish(d);
+            if (hay) abrirSoltado(ruta, n);
+            return 0;
+        }
+        case WM_APP_ABRIR: {
+            std::unique_ptr<std::wstring> ruta(reinterpret_cast<std::wstring*>(l));
+            if (ruta) abrirSoltado(*ruta, 1);
+            return 0;
+        }
         case WM_APP_POS: actualizarPosicion(); return 0;
         case WM_APP_ZOOM: {
             wchar_t t[48];
@@ -520,6 +535,13 @@ bool Ventana::abrirArchivo(const std::wstring& ruta) {
     ponerEstado(L"Abierto: " + nombreDeArchivo(ruta));
     actualizarPosicion();
     return true;
+}
+
+// Archivo soltado con el raton: abre el primero (pregunta si hay cambios sin guardar).
+void Ventana::abrirSoltado(const std::wstring& ruta, unsigned cuantos) {
+    if (!confirmarCambios()) return;
+    if (abrirArchivo(ruta) && cuantos > 1)
+        ponerEstado(L"Abierto: " + nombreDeArchivo(ruta) + L" (solo se abre un archivo a la vez)");
 }
 
 void Ventana::abrir() {

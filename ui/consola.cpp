@@ -1,5 +1,7 @@
 #include "consola.h"
 
+#include <richedit.h>
+#include <shellapi.h>
 #include <windowsx.h>
 
 namespace ui {
@@ -64,10 +66,23 @@ LRESULT Consola::msg(UINT m, WPARAM w, LPARAM l) {
             edit_ = CreateWindowExW(WS_EX_CLIENTEDGE, L"EDIT", L"", WS_CHILD | ES_AUTOHSCROLL, 0, 0, 10, 10, cont_,
                                     (HMENU)11, instancia(), nullptr);
             SetWindowSubclass(edit_, &Consola::subCampo, 1, (DWORD_PTR)this);
+            SendMessageW(rich_, EM_SETEVENTMASK, 0, ENM_DROPFILES);
+            DragAcceptFiles(rich_, TRUE);   // soltar un archivo sobre la consola tambien lo abre
             SendMessageW(etiqueta_, WM_SETFONT, (WPARAM)fuenteNegrita(), TRUE);
             aplicarFuente();
             aplicarTema();
             return 0;
+        case WM_NOTIFY: {
+            NMHDR* n = reinterpret_cast<NMHDR*>(l);
+            if (n->hwndFrom == rich_ && n->code == EN_DROPFILES) {
+                ENDROPFILES* d = reinterpret_cast<ENDROPFILES*>(l);
+                wchar_t ruta[MAX_PATH * 4];
+                if (DragQueryFileW((HDROP)d->hDrop, 0, ruta, (UINT)(sizeof ruta / sizeof ruta[0])) > 0)
+                    PostMessageW(GetParent(cont_), WM_APP_ABRIR, 0, (LPARAM) new std::wstring(ruta));
+                return 1;
+            }
+            return 0;
+        }
         case WM_SIZE: distribuir(); return 0;
         case WM_SETFOCUS: SetFocus(entradaVisible_ ? edit_ : rich_); return 0;
         case WM_PAINT: {

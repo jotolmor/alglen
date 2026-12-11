@@ -1,6 +1,7 @@
 #include "editor.h"
 
 #include <commctrl.h>
+#include <shellapi.h>
 #include <windowsx.h>
 
 #include <ole2.h>
@@ -86,7 +87,8 @@ LRESULT Editor::msgContenedor(UINT m, WPARAM w, LPARAM l) {
                                   ES_AUTOVSCROLL | ES_AUTOHSCROLL | ES_WANTRETURN | ES_NOHIDESEL,
                                   0, 0, 10, 10, cont_, (HMENU)(INT_PTR)1, instancia(), nullptr);
             if (!ed_) return -1;
-            SendMessageW(ed_, EM_SETEVENTMASK, 0, ENM_CHANGE | ENM_SELCHANGE | ENM_SCROLL);
+            SendMessageW(ed_, EM_SETEVENTMASK, 0, ENM_CHANGE | ENM_SELCHANGE | ENM_SCROLL | ENM_DROPFILES);
+            DragAcceptFiles(ed_, TRUE);   // el RichEdit avisa con EN_DROPFILES
             SendMessageW(ed_, EM_SETTARGETDEVICE, 0, 1);   // sin ajuste de linea
             SendMessageW(ed_, EM_SETUNDOLIMIT, 200, 0);
             SendMessageW(ed_, EM_EXLIMITTEXT, 0, 4 * 1024 * 1024);
@@ -118,6 +120,14 @@ LRESULT Editor::msgContenedor(UINT m, WPARAM w, LPARAM l) {
             return 0;
         case WM_NOTIFY: {
             NMHDR* n = reinterpret_cast<NMHDR*>(l);
+            if (n->hwndFrom == ed_ && n->code == EN_DROPFILES) {
+                // Se suelta un archivo sobre el editor: se abre (el primero), en lugar de ignorarlo.
+                ENDROPFILES* d = reinterpret_cast<ENDROPFILES*>(l);
+                wchar_t ruta[MAX_PATH * 4];
+                if (DragQueryFileW((HDROP)d->hDrop, 0, ruta, (UINT)(sizeof ruta / sizeof ruta[0])) > 0)
+                    PostMessageW(GetParent(cont_), WM_APP_ABRIR, 0, (LPARAM) new std::wstring(ruta));
+                return 1;   // ya lo gestionamos: que el control no inserte nada
+            }
             if (n->hwndFrom == ed_ && n->code == EN_SELCHANGE && !repintando_) {
                 InvalidateRect(gutter_, nullptr, FALSE);
                 PostMessageW(GetParent(cont_), WM_APP_POS, 0, 0);

@@ -239,7 +239,7 @@ blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid #e0a030;backgroun
 <ol>
 <li><strong>Doble clic en un archivo <code>.alg</code>.</strong> Se abre en Alglen (explicamos enseguida cómo se configura esto).</li>
 <li><strong>Menú Archivo &gt; Abrir</strong> (o <strong>Ctrl+O</strong>) dentro del programa, y eliges el archivo.</li>
-<li><strong>Arrastrar el archivo <code>.alg</code> encima del icono</strong> de <code>alglen.exe</code> (o del acceso directo del Escritorio). Ojo: esto funciona sobre el icono, no soltándolo dentro de una ventana de Alglen que ya está abierta.</li>
+<li><strong>Arrastrar el archivo <code>.alg</code></strong> encima del icono de <code>alglen.exe</code> (o del acceso directo del Escritorio), o directamente <strong>dentro de la ventana de Alglen</strong> si ya está abierta: la puedes soltar sobre el editor, el diagrama, la consola o cualquier otra zona. Si arrastras varios archivos a la vez, se abre solo el primero. Si tenías cambios sin guardar, Alglen te pregunta antes de reemplazarlos.</li>
 </ol>
 <p><strong>Para leer este manual dentro del programa</strong>, pulsa <strong>F1</strong> (o el menú <strong>Ayuda &gt; Manual</strong>). Se abre <code>manual.html</code> en tu navegador; Alglen lo busca en la carpeta <code>manual</code> que está junto a <code>alglen.exe</code>.</p>
 <h3 id="asociar-los-archivos-alg-doble-clic">Asociar los archivos .alg (doble clic)<a class="ancla" href="#asociar-los-archivos-alg-doble-clic" aria-label="Enlace a esta seccion">#</a></h3>
@@ -416,7 +416,6 @@ Segunda línea</code></pre>
 <ul>
 <li><strong>No hay buscar ni reemplazar</strong> texto en el editor.</li>
 <li><strong>No hay pestañas</strong>: cada ventana trabaja con un solo algoritmo. Para tener dos a la vez, abre el segundo desde el Explorador con doble clic (se abre en otra ventana de Alglen).</li>
-<li><strong>No se puede soltar un archivo <code>.alg</code> sobre una ventana ya abierta</strong> (sí sobre el icono del programa, ver capítulo 1).</li>
 <li><strong>Con F5 no se resalta la línea actual</strong>: durante una ejecución normal solo se actualiza la tabla de variables. La línea y la figura se resaltan con <strong>F10</strong> o cuando la ejecución está en pausa.</li>
 <li><strong>El diagrama no se puede editar</strong>, ni se pueden seleccionar figuras con el ratón (solo zoom y desplazamiento).</li>
 <li><strong>El tema oscuro</strong> no cambia el menú, la barra de botones ni la barra de título.</li>
@@ -2230,11 +2229,12 @@ Discos: 5 - movimientos: 31</code></pre>
 <li>Editor con números de línea, errores subrayados en rojo, sangría automática y autocompletado con <strong>Ctrl+Espacio</strong>.</li>
 <li>Diagrama de flujo que se dibuja solo mientras escribes, con zoom y arrastre, y que se puede guardar como PNG o SVG (capítulo 10).</li>
 <li>Ejecución normal (F5) y <strong>paso a paso</strong> (F10) con tabla de variables que marca lo que cambia (capítulo 11).</li>
+<li>Se puede abrir un archivo <code>.alg</code> arrastrándolo y soltándolo sobre la ventana de Alglen (capítulo 1).</li>
 <li>Exportación a <strong>C++ y Python</strong> (capítulo 12).</li>
 <li>Ventana de <strong>Frases disponibles</strong> con buscador, tema oscuro y manual integrado con <strong>F1</strong>.</li>
 </ul>
 <p><strong>Lo que todavía no tiene</strong></p>
-<p>Estas cosas no están en la versión 0.1 (capítulo 2, "Limitaciones conocidas"): buscar y reemplazar, varios archivos abiertos en pestañas, resaltado de la línea actual al ejecutar con F5 (solo con F10), un diagrama que se pueda editar con el ratón, exportar a SVG todos los diagramas de las funciones, y arrastrar un archivo sobre la ventana abierta.</p>
+<p>Estas cosas no están en la versión 0.1 (capítulo 2, "Limitaciones conocidas"): buscar y reemplazar, varios archivos abiertos en pestañas, resaltado de la línea actual al ejecutar con F5 (solo con F10), un diagrama que se pueda editar con el ratón, y exportar a SVG todos los diagramas de las funciones.</p>
 <hr>
 <h1 id="glosario">Glosario<a class="ancla" href="#glosario" aria-label="Enlace a esta seccion">#</a></h1>
 <p><strong>Acumulador.</strong> Variable que va guardando un total vuelta tras vuelta en un bucle (una suma, un producto...).</p>

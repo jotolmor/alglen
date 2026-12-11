@@ -67,7 +67,7 @@ Además, en el **Escritorio** hay un acceso directo llamado **Alglen**.
 
 1. **Doble clic en un archivo `.alg`.** Se abre en Alglen (explicamos enseguida cómo se configura esto).
 2. **Menú Archivo > Abrir** (o **Ctrl+O**) dentro del programa, y eliges el archivo.
-3. **Arrastrar el archivo `.alg` encima del icono** de `alglen.exe` (o del acceso directo del Escritorio). Ojo: esto funciona sobre el icono, no soltándolo dentro de una ventana de Alglen que ya está abierta.
+3. **Arrastrar el archivo `.alg`** encima del icono de `alglen.exe` (o del acceso directo del Escritorio), o directamente **dentro de la ventana de Alglen** si ya está abierta: la puedes soltar sobre el editor, el diagrama, la consola o cualquier otra zona. Si arrastras varios archivos a la vez, se abre solo el primero. Si tenías cambios sin guardar, Alglen te pregunta antes de reemplazarlos.
 
 **Para leer este manual dentro del programa**, pulsa **F1** (o el menú **Ayuda > Manual**). Se abre `manual.html` en tu navegador; Alglen lo busca en la carpeta `manual` que está junto a `alglen.exe`.
 
@@ -315,7 +315,6 @@ Para que no busques lo que no existe, estas son las cosas que Alglen **no** hace
 
 - **No hay buscar ni reemplazar** texto en el editor.
 - **No hay pestañas**: cada ventana trabaja con un solo algoritmo. Para tener dos a la vez, abre el segundo desde el Explorador con doble clic (se abre en otra ventana de Alglen).
-- **No se puede soltar un archivo `.alg` sobre una ventana ya abierta** (sí sobre el icono del programa, ver capítulo 1).
 - **Con F5 no se resalta la línea actual**: durante una ejecución normal solo se actualiza la tabla de variables. La línea y la figura se resaltan con **F10** o cuando la ejecución está en pausa.
 - **El diagrama no se puede editar**, ni se pueden seleccionar figuras con el ratón (solo zoom y desplazamiento).
 - **El tema oscuro** no cambia el menú, la barra de botones ni la barra de título.
@@ -3072,12 +3071,13 @@ Esta es la primera versión pública de Alglen. Esto es lo que incluye, para que
 - Editor con números de línea, errores subrayados en rojo, sangría automática y autocompletado con **Ctrl+Espacio**.
 - Diagrama de flujo que se dibuja solo mientras escribes, con zoom y arrastre, y que se puede guardar como PNG o SVG (capítulo 10).
 - Ejecución normal (F5) y **paso a paso** (F10) con tabla de variables que marca lo que cambia (capítulo 11).
+- Se puede abrir un archivo `.alg` arrastrándolo y soltándolo sobre la ventana de Alglen (capítulo 1).
 - Exportación a **C++ y Python** (capítulo 12).
 - Ventana de **Frases disponibles** con buscador, tema oscuro y manual integrado con **F1**.
 
 **Lo que todavía no tiene**
 
-Estas cosas no están en la versión 0.1 (capítulo 2, "Limitaciones conocidas"): buscar y reemplazar, varios archivos abiertos en pestañas, resaltado de la línea actual al ejecutar con F5 (solo con F10), un diagrama que se pueda editar con el ratón, exportar a SVG todos los diagramas de las funciones, y arrastrar un archivo sobre la ventana abierta.
+Estas cosas no están en la versión 0.1 (capítulo 2, "Limitaciones conocidas"): buscar y reemplazar, varios archivos abiertos en pestañas, resaltado de la línea actual al ejecutar con F5 (solo con F10), un diagrama que se pueda editar con el ratón, y exportar a SVG todos los diagramas de las funciones.
 
 ---
 
