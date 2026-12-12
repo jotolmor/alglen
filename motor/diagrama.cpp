@@ -520,6 +520,8 @@ Bloque nodo(const Nodo& n) {
             return simple(T::Proceso, "Agregar " + ex(n, 0) + " a " + n.nombre, n.linea);
         case Nodo::Clase::QuitarLista:
             return simple(T::Proceso, "Quitar elemento " + ex(n, 0) + " de " + n.nombre, n.linea);
+        case Nodo::Clase::InvertirLista:
+            return simple(T::Proceso, "Invertir la lista " + n.nombre, n.linea);
         case Nodo::Clase::Llamar:
             return simple(T::Subproceso, textoLlamada(n), n.linea);
         case Nodo::Clase::Devolver:
@@ -693,6 +695,18 @@ std::string diagramaASVG(const Diagrama& d) {
         for (size_t i = 0; i < f.puntos.size(); ++i)
             s += (i ? " " : "") + n1(f.puntos[i].first) + "," + n1(f.puntos[i].second);
         s += "\"/>\n";
+        {   // flecha de salida: punta pequena justo al salir de la figura de origen
+            const Pt a0 = f.puntos[0], b0 = f.puntos[1];
+            double sx = b0.first - a0.first, sy = b0.second - a0.second, sl = std::sqrt(sx * sx + sy * sy);
+            if (sl >= 26) {
+                double vx = sx / sl, vy = sy / sl;
+                double dd = f.etiqueta.empty() ? std::min(14.0, sl * 0.4) : std::min(30.0, sl * 0.6);
+                double cx = a0.first + vx * dd, cy = a0.second + vy * dd;
+                s += "<path fill=\"#374151\" d=\"M" + n1(cx) + "," + n1(cy) + " L" + n1(cx - vx * 8 - vy * 3.8) + "," +
+                     n1(cy - vy * 8 + vx * 3.8) + " L" + n1(cx - vx * 8 + vy * 3.8) + "," + n1(cy - vy * 8 - vx * 3.8) +
+                     " z\"/>\n";
+            }
+        }
         if (!f.etiqueta.empty()) {
             const Pt a = f.puntos[0], b = f.puntos[1];
             double lx, ly;

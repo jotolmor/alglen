@@ -205,6 +205,8 @@ blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid #e0a030;backgroun
 </ul></details></li>
 <li class="cap"><details><summary><a href="#apendice-f-novedades-de-la-version-0-6">Apéndice F. Novedades de la versión 0.6</a></summary><ul class="sub">
 </ul></details></li>
+<li class="cap"><details><summary><a href="#apendice-g-novedades-de-la-version-0-7">Apéndice G. Novedades de la versión 0.7</a></summary><ul class="sub">
+</ul></details></li>
 <li class="cap"><details><summary><a href="#glosario">Glosario</a></summary><ul class="sub">
 </ul></details></li>
 </ul>
@@ -2033,6 +2035,8 @@ if __name__ == "__main__":
 <tr><td><code>borrar el elemento {indice} de {variable}</code></td><td>Igual que Quitar.</td><td><code>Borrar el elemento 1 de notas</code></td></tr>
 <tr><td><code>quitar el último elemento de {variable}</code></td><td>Quita el último elemento de la lista.</td><td><code>Quitar el último elemento de notas</code></td></tr>
 <tr><td><code>quitar el primer elemento de {variable}</code></td><td>Quita el primer elemento de la lista.</td><td><code>Quitar el primer elemento de notas</code></td></tr>
+<tr><td><code>invertir la lista {variable}</code></td><td>Invierte el orden de los elementos de la lista (el último pasa a ser el primero).</td><td><code>Invertir la lista notas</code></td></tr>
+<tr><td><code>invertir el orden de la lista {variable}</code></td><td>Igual que Invertir la lista.</td><td><code>Invertir el orden de la lista notas</code></td></tr>
 <tr><td><code>poner en el elemento {indice} de {variable} el valor {valor}</code></td><td>Cambia el valor de un elemento de la lista.</td><td><code>Poner en el elemento 2 de notas el valor 8</code></td></tr>
 <tr><td><code>cambiar el elemento {indice} de {variable} por {valor}</code></td><td>Igual que la anterior.</td><td><code>Cambiar el elemento 1 de notas por 9</code></td></tr>
 <tr><td><code>asignar al elemento {indice} de {variable} el valor {valor}</code></td><td>Igual que la anterior.</td><td><code>Asignar al elemento 1 de notas el valor 4</code></td></tr>
@@ -2610,6 +2614,14 @@ Discos: 5 - movimientos: 31</code></pre>
 <li><strong>Por dentro.</strong> Módulos nuevos <code>tema_win</code>, <code>tema_menu</code> y <code>tema_cuadro</code> en la interfaz; la autoprueba comprueba colores de píxeles clave, el contraste del texto, el cambio claro-oscuro-claro y los cuadros propios (unas 480 comprobaciones en total) y guarda capturas de todo.</li>
 </ul>
 <p><strong>Lo que sigue sin tener.</strong> Los cuadros Abrir y Guardar como del sistema siguen claros (Windows no permite pintarlos), y el menú contextual nativo del editor depende de la versión de Windows. Con el tema claro, los avisos siguen siendo los cuadros del sistema.</p>
+<hr>
+<h1 id="apendice-g-novedades-de-la-version-0-7">Apéndice G. Novedades de la versión 0.7<a class="ancla" href="#apendice-g-novedades-de-la-version-0-7" aria-label="Enlace a esta seccion">#</a></h1>
+<p><strong>Versión 0.7: invertir listas, flechas de entrada y salida y un Ctrl+Espacio más útil.</strong></p>
+<ul>
+<li><strong>Invertir una lista.</strong> Nueva frase en el capítulo de listas: <code>Invertir la lista notas</code> (también <code>Invertir el orden de la lista notas</code> o simplemente <code>Invertir notas</code>). El último elemento pasa a ser el primero, y así sucesivamente. Una lista de un solo elemento o vacía se queda igual. En el diagrama sale como un rectángulo <code>Invertir la lista notas</code>, y al exportar a C++ y a Python se convierte en <code>std::reverse</code> y <code>.reverse()</code>.</li>
+<li><strong>Flechas de entrada y salida.</strong> Cada conexión del diagrama lleva ahora la punta de <strong>entrada</strong> en la figura de destino y una punta pequeña de <strong>salida</strong> justo al salir de la figura de origen (también en PNG y SVG). En los tramos muy cortos solo se dibuja la de entrada.</li>
+<li><strong>Ctrl+Espacio.</strong> Si lo que has escrito no coincide con el principio de ninguna frase, la ayuda busca por <strong>palabras sueltas</strong> (por ejemplo <code>lista invertir</code>). Si tampoco hay coincidencias, muestra <strong>todas</strong> las frases en lugar de solo pitar.</li>
+</ul>
 <hr>
 <h1 id="glosario">Glosario<a class="ancla" href="#glosario" aria-label="Enlace a esta seccion">#</a></h1>
 <p><strong>Acumulador.</strong> Variable que va guardando un total vuelta tras vuelta en un bucle (una suma, un producto...).</p>

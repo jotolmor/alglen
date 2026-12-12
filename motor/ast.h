@@ -15,6 +15,7 @@
 //  CrearLista    nombre=lista; exprs=elementos iniciales (puede estar vacio)
 //  AgregarLista  nombre=lista; exprs[0]=valor
 //  QuitarLista   nombre=lista; exprs[0]=indice (1-based)
+//  InvertirLista nombre=lista (invierte el orden de sus elementos)
 //  DefinirFuncion nombre; params; cuerpo   (el parser la guarda en Programa::funciones
 //                y NO la deja en instrucciones)
 //  Llamar        nombre=funcion; exprs=argumentos; destino=variable que recibe el
@@ -52,7 +53,7 @@ struct Nodo {
     enum class Clase {
         Leer, Escribir, Asignar, AsignarElemento, Si, Mientras, RepetirVeces, Para,
         RepetirHasta, Segun, CrearLista, AgregarLista, QuitarLista, DefinirFuncion,
-        Llamar, Devolver, Detener
+        Llamar, Devolver, Detener, InvertirLista
     };
     struct Caso {
         ExprPtr valor;

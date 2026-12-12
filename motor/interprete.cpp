@@ -765,6 +765,12 @@ struct Interprete::Impl {
                 lst.lista.erase(lst.lista.begin() + static_cast<long>(pos));
                 break;
             }
+            case Nodo::Clase::InvertirLista: {
+                Valor& lst = listaVar(n.nombre, f);
+                avanzar(fi);
+                std::reverse(lst.lista.begin(), lst.lista.end());
+                break;
+            }
             case Nodo::Clase::DefinirFuncion:
                 avanzar(fi);
                 break;

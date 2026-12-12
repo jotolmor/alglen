@@ -636,6 +636,9 @@ private:
                 quiero(a, X(n, 0), T::Num);
                 setVar(a, n.nombre, T::LUnk);
                 break;
+            case Clase::InvertirLista:
+                setVar(a, n.nombre, T::LUnk);
+                break;
             case Clase::DefinirFuncion: break;
             case Clase::Llamar: {
                 std::vector<T> ts;
@@ -672,7 +675,7 @@ void asignadas(const std::vector<Nodo>& b, std::set<std::string>& s) {
     for (const Nodo& n : b) {
         switch (n.clase) {
             case Clase::Leer: case Clase::Asignar: case Clase::AsignarElemento: case Clase::CrearLista:
-            case Clase::AgregarLista: case Clase::QuitarLista: case Clase::Para:
+            case Clase::AgregarLista: case Clase::QuitarLista: case Clase::InvertirLista: case Clase::Para:
                 s.insert(n.nombre);
                 break;
             case Clase::Llamar:
@@ -898,6 +901,7 @@ struct Val {
         en(i);
         l.erase(l.begin() + static_cast<long>(i - 1));
     }
+    void invertir() { std::reverse(l.begin(), l.end()); }
 };
 inline Val operator+(const Val& a, const Val& b) {
     if (a.tipo == Val::Texto || b.tipo == Val::Texto) return Val(a.str() + b.str());
@@ -1089,6 +1093,7 @@ private:
         si("std::tolower", "cctype");
         si("std::mt19937", "random");
         si("std::swap", "utility");
+        si("std::reverse", "algorithm");
         si("std::out_of_range", "stdexcept");
         si("std::runtime_error", "stdexcept");
         si("std::exception", "exception");
@@ -1564,6 +1569,12 @@ private:
                 lanza_ = true;
                 if (esLista(t)) { uso("quitar"); s.l(ind, "al_quitar(" + idv(cx, n.nombre) + ", " + aNum(i).c + ");"); }
                 else { uso("val"); s.l(ind, idv(cx, n.nombre) + ".quitar(" + aNum(i).c + ");"); }
+                break;
+            }
+            case Clase::InvertirLista: {
+                T t = cx.amb->var.at(n.nombre);
+                if (esLista(t)) s.l(ind, "std::reverse(" + idv(cx, n.nombre) + ".begin(), " + idv(cx, n.nombre) + ".end());");
+                else { uso("val"); s.l(ind, idv(cx, n.nombre) + ".invertir();"); }
                 break;
             }
             case Clase::Llamar: {
@@ -2212,6 +2223,9 @@ private:
                 s.l(ind, "del " + cx.namer.id(n.nombre) + "[" + indice(i) + "]");
                 break;
             }
+            case Clase::InvertirLista:
+                s.l(ind, cx.namer.id(n.nombre) + ".reverse()");
+                break;
             case Clase::Llamar: {
                 Expr e;
                 e.op = Op::Llamada;

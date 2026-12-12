@@ -2637,6 +2637,8 @@ La tabla de abajo tiene las **153 frases** (plantillas) que Alglen trae de serie
 | `borrar el elemento {indice} de {variable}` | Igual que Quitar. | `Borrar el elemento 1 de notas` |
 | `quitar el último elemento de {variable}` | Quita el último elemento de la lista. | `Quitar el último elemento de notas` |
 | `quitar el primer elemento de {variable}` | Quita el primer elemento de la lista. | `Quitar el primer elemento de notas` |
+| `invertir la lista {variable}` | Invierte el orden de los elementos de la lista (el último pasa a ser el primero). | `Invertir la lista notas` |
+| `invertir el orden de la lista {variable}` | Igual que Invertir la lista. | `Invertir el orden de la lista notas` |
 | `poner en el elemento {indice} de {variable} el valor {valor}` | Cambia el valor de un elemento de la lista. | `Poner en el elemento 2 de notas el valor 8` |
 | `cambiar el elemento {indice} de {variable} por {valor}` | Igual que la anterior. | `Cambiar el elemento 1 de notas por 9` |
 | `asignar al elemento {indice} de {variable} el valor {valor}` | Igual que la anterior. | `Asignar al elemento 1 de notas el valor 4` |
@@ -3564,6 +3566,16 @@ clic derecho sobre el rombo del `Mientras` > **Insertar dentro > Decisiones** ab
 - **Por dentro.** Módulos nuevos `tema_win`, `tema_menu` y `tema_cuadro` en la interfaz; la autoprueba comprueba colores de píxeles clave, el contraste del texto, el cambio claro-oscuro-claro y los cuadros propios (unas 480 comprobaciones en total) y guarda capturas de todo.
 
 **Lo que sigue sin tener.** Los cuadros Abrir y Guardar como del sistema siguen claros (Windows no permite pintarlos), y el menú contextual nativo del editor depende de la versión de Windows. Con el tema claro, los avisos siguen siendo los cuadros del sistema.
+
+---
+
+# Apéndice G. Novedades de la versión 0.7
+
+**Versión 0.7: invertir listas, flechas de entrada y salida y un Ctrl+Espacio más útil.**
+
+- **Invertir una lista.** Nueva frase en el capítulo de listas: `Invertir la lista notas` (también `Invertir el orden de la lista notas` o simplemente `Invertir notas`). El último elemento pasa a ser el primero, y así sucesivamente. Una lista de un solo elemento o vacía se queda igual. En el diagrama sale como un rectángulo `Invertir la lista notas`, y al exportar a C++ y a Python se convierte en `std::reverse` y `.reverse()`.
+- **Flechas de entrada y salida.** Cada conexión del diagrama lleva ahora la punta de **entrada** en la figura de destino y una punta pequeña de **salida** justo al salir de la figura de origen (también en PNG y SVG). En los tramos muy cortos solo se dibuja la de entrada.
+- **Ctrl+Espacio.** Si lo que has escrito no coincide con el principio de ninguna frase, la ayuda busca por **palabras sueltas** (por ejemplo `lista invertir`). Si tampoco hay coincidencias, muestra **todas** las frases en lugar de solo pitar.
 
 ---
 

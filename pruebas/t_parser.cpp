@@ -56,7 +56,7 @@ std::string vx(const ExprPtr& e) {
 const char* nombreClase(Nodo::Clase c) {
     static const char* n[] = {"Leer", "Escribir", "Asignar", "AsignarElemento", "Si", "Mientras", "RepetirVeces",
                               "Para", "RepetirHasta", "Segun", "CrearLista", "AgregarLista", "QuitarLista",
-                              "DefinirFuncion", "Llamar", "Devolver", "Detener"};
+                              "DefinirFuncion", "Llamar", "Devolver", "Detener", "InvertirLista"};
     return n[static_cast<int>(c)];
 }
 
@@ -606,6 +606,9 @@ PRUEBA("parser: listas") {
     ESPERAR_IGUAL(d1("Agregar 5 a notas."), std::string("AgregarLista notas [5]"));
     ESPERAR_IGUAL(d1("Añadir x + 1 a la lista notas"), std::string("AgregarLista notas [(+ x 1)]"));
     ESPERAR_IGUAL(d1("Agregar 5 al final de la lista notas"), std::string("AgregarLista notas [5]"));
+    ESPERAR_IGUAL(d1("Invertir la lista notas"), std::string("InvertirLista notas"));
+    ESPERAR_IGUAL(d1("Invertir el orden de la lista notas."), std::string("InvertirLista notas"));
+    ESPERAR_IGUAL(d1("invertir notas"), std::string("InvertirLista notas"));
     ESPERAR_IGUAL(d1("Quitar el elemento 2 de notas."), std::string("QuitarLista notas [2]"));
     ESPERAR_IGUAL(d1("Eliminar el elemento i + 1 de la lista notas"), std::string("QuitarLista notas [(+ i 1)]"));
     ESPERAR_IGUAL(d1("Quitar el último elemento de notas"), std::string("QuitarLista notas [len(notas)]"));

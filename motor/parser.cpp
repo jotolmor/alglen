@@ -95,7 +95,7 @@ bool esVerboFrase(const std::string& k) {
                           "modificar", "actualizar", "si", "sino", "segun", "repetir", "hacer",
                           "mientras", "para", "hasta", "terminar", "detener", "parar", "finalizar",
                           "crear", "declarar", "agregar", "anadir", "insertar", "quitar", "eliminar",
-                          "borrar", "remover", "definir", "devolver", "retornar", "regresar", "llamar",
+                          "borrar", "remover", "invertir", "revertir", "definir", "devolver", "retornar", "regresar", "llamar",
                           "invocar", "ejecutar", "salir"});
 }
 
@@ -1082,6 +1082,29 @@ private:
         out.push_back(std::move(n));
     }
 
+    // Invertir la lista notas / Invertir el orden de la lista notas / Invertir notas
+    void hInvertir(std::vector<Nodo>& out) {
+        ++p_;
+        while ((pal("el") || pal("la")) && restantes() > 1) ++p_;
+        if (pal("orden") && restantes() > 1) {
+            ++p_;
+            if (pal("de") || pal("del")) ++p_;
+            while ((pal("la") || pal("el") || pal("los") || pal("las")) && restantes() > 1) ++p_;
+            if (pal("elementos") && restantes() > 1) {
+                ++p_;
+                if (pal("de") || pal("del")) ++p_;
+                while ((pal("la") || pal("el")) && restantes() > 1) ++p_;
+            }
+        }
+        if (pal("lista") && restantes() > 1 && esPal(1) && !finOperando(tk(1)->clave)) ++p_;
+        if (!esPal()) falla("Falta el nombre de la lista. Ejemplo: Invertir la lista notas");
+        Nodo n = nodo(Clase::InvertirLista);
+        n.nombre = nombreVar(*tk());
+        ++p_;
+        finalizar();
+        out.push_back(std::move(n));
+    }
+
     // ----------------------------------------------------------------------- funciones
     void hLlamar(std::vector<Nodo>& out) {
         ++p_;
@@ -1664,6 +1687,7 @@ private:
         }
         if (k == "agregar" || k == "anadir" || k == "insertar" || k == "meter") { hAgregar(out); return; }
         if (k == "quitar" || k == "eliminar" || k == "borrar" || k == "remover") { hQuitar(out); return; }
+        if (k == "invertir" || k == "revertir") { hInvertir(out); return; }
         if (k == "devolver" || k == "retornar" || k == "regresar") { hDevolver(out); return; }
         if (k == "llamar" || k == "invocar" || k == "ejecutar") { hLlamar(out); return; }
 

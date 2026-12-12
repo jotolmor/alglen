@@ -258,6 +258,21 @@ PRUEBA("interprete: listas (crear, agregar, quitar, elemento, asignar elemento, 
     ESPERAR_IGUAL(c.es.salida[3], std::string("169"));
 }
 
+PRUEBA("interprete: invertir lista (varios elementos, uno solo y vacia)") {
+    auto inv = [](int l, const std::string& v) { Nodo n = nodo(Clase::InvertirLista, l); n.nombre = v; return n; };
+    Corrida c(prog({
+        crearLista(1, "L", {num(1), num(2), num(3)}), inv(2, "L"), escribir(3, {var("L")}),
+        crearLista(4, "U", {num(7)}), inv(5, "U"), escribir(6, {var("U")}),
+        crearLista(7, "V", {}), inv(8, "V"), escribir(9, {var("V")}),
+    }));
+    ESPERAR(!c.in->huboError());
+    ESPERAR_IGUAL(c.es.salida[0], std::string("[3, 2, 1]"));
+    ESPERAR_IGUAL(c.es.salida[1], std::string("[7]"));
+    ESPERAR_IGUAL(c.es.salida[2], std::string("[]"));
+    Corrida e(prog({crearLista(1, "L", {}), inv(2, "X")}));
+    ESPERAR(e.in->huboError());
+}
+
 PRUEBA("interprete: factorial(5)=120 recursivo (llamada dentro de expresion)") {
     Programa p;
     funcion(p, "factorial", {"n"}, {

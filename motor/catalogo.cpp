@@ -179,6 +179,8 @@ std::vector<Plantilla> construir() {
     a("borrar_elemento", "borrar el elemento {indice} de {variable}", LI, "Igual que Quitar.", "Borrar el elemento 1 de notas");
     a("quitar_ultimo", "quitar el último elemento de {variable}", LI, "Quita el último elemento de la lista.", "Quitar el último elemento de notas");
     a("quitar_primero", "quitar el primer elemento de {variable}", LI, "Quita el primer elemento de la lista.", "Quitar el primer elemento de notas");
+    a("invertir_lista", "invertir la lista {variable}", LI, "Invierte el orden de los elementos de la lista (el último pasa a ser el primero).", "Invertir la lista notas");
+    a("invertir_orden", "invertir el orden de la lista {variable}", LI, "Igual que Invertir la lista.", "Invertir el orden de la lista notas");
     a("poner_elemento", "poner en el elemento {indice} de {variable} el valor {valor}", LI, "Cambia el valor de un elemento de la lista.",
       "Poner en el elemento 2 de notas el valor 8");
     a("cambiar_elemento", "cambiar el elemento {indice} de {variable} por {valor}", LI, "Igual que la anterior.", "Cambiar el elemento 1 de notas por 9");

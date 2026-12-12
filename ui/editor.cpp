@@ -679,6 +679,10 @@ LRESULT Editor::msgEdicion(HWND h, UINT m, WPARAM w, LPARAM l) {
     switch (m) {
         case WM_KEYDOWN:
             if (popupVisible() && teclaPopup(w)) return 0;
+            if (w == VK_SPACE && (GetKeyState(VK_CONTROL) & 0x8000) && !(GetKeyState(VK_MENU) & 0x8000)) {
+                autocompletar();   // Ctrl+Espacio (tambien si el acelerador no llega)
+                return 0;
+            }
             if (w == VK_TAB && (GetKeyState(VK_SHIFT) & 0x8000)) {
                 // quitar sangria de la(s) linea(s) seleccionada(s)
                 CHARRANGE sel;

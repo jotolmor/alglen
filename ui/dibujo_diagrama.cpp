@@ -119,6 +119,18 @@ static void dibujarFlecha(Graphics& g, const Flecha& fl, const Paleta& p, const 
     PointF tri[3] = {b, PointF((REAL)(b.X - ux * 10 - uy * 4.5), (REAL)(b.Y - uy * 10 + ux * 4.5)),
                      PointF((REAL)(b.X - ux * 10 + uy * 4.5), (REAL)(b.Y - uy * 10 - ux * 4.5))};
     g.FillPolygon(&punta, tri, 3);
+    {   // flecha de SALIDA: punta pequena justo al salir de la figura de origen
+        PointF s0 = pts[0], s1 = pts[1];
+        double sx = s1.X - s0.X, sy = s1.Y - s0.Y, sl = std::sqrt(sx * sx + sy * sy);
+        if (sl >= 26) {
+            double vx = sx / sl, vy = sy / sl;
+            double d = fl.etiqueta.empty() ? std::min(14.0, sl * 0.4) : std::min(30.0, sl * 0.6);
+            PointF c((REAL)(s0.X + vx * d), (REAL)(s0.Y + vy * d));
+            PointF tri2[3] = {c, PointF((REAL)(c.X - vx * 8 - vy * 3.8), (REAL)(c.Y - vy * 8 + vx * 3.8)),
+                              PointF((REAL)(c.X - vx * 8 + vy * 3.8), (REAL)(c.Y - vy * 8 - vx * 3.8))};
+            g.FillPolygon(&punta, tri2, 3);
+        }
+    }
     if (!fl.etiqueta.empty()) {
         PointF p0 = pts[0], p1 = pts[1];
         double ex = p1.X - p0.X, ey = p1.Y - p0.Y, el = std::sqrt(ex * ex + ey * ey);

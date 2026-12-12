@@ -56,9 +56,27 @@ void Editor::abrirPopup(bool forzar) {
     if (insertar.empty() && !np.empty())
         for (const auto& p : cat)
             if (normalizar(aAncha(p.ejemplo)).find(np) != std::wstring::npos) agregar(p);
+    if (insertar.empty() && !np.empty()) {
+        // busqueda por palabras sueltas: todas deben aparecer en la frase o su descripcion
+        std::vector<std::wstring> palabras;
+        for (size_t i = 0; i < np.size();) {
+            size_t j = np.find(L' ', i);
+            if (j == std::wstring::npos) j = np.size();
+            if (j > i) palabras.push_back(np.substr(i, j - i));
+            i = j + 1;
+        }
+        for (const auto& p : cat) {
+            std::wstring todo = normalizar(aAncha(p.ejemplo) + L" " + aAncha(p.descripcion));
+            bool ok = !palabras.empty();
+            for (const auto& w : palabras)
+                if (todo.find(w) == std::wstring::npos) { ok = false; break; }
+            if (ok) agregar(p);
+        }
+    }
+    if (insertar.empty() && forzar)   // Ctrl+Espacio sin coincidencias: ensena todas las frases
+        for (const auto& p : cat) agregar(p);
     if (insertar.empty()) {
         cerrarPopup();
-        if (forzar) MessageBeep(MB_ICONASTERISK);
         return;
     }
     itemsInsertar_ = insertar;
