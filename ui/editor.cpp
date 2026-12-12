@@ -213,7 +213,7 @@ std::wstring Editor::textoAncho() const {
 
 std::string Editor::texto() const { return aUtf8(saltosAMotor(textoAncho())); }
 
-void Editor::ponerTexto(const std::string& utf8) {
+void Editor::ponerTexto(const std::string& utf8, bool colorear) {
     std::wstring t = saltosARichEdit(aAncha(utf8));
     if (!t.empty() && t[0] == 0xFEFF) t.erase(0, 1);   // BOM
     cargando_ = true;
@@ -226,7 +226,8 @@ void Editor::ponerTexto(const std::string& utf8) {
     sucio_ = false;
     errores_.clear();
     lineaEjec_ = 0;
-    repintar();
+    colorPendiente_ = !colorear;
+    if (colorear) repintar();
     distribuir();
     SendMessageW(ed_, EM_SCROLLCARET, 0, 0);
     PostMessageW(GetParent(cont_), WM_APP_POS, (WPARAM)cont_, 0);
@@ -262,6 +263,25 @@ void Editor::irALinea(int linea) {
     CHARRANGE r = {ini, ini + len};
     SendMessageW(ed_, EM_EXSETSEL, 0, (LPARAM)&r);
     SendMessageW(ed_, EM_SCROLLCARET, 0, 0);
+}
+
+void Editor::ponerCursor(int linea, int columna) {
+    int total = (int)SendMessageW(ed_, EM_GETLINECOUNT, 0, 0);
+    linea = std::max(1, std::min(linea, total));
+    int ini = (int)SendMessageW(ed_, EM_LINEINDEX, linea - 1, 0);
+    int len = (int)SendMessageW(ed_, EM_LINELENGTH, ini, 0);
+    int pos = ini + std::max(0, std::min(columna - 1, len));
+    CHARRANGE r = {pos, pos};
+    SendMessageW(ed_, EM_EXSETSEL, 0, (LPARAM)&r);
+}
+
+int Editor::primeraLineaVisible() const { return (int)SendMessageW(ed_, EM_GETFIRSTVISIBLELINE, 0, 0); }
+
+void Editor::ponerPrimeraLinea(int indice) {
+    int total = (int)SendMessageW(ed_, EM_GETLINECOUNT, 0, 0);
+    indice = std::max(0, std::min(indice, total - 1));
+    SendMessageW(ed_, EM_LINESCROLL, 0, indice - primeraLineaVisible());
+    InvalidateRect(gutter_, nullptr, FALSE);
 }
 
 void Editor::insertarTexto(const std::wstring& t) {
@@ -305,6 +325,7 @@ void Editor::formato(int ini, int fin, DWORD mascara, DWORD efectos, COLORREF co
 void Editor::repintar() {
     if (!ed_ || repintando_) return;
     repintando_ = true;
+    colorPendiente_ = false;
     const Tema& t = tema();
     std::wstring texto = textoAncho();
 
@@ -330,8 +351,10 @@ void Editor::repintar() {
         if (fin > rg.first) formato(rg.first, fin, CFM_BACKCOLOR, 0, 0, t.lineaEjec);
     }
     // 3) colores de sintaxis
+    // Los textos muy grandes (> ~48.000 caracteres) no se colorean por sintaxis: cada tramo cuesta ~1 ms en el RichEdit y el
+    // coloreado completo de un archivo de 1 MB tardaba mas de un minuto.
     std::vector<Tramo> tramos;
-    tokenizar(texto, tramos);
+    if (n <= 48000) tokenizar(texto, tramos);
     for (const Tramo& tr : tramos) {
         COLORREF c = t.texto;
         DWORD efectos = 0;

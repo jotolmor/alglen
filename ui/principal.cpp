@@ -61,8 +61,19 @@ int WINAPI wWinMain(HINSTANCE hInst, HINSTANCE, PWSTR, int mostrar) {
         codigo = 0;   // los abrio la ventana que ya estaba abierta
     } else if (!autoprueba.empty()) {
         codigo = ui::ejecutarAutoprueba(autoprueba);
-    } else if (ui::Ventana* v = ui::Ventana::crear(mostrar, archivos)) {
-        codigo = v->bucle();
+    } else {
+        // v0.5: solo la primera ventana abierta (la principal) restaura y guarda la sesion; las demas arrancan limpias y no la tocan.
+        HANDLE principal = CreateMutexW(nullptr, FALSE, L"Local\\AlglenInstanciaPrincipal");
+        bool esPrincipal = principal != nullptr && GetLastError() != ERROR_ALREADY_EXISTS;
+        if (principal && !esPrincipal) {
+            CloseHandle(principal);   // no la retenemos: si la principal se cierra, la siguiente ventana nueva pasa a serlo
+            principal = nullptr;
+        }
+        ui::OpcionesSesion ses;
+        ses.activa = true;
+        ses.principal = esPrincipal;
+        if (ui::Ventana* v = ui::Ventana::crear(mostrar, archivos, &ses)) codigo = v->bucle();
+        if (principal) CloseHandle(principal);
     }
 
     Gdiplus::GdiplusShutdown(gdiToken);

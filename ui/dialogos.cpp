@@ -88,7 +88,7 @@ bool copiarAlPortapapeles(HWND dueno, const std::wstring& texto) {
 
 void mostrarAcercaDe(HWND padre) {
     mensaje(padre, L"Acerca de Alglen",
-            L"Alglen 0.4\n\nIDE para escribir algoritmos en espa\u00f1ol natural, ejecutarlos paso a paso, ver su diagrama de "
+            L"Alglen 0.5\n\nIDE para escribir algoritmos en espa\u00f1ol natural, ejecutarlos paso a paso, ver su diagrama de "
             L"flujo y exportarlos a C++ y Python.\n\nPresiona F1 para abrir el manual.\n\nHecho con C++17, Win32 y GDI+.");
 }
 

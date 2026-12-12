@@ -23,7 +23,7 @@ static const wchar_t* kTextoInicial =
 
 // ---------------------------------------------------------------- arranque
 
-Ventana* Ventana::crear(int mostrar, const std::vector<std::wstring>& archivosIniciales) {
+Ventana* Ventana::crear(int mostrar, const std::vector<std::wstring>& archivosIniciales, const OpcionesSesion* sesion) {
     static Ventana v;   // vive hasta el final del proceso
     WNDCLASSEXW wc = {};
     wc.cbSize = sizeof wc;
@@ -53,10 +53,28 @@ Ventana* Ventana::crear(int mostrar, const std::vector<std::wstring>& archivosIn
                              nullptr, instancia(), &v);
     if (!h) return nullptr;
     DragAcceptFiles(h, TRUE);   // soltar un .alg sobre la ventana lo abre (WM_DROPFILES)
+    // v0.5: primero se restauran las pestanas de la sesion anterior (solo la ventana principal y con "recordar" activo);
+    // despues se abren los archivos de la linea de comandos, que se anaden y quedan activos.
+    if (sesion) {
+        v.configurarSesion(*sesion);
+        v.restaurarSesion();
+    }
     for (const auto& a : archivosIniciales)
         if (!a.empty()) v.abrirEnPestana(a, false);
-    ShowWindow(h, mostrar);
+    v.avisarFaltantes();
+    const EstadoSesion& ss = v.sesionLeida();
+    RECT guardado = {ss.x, ss.y, ss.x + ss.ancho, ss.y + ss.alto};
+    if (ss.tieneVentana && ss.ancho >= esc(640) && ss.alto >= esc(420) && MonitorFromRect(&guardado, MONITOR_DEFAULTTONULL)) {
+        WINDOWPLACEMENT wp = {};
+        wp.length = sizeof wp;
+        wp.rcNormalPosition = guardado;
+        wp.showCmd = (ss.maximizada && (mostrar == SW_SHOWNORMAL || mostrar == SW_SHOWDEFAULT || mostrar == SW_SHOW)) ? SW_SHOWMAXIMIZED : mostrar;
+        SetWindowPlacement(h, &wp);
+    } else {
+        ShowWindow(h, mostrar);
+    }
     UpdateWindow(h);
+    v.marcarSesion();
     return &v;
 }
 
@@ -117,6 +135,7 @@ HMENU Ventana::crearMenu() {
     sep(a);
     item(a, ID_ARCHIVO_CERRAR, L"&Cerrar pestaña\tCtrl+W");
     item(a, ID_ARCHIVO_CERRARTODAS, L"Cerrar &todas las pestañas");
+    item(a, ID_ARCHIVO_REABRIR, L"&Reabrir pestaña cerrada\tCtrl+Mayús+T");
     sep(a);
     item(a, ID_ARCHIVO_SALIR, L"&Salir\tAlt+F4");
     HMENU e = sub(L"&Editar");
@@ -153,6 +172,7 @@ HMENU Ventana::crearMenu() {
     item(x, ID_EXPORTAR_PYTHON, L"Exportar a &Python...");
     HMENU v = sub(L"&Ver");
     item(v, ID_VER_TEMA_OSCURO, L"Tema &oscuro");
+    item(v, ID_VER_RECORDAR, L"Recordar &pestañas al salir");
     sep(v);
     item(v, ID_PESTANA_SIGUIENTE, L"Pestaña &siguiente\tCtrl+Tab");
     item(v, ID_PESTANA_ANTERIOR, L"Pestaña &anterior\tCtrl+Mayús+Tab");
@@ -182,6 +202,7 @@ HACCEL Ventana::crearAceleradores() {
         {FCONTROL | FVIRTKEY, '8', ID_PESTANA_1 + 7},
         {FCONTROL | FVIRTKEY, '9', ID_PESTANA_1 + 8},
         {FCONTROL | FSHIFT | FVIRTKEY, 'S', ID_ARCHIVO_GUARDARCOMO},
+        {FCONTROL | FSHIFT | FVIRTKEY, 'T', ID_ARCHIVO_REABRIR},
         {FVIRTKEY, VK_F5, ID_EJECUTAR_EJECUTAR},
         {FVIRTKEY, VK_F10, ID_EJECUTAR_PASO},
         {FSHIFT | FVIRTKEY, VK_F5, ID_EJECUTAR_DETENER},
@@ -503,6 +524,7 @@ LRESULT Ventana::msg(UINT m, WPARAM w, LPARAM l) {
                     docs_.insert(docs_.begin() + hasta, std::move(d));
                     barra_.mover(desde, hasta);
                     activo_ = barra_.seleccion();
+                    marcarSesion();
                     break;
                 }
                 case PEST_CERRAR: {
@@ -532,17 +554,19 @@ LRESULT Ventana::msg(UINT m, WPARAM w, LPARAM l) {
                 actualizarPosicion();
             } else if (w == kTimerSondeo) {
                 sondearEjecucion();
+            } else if (w == kTimerSesionId) {
+                alTemporizadorSesion();
             }
             return 0;
         case WM_CLOSE:
             if (ocupado_) return 0;
-            if (!confirmarVarios(-1)) return 0;   // pregunta por CADA documento modificado; Cancelar aborta el cierre
-            detener(false);
+            if (!prepararCierre()) return 0;   // pregunta por cada documento con ruta modificado (Cancelar aborta) y guarda la sesion
             DestroyWindow(hwnd_);
             return 0;
         case WM_DESTROY:
             KillTimer(hwnd_, kTimerAnalisis);
             KillTimer(hwnd_, kTimerSondeo);
+            KillTimer(hwnd_, kTimerSesionId);
             ejec_.reset();
             // se destruyen los editores antes de soltar sus objetos (no queda ningun HWND ni subclase colgando)
             for (auto& d : docs_)
@@ -590,6 +614,8 @@ void Ventana::actualizarMenus() {
     EnableMenuItem(menu_, ID_EJECUTAR_DETENER, MF_BYCOMMAND | (activa ? MF_ENABLED : MF_GRAYED));
     SendMessageW(barraHerr_, TB_ENABLEBUTTON, ID_EJECUTAR_DETENER, activa);
     CheckMenuItem(menu_, ID_VER_TEMA_OSCURO, MF_BYCOMMAND | (oscuro_ ? MF_CHECKED : MF_UNCHECKED));
+    CheckMenuItem(menu_, ID_VER_RECORDAR, MF_BYCOMMAND | (recordar_ ? MF_CHECKED : MF_UNCHECKED));
+    EnableMenuItem(menu_, ID_ARCHIVO_REABRIR, MF_BYCOMMAND | (cerradas_.empty() ? MF_GRAYED : MF_ENABLED));
 }
 
 HWND Ventana::objetivoEdicion() {
@@ -711,7 +737,9 @@ int Ventana::crearDocumento() {
 void Ventana::activar(int i) {
     if (i < 0 || i >= (int)docs_.size()) return;
     if (i == activo_) {
+        doc().editor->asegurarColor();
         SetFocus(editor().edicion());
+        aplicarScrollPendiente(doc());   // despues del foco: al recibirlo el RichEdit lleva el cursor a la vista
         return;
     }
     bool habiaEjecucion = ejec_ != nullptr;
@@ -728,6 +756,8 @@ void Ventana::activar(int i) {
         MoveWindow(nuevo.hwnd(), rectEditor_.left, rectEditor_.top, rectEditor_.right - rectEditor_.left,
                    rectEditor_.bottom - rectEditor_.top, TRUE);
     ShowWindow(nuevo.hwnd(), SW_SHOW);
+    nuevo.asegurarColor();
+    marcarSesion();
     barra_.seleccionar(i);
     refrescarPestana(i);
     buscador_.ponerEditor(&nuevo);
@@ -742,6 +772,7 @@ void Ventana::activar(int i) {
     actualizarPosicion();
     buscador_.refrescar();
     SetFocus(nuevo.edicion());
+    aplicarScrollPendiente(*docs_[i]);   // despues del foco: al recibirlo el RichEdit lleva el cursor a la vista
 }
 
 int Ventana::nuevaPestana() {
@@ -802,6 +833,7 @@ bool Ventana::abrirEnPestana(const std::wstring& ruta, bool silencioso) {
         activar(i);
     }
     ponerEstado(L"Abierto: " + nombreDeArchivo(ruta));
+    marcarSesion();
     return true;
 }
 
@@ -842,6 +874,7 @@ bool Ventana::guardarDocEn(Documento& d, const std::wstring& ruta) {
         if (docs_[i].get() == &d) refrescarPestana((int)i);
     if (activo_ >= 0 && &doc() == &d) actualizarTitulo();
     ponerEstado(L"Guardado: " + nombreDeArchivo(ruta));
+    marcarSesion();
     return true;
 }
 
@@ -873,10 +906,14 @@ bool Ventana::confirmarDoc(Documento& d) {
 }
 
 // Recorre TODOS los documentos modificados (salvo el indice "excepto") y pregunta por cada uno; cualquier Cancelar aborta.
-bool Ventana::confirmarVarios(int excepto) {
+bool Ventana::confirmarVarios(int excepto, bool omitirBorradores) {
     Ocupado o(ocupado_);
-    for (int i = 0; i < (int)docs_.size(); ++i)
-        if (i != excepto && !confirmarDoc(*docs_[i])) return false;
+    for (int i = 0; i < (int)docs_.size(); ++i) {
+        if (i == excepto) continue;
+        // un "Sin título" con texto va a un borrador (sesion): no se pregunta, no se pierde
+        if (omitirBorradores && docs_[i]->ruta.empty() && docs_[i]->editor->modificado() && !soloEspacios(docs_[i]->editor->texto())) continue;
+        if (!confirmarDoc(*docs_[i])) return false;
+    }
     return true;
 }
 
@@ -888,6 +925,7 @@ void Ventana::quitarDocumento(int i) {
     docs_.erase(docs_.begin() + i);
     barra_.quitar(i);
     if (i < activo_) --activo_;
+    marcarSesion();
 }
 
 // Cierra todo y deja una "Sin título" vacia: la ventana nunca se queda sin documento.
@@ -901,6 +939,7 @@ void Ventana::reiniciarDocumentos() {
     barra_.limpiar();
     int i = crearDocumento();
     if (i >= 0) activar(i);
+    marcarSesion();
 }
 
 bool Ventana::cerrarPestana(int i, bool preguntar) {
@@ -909,6 +948,7 @@ bool Ventana::cerrarPestana(int i, bool preguntar) {
         Ocupado o(ocupado_);
         if (!confirmarDoc(*docs_[i])) return false;
     }
+    recordarCerrada(*docs_[i]);
     if (docs_.size() == 1) {
         reiniciarDocumentos();
         return true;
@@ -921,6 +961,7 @@ bool Ventana::cerrarPestana(int i, bool preguntar) {
 
 bool Ventana::cerrarTodas(bool preguntar) {
     if (preguntar && !confirmarVarios(-1)) return false;
+    for (auto& d : docs_) recordarCerrada(*d);
     reiniciarDocumentos();
     return true;
 }
@@ -930,6 +971,8 @@ bool Ventana::cerrarLasDemas(int i, bool preguntar) {
     if (preguntar && !confirmarVarios(i)) return false;
     activar(i);
     Documento* conservar = docs_[i].get();
+    for (auto& d : docs_)
+        if (d.get() != conservar) recordarCerrada(*d);
     for (int j = (int)docs_.size() - 1; j >= 0; --j)
         if (docs_[j].get() != conservar) quitarDocumento(j);
     SetFocus(editor().edicion());
@@ -1100,6 +1143,8 @@ void Ventana::comando(int id) {
         case ID_ARCHIVO_GUARDARCOMO: guardarComo(); break;
         case ID_ARCHIVO_CERRAR: cerrarPestana(activo_, true); break;
         case ID_ARCHIVO_CERRARTODAS: cerrarTodas(true); break;
+        case ID_ARCHIVO_REABRIR: reabrirCerrada(); break;
+        case ID_VER_RECORDAR: ponerRecordar(!recordar_); break;
         case ID_PESTANA_SIGUIENTE: activar((activo_ + 1) % (int)docs_.size()); break;
         case ID_PESTANA_ANTERIOR: activar((activo_ + (int)docs_.size() - 1) % (int)docs_.size()); break;
         case ID_ARCHIVO_SALIR: SendMessageW(hwnd_, WM_CLOSE, 0, 0); break;

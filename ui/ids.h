@@ -9,6 +9,7 @@
 #define ID_ARCHIVO_CERRAR       1006   // cerrar la pestana activa
 #define ID_ARCHIVO_CERRARTODAS  1007
 #define ID_PESTANA_CERRAROTRAS  1008   // menu contextual de la pestana
+#define ID_ARCHIVO_REABRIR      1009   // reabrir la ultima pestana cerrada (Ctrl+Mayus+T)
 
 #define ID_EDITAR_DESHACER      1101
 #define ID_EDITAR_REHACER       1102
@@ -37,6 +38,7 @@
 #define ID_EXPORTAR_PYTHON      1402
 
 #define ID_VER_TEMA_OSCURO      1501
+#define ID_VER_RECORDAR         1502   // casilla "Recordar pestanas al salir" (v0.5)
 
 #define ID_PESTANA_SIGUIENTE    1701
 #define ID_PESTANA_ANTERIOR     1702

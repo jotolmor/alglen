@@ -19,9 +19,16 @@ public:
     HWND edicion() const { return ed_; }
 
     std::string texto() const;                  // UTF-8, saltos "\n"
-    void ponerTexto(const std::string& utf8);   // acepta \n o \r\n
+    // Acepta \n o \r\n. colorear=false (pestanas ocultas al restaurar la sesion) aplaza el coloreado hasta asegurarColor().
+    void ponerTexto(const std::string& utf8, bool colorear = true);
+    void asegurarColor() { if (colorPendiente_) repintar(); }   // al mostrar el editor
     bool modificado() const { return sucio_; }
     void marcarLimpio() { sucio_ = false; }
+    void marcarModificado() { sucio_ = true; }   // p. ej. un borrador restaurado: todavia no esta guardado en ningun archivo
+    // Sesion (v0.5): cursor (linea y columna desde 1, acotados) y primera linea visible (desde 0).
+    void ponerCursor(int linea, int columna);
+    int primeraLineaVisible() const;
+    void ponerPrimeraLinea(int indice);
 
     void aplicarTema();
     void aplicarFuente();
@@ -92,6 +99,7 @@ private:
 
     HWND cont_ = nullptr, ed_ = nullptr, gutter_ = nullptr, popup_ = nullptr;
     bool sucio_ = false;
+    bool colorPendiente_ = false;
     bool repintando_ = false;
     bool cargando_ = false;
     int anchoGutter_ = 0;

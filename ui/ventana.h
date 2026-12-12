@@ -16,6 +16,7 @@
 #include "ejecucion.h"
 #include "panel_diagrama.h"
 #include "pestanas.h"
+#include "sesion.h"
 #include "variables.h"
 
 namespace ui {
@@ -26,12 +27,24 @@ struct Documento {
     std::unique_ptr<Editor> editor;
     std::wstring ruta;                // vacia = sin guardar todavia
     int numero = 0;                   // "Sin título N" (solo si no tiene ruta)
+    int scrollPend = -1;              // primera linea visible por aplicar al activarla (sesion restaurada); -1 = ninguna
+};
+
+// Opciones de sesion (v0.5): por defecto la ventana NO lee ni escribe ninguna sesion (asi la autoprueba nunca toca el
+// %APPDATA% real). principal.cpp las activa con la carpeta por defecto.
+struct OpcionesSesion {
+    bool activa = false;
+    bool principal = true;        // solo la ventana principal (la primera en abrirse) restaura y guarda
+    std::wstring carpeta;         // vacia = carpeta Alglen dentro de APPDATA
+    int msRetardo = 1500;         // guardado tras abrir/cerrar/reordenar pestanas (0 = nunca)
+    int msPeriodo = 30000;        // guardado periodico (0 = nunca)
 };
 
 class Ventana {
 public:
+    static constexpr UINT_PTR kTimerAnalisisId = 10, kTimerSesionId = 12;
     // Crea y muestra la ventana (nullptr si falla). Cada archivo de la lista se abre en su pestana.
-    static Ventana* crear(int mostrar, const std::vector<std::wstring>& archivosIniciales);
+    static Ventana* crear(int mostrar, const std::vector<std::wstring>& archivosIniciales, const OpcionesSesion* sesion = nullptr);
     int bucle();                  // bucle de mensajes; devuelve el codigo de salida
     void procesarMensajes(int ms);  // atiende mensajes durante ms milisegundos (pruebas)
 
@@ -56,6 +69,7 @@ public:
     bool cerrarTodas(bool preguntar);               // deja una "Sin título" vacia
     bool cerrarLasDemas(int indice, bool preguntar);
     std::wstring tituloPestana(int indice) const;   // sin la marca de modificado
+    int numeroPestana(int indice) const { return docs_[indice]->numero; }   // "Sin título N" (0 si tiene ruta)
     std::wstring rutaPestana(int indice) const { return docs_[indice]->ruta; }
     Editor& editorPestana(int indice) { return *docs_[indice]->editor; }
     bool modificadaPestana(int indice) const { return docs_[indice]->editor->modificado(); }
@@ -106,6 +120,28 @@ public:
     RECT divisorVertical() const { return sepV_; }
     void comandoMenu(int id) { comando(id); }
 
+    // --- sesion (v0.5; ventana_sesion.cpp) ---
+    void configurarSesion(const OpcionesSesion& o);
+    bool sesionActiva() const { return sesionActiva_; }
+    const std::wstring& carpetaSesion() const { return carpetaSesion_; }
+    bool recordarPestanas() const { return recordar_; }
+    void ponerRecordar(bool recordar);              // casilla del menu Ver: si se desactiva, borra el archivo de sesion y los borradores
+    bool guardarSesion(bool alCerrar = false);      // false si no esta activa / no es la principal / fallo la escritura
+    int restaurarSesion();                          // devuelve las pestanas restauradas (archivos + borradores)
+    const EstadoSesion& sesionLeida() const { return sesionLeida_; }
+    int archivosNoEncontrados() const { return faltanSesion_; }
+    void avisarFaltantes();                         // "No se encontraron N archivos de la sesion anterior"
+    bool prepararCierre();                          // lo que hace WM_CLOSE antes de destruir: preguntas + guardar sesion; false = cancelar
+    bool reabrirCerrada();                          // Ctrl+Mayus+T
+    int numCerradas() const { return (int)cerradas_.size(); }
+    void olvidarCerradas() { cerradas_.clear(); }
+    double divisorX() const { return splitX_; }
+    double divisorYL() const { return splitYL_; }
+    double divisorYR() const { return splitYR_; }
+    void ponerDisposicion(double x, double yl, double yr);
+    bool temaOscuro() const { return oscuro_; }
+    void aplicarTemaOscuro(bool oscuro) { if (oscuro != oscuro_) cambiarTema(); }
+
 private:
     static LRESULT CALLBACK proc(HWND, UINT, WPARAM, LPARAM);
     LRESULT msg(UINT, WPARAM, LPARAM);
@@ -150,7 +186,7 @@ private:
     bool abrirEnPestana(const std::wstring& ruta, bool silencioso);
     void abrirVarios(const std::vector<std::wstring>& rutas);
     bool confirmarDoc(Documento& d);                // pregunta Guardar / No guardar / Cancelar si hay cambios
-    bool confirmarVarios(int excepto);              // recorre los modificados (menos el indice "excepto")
+    bool confirmarVarios(int excepto, bool omitirBorradores = false);   // recorre los modificados (menos "excepto"); omitirBorradores: no pregunta por los "Sin título" con texto (van a un borrador)
     bool guardarDoc(Documento& d);
     bool guardarDocEn(Documento& d, const std::wstring& ruta);
     bool guardarComoDoc(Documento& d);
@@ -158,6 +194,13 @@ private:
     void reiniciarDocumentos();                     // destruye todas y deja una "Sin título" vacia
     void menuDePestana(int id);
     void avisar(const std::wstring& titulo, const std::wstring& texto);
+    // sesion
+    void marcarSesion();                            // programa un guardado pronto (cambio de pestanas)
+    void alTemporizadorSesion();
+    void aplicarScrollPendiente(Documento& d);
+    void refrescarActiva();                         // re-analiza y actualiza la barra tras cambiar el documento activo en sitio
+    void recordarCerrada(Documento& d);
+    int crearDocumentoDeSesion(const EntradaSesion& e, const std::wstring& ruta, const std::string& texto, bool primeroLibre);
     // estado
     void actualizarTitulo();
     void actualizarMenus();
@@ -189,6 +232,15 @@ private:
     bool hayLineaPend_ = false;
     ULONGLONG ultimoResalte_ = 0;
     bool oscuro_ = false;
+    // sesion
+    bool sesionActiva_ = false, principal_ = true, recordar_ = true;
+    std::wstring carpetaSesion_;
+    int msRetardoSesion_ = 1500, msPeriodoSesion_ = 30000;
+    std::string ultimoGuardadoSesion_;
+    EstadoSesion sesionLeida_;
+    int faltanSesion_ = 0;
+    struct Cerrada { std::wstring ruta; int linea = 1, columna = 1; };
+    std::vector<Cerrada> cerradas_;
 
     double splitX_ = 0.46, splitYL_ = 0.72, splitYR_ = 0.70;
     int arrastre_ = 0;   // 0 nada, 1 vertical, 2 izquierdo, 3 derecho

@@ -39,7 +39,7 @@ mingw32-make alglen    # genera build/alglen.exe
 - `docs/` — diseño, plan y gramática del lenguaje (`docs/lenguaje.md`).
 - `tools/` — generador del icono.
 
-Versión actual: 0.4.
+Versión actual: 0.5.
 
 ## Licencia
 MIT (ver [LICENSE](LICENSE)).

@@ -12,6 +12,7 @@
 #include <shlobj.h>
 #include "buscar.h"
 #include "dibujo_diagrama.h"
+#include "sesion.h"
 #include "ventana.h"
 
 namespace ui {
@@ -1515,6 +1516,470 @@ int ejecutarAutoprueba(const std::wstring& salida) {
         v.ganchoMenu = nullptr;
         v.ganchoConfirmar = nullptr;
         poner("");
+    }
+
+    // 22. recordar las pestanas entre sesiones (v0.5): SIEMPRE con una carpeta temporal, nunca con %APPDATA% real
+    {
+        auto huella = [](const std::wstring& ruta) {   // existe + tamano + fecha de modificacion
+            WIN32_FILE_ATTRIBUTE_DATA d;
+            if (!GetFileAttributesExW(ruta.c_str(), GetFileExInfoStandard, &d)) return std::string("no");
+            return std::to_string(d.nFileSizeLow) + "/" + std::to_string(d.ftLastWriteTime.dwLowDateTime) + "/" +
+                   std::to_string(d.ftLastWriteTime.dwHighDateTime);
+        };
+        const std::wstring real = carpetaSesionPorDefecto();
+        const std::string hSesionReal = huella(rutaArchivoSesion(real)), hAjustesReal = huella(real + L"\\ajustes.txt"),
+                          hCarpetaReal = huella(real);
+        // carpeta de trabajo junto al archivo de resultados (siempre escribible; %TEMP% puede estar restringido); con barras invertidas
+        std::wstring base0 = salida + L".sesion_" + std::to_wstring(GetTickCount64());
+        for (auto& ch : base0) if (ch == L'/') ch = L'\\';
+        const std::wstring base = base0;
+        const std::wstring carpeta = base + L"\\datos";
+        CreateDirectoryW(base.c_str(), nullptr);
+        const std::wstring fA = base + L"\\Cálculo ñandú 1.alg", fB = base + L"\\b.alg", fC = base + L"\\c.alg";
+        auto lineas = [](int n, const char* pre) {
+            std::string r;
+            for (int i = 1; i <= n; ++i) r += std::string("Mostrar \"") + pre + std::to_string(i) + "\".\n";
+            return r;
+        };
+        auto borrarArbol = [](const std::wstring& dir) {
+            std::vector<std::wstring> pend = {dir};
+            std::vector<std::wstring> dirs;
+            while (!pend.empty()) {
+                std::wstring d = pend.back();
+                pend.pop_back();
+                dirs.push_back(d);
+                WIN32_FIND_DATAW fd;
+                HANDLE h = FindFirstFileW((d + L"\\*").c_str(), &fd);
+                if (h == INVALID_HANDLE_VALUE) continue;
+                do {
+                    std::wstring n = fd.cFileName;
+                    if (n == L"." || n == L"..") continue;
+                    if (fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) pend.push_back(d + L"\\" + n);
+                    else DeleteFileW((d + L"\\" + n).c_str());
+                } while (FindNextFileW(h, &fd));
+                FindClose(h);
+            }
+            for (size_t i = dirs.size(); i-- > 0;) RemoveDirectoryW(dirs[i].c_str());
+        };
+        auto cfg = [&](bool activa, bool principal = true, int retardo = 0, int periodo = 0, const std::wstring& c = L"") {
+            OpcionesSesion o;
+            o.activa = activa;
+            o.principal = principal;
+            o.carpeta = c.empty() ? carpeta : c;
+            o.msRetardo = retardo;
+            o.msPeriodo = periodo;
+            v.configurarSesion(o);
+        };
+        auto cursorDe = [&](int i, int& l, int& c) {
+            v.activar(i);
+            v.editor().posicion(l, c);
+        };
+        auto texto = [&](const std::wstring& r) {
+            std::string t;
+            leerArchivoTexto(r, t);
+            return t;
+        };
+        std::string a200 = lineas(200, "a");
+        int sc1 = 0;   // primera linea visible de la pestana activa justo antes de guardar (cambiar la disposicion puede moverla)
+
+        // --- formato puro: ida y vuelta, tolerancia
+        {
+            EstadoSesion s;
+            EntradaSesion e1, e2, e3;
+            e1.ruta = L"C:\\Cursos, de ñandú\\Cálculo 1.alg";
+            e1.linea = 5;
+            e1.columna = 3;
+            e1.scroll = 20;
+            e2.borrador = true;
+            e2.numero = 3;
+            e2.archivo = L"sinTitulo_3.alg";
+            e3.ruta = L"\\\\servidor\\recurso\\x.alg";
+            s.pestanas = {e1, e2, e3};
+            s.activa = 1;
+            s.tieneVentana = true;
+            s.x = -20;
+            s.y = 40;
+            s.ancho = 900;
+            s.alto = 700;
+            s.maximizada = true;
+            s.tienePaneles = true;
+            s.splitX = 333;
+            s.splitYL = 610;
+            s.splitYR = 500;
+            s.tieneTema = true;
+            s.oscuro = true;
+            EstadoSesion r;
+            bool ok = analizarSesion(serializarSesion(s), r);
+            marca(ok && r.pestanas.size() == 3 && r.pestanas[0].ruta == e1.ruta && r.pestanas[0].linea == 5 && r.pestanas[0].columna == 3 &&
+                      r.pestanas[0].scroll == 20 && r.pestanas[1].borrador && r.pestanas[1].numero == 3 && r.pestanas[1].archivo == e2.archivo &&
+                      r.pestanas[2].ruta == e3.ruta && r.activa == 1,
+                  "sesion: formato ida y vuelta (tildes, enie, comas y UNC en la ruta)");
+            marca(r.tieneVentana && r.x == -20 && r.y == 40 && r.ancho == 900 && r.alto == 700 && r.maximizada && r.tienePaneles &&
+                      r.splitX == 333 && r.splitYL == 610 && r.splitYR == 500 && r.tieneTema && r.oscuro,
+                  "sesion: ventana, paneles y tema ida y vuelta");
+            EstadoSesion x;
+            marca(!analizarSesion("", x) && x.pestanas.empty(), "sesion: archivo vacio se ignora");
+            marca(!analizarSesion("esto no es una sesion\n\x01\x02\x03 basura = =\n", x) && x.pestanas.empty(), "sesion: basura se ignora");
+            marca(!analizarSesion("Alglen-sesion=99\npestana=1,1,0,C:\\a.alg\n", x) && x.pestanas.empty(), "sesion: version futura se ignora");
+            marca(!analizarSesion("pestana=1,1,0,C:\\a.alg\n", x), "sesion: sin cabecera se ignora");
+            marca(analizarSesion("Alglen-sesion=1\npestana=abc\npestana=1,1,0,\nborrador=1,1,0,1,..\\..\\x.alg\nvaya=1\nactiva=zz\n"
+                                 "pestana=2,4,6,C:\\ok.alg\n", x) &&
+                      x.pestanas.size() == 1 && x.pestanas[0].ruta == L"C:\\ok.alg" && x.pestanas[0].linea == 2,
+                  "sesion: lineas mal formadas, desconocidas o con rutas de borrador peligrosas se ignoran una a una");
+            std::string muchas = "Alglen-sesion=1\n";
+            for (int i = 0; i < 80; ++i) muchas += "pestana=1,1,0,C:\\f" + std::to_string(i) + ".alg\n";
+            marca(analizarSesion(muchas, x) && (int)x.pestanas.size() == kMaxPestanasSesion, "sesion: tope de 50 pestanas al leer");
+            marca(analizarSesion("\xEF\xBB\xBF" "Alglen-sesion=1\r\npestana=1,1,0,C:\\a.alg\r\n", x) && x.pestanas.size() == 1, "sesion: acepta BOM y CRLF");
+        }
+
+        // --- con la sesion desactivada (valor por defecto de la autoprueba) no se escribe nada
+        marca(!v.sesionActiva() && !v.guardarSesion(), "sesion: la autoprueba arranca con la sesion desactivada y no guarda");
+
+        v.ganchoAviso = [](const std::wstring&, const std::wstring&) {};
+        v.cerrarTodas(false);
+        v.olvidarCerradas();
+        {
+            escribirArchivoTexto(fA, a200);
+            escribirArchivoTexto(fB, lineas(200, "b"));
+            escribirArchivoTexto(fC, lineas(200, "c"));
+            cfg(true);
+            marca(v.sesionActiva() && v.carpetaSesion() == carpeta && v.recordarPestanas(), "sesion: activada con carpeta redirigida");
+            bool oa = v.abrirArchivo(fA); int na = v.numPestanas();
+            bool ob = v.abrirArchivo(fB); int nb = v.numPestanas();
+            bool oc = v.abrirArchivo(fC); int nc = v.numPestanas(); (void)oa; (void)ob; (void)oc; (void)na; (void)nb; (void)nc;
+            v.activar(0);
+            v.editor().ponerCursor(5, 3);
+            v.editor().ponerPrimeraLinea(20);
+            v.activar(2);
+            v.editor().ponerCursor(3, 2);
+            v.activar(1);
+            v.editor().ponerCursor(10, 1);
+            v.editor().ponerPrimeraLinea(40);
+            v.nuevaPestana();
+            v.editor().insertarTexto(L"Mostrar \"borrador ñ\".\n");
+            v.procesarMensajes(80);
+            esperar(v, [](Ventana& x) { return x.numPestanas() == 4 && x.modificadaPestana(3); }, 3000);   // el aviso de cambio llega de forma asincrona
+            marca(v.numPestanas() == 4 && v.modificadaPestana(3), "sesion: preparada con 3 archivos y un 'Sin titulo' con texto");
+            v.activar(1);
+            v.ponerDisposicion(0.33, 0.6, 0.5);
+            v.aplicarTemaOscuro(true);
+            sc1 = v.editor().primeraLineaVisible();
+            marca(v.guardarSesion(), "sesion: guardar");
+            std::string t = texto(rutaArchivoSesion(carpeta));
+            marca(t.find("Alglen-sesion=1") != std::string::npos && t.find("Cálculo ñandú 1.alg") != std::string::npos &&
+                      t.find("borrador=") != std::string::npos && t.find("tema_oscuro=1") != std::string::npos,
+                  "sesion: el archivo tiene cabecera, rutas con tildes/enie, borrador y tema");
+            marca(GetFileAttributesW((rutaArchivoSesion(carpeta) + L".tmp").c_str()) == INVALID_FILE_ATTRIBUTES,
+                  "sesion: escritura atomica (no queda .tmp)");
+            std::string borr;
+            marca(leerBorrador(carpeta, nombreBorrador(v.numeroPestana(3)), borr) && borr.find("borrador ñ") != std::string::npos,
+                  "sesion: el 'Sin titulo' con texto se guarda en borradores\\sinTitulo_N.alg");
+            std::string h1 = huella(rutaArchivoSesion(carpeta));
+            marca(v.guardarSesion() && huella(rutaArchivoSesion(carpeta)) == h1, "sesion: sin cambios no se reescribe");
+        }
+
+        // --- reiniciar y restaurar: orden, activa, cursor, scroll, disposicion, tema, borrador
+        v.aplicarTemaOscuro(false);
+        v.ponerDisposicion(0.46, 0.72, 0.70);
+        v.cerrarTodas(false);
+        v.olvidarCerradas();
+        {
+            int n = v.restaurarSesion();
+            marca(n == 4 && v.numPestanas() == 4, "restaurar: 4 pestanas (3 archivos + borrador)");
+            marca(v.rutaPestana(0) == fA && v.rutaPestana(1) == fB && v.rutaPestana(2) == fC && v.rutaPestana(3).empty(),
+                  "restaurar: conserva el orden");
+            marca(v.indiceActivo() == 1, "restaurar: la pestana activa es la que estaba activa");
+            int l = 0, c = 0;
+            cursorDe(0, l, c);
+            marca(l == 5 && c == 3, "restaurar: cursor de la 1a pestana (" + std::to_string(l) + "," + std::to_string(c) + ")");
+            marca(v.editor().primeraLineaVisible() == 20, "restaurar: scroll de la 1a pestana (" + std::to_string(v.editor().primeraLineaVisible()) + ")");
+            cursorDe(2, l, c);
+            marca(l == 3 && c == 2, "restaurar: cursor de la 3a pestana");
+            cursorDe(1, l, c);
+            marca(l == 10 && c == 1 && v.editor().primeraLineaVisible() == sc1, "restaurar: cursor y scroll de la pestana activa (" + std::to_string(l) + "," + std::to_string(c) + " scroll " + std::to_string(v.editor().primeraLineaVisible()) + ")");
+            marca(v.editorPestana(0).texto() == a200 && !v.modificadaPestana(0), "restaurar: las pestanas con archivo reabren desde disco, sin modificar");
+            marca(v.modificadaPestana(3) && v.tituloPestana(3).find(L"Sin título") == 0 &&
+                      v.editorPestana(3).texto().find("borrador ñ") != std::string::npos,
+                  "restaurar: el 'Sin titulo' con texto vuelve marcado como modificado");
+            marca(std::abs(v.divisorX() - 0.33) < 0.003 && std::abs(v.divisorYL() - 0.6) < 0.003 && std::abs(v.divisorYR() - 0.5) < 0.003 &&
+                      v.temaOscuro(),
+                  "restaurar: disposicion de paneles y tema oscuro");
+            v.aplicarTemaOscuro(false);
+            v.ponerDisposicion(0.46, 0.72, 0.70);
+            foto("sesion_restaurada");
+        }
+
+        // --- un archivo desaparecio: se omite con aviso en la barra de estado
+        v.cerrarTodas(false);
+        DeleteFileW(fB.c_str());
+        {
+            int n = v.restaurarSesion();
+            marca(n == 3 && v.numPestanas() == 3 && v.archivosNoEncontrados() == 1, "archivo desaparecido: se omite y se cuenta");
+            marca(v.textoEstado() == L"No se encontró 1 archivo de la sesión anterior", "archivo desaparecido: aviso en la barra de estado");
+            marca(v.rutaPestana(0) == fA && v.rutaPestana(1) == fC, "archivo desaparecido: el resto conserva el orden");
+        }
+        v.cerrarTodas(false);
+        DeleteFileW(fC.c_str());
+        {
+            int n = v.restaurarSesion();
+            marca(n == 2 && v.archivosNoEncontrados() == 2 && v.textoEstado() == L"No se encontraron 2 archivos de la sesión anterior",
+                  "dos archivos desaparecidos: aviso en plural");
+        }
+        escribirArchivoTexto(fB, lineas(200, "b"));
+        escribirArchivoTexto(fC, lineas(200, "c"));
+
+        // --- sesion corrupta / vacia / de version futura: no falla y no se pierde el borrador
+        {
+            const char* malos[] = {"", "\x01\x02 basura", "Alglen-sesion=99\npestana=1,1,0,x\n", "Alglen-sesion=1\nactiva=\npestana=1\n"};
+            int k = 0;
+            for (const char* m : malos) {
+                v.cerrarTodas(false);
+                escribirArchivoTexto(rutaArchivoSesion(carpeta), m);
+                int n = v.restaurarSesion();
+                marca(n == 1 && v.numPestanas() == 1 && v.modificadaPestana(0) && v.editor().texto().find("borrador ñ") != std::string::npos,
+                      "sesion corrupta #" + std::to_string(++k) + ": no falla y el borrador se rescata");
+            }
+            v.cerrarTodas(false);
+            borrarSesion(carpeta);
+            marca(v.restaurarSesion() == 0 && v.numPestanas() == 1 && v.tituloPestana(0) == L"Sin título" && !v.modificadaPestana(0),
+                  "sin sesion ni borradores: queda la pestana inicial");
+        }
+
+        // --- mismo archivo dos veces, ruta relativa, mayusculas
+        {
+            std::wstring cwd(MAX_PATH, L'\0');
+            cwd.resize(GetCurrentDirectoryW(MAX_PATH, &cwd[0]));
+            SetCurrentDirectoryW(base.c_str());
+            std::string s = "Alglen-sesion=1\nactiva=1\npestana=1,1,0," + aUtf8(fA) + "\npestana=1,1,0," + aUtf8(fA) +
+                            "\npestana=2,1,0,Cálculo ñandú 1.alg\npestana=1,1,0," + aUtf8(fC) + "\n";
+            escribirArchivoTexto(rutaArchivoSesion(carpeta), s);
+            v.cerrarTodas(false);
+            int n = v.restaurarSesion();
+            SetCurrentDirectoryW(cwd.c_str());
+            marca(n == 2 && v.numPestanas() == 2 && v.rutaPestana(0) == fA && v.rutaPestana(1) == fC,
+                  "mismo archivo dos veces (y una ruta relativa): una sola pestana");
+        }
+
+        // --- tope de 50 pestanas
+        {
+            std::string s = "Alglen-sesion=1\n";
+            std::vector<std::wstring> muchos;
+            for (int i = 0; i < 60; ++i) {
+                std::wstring f = base + L"\\m" + std::to_wstring(i) + L".alg";
+                escribirArchivoTexto(f, "Mostrar \"m\".\n");
+                muchos.push_back(f);
+                s += "pestana=1,1,0," + aUtf8(f) + "\n";
+            }
+            v.cerrarTodas(false);
+            escribirArchivoTexto(rutaArchivoSesion(carpeta), s);
+            int n = v.restaurarSesion();
+            marca(n <= kMaxPestanasSesion && v.numPestanas() == kMaxPestanasSesion, "mas de 50 pestanas: se limita a 50 (" + std::to_string(v.numPestanas()) + ")");
+            v.cerrarTodas(false);
+            for (const auto& f : muchos) DeleteFileW(f.c_str());
+        }
+
+        // --- archivo grande (> 1 MB) y archivo que cambio en disco
+        {
+            std::wstring fG = base + L"\\grande.alg";
+            std::string g;
+            while (g.size() < 1100 * 1024) g += "Mostrar \"una linea larga de relleno para pesar\".\n";
+            escribirArchivoTexto(fG, g);
+            escribirArchivoTexto(rutaArchivoSesion(carpeta), "Alglen-sesion=1\npestana=1,1,0," + aUtf8(fG) + "\npestana=1,1,0," + aUtf8(fA) + "\n");
+            escribirArchivoTexto(fA, "Mostrar \"cambiado fuera\".\n");
+            v.cerrarTodas(false);
+            ULONGLONG t0 = GetTickCount64();
+            int n = v.restaurarSesion();
+            ULONGLONG ms = GetTickCount64() - t0;
+            marca(n == 2 && v.editorPestana(0).texto().size() >= g.size() - 16 && v.editorPestana(1).texto() == "Mostrar \"cambiado fuera\".\n",
+                  "archivo >1 MB y archivo cambiado en disco (usa el contenido actual) (" + std::to_string(ms) + " ms)");
+            marca(ms < 20000, "archivo >1 MB restaura en tiempo razonable");
+            v.cerrarTodas(false);
+            DeleteFileW(fG.c_str());
+            escribirArchivoTexto(fA, a200);
+        }
+
+        // --- unidades de red no disponibles: no bloquean
+        {
+            ULONGLONG t0 = GetTickCount64();
+            bool r1 = existeConTiempo(L"\\\\192.0.2.1\\compartido\\a.alg", 1500);
+            bool r2 = existeConTiempo(L"\\\\192.0.2.1\\compartido\\b.alg", 1500);   // misma raiz: no espera otra vez
+            ULONGLONG ms = GetTickCount64() - t0;
+            marca(!r1 && !r2 && ms < 6000, "red no disponible: no existe y no bloquea (" + std::to_string(ms) + " ms)");
+            marca(existeConTiempo(fA) && !existeConTiempo(base + L"\\noexiste.alg") && !existeConTiempo(base), "existeConTiempo: archivo local si/no/carpeta no");
+        }
+
+        // --- cierre: con sesion no pregunta por 'Sin titulo' con texto, si por archivos modificados
+        {
+            cfg(true);
+            v.cerrarTodas(false);
+            v.abrirArchivo(fA);
+            v.editor().insertarTexto(L"// cambio\n");
+            v.nuevaPestana();
+            v.editor().insertarTexto(L"Mostrar \"sin guardar ñ\".\n");
+            v.procesarMensajes(80);
+            std::vector<std::wstring> preguntadas;
+            v.ganchoPregunta = [&](const std::wstring& n) {
+                preguntadas.push_back(n);
+                return RespuestaGuardar::NoGuardar;
+            };
+            bool ok = v.prepararCierre();
+            marca(ok && preguntadas.size() == 1 && preguntadas[0] == nombreDeArchivo(fA),
+                  "cierre con sesion: pregunta por el archivo modificado y NO por el 'Sin titulo' (que va a un borrador)");
+            std::string t = texto(rutaArchivoSesion(carpeta));
+            marca(t.find("Cálculo ñandú 1.alg") != std::string::npos && !listarBorradores(carpeta).empty(),
+                  "cierre con sesion: queda recordado el archivo y el borrador");
+            cfg(true);
+            v.ponerRecordar(false);
+            preguntadas.clear();
+            ok = v.prepararCierre();
+            marca(ok && preguntadas.size() == 2, "sin recordar: se pregunta por todo como antes (" + std::to_string(preguntadas.size()) + ")");
+            v.ponerRecordar(true);
+            v.cerrarTodas(false);
+            v.ganchoPregunta = nullptr;
+        }
+
+        // --- desactivar recordar borra el archivo y no se restaura
+        {
+            cfg(true);
+            v.cerrarTodas(false);
+            v.abrirArchivo(fA);
+            v.nuevaPestana();
+            v.editor().insertarTexto(L"Mostrar \"otro\".\n");
+            v.procesarMensajes(80);
+            marca(v.guardarSesion() && GetFileAttributesW(rutaArchivoSesion(carpeta).c_str()) != INVALID_FILE_ATTRIBUTES, "recordar: hay archivo de sesion");
+            v.ponerRecordar(false);
+            marca(!v.recordarPestanas() && GetFileAttributesW(rutaArchivoSesion(carpeta).c_str()) == INVALID_FILE_ATTRIBUTES &&
+                      listarBorradores(carpeta).empty(),
+                  "desactivar recordar: se borran la sesion y los borradores");
+            marca(!leerRecordar(carpeta), "desactivar recordar: el ajuste queda guardado");
+            marca(!v.guardarSesion(), "desactivar recordar: ya no se guarda");
+            v.cerrarTodas(false);
+            marca(v.restaurarSesion() == 0, "desactivar recordar: no se restaura");
+            cfg(true);   // al reconfigurar se vuelve a leer el ajuste desde el archivo
+            marca(!v.recordarPestanas(), "desactivar recordar: el ajuste sobrevive a reiniciar la ventana");
+            v.ponerRecordar(true);
+            marca(leerRecordar(carpeta) && v.recordarPestanas() && GetFileAttributesW(rutaArchivoSesion(carpeta).c_str()) != INVALID_FILE_ATTRIBUTES,
+                  "reactivar recordar: se guarda de nuevo");
+        }
+
+        // --- ventana secundaria: ni restaura ni guarda
+        {
+            cfg(true);
+            v.cerrarTodas(false);
+            v.abrirArchivo(fA);
+            v.guardarSesion();
+            std::string h = huella(rutaArchivoSesion(carpeta));
+            v.cerrarTodas(false);
+            cfg(true, false);
+            marca(v.restaurarSesion() == 0 && v.numPestanas() == 1, "ventana secundaria: no restaura");
+            v.abrirArchivo(fB);
+            marca(!v.guardarSesion() && huella(rutaArchivoSesion(carpeta)) == h, "ventana secundaria: no guarda");
+            v.cerrarTodas(false);
+        }
+
+        // --- guardado automatico tras abrir pestanas (sobrevive a un cierre brusco)
+        {
+            cfg(true, true, 120, 0);
+            v.cerrarTodas(false);
+            borrarSesion(carpeta);
+            v.abrirArchivo(fB);
+            v.procesarMensajes(700);
+            std::string t = texto(rutaArchivoSesion(carpeta));
+            marca(t.find("b.alg") != std::string::npos, "guardado automatico: tras abrir una pestana la sesion se escribe sola");
+            v.cerrarPestana(0, false);
+            v.procesarMensajes(700);
+            t = texto(rutaArchivoSesion(carpeta));
+            marca(t.find("b.alg") == std::string::npos, "guardado automatico: tras cerrarla se actualiza");
+            cfg(true);
+        }
+
+        // --- fallo de escritura (carpeta imposible): sin errores y se pregunta para no perder texto
+        {
+            std::wstring bloqueo = base + L"\\bloqueo.txt";
+            escribirArchivoTexto(bloqueo, "x");
+            cfg(true, true, 0, 0, bloqueo + L"\\datos");
+            v.cerrarTodas(false);
+            v.nuevaPestana();
+            v.editor().insertarTexto(L"Mostrar \"no perder\".\n");
+            v.procesarMensajes(80);
+            marca(!v.guardarSesion(), "fallo de escritura: guardarSesion devuelve false sin lanzar nada");
+            int preg = 0;
+            v.ganchoPregunta = [&](const std::wstring&) {
+                ++preg;
+                return RespuestaGuardar::Cancelar;
+            };
+            marca(!v.prepararCierre() && preg == 1, "fallo de escritura: al cerrar vuelve a preguntar por el texto sin guardar (no se pierde)");
+            v.ganchoPregunta = nullptr;
+            v.cerrarTodas(false);
+            cfg(true);
+        }
+
+        // --- reabrir pestana cerrada (Ctrl+Mayus+T)
+        {
+            cfg(false);
+            v.cerrarTodas(false);
+            v.olvidarCerradas();
+            marca(!v.reabrirCerrada() && v.textoEstado() == L"No hay pestañas cerradas que reabrir", "reabrir: sin pestanas cerradas no hace nada");
+            v.abrirArchivo(fA);
+            v.abrirArchivo(fB);
+            v.abrirArchivo(fC);
+            v.activar(1);
+            v.editor().ponerCursor(7, 1);
+            v.cerrarPestana(1, false);
+            marca(v.numCerradas() == 1 && v.numPestanas() == 2, "reabrir: cerrar una pestana con archivo la apila");
+            marca(v.reabrirCerrada() && v.rutaActiva() == fB && v.numPestanas() == 3 && v.numCerradas() == 0, "reabrir: vuelve a abrir la ultima cerrada y la activa");
+            int l = 0, c = 0;
+            v.editor().posicion(l, c);
+            marca(l == 7 && c == 1, "reabrir: recupera el cursor");
+            // Sin titulo no se apila; la pila tiene tope 10; se salta lo que ya esta abierto o no existe
+            v.cerrarTodas(false);
+            v.olvidarCerradas();
+            v.nuevaPestana();
+            v.cerrarPestana(v.indiceActivo(), false);
+            marca(v.numCerradas() == 0, "reabrir: las pestanas sin archivo no se apilan");
+            std::vector<std::wstring> doce;
+            for (int i = 0; i < 12; ++i) {
+                std::wstring f = base + L"\\r" + std::to_wstring(i) + L".alg";
+                escribirArchivoTexto(f, "Mostrar \"r\".\n");
+                doce.push_back(f);
+                v.abrirArchivo(f);
+            }
+            v.cerrarTodas(false);
+            marca(v.numCerradas() == 10, "reabrir: la pila guarda como maximo 10");
+            DeleteFileW(doce[11].c_str());   // la ultima cerrada ya no existe: se salta a la anterior
+            marca(v.reabrirCerrada() && v.rutaActiva() == doce[10], "reabrir: salta las que ya no existen");
+            marca(v.reabrirCerrada() && v.rutaActiva() == doce[9] && v.numPestanas() == 2, "reabrir: otra vez reabre la anterior");
+            v.abrirArchivo(doce[8]);   // abierta por otro camino: no se duplica
+            int antes = v.numPestanas();
+            v.reabrirCerrada();
+            marca(v.numPestanas() == antes + 1 && v.rutaActiva() == doce[7], "reabrir: salta lo que ya esta abierto");
+            // acelerador Ctrl+Mayus+T
+            {
+                int n = CopyAcceleratorTableW(v.aceleradores(), nullptr, 0);
+                std::vector<ACCEL> t((size_t)n);
+                CopyAcceleratorTableW(v.aceleradores(), t.data(), n);
+                bool hay = false;
+                for (const auto& a : t) hay = hay || (a.key == 'T' && a.cmd == ID_ARCHIVO_REABRIR && (a.fVirt & FCONTROL) && (a.fVirt & FSHIFT));
+                marca(hay, "reabrir: acelerador Ctrl+Mayus+T");
+            }
+            v.cerrarTodas(false);
+            v.olvidarCerradas();
+            for (const auto& f : doce) DeleteFileW(f.c_str());
+        }
+
+        // --- limpieza y comprobacion final: nada toco el %APPDATA% real
+        cfg(false);
+        v.ganchoAviso = nullptr;
+        v.cerrarTodas(false);
+        v.olvidarCerradas();
+        DeleteFileW(fA.c_str());
+        DeleteFileW(fB.c_str());
+        DeleteFileW(fC.c_str());
+        borrarArbol(base);
+        marca(carpeta != real && huella(rutaArchivoSesion(real)) == hSesionReal && huella(real + L"\\ajustes.txt") == hAjustesReal &&
+                  huella(real) == hCarpetaReal,
+              "--autoprueba no toca la sesion real (" + std::string(hSesionReal == "no" ? "no existia" : "intacta") + ")");
+        marca(!v.sesionActiva() && v.recordarPestanas(), "sesion: la autoprueba termina con la sesion desactivada");
     }
 
     // 16. cerrar (sin cambios pendientes: no pregunta)
