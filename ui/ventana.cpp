@@ -536,6 +536,7 @@ LRESULT Ventana::msg(UINT m, WPARAM w, LPARAM l) {
             int i = w ? indiceDeEditor((HWND)w) : activo_;
             if (i < 0) return 0;   // el documento ya se cerro
             refrescarPestana(i);   // marca de modificado en la pestana
+            marcarSesionTexto();   // (v0.8) el texto sin guardar tambien va al borrador (1,5 s tras el primer cambio)
             if (i != activo_) return 0;
             if (ejec_) {   // el texto ya no coincide con lo que se ejecuta
                 detener(false);
@@ -745,6 +746,7 @@ void Ventana::avisar(const std::wstring& titulo, const std::wstring& texto) {
 
 std::wstring Ventana::nombreDoc(const Documento& d) const {
     if (!d.ruta.empty()) return nombreDeArchivo(d.ruta);
+    if (!d.rutaHuerfana.empty()) return nombreDeArchivo(d.rutaHuerfana);   // archivo que ya no existe: conserva su nombre
     return d.numero <= 1 ? L"Sin título" : L"Sin título " + std::to_wstring(d.numero);
 }
 
@@ -782,7 +784,10 @@ void Ventana::refrescarPestana(int i) {
     const Documento& d = *docs_[i];
     bool mod = d.editor->modificado();
     std::wstring nombre = nombreDoc(d);
-    barra_.ponerTitulo(i, mod ? nombre + L" •" : nombre, d.ruta.empty() ? nombre + L" (todavía sin guardar)" : d.ruta, mod);
+    barra_.ponerTitulo(i, mod ? nombre + L" •" : nombre, !d.ruta.empty() ? d.ruta
+                                       : !d.rutaHuerfana.empty() ? d.rutaHuerfana + L" (el archivo ya no existe: Guardar pedirá un nombre)"
+                                                                 : nombre + L" (todavía sin guardar)",
+                      mod);
 }
 
 // Anade un documento vacio (oculto) y su pestana al final; no lo activa. -1 si no se pudo crear el editor.
@@ -883,6 +888,8 @@ bool Ventana::abrirEnPestana(const std::wstring& ruta, bool silencioso) {
         d.editor->ponerTexto(contenido);
         d.ruta = ruta;
         d.numero = 0;
+        d.rutaHuerfana.clear();
+        d.hashBase = huellaTexto(contenido);
         refrescarPestana(activo_);
         consola_.limpiar();
         variables_.limpiar();
@@ -901,6 +908,7 @@ bool Ventana::abrirEnPestana(const std::wstring& ruta, bool silencioso) {
         d.editor->ponerTexto(contenido);
         d.ruta = ruta;
         d.numero = 0;
+        d.hashBase = huellaTexto(contenido);
         refrescarPestana(i);
         activar(i);
     }
@@ -923,9 +931,13 @@ void Ventana::abrirVarios(const std::vector<std::wstring>& rutas) {
     if (abiertos > 1) ponerEstado(L"Abiertos " + std::to_wstring(abiertos) + L" archivos");
 }
 
+// Archivo > Abrir: se pueden elegir VARIOS archivos a la vez (cada uno en su pestana, el ultimo queda activo).
 void Ventana::abrir() {
-    std::wstring r;
-    if (dialogoAbrir(hwnd_, r)) abrirEnPestana(r, false);
+    std::vector<std::wstring> rutas;
+    bool ok = ganchoAbrir ? ganchoAbrir(rutas) : dialogoAbrirVarios(hwnd_, rutas);
+    if (!ok || rutas.empty()) return;
+    if (rutas.size() == 1) abrirEnPestana(rutas[0], false);   // un solo archivo: como siempre (con su aviso si no se puede leer)
+    else abrirVarios(rutas);
 }
 
 bool Ventana::guardarDocEn(Documento& d, const std::wstring& ruta) {
@@ -939,8 +951,18 @@ bool Ventana::guardarDocEn(Documento& d, const std::wstring& ruta) {
         avisar(L"Guardar", L"No se pudo guardar el archivo:\n" + ruta);
         return false;
     }
+    // el texto ya esta en el archivo real: los borradores de esta pestana sobran (el del nombre anterior y el del nuevo)
+    if (!d.ruta.empty()) borrarBorradorDoc(d);
+    else if (!d.rutaHuerfana.empty()) borrarBorradorRuta(d.rutaHuerfana);
+    else if (d.numero > 0 && sesionActiva_ && principal_) borrarBorrador(carpetaSesion_, nombreBorrador(d.numero));
+    borrarBorradorRuta(ruta);
     d.ruta = ruta;
+    d.rutaHuerfana.clear();
     d.numero = 0;
+    {
+        std::string escrito;
+        d.hashBase = leerArchivoTexto(ruta, escrito) ? huellaTexto(escrito) : 0;
+    }
     d.editor->marcarLimpio();
     for (size_t i = 0; i < docs_.size(); ++i)
         if (docs_[i].get() == &d) refrescarPestana((int)i);
@@ -952,7 +974,7 @@ bool Ventana::guardarDocEn(Documento& d, const std::wstring& ruta) {
 
 bool Ventana::guardarComoDoc(Documento& d) {
     Ocupado o(ocupado_);
-    std::wstring sugerido = d.ruta.empty() ? L"algoritmo.alg" : d.ruta, r;
+    std::wstring sugerido = !d.ruta.empty() ? d.ruta : !d.rutaHuerfana.empty() ? d.rutaHuerfana : L"algoritmo.alg", r;
     bool ok = ganchoGuardarComo ? ganchoGuardarComo(sugerido, r)
                                 : dialogoGuardar(hwnd_, L"Guardar algoritmo",
                                                  L"Algoritmos Alglen (*.alg)\0*.alg\0Todos los archivos (*.*)\0*.*\0", L"alg", sugerido, r);
@@ -974,17 +996,22 @@ bool Ventana::confirmarDoc(Documento& d) {
     RespuestaGuardar r = ganchoPregunta ? ganchoPregunta(nombre) : preguntarGuardar(hwnd_, nombre);
     if (r == RespuestaGuardar::Cancelar) return false;
     if (r == RespuestaGuardar::Guardar) return guardarDoc(d);
+    descartados_.push_back(d.id);   // "No guardar": si se cierra la ventana, su texto NO va a un borrador
     return true;
 }
 
 // Recorre TODOS los documentos modificados (salvo el indice "excepto") y pregunta por cada uno; cualquier Cancelar aborta.
 bool Ventana::confirmarVarios(int excepto, bool omitirBorradores) {
     Ocupado o(ocupado_);
+    descartados_.clear();
     for (int i = 0; i < (int)docs_.size(); ++i) {
         if (i == excepto) continue;
-        // un "Sin título" con texto va a un borrador (sesion): no se pregunta, no se pierde
-        if (omitirBorradores && docs_[i]->ruta.empty() && docs_[i]->editor->modificado() && !soloEspacios(docs_[i]->editor->texto())) continue;
-        if (!confirmarDoc(*docs_[i])) return false;
+        // un "Sin título" con texto (o un archivo desaparecido con texto recuperado) va a un borrador (sesion): no se pregunta, no se pierde
+        if (omitirBorradores && esBorradorSesion(*docs_[i])) continue;
+        if (!confirmarDoc(*docs_[i])) {
+            descartados_.clear();   // se cancelo: nadie queda descartado
+            return false;
+        }
     }
     return true;
 }
@@ -992,6 +1019,7 @@ bool Ventana::confirmarVarios(int excepto, bool omitirBorradores) {
 // Destruye una pestana que NO es la activa (su HWND se destruye antes que el objeto: sin fugas).
 void Ventana::quitarDocumento(int i) {
     if (i < 0 || i >= (int)docs_.size() || i == activo_) return;
+    borrarBorradorDoc(*docs_[i]);   // cerrada a proposito: su texto sin guardar no se recupera
     HWND h = docs_[i]->editor->hwnd();
     if (IsWindow(h)) DestroyWindow(h);
     docs_.erase(docs_.begin() + i);
@@ -1005,6 +1033,7 @@ void Ventana::reiniciarDocumentos() {
     detener(false);
     KillTimer(hwnd_, kTimerAnalisis);
     activo_ = -1;
+    for (auto& d : docs_) borrarBorradorDoc(*d);   // cerradas a proposito
     for (auto& d : docs_)
         if (IsWindow(d->editor->hwnd())) DestroyWindow(d->editor->hwnd());
     docs_.clear();

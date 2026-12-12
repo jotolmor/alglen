@@ -48,6 +48,14 @@ bool nombreBorradorValido(const std::string& n) {
     return n.find("..") == std::string::npos;
 }
 
+// "archivo_" + 16 digitos hexadecimales + ".alg"
+bool nombreBorradorArchivoValido(const std::string& n) {
+    if (n.size() != 8 + 16 + 4 || n.compare(0, 8, "archivo_") != 0 || n.compare(n.size() - 4, 4, ".alg") != 0) return false;
+    for (size_t i = 8; i < 24; ++i)
+        if (!((n[i] >= '0' && n[i] <= '9') || (n[i] >= 'a' && n[i] <= 'f'))) return false;
+    return true;
+}
+
 }  // namespace
 
 std::string serializarSesion(const EstadoSesion& s) {
@@ -66,6 +74,8 @@ std::string serializarSesion(const EstadoSesion& s) {
         if (++cuantas > kMaxPestanasSesion) break;
         std::string pos = std::to_string(e.linea) + "," + std::to_string(e.columna) + "," + std::to_string(e.scroll) + ",";
         if (e.borrador) r += "borrador=" + pos + std::to_string(e.numero) + "," + aUtf8(e.archivo) + "\n";
+        else if (e.conBorrador && !e.archivo.empty())
+            r += "modificada=" + pos + std::to_string(e.base) + "," + aUtf8(e.archivo) + "," + aUtf8(e.ruta) + "\n";
         else r += "pestana=" + pos + aUtf8(e.ruta) + "\n";
     }
     return r;
@@ -126,11 +136,11 @@ bool analizarSesion(const std::string& texto, EstadoSesion& s) {
                     t.splitYR = (int)acotar(m, 100, 900);
                 }
             }
-        } else if (k == "pestana" || k == "borrador") {
+        } else if (k == "pestana" || k == "borrador" || k == "modificada") {
             if (kMaxPestanasSesion <= (int)t.pestanas.size()) continue;
             EntradaSesion e;
-            bool borr = k == "borrador";
-            if (!partir(v, borr ? 4 : 3, n, resto) || resto.empty()) continue;
+            bool borr = k == "borrador", modif = k == "modificada";
+            if (!partir(v, borr || modif ? 4 : 3, n, resto) || resto.empty()) continue;
             e.linea = (int)acotar(n[0], 1, 100000000);
             e.columna = (int)acotar(n[1], 1, 100000000);
             e.scroll = (int)acotar(n[2], 0, 100000000);
@@ -139,6 +149,17 @@ bool analizarSesion(const std::string& texto, EstadoSesion& s) {
                 if (!nombreBorradorValido(resto)) continue;
                 e.numero = (int)acotar(n[3], 1, 100000);
                 e.archivo = aAncha(resto);
+            } else if (modif) {
+                // "<borrador>,<ruta>": si el nombre del borrador no es valido, la pestana se recuerda como una normal (desde disco)
+                size_t c = resto.find(',');
+                if (c == std::string::npos || c + 1 >= resto.size()) continue;
+                std::string nom = resto.substr(0, c);
+                e.ruta = aAncha(resto.substr(c + 1));
+                if (nombreBorradorArchivoValido(nom)) {
+                    e.conBorrador = true;
+                    e.archivo = aAncha(nom);
+                    e.base = (int)acotar(n[3], 0, 2147483647L);
+                }
             } else {
                 e.ruta = aAncha(resto);
             }
@@ -183,6 +204,31 @@ std::wstring carpetaSesionPorDefecto() {
 std::wstring rutaArchivoSesion(const std::wstring& carpeta) { return unir(carpeta, L"sesion.txt"); }
 std::wstring carpetaBorradores(const std::wstring& carpeta) { return unir(carpeta, L"borradores"); }
 std::wstring nombreBorrador(int numero) { return L"sinTitulo_" + std::to_wstring(numero) + L".alg"; }
+
+std::wstring nombreBorradorArchivo(const std::wstring& ruta) {
+    wchar_t buf[MAX_PATH * 4];
+    DWORD n = GetFullPathNameW(ruta.c_str(), (DWORD)(sizeof buf / sizeof buf[0]), buf, nullptr);
+    std::wstring abs = (n > 0 && n < sizeof buf / sizeof buf[0]) ? std::wstring(buf, n) : ruta;
+    if (!abs.empty()) CharLowerBuffW(&abs[0], (DWORD)abs.size());
+    unsigned long long h = 1469598103934665603ULL;   // FNV-1a de 64 bits sobre los caracteres UTF-16
+    for (wchar_t c : abs) {
+        h ^= (unsigned long long)(unsigned short)c;
+        h *= 1099511628211ULL;
+    }
+    wchar_t hex[32];
+    swprintf(hex, 32, L"%016llx", h);
+    return std::wstring(L"archivo_") + hex + L".alg";
+}
+
+int huellaTexto(const std::string& texto) {
+    unsigned h = 2166136261u;   // FNV-1a de 32 bits, recortada a 31 para que quepa en un entero con signo
+    for (unsigned char c : texto) {
+        h ^= c;
+        h *= 16777619u;
+    }
+    h &= 0x7FFFFFFFu;
+    return h == 0 ? 1 : (int)h;
+}
 
 bool escribirAtomico(const std::wstring& ruta, const std::string& contenido) {
     size_t p = ruta.find_last_of(L"\\/");
@@ -251,9 +297,29 @@ std::vector<std::wstring> listarBorradores(const std::wstring& carpeta) {
     return r;
 }
 
+std::vector<std::wstring> listarBorradoresArchivo(const std::wstring& carpeta) {
+    std::vector<std::wstring> r;
+    WIN32_FIND_DATAW fd;
+    HANDLE h = FindFirstFileW(unir(carpetaBorradores(carpeta), L"archivo_*.alg").c_str(), &fd);
+    if (h == INVALID_HANDLE_VALUE) return r;
+    do {
+        if (!(fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)) r.push_back(fd.cFileName);
+    } while (FindNextFileW(h, &fd));
+    FindClose(h);
+    std::sort(r.begin(), r.end());
+    return r;
+}
+
+void borrarBorrador(const std::wstring& carpeta, const std::wstring& nombre) {
+    if (nombre.empty() || nombre.find_first_of(L"\\/:") != std::wstring::npos) return;
+    DeleteFileW(unir(carpetaBorradores(carpeta), nombre).c_str());
+}
+
 void borrarBorradoresExcepto(const std::wstring& carpeta, const std::vector<std::wstring>& conservar) {
     std::set<std::wstring> k(conservar.begin(), conservar.end());
     for (const auto& n : listarBorradores(carpeta))
+        if (!k.count(n)) DeleteFileW(unir(carpetaBorradores(carpeta), n).c_str());
+    for (const auto& n : listarBorradoresArchivo(carpeta))
         if (!k.count(n)) DeleteFileW(unir(carpetaBorradores(carpeta), n).c_str());
 }
 

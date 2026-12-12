@@ -2,12 +2,17 @@
 #pragma once
 #include <functional>
 #include <string>
+#include <vector>
 
 #include "comun.h"
 
 namespace ui {
 
 bool dialogoAbrir(HWND padre, std::wstring& ruta);
+// (v0.8) Cuadro Abrir con seleccion multiple (OFN_ALLOWMULTISELECT): rellena las rutas completas, en el orden del cuadro.
+bool dialogoAbrirVarios(HWND padre, std::vector<std::wstring>& rutas);
+// Interpreta el buffer de OFN_ALLOWMULTISELECT + OFN_EXPLORER: "ruta completa NUL NUL" (uno) o "carpeta NUL a NUL b NUL NUL" (varios).
+std::vector<std::wstring> partirSeleccionMultiple(const wchar_t* buf, size_t capacidad);
 // filtro: pares "Descripcion\0*.ext\0" terminados en doble NUL.
 bool dialogoGuardar(HWND padre, const wchar_t* titulo, const wchar_t* filtro, const wchar_t* extension,
                     const std::wstring& sugerido, std::wstring& ruta);

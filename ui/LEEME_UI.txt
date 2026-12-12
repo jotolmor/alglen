@@ -34,7 +34,7 @@ ARCHIVOS
   variables.*            tabla Nombre / Tipo / Valor (ListView virtual; resalta lo que cambio en el ultimo paso)
   dialogos.*             Abrir/Guardar, "guardar cambios?", ventana de codigo C++/Python (Copiar/Guardar),
                          ventana "Frases disponibles" (buscador + Insertar), Acerca de
-  sesion.h/.cpp          (v0.5) formato de sesion.txt, borradores, escritura atomica, existeConTiempo (sin ventana; ver RECORDAR LAS PESTANAS)
+  sesion.h/.cpp          (v0.5; v0.8: borradores de pestanas con archivo) formato de sesion.txt, borradores, escritura atomica, existeConTiempo (sin ventana; ver RECORDAR LAS PESTANAS)
   ventana_sesion.cpp     (v0.5) guardarSesion/restaurarSesion/prepararCierre/Reabrir pestana cerrada de Ventana
   archivos.*             lectura/escritura UTF-8 (quita BOM; si no es UTF-8 valido lo lee como Windows-1252)
   utf8.*  comun.*  ids.h utilidades, tema claro/oscuro, fuentes, icono dibujado con GDI+
@@ -177,6 +177,7 @@ RECORDAR LAS PESTANAS ENTRE SESIONES (v0.5)
       sesion.txt                       estado (se crea la carpeta al guardar)
       ajustes.txt                      recordar_pestanas=1|0 (casilla "Ver > Recordar pestanas al salir"; por defecto 1)
       borradores\sinTitulo_N.alg       texto de las "Sin titulo" con texto sin guardar (N = su numero)
+      borradores\archivo_<hash>.alg    (v0.8) texto modificado de una pestana CON archivo (hash FNV-1a 64 de la ruta absoluta en minusculas)
   Formato de sesion.txt (clave=valor, una por linea, '#' = comentario, CRLF o LF, BOM tolerado):
       Alglen-sesion=1                  OBLIGATORIA y primera; version mayor que kVersionSesion (1) => el archivo entero se ignora
       activa=<indice en la lista de pestana/borrador>
@@ -185,6 +186,10 @@ RECORDAR LAS PESTANAS ENTRE SESIONES (v0.5)
       paneles=splitX,splitYL,splitYR      por mil (460 = 0,46); acotados a 100..900
       pestana=linea,columna,scroll,<ruta absoluta>     la ruta va la ultima (puede llevar comas); linea/col desde 1; scroll = 1a linea visible (desde 0)
       borrador=linea,columna,scroll,numero,sinTitulo_N.alg   (nombre validado: sin separadores de ruta ni "..")
+      modificada=linea,columna,scroll,base,archivo_<16 hex>.alg,<ruta absoluta>   (v0.8) pestana con archivo y cambios sin guardar;
+                                       base = huella (31 bits) del contenido del archivo cuando se abrio/guardo (0 = desconocida);
+                                       nombre de borrador invalido => la entrada se trata como una "pestana=" normal (se lee de disco)
+      (el formato sigue en la version 1: una version anterior ignora la linea 'modificada=' y esa pestana no se recupera)
     Tolerancia: lineas desconocidas o mal formadas se ignoran una a una; archivo vacio/ilegible/sin cabecera/version futura => se ignora
     (analizarSesion devuelve false) y la ventana arranca normal; se leen como maximo 50 entradas (kMaxPestanasSesion); numeros acotados.
     Escritura ATOMICA: se escribe <archivo>.tmp y se renombra con MoveFileEx(REPLACE_EXISTING|WRITE_THROUGH).
@@ -203,6 +208,25 @@ RECORDAR LAS PESTANAS ENTRE SESIONES (v0.5)
     "Cerrar todas" y "Cerrar las demas" siguen preguntando como siempre (son descartes explicitos). Si la escritura de la sesion falla
     (disco lleno, sin permisos), prepararCierre vuelve a preguntar por todo (confirmarVarios(-1,false)) para no perder texto. Con
     "recordar" apagado o en ventanas no principales se pregunta por todo, como en la 0.4.
+  NO PERDER EDICIONES (v0.8): el texto modificado de las pestanas CON archivo tambien se guarda en un borrador (archivo_<hash>.alg, nunca sobre el
+    archivo real). Se escribe en guardarSesion (mismos disparadores: 1,5 s, 30 s, eventos de pestanas, cierre) y ademas Ventana::marcarSesionTexto
+    (desde WM_APP_CAMBIO) programa un guardado a los msRetardo del PRIMER cambio de texto, sin reiniciar el temporizador con cada tecla (escribir sin
+    parar tambien guarda cada ~1,5 s). Entrada 'modificada=' = ruta original + borrador + huella del archivo (Documento::hashBase, calculada con
+    leerArchivoTexto al abrir/guardar). Un borrador por pestana: dos pestanas nunca comparten nombre (la segunda se omite). Se borran: al
+    guardar (guardarDocEn, al instante, tambien el de la ruta anterior), al cerrar a proposito (quitarDocumento/reiniciarDocumentos: Cerrar,
+    Cerrar todas, Cerrar las demas), al dejar de estar modificada (guardarSesion borra lo que no referencia), con recordar desactivado
+    (borrarSesion) y los huerfanos al arrancar (con sesion valida se borran; sin sesion valida se rescatan como Sin titulo modificadas).
+    Cierre de la ventana: SIN CAMBIOS respecto a la 0.5: las pestanas con archivo modificadas siguen preguntando Guardar/No guardar/Cancelar (solo los
+    Sin titulo con texto y los archivos desaparecidos con texto recuperado van a borrador sin preguntar; esBorradorSesion). 'No guardar' (confirmarDoc
+    apunta el id en descartados_) hace que guardarSesion(alCerrar=true) NO cree borrador para esa pestana; si el cierre se cancela, descartados_ se
+    vacia y nada queda descartado. Con recordar desactivado no hay borradores y se pregunta por todo.
+    Restauracion de una 'modificada=': se abre con el texto del BORRADOR, marcada como modificada, con su ruta (Ctrl+S guarda en el archivo real).
+    Si el archivo cambio en disco (huella distinta de 'base') se restaura igual y se avisa en la barra de estado (cambiadosSesion_); si ya no existe
+    la pestana conserva el nombre (Documento::rutaHuerfana) pero ruta vacia => Guardar abre 'Guardar como' sugiriendo la ruta original, y se sigue
+    recordando en la sesion hasta guardarla (perdidosSesion_). Borrador ilegible => se trata como pestana normal.
+    Abrir varios (v0.8): dialogoAbrirVarios (OFN_ALLOWMULTISELECT|OFN_EXPLORER, buffer de 32 K caracteres con un reintento si FNERR_BUFFERTOOSMALL);
+    partirSeleccionMultiple (puro y probado) interpreta 'ruta NUL' o 'carpeta NUL a NUL b NUL NUL'. Ventana::abrir: 1 archivo => abrirEnPestana
+    como siempre; varios => abrirVarios (cada uno en su pestana, ultimo activo, un unico aviso con los ilegibles). Gancho de prueba: ganchoAbrir.
   Cuando restaura (Ventana::restaurarSesion, llamada desde Ventana::crear): al arrancar, solo si es la ventana PRINCIPAL y "recordar"
     esta activo. Con archivos como argumento (doble clic en un .alg sin otra ventana abierta): se restauran igualmente las pestanas
     anteriores y los archivos del argumento se ANADEN al final y quedan activos (abrirEnPestana: si ya estaba restaurado solo se activa).
@@ -228,6 +252,11 @@ RECORDAR LAS PESTANAS ENTRE SESIONES (v0.5)
     (se reapila al final). Saltan las que ya estan abiertas o no existen; si ninguna sirve: "No hay pestanas cerradas que reabrir".
   Ver > "Recordar pestanas al salir" (ID_VER_RECORDAR): ponerRecordar(). Desactivar => escribe ajustes.txt, para el temporizador y BORRA sesion.txt y
     los borradores (borrarSesion); activar => escribe ajustes.txt y guarda ya. El ajuste se vuelve a leer al configurar la sesion.
+  AUTOPRUEBA v0.8: bloque 'v0.8' al final de la seccion 22 (~57 comprobaciones): formato 'modificada=', hash de ruta, parseo de seleccion multiple,
+    borrador generado sin tocar el archivo, restaurar tras 'cierre brusco' (copia de sesion.txt + borradores, cerrarTodas, volcar), Ctrl+S, cerrar
+    pestana (Cancelar / No guardar / no activa / todas / las demas), cierre de ventana con 3 pestanas modificadas (Guardar / No guardar / Cancelar y
+    reintento), recordar desactivado, archivo cambiado, archivo desaparecido (Guardar como), huerfanos, autoguardado por cambio de texto y Abrir varios
+    (gancho). Siguen usando solo la carpeta de trabajo junto a la salida (rutas con '\'); el final comprueba que %APPDATA%\Alglen real no cambio.
   AUTOPRUEBA Y SESION: Ventana::crear recibe un OpcionesSesion* opcional; sin el (la autoprueba) la sesion esta DESACTIVADA, asi que los 277
     tests anteriores se comportan exactamente como en la 0.4 y jamas tocan %APPDATA%. La seccion 22 la activa con una carpeta temporal
     (Ventana::configurarSesion con carpeta propia y temporizadores a 0 para ser deterministas; uno de los tests usa 120 ms para probar el
@@ -248,6 +277,7 @@ COMO SE PROBO
   interprete, guardar/abrir, divisor arrastrable, ventanas de codigo y frases, y analiza sin errores todos los
   archivos de ..\ejemplos\*.alg (43). Tambien se lanzo con un .alg como argumento: proceso vivo, cierra con
   codigo 0 por CloseMainWindow.
+  v0.8 anade ~57 comprobaciones a la seccion 22 (total ~537): ver NO PERDER EDICIONES.
   v0.5 anade la seccion 22 (~71 comprobaciones; total ~348): sesion, borradores, Reabrir pestana cerrada (ver RECORDAR LAS PESTANAS).
   v0.4 anade la seccion 21 de la autoprueba (~90 comprobaciones; total ~275) para la edicion desde el diagrama; el motor se prueba aparte en pruebas/t_edicion.cpp.
   v0.3 anade (seccion 20 de la autoprueba, ~40 comprobaciones): dos pestanas conservan su texto, deshacer/rehacer independiente por pestana,
@@ -265,9 +295,11 @@ PENDIENTE / LIMITACIONES CONOCIDAS
   - Tema oscuro: editor, consola, variables y diagrama cambian; menu, barra de titulo y barra de botones
     siguen con el aspecto claro del sistema.
   - Diagrama: desde la v0.4 se edita el texto desde el diagrama (ver EDICION DESDE EL DIAGRAMA); siguen sin poder arrastrarse figuras ni seleccionarse varias.
-  - (v0.5) La lista de pestanas, la disposicion de paneles, la ventana y el tema SI se recuerdan (ver RECORDAR LAS PESTANAS). Siguen sin
-    recordarse los cambios sin guardar de las pestanas CON archivo tras un cierre brusco. El cuadro Abrir elige un archivo cada vez
-    (varios: arrastrarlos a la ventana).
+  - (v0.5) La lista de pestanas, la disposicion de paneles, la ventana y el tema SI se recuerdan (ver RECORDAR LAS PESTANAS). Desde la v0.8 tambien se
+    recuperan los cambios sin guardar de las pestanas CON archivo tras un cierre brusco, y el cuadro Abrir admite varios archivos. Limites v0.8: una
+    ventana secundaria no guarda borradores; no hay comparacion/mezcla con la version de disco (al guardar, la del usuario reemplaza a la de disco);
+    con "Recordar pestanas" desactivado no hay red de seguridad; cerrar la ventana a proposito sigue preguntando por las pestanas con archivo
+    modificadas (el borrador solo cubre cierres bruscos).
   - Instancia "casi unica": al lanzar alglen.exe con archivos, principal.cpp busca una ventana de clase AlglenVentana y le envia
     las rutas absolutas con WM_COPYDATA (dwData = ALGLEN_COPYDATA_ARCHIVOS, UTF-16 separadas por '\0'; SendMessageTimeout 3 s).
     La ventana receptora (Ventana::msg, WM_COPYDATA) las pone en cola como WM_APP_ABRIR, la restaura y la lleva al frente; el

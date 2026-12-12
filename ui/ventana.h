@@ -28,6 +28,8 @@ struct Documento {
     std::wstring ruta;                // vacia = sin guardar todavia
     int numero = 0;                   // "Sin título N" (solo si no tiene ruta)
     int scrollPend = -1;              // primera linea visible por aplicar al activarla (sesion restaurada); -1 = ninguna
+    std::wstring rutaHuerfana;        // (v0.8) archivo original que ya no existe al restaurar la sesion: la pestana conserva su nombre pero sin ruta valida (Guardar pide "Guardar como")
+    int hashBase = 0;                 // (v0.8) huella del contenido del archivo cuando se abrio / guardo (0 = desconocida); detecta que cambio en disco
 };
 
 // Opciones de sesion (v0.5): por defecto la ventana NO lee ni escribe ninguna sesion (asi la autoprueba nunca toca el
@@ -77,6 +79,7 @@ public:
     std::function<RespuestaGuardar(const std::wstring& nombre)> ganchoPregunta;
     std::function<bool(const std::wstring& sugerido, std::wstring& ruta)> ganchoGuardarComo;
     std::function<void(const std::wstring& titulo, const std::wstring& texto)> ganchoAviso;   // avisos de error de abrir/guardar
+    std::function<bool(std::vector<std::wstring>& rutas)> ganchoAbrir;   // (v0.8) sustituye al cuadro Abrir (true = aceptar; rellena las rutas elegidas)
 
     // --- edicion desde el diagrama (v0.4; ventana_edicion.cpp) ---
     // Ganchos de prueba: sustituyen a los dialogos / menus modales.
@@ -130,6 +133,9 @@ public:
     int restaurarSesion();                          // devuelve las pestanas restauradas (archivos + borradores)
     const EstadoSesion& sesionLeida() const { return sesionLeida_; }
     int archivosNoEncontrados() const { return faltanSesion_; }
+    int archivosCambiadosSesion() const { return (int)cambiadosSesion_.size(); }   // (v0.8) con texto recuperado y el archivo cambio en disco
+    int archivosPerdidosSesion() const { return (int)perdidosSesion_.size(); }     // (v0.8) con texto recuperado y el archivo ya no existe
+    std::wstring rutaPerdidaPestana(int indice) const { return docs_[indice]->rutaHuerfana; }
     void avisarFaltantes();                         // "No se encontraron N archivos de la sesion anterior"
     bool prepararCierre();                          // lo que hace WM_CLOSE antes de destruir: preguntas + guardar sesion; false = cancelar
     bool reabrirCerrada();                          // Ctrl+Mayus+T
@@ -197,11 +203,16 @@ private:
     void avisar(const std::wstring& titulo, const std::wstring& texto);
     // sesion
     void marcarSesion();                            // programa un guardado pronto (cambio de pestanas)
+    void marcarSesionTexto();                       // programa un guardado a los msRetardo del PRIMER cambio de texto (sin reiniciar con cada tecla)
     void alTemporizadorSesion();
     void aplicarScrollPendiente(Documento& d);
     void refrescarActiva();                         // re-analiza y actualiza la barra tras cambiar el documento activo en sitio
     void recordarCerrada(Documento& d);
-    int crearDocumentoDeSesion(const EntradaSesion& e, const std::wstring& ruta, const std::string& texto, bool primeroLibre);
+    int crearDocumentoDeSesion(const EntradaSesion& e, const std::wstring& ruta, const std::string& texto, bool primeroLibre,
+                              bool modificada = false, const std::wstring& rutaHuerfana = L"", int hashBase = 0);
+    bool esBorradorSesion(const Documento& d) const;   // se guarda en un borrador y NO se pregunta al cerrar la ventana (con la sesion activa)
+    void borrarBorradorDoc(const Documento& d);        // quita el borrador de un documento con archivo (guardado / cerrado)
+    void borrarBorradorRuta(const std::wstring& ruta);
     // estado
     void actualizarTitulo();
     void actualizarMenus();
@@ -240,6 +251,9 @@ private:
     std::string ultimoGuardadoSesion_;
     EstadoSesion sesionLeida_;
     int faltanSesion_ = 0;
+    std::vector<std::wstring> cambiadosSesion_, perdidosSesion_;   // nombres de archivos con texto recuperado (v0.8)
+    std::vector<int> descartados_;      // ids de documentos con "No guardar" durante un cierre de ventana (v0.8)
+    bool sesionTextoPend_ = false;      // hay un guardado programado por un cambio de texto (no se reinicia con cada tecla)
     struct Cerrada { std::wstring ruta; int linea = 1, columna = 1; };
     std::vector<Cerrada> cerradas_;
 

@@ -13,7 +13,7 @@ Cómo está organizado:
 | Las herramientas | 10 al 12 | Diagramas de flujo (también para editar el algoritmo), ejecución paso a paso y exportación a C++ y Python |
 | Consulta | 13 al 15, apéndices y glosario | Catálogo de frases, errores comunes, ejercicios resueltos |
 
-**Contenido:** 1 Instalación y primer algoritmo · 2 Recorrido del IDE · 3 Variables y tipos · 4 Entrada y salida · 5 Operaciones y expresiones · 6 Decisiones · 7 Bucles · 8 Listas · 9 Funciones y recursión · 10 Diagramas de flujo · 11 Ejecución paso a paso y depuración · 12 Exportar a C++ y Python · 13 Catálogo de frases · 14 Errores comunes · 15 Ejercicios resueltos · Apéndice A Novedades de la versión 0.1 · Apéndice B Novedades de la versión 0.2 · Apéndice C Novedades de la versión 0.3 · Apéndice D Novedades de la versión 0.4 · Apéndice E Novedades de la versión 0.5 · Apéndice F Novedades de la versión 0.6 · Glosario.
+**Contenido:** 1 Instalación y primer algoritmo · 2 Recorrido del IDE · 3 Variables y tipos · 4 Entrada y salida · 5 Operaciones y expresiones · 6 Decisiones · 7 Bucles · 8 Listas · 9 Funciones y recursión · 10 Diagramas de flujo · 11 Ejecución paso a paso y depuración · 12 Exportar a C++ y Python · 13 Catálogo de frases · 14 Errores comunes · 15 Ejercicios resueltos · Apéndice A Novedades de la versión 0.1 · Apéndice B Novedades de la versión 0.2 · Apéndice C Novedades de la versión 0.3 · Apéndice D Novedades de la versión 0.4 · Apéndice E Novedades de la versión 0.5 · Apéndice F Novedades de la versión 0.6 · Apéndice G Novedades de la versión 0.7 · Apéndice H Novedades de la versión 0.8 · Glosario.
 
 **Cómo leer los ejemplos.** Los bloques de código con este aspecto son algoritmos de Alglen que puedes copiar y pegar en el editor:
 
@@ -374,7 +374,7 @@ Desde la versión 0.3 puedes tener **varios algoritmos abiertos a la vez**, cada
 - **Cada pestaña es un documento independiente**: tiene su propio texto, su propia selección y posición de desplazamiento, y **su propio historial de deshacer**. Si escribes en una pestaña, cambias a otra y vuelves, **Ctrl+Z** deshace lo que escribiste en la primera, nunca lo de la otra.
 - **El título** es el nombre del archivo, sin la carpeta (`promedio.alg`). Un algoritmo nuevo se llama `Sin título`, `Sin título 2`, `Sin título 3`... Si la pestaña tiene **cambios sin guardar**, el título lleva un punto (`promedio.alg •`). Al dejar el ratón sobre una pestaña aparece una ayuda con la **ruta completa** del archivo.
 - **Crear una pestaña:** **Ctrl+N**, el botón **Nuevo**, el botón **+** de la fila de pestañas o doble clic en un hueco de la fila.
-- **Abrir un archivo:** **Ctrl+O** (o arrastrarlo a la ventana) lo abre **en una pestaña nueva**. Dos excepciones, pensadas para que no se amontonen pestañas inútiles: si ese archivo **ya está abierto**, Alglen solo cambia a su pestaña; y si la pestaña actual es un `Sin título` **vacío y sin modificar** (por ejemplo, la que aparece al arrancar), se usa esa en lugar de abrir otra.
+- **Abrir un archivo:** **Ctrl+O** (o arrastrarlo a la ventana) lo abre **en una pestaña nueva**; desde la versión 0.8 el cuadro Abrir permite **elegir varios archivos a la vez** (Ctrl+clic o Mayús+clic) y cada uno va a su pestaña, quedando activo el último. Dos excepciones, pensadas para que no se amontonen pestañas inútiles: si ese archivo **ya está abierto**, Alglen solo cambia a su pestaña; y si la pestaña actual es un `Sin título` **vacío y sin modificar** (por ejemplo, la que aparece al arrancar), se usa esa en lugar de abrir otra.
 - **Cerrar una pestaña:** **Ctrl+W**, el menú **Archivo > Cerrar pestaña**, la **x** de la propia pestaña o un clic con el **botón central** del ratón sobre ella. **Archivo > Cerrar todas las pestañas** las cierra todas. Si cierras la última, Alglen deja un `Sin título` vacío: la ventana nunca se queda sin documento.
 - **Si hay cambios sin guardar**, Alglen pregunta **Guardar / No guardar / Cancelar** por **cada** pestaña modificada, tanto al cerrar una pestaña como al cerrarlas todas o al cerrar la ventana. Cancelar detiene todo el cierre y no se pierde nada. Si eliges Guardar en un `Sin título`, se abre "Guardar como"; si cancelas ese cuadro, la pestaña **no** se cierra.
 - **Moverse entre pestañas:** haz clic en ella, o usa **Ctrl+Tab** (siguiente) y **Ctrl+Mayús+Tab** (anterior); al llegar a la última se vuelve a la primera. **Ctrl+1** a **Ctrl+9** van directamente a la pestaña 1 a 9.
@@ -400,16 +400,19 @@ Desde la versión 0.5 Alglen **se acuerda de lo que tenías abierto**. Cierras e
 
 **Qué se recuerda**
 
-- Las **pestañas que tienen archivo**, en su orden, y cuál era la **activa**. Al volver a abrirlas se lee el archivo **tal como está ahora en el disco** (si lo cambiaste desde otro programa, verás la versión nueva) y quedan **sin modificar**.
+- Las **pestañas que tienen archivo**, en su orden, y cuál era la **activa**. Si no tenían cambios, al volver a abrirlas se lee el archivo **tal como está ahora en el disco** (si lo cambiaste desde otro programa, verás la versión nueva) y quedan **sin modificar**.
+- **Los cambios sin guardar de las pestañas con archivo** (desde la versión 0.8). Si estabas editando `promedio.alg` y Alglen se cierra de golpe (un corte de luz, un cierre forzado, el cierre de sesión de Windows), al volver la pestaña reaparece **con el texto que tenías escrito**, marcada como modificada (`•`) y con su archivo de siempre, de modo que **Ctrl+S** lo guarda donde estaba. Alglen escribe ese texto en un *borrador* aparte y **nunca toca tu archivo real** hasta que tú lo guardas.
 - En cada pestaña, la **posición del cursor** (línea y columna) y cuánto estaba **desplazado** el texto.
 - La **disposición de los paneles** (dónde pusiste los tres separadores), el **tamaño y la posición de la ventana** (y si estaba maximizada) y si usabas el **tema oscuro**.
-- Los `Sin título` **con texto sin guardar**: su texto se guarda aparte, en un *borrador*, y al volver aparecen como pestañas `Sin título` **marcadas como modificadas** (con el punto `•`). Así **nunca pierdes lo que habías escrito** aunque no le hubieras puesto nombre. Por eso, al cerrar la ventana, Alglen **no te pregunta** por esas pestañas: su texto está a salvo. (Si desactivas la memoria de pestañas, como se explica más abajo, vuelve a preguntar por todo, como antes.) Un `Sin título` vacío, o con el texto de bienvenida sin tocar, no se recuerda.
+- Los `Sin título` **con texto sin guardar**: su texto se guarda aparte, en un *borrador*, y al volver aparecen como pestañas `Sin título` **marcadas como modificadas** (con el punto `•`). Así **nunca pierdes lo que habías escrito** aunque no le hubieras puesto nombre. Por eso, al cerrar la ventana, Alglen **no te pregunta** por esas pestañas: su texto está a salvo. (Las pestañas **con archivo** y cambios siguen preguntando Guardar / No guardar / Cancelar al cerrar la ventana a propósito; el borrador de arriba es la red de seguridad para los cierres bruscos.) (Si desactivas la memoria de pestañas, como se explica más abajo, vuelve a preguntar por todo, como antes.) Un `Sin título` vacío, o con el texto de bienvenida sin tocar, no se recuerda.
 
-**Cuándo se guarda.** Al **cerrar la ventana** (después de las preguntas Guardar / No guardar / Cancelar de las pestañas con archivo y cambios: lo que decidas ahí es lo que se recuerda, de modo que si eliges **No guardar**, la pestaña volverá con lo que hay en el disco). Además Alglen apunta el estado **poco después de abrir, cerrar, cambiar o reordenar pestañas** y **cada 30 segundos** (solo si algo cambió), para que un apagón o un cierre brusco del programa no te cueste las pestañas. Guardar la sesión es silencioso y casi instantáneo.
+**Cuándo se guarda.** Al **cerrar la ventana** (después de las preguntas Guardar / No guardar / Cancelar de las pestañas con archivo y cambios: lo que decidas ahí es lo que se recuerda, de modo que si eliges **No guardar**, la pestaña volverá con lo que hay en el disco). Además Alglen apunta el estado **poco después de abrir, cerrar, cambiar o reordenar pestañas**, **a los 1,5 segundos de cada cambio de texto** y **cada 30 segundos** (solo si algo cambió), para que un apagón o un cierre brusco del programa no te cueste ni las pestañas ni lo que habías escrito. Los borradores de una pestaña **desaparecen en cuanto la guardas, la cierras tú a propósito (Cerrar pestaña, Cerrar todas, «No guardar») o deja de tener cambios**: no se acumulan. Guardar la sesión es silencioso y casi instantáneo.
 
 **Cuándo se restaura.** Al arrancar Alglen cuando **no hay otra ventana de Alglen abierta**. Si lo lanzas con un archivo (por ejemplo con doble clic en un `.alg`) y no había ninguna ventana, se restauran **igualmente** las pestañas de la vez anterior y el archivo se **añade al final** y queda como pestaña activa; si ese archivo ya estaba entre las recordadas, simplemente se activa. La pestaña de bienvenida del arranque solo aparece cuando no había nada que restaurar.
 
-**Si falta algún archivo.** Los archivos que ya no existen (los borraste, los moviste, o están en una unidad de red a la que no llegas) **se omiten sin ningún cuadro de error**, y la barra de estado dice, por ejemplo, `No se encontraron 2 archivos de la sesión anterior`. Alglen no se queda esperando a una unidad de red caída: comprueba cada una durante un par de segundos como máximo. Si el archivo reaparece, vuelve a abrirlo con **Ctrl+O**.
+**Si el archivo cambió o desapareció mientras tanto.** Con cambios sin guardar nunca se pierde nada: Alglen restaura **siempre tu texto** y te lo cuenta con un aviso discreto en la barra de estado. Si otro programa **modificó el archivo** en el disco, verás `«promedio.alg» cambió en disco desde que lo editaste: se recuperó tu texto sin guardar`; al guardar con **Ctrl+S** esa versión se reemplazará por la tuya (si quieres comparar, usa antes **Guardar como** con otro nombre). Si el archivo **ya no existe** (lo borraron o lo movieron), la pestaña reaparece con su nombre y tu texto pero **sin ruta**, y **Guardar** abre el cuadro **Guardar como** con el nombre original sugerido.
+
+**Si falta algún archivo.** Los archivos **sin cambios** que ya no existen (los borraste, los moviste, o están en una unidad de red a la que no llegas) **se omiten sin ningún cuadro de error**, y la barra de estado dice, por ejemplo, `No se encontraron 2 archivos de la sesión anterior`. Alglen no se queda esperando a una unidad de red caída: comprueba cada una durante un par de segundos como máximo. Si el archivo reaparece, vuelve a abrirlo con **Ctrl+O**.
 
 **Varias ventanas.** Solo la **primera ventana que abres** restaura y guarda la sesión. Las ventanas que abras después (por ejemplo, lanzando Alglen otra vez sin archivos) empiezan limpias y **no tocan** la sesión, para que no se pisen entre sí. Si cierras la primera mientras sigues con otra, esa otra no pasa a ser la principal hasta que la reinicies.
 
@@ -418,10 +421,11 @@ Desde la versión 0.5 Alglen **se acuerda de lo que tenías abierto**. Cierras e
 ```text
 %APPDATA%\Alglen\sesion.txt        pestañas, ventana, paneles y tema
 %APPDATA%\Alglen\ajustes.txt       la casilla "Recordar pestañas al salir"
-%APPDATA%\Alglen\borradores\       texto de los "Sin título" sin guardar
+%APPDATA%\Alglen\borradores\       texto sin guardar: sinTitulo_N.alg (los "Sin título")
+                                   y archivo_<código>.alg (pestañas con archivo)
 ```
 
-(Para abrir esa carpeta pega `%APPDATA%\Alglen` en la barra de direcciones del Explorador.) Si el archivo de sesión está estropeado, vacío o lo escribió una versión futura de Alglen, **se ignora sin avisar** y el programa arranca como siempre; los borradores que contenga la carpeta se recuperan de todos modos. Puedes borrar la carpeta entera sin riesgo: lo único que pierdes es la memoria de pestañas. Se recuerdan **como máximo 50 pestañas**.
+(Para abrir esa carpeta pega `%APPDATA%\Alglen` en la barra de direcciones del Explorador.) Si el archivo de sesión está estropeado, vacío o lo escribió una versión futura de Alglen, **se ignora sin avisar** y el programa arranca como siempre; los borradores que contenga la carpeta se recuperan de todos modos (como pestañas `Sin título` modificadas). Los borradores que ya no pertenecen a ninguna pestaña se limpian solos al arrancar. Puedes borrar la carpeta entera sin riesgo: lo único que pierdes es la memoria de pestañas. Se recuerdan **como máximo 50 pestañas**.
 
 **Desactivarlo.** Menú **Ver > Recordar pestañas al salir** (viene activado). Al desactivarlo se **borran** el archivo de sesión y los borradores y Alglen vuelve a arrancar siempre con una pestaña nueva; al cerrar vuelve a preguntar por todo lo que tenga cambios sin guardar. Al volver a activarlo se vuelve a apuntar el estado.
 
@@ -431,8 +435,7 @@ Desde la versión 0.5 Alglen **se acuerda de lo que tenías abierto**. Cierras e
 
 Para que no busques lo que no existe, estas son las cosas que Alglen **no** hace en esta versión:
 
-- **El cuadro Abrir** elige un archivo cada vez (para abrir varios de golpe, arrástralos a la ventana).
-- **Los cambios sin guardar de una pestaña con archivo** no se recuerdan si Alglen se cierra de golpe: solo se recuerdan los `Sin título`, que van a un borrador (apartado 2.10).
+- **Los cambios sin guardar** solo se recuerdan mientras la memoria de pestañas esté activada (**Ver > Recordar pestañas al salir**, apartado 2.10); si la desactivas, un cierre brusco sí puede costarte lo que no hubieras guardado.
 - **En el diagrama no se arrastran figuras** para reordenarlas, no se pueden seleccionar varias a la vez y no hay portapapeles de sentencias completas (solo se copia la frase). El resto de límites de la edición desde el diagrama está en el apartado 10.8.
 - **Ctrl+rueda en el editor** está desactivado a propósito (cambiar el tamaño de la letra descuadraría la numeración).
 - La pantalla se ajusta a la escala de Windows (DPI), pero solo se ha comprobado con la escala del 100 %.
@@ -3576,6 +3579,21 @@ clic derecho sobre el rombo del `Mientras` > **Insertar dentro > Decisiones** ab
 - **Invertir una lista.** Nueva frase en el capítulo de listas: `Invertir la lista notas` (también `Invertir el orden de la lista notas` o simplemente `Invertir notas`). El último elemento pasa a ser el primero, y así sucesivamente. Una lista de un solo elemento o vacía se queda igual. En el diagrama sale como un rectángulo `Invertir la lista notas`, y al exportar a C++ y a Python se convierte en `std::reverse` y `.reverse()`.
 - **Flechas de entrada y salida de datos.** Las figuras de entrada y salida (paralelogramos) llevan una **flecha azul en la esquina superior derecha**: apuntando **hacia dentro** en `Leer` (entra un dato que se guarda en una variable) y apuntando **hacia fuera** en `Mostrar` (el dato se muestra). También aparecen en PNG y SVG.
 - **Ctrl+Espacio.** Si lo que has escrito no coincide con el principio de ninguna frase, la ayuda busca por **palabras sueltas** (por ejemplo `lista invertir`). Si tampoco hay coincidencias, muestra **todas** las frases en lugar de solo pitar.
+
+---
+
+# Apéndice H. Novedades de la versión 0.8
+
+**Versión 0.8: no perder ediciones.** Hasta la 0.7, si Alglen se cerraba de golpe (corte de luz, cierre forzado, cierre de sesión de Windows), solo se salvaban los `Sin título`; lo que habías cambiado en un archivo con nombre, sin guardar, se perdía. Ahora no (capítulo 2, apartado 2.10).
+
+- **Cambios sin guardar de archivos, a salvo.** El texto de las pestañas con archivo y cambios se guarda en un borrador a los 1,5 segundos de cada cambio y cada 30 segundos. Tu archivo real **no se toca** hasta que tú lo guardas. Al reabrir Alglen, la pestaña vuelve con **tu texto, marcada como modificada (`•`) y con su archivo original**, así que **Ctrl+S** lo guarda donde estaba.
+- **Si el archivo cambió en el disco**, se restaura igualmente tu texto y la barra de estado lo avisa. **Si el archivo desapareció**, la pestaña conserva su nombre y tu texto pero sin ruta: **Guardar** pide **Guardar como**. Nunca se pierde nada.
+- **Los borradores no se acumulan.** Se borran al guardar la pestaña, al cerrarla a propósito (incluido **No guardar**) o cuando deja de tener cambios, y los huérfanos se limpian al arrancar.
+- **Al cerrar la ventana** con *Recordar pestañas* activado todo sigue como antes (no pregunta por los `Sin título` con texto; sí por las pestañas con archivo y cambios); con la casilla desactivada se conserva la pregunta de guardar, y no se guarda ningún borrador.
+- **Abrir varios archivos a la vez.** **Archivo > Abrir** (Ctrl+O) deja seleccionar **varios archivos** con Ctrl+clic o Mayús+clic: cada uno se abre en su pestaña y queda activo el último. Con un solo archivo funciona como siempre.
+- **Por dentro.** La sesión gana la clave `modificada=` y los borradores `archivo_<código>.alg` (el código es una huella de la ruta del archivo); la autoprueba de la interfaz añade unas 55 comprobaciones nuevas (sección 22), siempre con una carpeta temporal para no tocar jamás la sesión real.
+
+**Lo que sigue sin tener.** Una ventana secundaria (no la primera) no guarda borradores; Alglen no compara versiones ni mezcla tu texto con el del disco: al guardar, la tuya reemplaza a la del disco.
 
 ---
 

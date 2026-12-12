@@ -2,6 +2,8 @@
 
 #include <commdlg.h>
 
+#include <algorithm>
+
 #include "../motor/catalogo.h"
 #include "archivos.h"
 #include "tema_win.h"
@@ -24,6 +26,59 @@ bool dialogoAbrir(HWND padre, std::wstring& ruta) {
     if (!GetOpenFileNameW(&ofn)) return false;
     ruta = buf;
     return true;
+}
+
+std::vector<std::wstring> partirSeleccionMultiple(const wchar_t* buf, size_t cap) {
+    std::vector<std::wstring> r;
+    if (!buf || cap == 0) return r;
+    // trozos separados por '\0'; el buffer acaba en doble '\0'
+    std::vector<std::wstring> partes;
+    size_t i = 0;
+    while (i < cap && buf[i] != L'\0') {
+        size_t f = i;
+        while (f < cap && buf[f] != L'\0') ++f;
+        if (f >= cap) break;   // sin terminador: se descarta el resto
+        partes.emplace_back(buf + i, f - i);
+        i = f + 1;
+    }
+    if (partes.empty()) return r;
+    if (partes.size() == 1) {   // un solo archivo: ya viene con la ruta completa
+        r.push_back(partes[0]);
+        return r;
+    }
+    std::wstring dir = partes[0];
+    if (!dir.empty() && dir.back() != L'\\' && dir.back() != L'/') dir += L'\\';
+    for (size_t k = 1; k < partes.size(); ++k)
+        if (!partes[k].empty()) r.push_back(dir + partes[k]);
+    return r;
+}
+
+bool dialogoAbrirVarios(HWND padre, std::vector<std::wstring>& rutas) {
+    rutas.clear();
+    std::vector<wchar_t> buf(32768, L'\0');   // 32 K caracteres: caben cientos de archivos
+    for (int intento = 0; intento < 2; ++intento) {
+        OPENFILENAMEW ofn = {};
+        ofn.lStructSize = sizeof ofn;
+        ofn.hwndOwner = padre;
+        ofn.lpstrFilter = L"Algoritmos Alglen (*.alg)\0*.alg\0Archivos de texto (*.txt)\0*.txt\0Todos los archivos (*.*)\0*.*\0";
+        ofn.lpstrFile = buf.data();
+        ofn.nMaxFile = (DWORD)buf.size();
+        ofn.lpstrTitle = L"Abrir algoritmo (puedes elegir varios)";
+        ofn.lpstrDefExt = L"alg";
+        ofn.Flags = OFN_FILEMUSTEXIST | OFN_PATHMUSTEXIST | OFN_HIDEREADONLY | OFN_EXPLORER | OFN_ALLOWMULTISELECT;
+        if (GetOpenFileNameW(&ofn)) {
+            rutas = partirSeleccionMultiple(buf.data(), buf.size());
+            return !rutas.empty();
+        }
+        // buffer pequeno: el sistema deja en los 2 primeros bytes el tamano necesario (en caracteres)
+        if (CommDlgExtendedError() == FNERR_BUFFERTOOSMALL && intento == 0) {
+            size_t necesario = *reinterpret_cast<const WORD*>(buf.data());
+            buf.assign(std::max<size_t>(necesario + 16, buf.size() * 4), L'\0');
+            continue;
+        }
+        return false;
+    }
+    return false;
 }
 
 bool dialogoGuardar(HWND padre, const wchar_t* titulo, const wchar_t* filtro, const wchar_t* extension,

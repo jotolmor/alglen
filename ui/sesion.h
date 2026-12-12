@@ -19,6 +19,8 @@ struct EntradaSesion {
     std::wstring ruta;      // archivo (si !borrador)
     std::wstring archivo;   // nombre del borrador dentro de borradores\ (si borrador)
     int numero = 0;         // "Sin titulo N" (si borrador)
+    bool conBorrador = false;   // (v0.8) pestana con ruta Y borrador de cambios sin guardar: "archivo" = nombre del borrador
+    int base = 0;               // (v0.8) huella del contenido del archivo cuando se abrio/guardo (0 = desconocida)
     int linea = 1, columna = 1;   // cursor (desde 1)
     int scroll = 0;               // primera linea visible (desde 0)
 };
@@ -46,6 +48,8 @@ std::wstring carpetaSesionPorDefecto();                       // %APPDATA%\Algle
 std::wstring rutaArchivoSesion(const std::wstring& carpeta);  // <carpeta>\sesion.txt
 std::wstring carpetaBorradores(const std::wstring& carpeta);  // <carpeta>\borradores
 std::wstring nombreBorrador(int numero);                      // "sinTitulo_N.alg"
+std::wstring nombreBorradorArchivo(const std::wstring& ruta); // (v0.8) "archivo_<16 hex>.alg": hash de la ruta absoluta sin mayusculas
+int huellaTexto(const std::string& texto);                    // (v0.8) huella (1..2^31-1) del contenido; no criptografica
 
 bool escribirAtomico(const std::wstring& ruta, const std::string& contenido);   // .tmp + renombrar; crea las carpetas
 bool cargarSesion(const std::wstring& carpeta, EstadoSesion& s);
@@ -55,6 +59,9 @@ bool escribirRecordar(const std::wstring& carpeta, bool recordar);
 bool escribirBorrador(const std::wstring& carpeta, const std::wstring& nombre, const std::string& texto);
 bool leerBorrador(const std::wstring& carpeta, const std::wstring& nombre, std::string& texto);
 std::vector<std::wstring> listarBorradores(const std::wstring& carpeta);   // nombres sinTitulo_*.alg
+std::vector<std::wstring> listarBorradoresArchivo(const std::wstring& carpeta);   // (v0.8) nombres archivo_*.alg
+void borrarBorrador(const std::wstring& carpeta, const std::wstring& nombre);     // (v0.8) un borrador; no falla si no existe
+// Borra todos los borradores (sinTitulo_* y archivo_*) salvo los de "conservar".
 void borrarBorradoresExcepto(const std::wstring& carpeta, const std::vector<std::wstring>& conservar);
 void borrarSesion(const std::wstring& carpeta);               // sesion.txt y todos los borradores (no ajustes.txt)
 
