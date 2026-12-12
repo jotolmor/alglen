@@ -2619,7 +2619,7 @@ Discos: 5 - movimientos: 31</code></pre>
 <p><strong>Versión 0.7: invertir listas, flechas de entrada y salida y un Ctrl+Espacio más útil.</strong></p>
 <ul>
 <li><strong>Invertir una lista.</strong> Nueva frase en el capítulo de listas: <code>Invertir la lista notas</code> (también <code>Invertir el orden de la lista notas</code> o simplemente <code>Invertir notas</code>). El último elemento pasa a ser el primero, y así sucesivamente. Una lista de un solo elemento o vacía se queda igual. En el diagrama sale como un rectángulo <code>Invertir la lista notas</code>, y al exportar a C++ y a Python se convierte en <code>std::reverse</code> y <code>.reverse()</code>.</li>
-<li><strong>Flechas de entrada y salida.</strong> Cada conexión del diagrama lleva ahora la punta de <strong>entrada</strong> en la figura de destino y una punta pequeña de <strong>salida</strong> justo al salir de la figura de origen (también en PNG y SVG). En los tramos muy cortos solo se dibuja la de entrada.</li>
+<li><strong>Flechas de entrada y salida de datos.</strong> Las figuras de entrada y salida (paralelogramos) llevan una <strong>flecha azul en la esquina superior derecha</strong>: apuntando <strong>hacia dentro</strong> en <code>Leer</code> (entra un dato que se guarda en una variable) y apuntando <strong>hacia fuera</strong> en <code>Mostrar</code> (el dato se muestra). También aparecen en PNG y SVG.</li>
 <li><strong>Ctrl+Espacio.</strong> Si lo que has escrito no coincide con el principio de ninguna frase, la ayuda busca por <strong>palabras sueltas</strong> (por ejemplo <code>lista invertir</code>). Si tampoco hay coincidencias, muestra <strong>todas</strong> las frases en lugar de solo pitar.</li>
 </ul>
 <hr>

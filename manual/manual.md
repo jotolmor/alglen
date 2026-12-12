@@ -3574,7 +3574,7 @@ clic derecho sobre el rombo del `Mientras` > **Insertar dentro > Decisiones** ab
 **Versión 0.7: invertir listas, flechas de entrada y salida y un Ctrl+Espacio más útil.**
 
 - **Invertir una lista.** Nueva frase en el capítulo de listas: `Invertir la lista notas` (también `Invertir el orden de la lista notas` o simplemente `Invertir notas`). El último elemento pasa a ser el primero, y así sucesivamente. Una lista de un solo elemento o vacía se queda igual. En el diagrama sale como un rectángulo `Invertir la lista notas`, y al exportar a C++ y a Python se convierte en `std::reverse` y `.reverse()`.
-- **Flechas de entrada y salida.** Cada conexión del diagrama lleva ahora la punta de **entrada** en la figura de destino y una punta pequeña de **salida** justo al salir de la figura de origen (también en PNG y SVG). En los tramos muy cortos solo se dibuja la de entrada.
+- **Flechas de entrada y salida de datos.** Las figuras de entrada y salida (paralelogramos) llevan una **flecha azul en la esquina superior derecha**: apuntando **hacia dentro** en `Leer` (entra un dato que se guarda en una variable) y apuntando **hacia fuera** en `Mostrar` (el dato se muestra). También aparecen en PNG y SVG.
 - **Ctrl+Espacio.** Si lo que has escrito no coincide con el principio de ninguna frase, la ayuda busca por **palabras sueltas** (por ejemplo `lista invertir`). Si tampoco hay coincidencias, muestra **todas** las frases en lugar de solo pitar.
 
 ---

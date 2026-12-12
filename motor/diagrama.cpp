@@ -695,18 +695,6 @@ std::string diagramaASVG(const Diagrama& d) {
         for (size_t i = 0; i < f.puntos.size(); ++i)
             s += (i ? " " : "") + n1(f.puntos[i].first) + "," + n1(f.puntos[i].second);
         s += "\"/>\n";
-        {   // flecha de salida: punta pequena justo al salir de la figura de origen
-            const Pt a0 = f.puntos[0], b0 = f.puntos[1];
-            double sx = b0.first - a0.first, sy = b0.second - a0.second, sl = std::sqrt(sx * sx + sy * sy);
-            if (sl >= 26) {
-                double vx = sx / sl, vy = sy / sl;
-                double dd = f.etiqueta.empty() ? std::min(14.0, sl * 0.4) : std::min(30.0, sl * 0.6);
-                double cx = a0.first + vx * dd, cy = a0.second + vy * dd;
-                s += "<path fill=\"#374151\" d=\"M" + n1(cx) + "," + n1(cy) + " L" + n1(cx - vx * 8 - vy * 3.8) + "," +
-                     n1(cy - vy * 8 + vx * 3.8) + " L" + n1(cx - vx * 8 + vy * 3.8) + "," + n1(cy - vy * 8 - vx * 3.8) +
-                     " z\"/>\n";
-            }
-        }
         if (!f.etiqueta.empty()) {
             const Pt a = f.puntos[0], b = f.puntos[1];
             double lx, ly;
@@ -765,6 +753,18 @@ std::string diagramaASVG(const Diagrama& d) {
                 s += "<circle cx=\"" + n1(f.x) + "\" cy=\"" + n1(f.y) + "\" r=\"" + n1(f.w / 2) +
                      "\"" + attrs + "/>\n";
                 break;
+        }
+        if (f.tipo == Figura::Tipo::EntradaSalida) {
+            // flecha azul en la esquina superior derecha: entra un dato (Leer) o sale un dato (Mostrar)
+            const bool entrada = f.texto.compare(0, 4, "Leer") == 0;
+            double ax = r - 15, ay = t + 12, bx = r + 6, by = t - 7;
+            if (entrada) { std::swap(ax, bx); std::swap(ay, by); }
+            const double dx = bx - ax, dy = by - ay, len = std::sqrt(dx * dx + dy * dy), ux = dx / len, uy = dy / len;
+            s += "<path fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2.2\" d=\"M" + n1(ax) + "," + n1(ay) + " L" +
+                 n1(bx - ux * 5) + "," + n1(by - uy * 5) + "\"/>\n";
+            s += "<path fill=\"#3b82f6\" d=\"M" + n1(bx) + "," + n1(by) + " L" + n1(bx - ux * 9 - uy * 4.5) + "," +
+                 n1(by - uy * 9 + ux * 4.5) + " L" + n1(bx - ux * 9 + uy * 4.5) + "," + n1(by - uy * 9 - ux * 4.5) +
+                 " z\"/>\n";
         }
         if (f.tipo != Figura::Tipo::Conector) {
             const Medida m = medir(f.tipo, f.texto);

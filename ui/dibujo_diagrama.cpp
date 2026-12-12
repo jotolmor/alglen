@@ -119,18 +119,6 @@ static void dibujarFlecha(Graphics& g, const Flecha& fl, const Paleta& p, const 
     PointF tri[3] = {b, PointF((REAL)(b.X - ux * 10 - uy * 4.5), (REAL)(b.Y - uy * 10 + ux * 4.5)),
                      PointF((REAL)(b.X - ux * 10 + uy * 4.5), (REAL)(b.Y - uy * 10 - ux * 4.5))};
     g.FillPolygon(&punta, tri, 3);
-    {   // flecha de SALIDA: punta pequena justo al salir de la figura de origen
-        PointF s0 = pts[0], s1 = pts[1];
-        double sx = s1.X - s0.X, sy = s1.Y - s0.Y, sl = std::sqrt(sx * sx + sy * sy);
-        if (sl >= 26) {
-            double vx = sx / sl, vy = sy / sl;
-            double d = fl.etiqueta.empty() ? std::min(14.0, sl * 0.4) : std::min(30.0, sl * 0.6);
-            PointF c((REAL)(s0.X + vx * d), (REAL)(s0.Y + vy * d));
-            PointF tri2[3] = {c, PointF((REAL)(c.X - vx * 8 - vy * 3.8), (REAL)(c.Y - vy * 8 + vx * 3.8)),
-                              PointF((REAL)(c.X - vx * 8 + vy * 3.8), (REAL)(c.Y - vy * 8 - vx * 3.8))};
-            g.FillPolygon(&punta, tri2, 3);
-        }
-    }
     if (!fl.etiqueta.empty()) {
         PointF p0 = pts[0], p1 = pts[1];
         double ex = p1.X - p0.X, ey = p1.Y - p0.Y, el = std::sqrt(ex * ex + ey * ey);
@@ -162,6 +150,22 @@ static void dibujarFigura(Graphics& g, const Figura& f, const Paleta& p, bool re
         Pen sel(p.seleccion, 4.0f);
         sel.SetLineJoin(LineJoinRound);
         g.DrawPath(&sel, ruta.get());
+    }
+    if (f.tipo == Figura::Tipo::EntradaSalida) {
+        // flecha azul en la esquina superior derecha: entra un dato (Leer) o sale un dato (Mostrar)
+        const bool entrada = f.texto.rfind("Leer", 0) == 0;
+        const double cx = f.x + f.w / 2, cy = f.y - f.h / 2;   // esquina superior derecha
+        double ax = cx - 15, ay = cy + 12, bx = cx + 6, by = cy - 7;   // cola -> punta (hacia afuera)
+        if (entrada) { std::swap(ax, bx); std::swap(ay, by); }          // hacia dentro
+        double dx = bx - ax, dy = by - ay, len = std::sqrt(dx * dx + dy * dy), ux = dx / len, uy = dy / len;
+        Color azul(255, 59, 130, 246);
+        Pen fle(azul, 2.2f);
+        g.DrawLine(&fle, (REAL)ax, (REAL)ay, (REAL)(bx - ux * 5), (REAL)(by - uy * 5));
+        SolidBrush ab(azul);
+        PointF tri[3] = {PointF((REAL)bx, (REAL)by),
+                         PointF((REAL)(bx - ux * 9 - uy * 4.5), (REAL)(by - uy * 9 + ux * 4.5)),
+                         PointF((REAL)(bx - ux * 9 + uy * 4.5), (REAL)(by - uy * 9 - ux * 4.5))};
+        g.FillPolygon(&ab, tri, 3);
     }
     if (f.tipo == Figura::Tipo::Subproceso) {
         double x0 = f.x - f.w / 2, y0 = f.y - f.h / 2;
