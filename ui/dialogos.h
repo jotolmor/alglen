@@ -16,6 +16,8 @@ enum class RespuestaGuardar { Guardar, NoGuardar, Cancelar };
 RespuestaGuardar preguntarGuardar(HWND padre, const std::wstring& nombre);
 
 void mensaje(HWND padre, const std::wstring& titulo, const std::wstring& texto, bool error = false);
+// Pregunta Si / No (cuadro propio en el tema oscuro, MessageBox en el claro). true = Si.
+bool preguntarSiNo(HWND padre, const std::wstring& titulo, const std::wstring& texto, bool defectoNo = false);
 
 // Ventana (no modal) con el codigo y botones Copiar / Guardar.
 void mostrarCodigo(HWND padre, const std::wstring& titulo, const std::string& codigo, const wchar_t* extension,

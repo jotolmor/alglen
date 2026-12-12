@@ -1,4 +1,5 @@
 #include "variables.h"
+#include "tema_win.h"
 
 namespace ui {
 
@@ -77,6 +78,12 @@ LRESULT PanelVariables::msg(UINT m, WPARAM w, LPARAM l) {
         case WM_SIZE: distribuir(); return 0;
         case WM_SETFOCUS: SetFocus(lv_); return 0;
         case WM_ERASEBKGND: return 1;
+        case WM_NCPAINT:
+            if (tema().oscuro) {   // borde del panel con los colores del tema (sin 3D claro)
+                temaBordeNC(cont_, tema().ventana, tema().borde);
+                return 0;
+            }
+            break;
         case WM_PAINT: {
             PAINTSTRUCT ps;
             HDC dc = BeginPaint(cont_, &ps);
@@ -103,13 +110,32 @@ LRESULT PanelVariables::msg(UINT m, WPARAM w, LPARAM l) {
             }
             if (n->code == NM_CUSTOMDRAW) {
                 NMLVCUSTOMDRAW* cd = reinterpret_cast<NMLVCUSTOMDRAW*>(l);
+                const Tema& t = tema();
                 if (cd->nmcd.dwDrawStage == CDDS_PREPAINT) return CDRF_NOTIFYITEMDRAW;
                 if (cd->nmcd.dwDrawStage == CDDS_ITEMPREPAINT) {
                     size_t i = (size_t)cd->nmcd.dwItemSpec;
                     if (i < cambiada_.size() && cambiada_[i]) {
-                        const Tema& t = tema();
                         cd->clrTextBk = t.oscuro ? RGB(80, 70, 20) : RGB(255, 243, 176);
                         cd->clrText = t.texto;
+                    }
+                    return t.oscuro ? CDRF_NOTIFYPOSTPAINT : CDRF_DODEFAULT;   // oscuro: despues se dibuja la cuadricula suave
+                }
+                if (cd->nmcd.dwDrawStage == CDDS_ITEMPOSTPAINT && t.oscuro) {
+                    RECT fila;
+                    if (ListView_GetItemRect(lv_, (int)cd->nmcd.dwItemSpec, &fila, LVIR_BOUNDS)) {
+                        HBRUSH b = CreateSolidBrush(t.borde);
+                        RECT h = {fila.left, fila.bottom - 1, fila.right, fila.bottom};
+                        FillRect(cd->nmcd.hdc, &h, b);
+                        if (HWND cab = ListView_GetHeader(lv_)) {   // separadores de columna alineados con los de la cabecera
+                            int cols = Header_GetItemCount(cab);
+                            for (int c = 0; c < cols; ++c) {
+                                RECT rc;
+                                if (!Header_GetItemRect(cab, c, &rc)) continue;
+                                RECT v = {rc.right - 1, fila.top, rc.right, fila.bottom};
+                                FillRect(cd->nmcd.hdc, &v, b);
+                            }
+                        }
+                        DeleteObject(b);
                     }
                 }
                 return CDRF_DODEFAULT;
@@ -141,9 +167,7 @@ void PanelVariables::aplicarTema() {
     const Tema& t = tema();
     DWORD ex = LVS_EX_FULLROWSELECT | LVS_EX_DOUBLEBUFFER | LVS_EX_LABELTIP | (t.oscuro ? 0 : LVS_EX_GRIDLINES);
     ListView_SetExtendedListViewStyle(lv_, ex);
-    ListView_SetBkColor(lv_, t.fondo);
-    ListView_SetTextBkColor(lv_, t.fondo);
-    ListView_SetTextColor(lv_, t.texto);
+    temaLista(lv_, true);   // colores, cabecera oscura, barras de desplazamiento y cuadricula segun el tema
     InvalidateRect(cont_, nullptr, TRUE);
 }
 

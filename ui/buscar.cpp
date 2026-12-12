@@ -1,4 +1,5 @@
 #include "buscar.h"
+#include "tema_win.h"
 
 namespace ui {
 
@@ -51,6 +52,7 @@ void Buscador::crear() {
     int x = std::max((int)pr.left, (int)pr.right - ancho - esc(30)), y = pr.top + esc(110);
     CreateWindowExW(WS_EX_TOOLWINDOW, kClaseBuscar, L"Buscar y reemplazar", estilo, x, y, ancho, alto, dueno_, nullptr,
                     instancia(), this);
+    if (h_) temaRegistrar(h_);   // titulo oscuro y controles con el tema (la ventana aun no esta visible)
 }
 
 LRESULT Buscador::msg(UINT m, WPARAM w, LPARAM l) {
@@ -99,6 +101,17 @@ LRESULT Buscador::msg(UINT m, WPARAM w, LPARAM l) {
                 }
             }
             return 0;
+        }
+        case WM_ERASEBKGND:
+            if (temaFondoDialogo(h_, (HDC)w)) return 1;
+            break;
+        case WM_CTLCOLORSTATIC:
+        case WM_CTLCOLORBTN:
+        case WM_CTLCOLOREDIT:
+        case WM_CTLCOLORLISTBOX: {
+            LRESULT r;
+            if (temaCtlColor(m, w, l, r)) return r;
+            break;
         }
         case WM_CLOSE:
             ocultar();

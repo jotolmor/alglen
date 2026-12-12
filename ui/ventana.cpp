@@ -8,6 +8,7 @@
 #include "../motor/parser.h"
 #include "archivos.h"
 #include "dialogos.h"
+#include "tema_win.h"
 
 namespace ui {
 
@@ -181,6 +182,7 @@ HMENU Ventana::crearMenu() {
     item(y, ID_AYUDA_FRASES, L"&Frases disponibles");
     sep(y);
     item(y, ID_AYUDA_ACERCA, L"&Acerca de Alglen");
+    menuTemaPreparar(barra, true);   // tema oscuro: desplegables dibujados por el programa (en claro no hace nada)
     return barra;
 }
 
@@ -266,6 +268,7 @@ bool Ventana::alCrear() {
     estado_ = CreateWindowExW(0, STATUSCLASSNAMEW, L"", WS_CHILD | WS_VISIBLE | SBARS_SIZEGRIP, 0, 0, 0, 0, hwnd_,
                               (HMENU)(INT_PTR)ID_CTL_ESTADO, instancia(), nullptr);
     SendMessageW(estado_, WM_SETFONT, (WPARAM)fuenteUI(), TRUE);
+    temaBarraEstado(estado_);   // pintado propio solo con tema oscuro
     barra_.crear(hwnd_, ID_CTL_PESTANAS);
     diagrama_.crear(hwnd_, ID_CTL_DIAGRAMA);
     consola_.crear(hwnd_, ID_CTL_CONSOLA);
@@ -369,9 +372,71 @@ void Ventana::arrastrarDivisor(int x, int y) {
     distribuir();
 }
 
+// Barra de botones con el tema oscuro: fondo, texto con contraste, hover y pulsado visibles, deshabilitados atenuados.
+static LRESULT dibujarBarraHerramientas(NMTBCUSTOMDRAW* tb) {
+    const Tema& t = tema();
+    NMCUSTOMDRAW& cd = tb->nmcd;
+    switch (cd.dwDrawStage) {
+        case CDDS_PREPAINT: {
+            HBRUSH b = CreateSolidBrush(t.superficie);
+            FillRect(cd.hdc, &cd.rc, b);
+            DeleteObject(b);
+            RECT l = {cd.rc.left, cd.rc.bottom - 1, cd.rc.right, cd.rc.bottom};
+            HBRUSH bl = CreateSolidBrush(t.borde);
+            FillRect(cd.hdc, &l, bl);
+            DeleteObject(bl);
+            return CDRF_NOTIFYITEMDRAW;
+        }
+        case CDDS_ITEMPREPAINT: {
+            RECT rc = cd.rc;
+            int id = (int)cd.dwItemSpec;
+            if (id == 0) {   // separador: linea vertical fina
+                int x = (rc.left + rc.right) / 2;
+                RECT l = {x, rc.top + esc(7), x + 1, rc.bottom - esc(7)};
+                HBRUSH bl = CreateSolidBrush(t.borde);
+                FillRect(cd.hdc, &l, bl);
+                DeleteObject(bl);
+                return CDRF_SKIPDEFAULT;
+            }
+            bool deshab = (cd.uItemState & (CDIS_DISABLED | CDIS_GRAYED)) != 0;
+            bool pulsado = (cd.uItemState & CDIS_SELECTED) != 0 && !deshab;
+            bool sobre = (cd.uItemState & (CDIS_HOT | CDIS_MARKED)) != 0 && !deshab;
+            InflateRect(&rc, -esc(1), -esc(3));
+            if (pulsado || sobre) {
+                Gdiplus::Graphics g(cd.hdc);
+                g.SetSmoothingMode(Gdiplus::SmoothingModeAntiAlias);
+                COLORREF c = pulsado ? t.pulsado : t.hover;
+                Gdiplus::SolidBrush b(Gdiplus::Color(255, GetRValue(c), GetGValue(c), GetBValue(c)));
+                float x = (float)rc.left, y = (float)rc.top, w = (float)(rc.right - rc.left), h = (float)(rc.bottom - rc.top), r = (float)esc(4), d = r * 2;
+                Gdiplus::GraphicsPath p;
+                p.AddArc(x, y, d, d, 180, 90);
+                p.AddArc(x + w - d, y, d, d, 270, 90);
+                p.AddArc(x + w - d, y + h - d, d, d, 0, 90);
+                p.AddArc(x, y + h - d, d, d, 90, 90);
+                p.CloseFigure();
+                g.FillPath(&b, &p);
+            }
+            wchar_t texto[128] = {};
+            SendMessageW(cd.hdr.hwndFrom, TB_GETBUTTONTEXTW, (WPARAM)id, (LPARAM)texto);
+            HGDIOBJ vf = SelectObject(cd.hdc, fuenteUI());
+            SetBkMode(cd.hdc, TRANSPARENT);
+            SetTextColor(cd.hdc, deshab ? t.deshab : pulsado ? t.sobreAcento : t.texto);
+            DrawTextW(cd.hdc, texto, -1, &rc, DT_SINGLELINE | DT_VCENTER | DT_CENTER | DT_NOPREFIX);
+            SelectObject(cd.hdc, vf);
+            return CDRF_SKIPDEFAULT;
+        }
+    }
+    return CDRF_DODEFAULT;
+}
+
 // ---------------------------------------------------------------- mensajes
 
 LRESULT Ventana::msg(UINT m, WPARAM w, LPARAM l) {
+    // v0.6: menus con el tema oscuro (medir/dibujar elementos, atajos Alt+letra, barra de menu pintada por UAH)
+    if (m == WM_MEASUREITEM || m == WM_DRAWITEM || m == WM_MENUCHAR || m == 0x0091 || m == 0x0092) {
+        LRESULT r = 0;
+        if (menuTemaMensaje(hwnd_, m, w, l, r)) return r;
+    }
     switch (m) {
         case WM_CREATE:
             if (!alCrear()) return -1;
@@ -389,7 +454,7 @@ LRESULT Ventana::msg(UINT m, WPARAM w, LPARAM l) {
             HDC dc = (HDC)w;
             RECT r;
             GetClientRect(hwnd_, &r);
-            HBRUSH b = CreateSolidBrush(tema().cabecera);
+            HBRUSH b = CreateSolidBrush(tema().ventana);
             FillRect(dc, &r, b);
             DeleteObject(b);
             return 1;
@@ -402,6 +467,12 @@ LRESULT Ventana::msg(UINT m, WPARAM w, LPARAM l) {
             aplicarFuentes();
             distribuir();
             return 0;
+        }
+        case WM_NCPAINT:
+        case WM_NCACTIVATE: {
+            LRESULT r = DefWindowProcW(hwnd_, m, w, l);
+            menuTemaLineaBarra(hwnd_);   // la linea fina bajo la barra de menu (solo tema oscuro)
+            return r;
         }
         case WM_COMMAND:
             comando(LOWORD(w));
@@ -437,6 +508,7 @@ LRESULT Ventana::msg(UINT m, WPARAM w, LPARAM l) {
             break;
         case WM_NOTIFY: {
             NMHDR* n = reinterpret_cast<NMHDR*>(l);
+            if (n->hwndFrom == barraHerr_ && n->code == NM_CUSTOMDRAW && tema().oscuro) return dibujarBarraHerramientas(reinterpret_cast<NMTBCUSTOMDRAW*>(l));
             if (n->hwndFrom == barraHerr_ && (n->code == TTN_GETDISPINFOW)) {
                 NMTTDISPINFOW* t = reinterpret_cast<NMTTDISPINFOW*>(l);
                 switch ((int)n->idFrom) {
@@ -989,6 +1061,7 @@ void Ventana::menuDePestana(int id) {
         AppendMenuW(m, MF_SEPARATOR, 0, nullptr);
         AppendMenuW(m, MF_STRING, 4, L"Copiar ruta");
     }
+    menuTemaPreparar(m);
     POINT p;
     GetCursorPos(&p);
     int cmd;
@@ -996,7 +1069,7 @@ void Ventana::menuDePestana(int id) {
         Ocupado o(ocupado_);   // mientras el menu esta abierto no cambia la lista de pestanas
         cmd = TrackPopupMenu(m, TPM_RETURNCMD | TPM_RIGHTBUTTON, p.x, p.y, 0, hwnd_, nullptr);
     }
-    DestroyMenu(m);
+    menuTemaDestruir(m);
     int i = indiceDeId(id);
     if (i < 0) return;
     switch (cmd) {
@@ -1101,7 +1174,7 @@ void Ventana::exportarSVG() {
                              (nombres.size() == 1 ? L" función." : L" funciones.") +
                              L"\n\n¿Quieres guardar también el diagrama de cada función, en la misma carpeta?\n"
                              L"Se crearán estos archivos (si ya existen, se sobrescriben):" + lista;
-        conFunciones = MessageBoxW(hwnd_, texto.c_str(), L"Exportar SVG", MB_YESNO | MB_ICONQUESTION) == IDYES;
+        conFunciones = preguntarSiNo(hwnd_, L"Exportar SVG", texto);
     }
     std::vector<std::wstring> hechos;
     bool ok = exportarSVGEn(r, conFunciones, &hechos);
@@ -1123,16 +1196,31 @@ void Ventana::abrirManual() {
     mensaje(hwnd_, L"Manual", L"No se encontró el manual (manual.html).\n\nSe buscó en:\n" + candidatos[0] + L"\n" + candidatos[1], true);
 }
 
-void Ventana::cambiarTema() {
-    oscuro_ = !oscuro_;
-    ponerTemaOscuro(oscuro_);
+// Re-aplica el tema actual a TODO: titulo, menus, barra de botones, estado, pestanas, editores, consola, variables, diagrama
+// y las ventanas propias abiertas (Buscar...). No reinicia nada ni toca el contenido.
+void Ventana::aplicarTemaCompleto() {
+    temaVentanaSuperior(hwnd_);
+    HMENU nuevo = crearMenu();   // en oscuro sus desplegables se dibujan por el programa; en claro son los del sistema
+    SetMenu(hwnd_, nuevo);
+    menuTemaDestruir(menu_);
+    menu_ = nuevo;
+    DrawMenuBar(hwnd_);
+    temaBarraEstado(estado_);
+    temaTooltip((HWND)SendMessageW(barraHerr_, TB_GETTOOLTIPS, 0, 0));
     for (auto& d : docs_) d->editor->aplicarTema();
     barra_.aplicarTema();
     consola_.aplicarTema();
     variables_.aplicarTema();
     diagrama_.aplicarTema();
+    temaReaplicarTodas();
     actualizarMenus();
-    InvalidateRect(hwnd_, nullptr, TRUE);
+    RedrawWindow(hwnd_, nullptr, nullptr, RDW_INVALIDATE | RDW_ERASE | RDW_FRAME | RDW_ALLCHILDREN);
+}
+
+void Ventana::cambiarTema() {
+    oscuro_ = !oscuro_;
+    ponerTemaOscuro(oscuro_);
+    aplicarTemaCompleto();
 }
 
 void Ventana::comando(int id) {

@@ -3,6 +3,7 @@
 
 #include "../motor/catalogo.h"
 #include "editor.h"
+#include "tema_win.h"
 
 namespace ui {
 
@@ -70,6 +71,7 @@ void Editor::abrirPopup(bool forzar) {
         SendMessageW(popup_, WM_SETFONT, (WPARAM)fuenteUI(), TRUE);
         SetWindowSubclass(popup_, &Editor::subLista, 1, (DWORD_PTR)this);
     }
+    temaVisual(popup_);   // barra de desplazamiento oscura (si el tema es oscuro)
     SendMessageW(popup_, WM_SETREDRAW, FALSE, 0);
     SendMessageW(popup_, LB_RESETCONTENT, 0, 0);
     for (const auto& s : mostrar) SendMessageW(popup_, LB_ADDSTRING, 0, (LPARAM)s.c_str());
@@ -142,6 +144,54 @@ bool Editor::teclaPopup(WPARAM tecla) {
     return true;
 }
 
+// Lista de autocompletado con el tema oscuro (en claro la dibuja el sistema).
+static void pintarListaOscura(HWND h, HDC dc) {
+    const Tema& t = tema();
+    RECT rc;
+    GetClientRect(h, &rc);
+    HDC mem = CreateCompatibleDC(dc);
+    HBITMAP bmp = CreateCompatibleBitmap(dc, std::max(1, (int)rc.right), std::max(1, (int)rc.bottom));
+    HGDIOBJ vb = SelectObject(mem, bmp);
+    FillRect(mem, &rc, temaPincel(t.menuFondo));
+    HFONT f = (HFONT)SendMessageW(h, WM_GETFONT, 0, 0);
+    HGDIOBJ vf = SelectObject(mem, f ? f : fuenteUI());
+    SetBkMode(mem, TRANSPARENT);
+    int n = (int)SendMessageW(h, LB_GETCOUNT, 0, 0), sel = (int)SendMessageW(h, LB_GETCURSEL, 0, 0);
+    int primero = (int)SendMessageW(h, LB_GETTOPINDEX, 0, 0);
+    for (int i = primero; i < n; ++i) {
+        RECT ri;
+        if (SendMessageW(h, LB_GETITEMRECT, (WPARAM)i, (LPARAM)&ri) == LB_ERR || ri.top >= rc.bottom) break;
+        bool activo = i == sel;
+        if (activo) FillRect(mem, &ri, temaPincel(t.menuSel));
+        int len = (int)SendMessageW(h, LB_GETTEXTLEN, (WPARAM)i, 0);
+        if (len <= 0) continue;
+        std::wstring s((size_t)len + 1, L'\0');
+        SendMessageW(h, LB_GETTEXT, (WPARAM)i, (LPARAM)&s[0]);
+        s.resize((size_t)len);
+        size_t sep = s.find(L"   —   ");   // "ejemplo   —   descripcion"
+        RECT rt = ri;
+        rt.left += esc(8);
+        rt.right -= esc(8);
+        RECT medida = rt;
+        std::wstring ej = sep == std::wstring::npos ? s : s.substr(0, sep);
+        DrawTextW(mem, ej.c_str(), -1, &medida, DT_SINGLELINE | DT_VCENTER | DT_NOPREFIX | DT_CALCRECT);
+        SetTextColor(mem, activo ? t.sobreAcento : t.texto);
+        DrawTextW(mem, ej.c_str(), -1, &rt, DT_SINGLELINE | DT_VCENTER | DT_NOPREFIX | DT_END_ELLIPSIS);
+        if (sep != std::wstring::npos) {
+            RECT rd = ri;
+            rd.left = std::min((int)rd.right, (int)medida.right + esc(14));
+            rd.right -= esc(8);
+            SetTextColor(mem, activo ? mezclarColor(t.sobreAcento, t.menuSel, 22) : t.tenue);
+            DrawTextW(mem, s.c_str() + sep + 7, -1, &rd, DT_SINGLELINE | DT_VCENTER | DT_NOPREFIX | DT_END_ELLIPSIS);
+        }
+    }
+    SelectObject(mem, vf);
+    BitBlt(dc, 0, 0, rc.right, rc.bottom, mem, 0, 0, SRCCOPY);
+    SelectObject(mem, vb);
+    DeleteObject(bmp);
+    DeleteDC(mem);
+}
+
 LRESULT CALLBACK Editor::subLista(HWND h, UINT m, WPARAM w, LPARAM l, UINT_PTR, DWORD_PTR dato) {
     Editor* e = reinterpret_cast<Editor*>(dato);
     if (m == WM_LBUTTONDOWN) {
@@ -153,6 +203,20 @@ LRESULT CALLBACK Editor::subLista(HWND h, UINT m, WPARAM w, LPARAM l, UINT_PTR, 
         return 0;
     }
     if (m == WM_MOUSEACTIVATE) return MA_NOACTIVATE;
+    if (tema().oscuro) {
+        if (m == WM_ERASEBKGND) return 1;
+        if (m == WM_PAINT) {
+            PAINTSTRUCT ps;
+            HDC dc = BeginPaint(h, &ps);
+            pintarListaOscura(h, dc);
+            EndPaint(h, &ps);
+            return 0;
+        }
+        if (m == WM_PRINTCLIENT) {
+            pintarListaOscura(h, (HDC)w);
+            return 0;
+        }
+    }
     if (m == WM_NCDESTROY) RemoveWindowSubclass(h, &Editor::subLista, 1);
     return DefSubclassProc(h, m, w, l);
 }

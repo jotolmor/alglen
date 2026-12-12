@@ -7,6 +7,7 @@
 #include <memory>
 
 #include "../motor/edicion.h"
+#include "tema_win.h"
 
 namespace ui {
 
@@ -187,6 +188,12 @@ void PanelDiagrama::pintar() {
 LRESULT PanelDiagrama::msg(UINT m, WPARAM w, LPARAM l) {
     switch (m) {
         case WM_ERASEBKGND: return 1;
+        case WM_NCPAINT:
+            if (tema().oscuro) {   // borde del panel con los colores del tema (sin 3D claro)
+                temaBordeNC(hwnd_, tema().ventana, tema().borde);
+                return 0;
+            }
+            break;
         case WM_PAINT: pintar(); return 0;
         case WM_SIZE:
             if (autoAjuste_) ajustar();

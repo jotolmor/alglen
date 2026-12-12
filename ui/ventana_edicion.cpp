@@ -6,6 +6,7 @@
 #include "../motor/edicion.h"
 #include "../motor/parser.h"
 #include "edicion_diagrama.h"
+#include "tema_win.h"
 #include "ventana.h"
 
 namespace ui {
@@ -130,7 +131,7 @@ bool Ventana::eliminarSeleccion() {
     if (rg.lineas() > 1) {
         std::wstring q = L"Se van a eliminar " + std::to_wstring(rg.lineas()) + L" líneas (de la " + std::to_wstring(rg.desde) +
                          L" a la " + std::to_wstring(rg.hasta) + L"), con todo su bloque.\n\n¿Quieres continuar? (Ctrl+Z lo deshace)";
-        bool si = ganchoConfirmar ? ganchoConfirmar(q) : MessageBoxW(hwnd_, q.c_str(), L"Eliminar", MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2) == IDYES;
+        bool si = ganchoConfirmar ? ganchoConfirmar(q) : preguntarSiNo(hwnd_, L"Eliminar", q, true);
         if (!si) return false;
     }
     alglen::ResultadoEdicion r = alglen::eliminarSentencia(texto, linea);
@@ -261,8 +262,11 @@ void Ventana::menuDiagrama(const GolpeDiagrama& g, POINT pantalla) {
     }
     int id = 0;
     if (ganchoMenu) id = ganchoMenu(m);
-    else id = (int)TrackPopupMenu(m, TPM_RETURNCMD | TPM_RIGHTBUTTON | TPM_LEFTALIGN, pantalla.x, pantalla.y, 0, hwnd_, nullptr);
-    DestroyMenu(m);
+    else {
+        menuTemaPreparar(m);   // tema oscuro: elementos dibujados por el programa
+        id = (int)TrackPopupMenu(m, TPM_RETURNCMD | TPM_RIGHTBUTTON | TPM_LEFTALIGN, pantalla.x, pantalla.y, 0, hwnd_, nullptr);
+    }
+    menuTemaDestruir(m);
     if (id) comando(id);
 }
 

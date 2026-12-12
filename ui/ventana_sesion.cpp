@@ -4,6 +4,7 @@
 
 #include "archivos.h"
 #include "ventana.h"
+#include "tema_win.h"
 
 namespace ui {
 
@@ -214,6 +215,7 @@ int Ventana::restaurarSesion() {
     sesionLeida_ = s;
     if (s.tienePaneles) ponerDisposicion(s.splitX / 1000.0, s.splitYL / 1000.0, s.splitYR / 1000.0);
     if (s.tieneTema) aplicarTemaOscuro(s.oscuro);
+    else if (g_temaSeguirWindows && windowsPrefiereOscuro()) aplicarTemaOscuro(true);   // primer arranque: tema de Windows (solo lectura del registro)
 
     bool libre = docs_.size() == 1 && esReutilizable(doc());   // la pestana de bienvenida se aprovecha para la primera
     std::vector<int> mapa(s.pestanas.size(), -1);

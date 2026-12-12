@@ -203,6 +203,8 @@ blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid #e0a030;backgroun
 </ul></details></li>
 <li class="cap"><details><summary><a href="#apendice-e-novedades-de-la-version-0-5">Apéndice E. Novedades de la versión 0.5</a></summary><ul class="sub">
 </ul></details></li>
+<li class="cap"><details><summary><a href="#apendice-f-novedades-de-la-version-0-6">Apéndice F. Novedades de la versión 0.6</a></summary><ul class="sub">
+</ul></details></li>
 <li class="cap"><details><summary><a href="#glosario">Glosario</a></summary><ul class="sub">
 </ul></details></li>
 </ul>
@@ -220,7 +222,7 @@ blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid #e0a030;backgroun
 <tr><td>Las herramientas</td><td>10 al 12</td><td>Diagramas de flujo (también para editar el algoritmo), ejecución paso a paso y exportación a C++ y Python</td></tr>
 <tr><td>Consulta</td><td>13 al 15, apéndices y glosario</td><td>Catálogo de frases, errores comunes, ejercicios resueltos</td></tr>
 </tbody></table></div>
-<p><strong>Contenido:</strong> 1 Instalación y primer algoritmo · 2 Recorrido del IDE · 3 Variables y tipos · 4 Entrada y salida · 5 Operaciones y expresiones · 6 Decisiones · 7 Bucles · 8 Listas · 9 Funciones y recursión · 10 Diagramas de flujo · 11 Ejecución paso a paso y depuración · 12 Exportar a C++ y Python · 13 Catálogo de frases · 14 Errores comunes · 15 Ejercicios resueltos · Apéndice A Novedades de la versión 0.1 · Apéndice B Novedades de la versión 0.2 · Apéndice C Novedades de la versión 0.3 · Apéndice D Novedades de la versión 0.4 · Apéndice E Novedades de la versión 0.5 · Glosario.</p>
+<p><strong>Contenido:</strong> 1 Instalación y primer algoritmo · 2 Recorrido del IDE · 3 Variables y tipos · 4 Entrada y salida · 5 Operaciones y expresiones · 6 Decisiones · 7 Bucles · 8 Listas · 9 Funciones y recursión · 10 Diagramas de flujo · 11 Ejecución paso a paso y depuración · 12 Exportar a C++ y Python · 13 Catálogo de frases · 14 Errores comunes · 15 Ejercicios resueltos · Apéndice A Novedades de la versión 0.1 · Apéndice B Novedades de la versión 0.2 · Apéndice C Novedades de la versión 0.3 · Apéndice D Novedades de la versión 0.4 · Apéndice E Novedades de la versión 0.5 · Apéndice F Novedades de la versión 0.6 · Glosario.</p>
 <p><strong>Cómo leer los ejemplos.</strong> Los bloques de código con este aspecto son algoritmos de Alglen que puedes copiar y pegar en el editor:</p>
 <pre class="bloque alg" data-etiqueta="Alglen"><code><span class="k">Mostrar</span> <span class="s">"Esto es un algoritmo"</span>.</code></pre>
 <p>Y los bloques de "Resultado" muestran lo que aparecería en la consola:</p>
@@ -459,7 +461,17 @@ Segunda línea</code></pre>
 </ol>
 <p>Si prefieres que el programa avance despacio, abre el mismo ejemplo y pulsa <strong>F10</strong> varias veces (capítulo 11).</p>
 <h2 id="2-8-tema-claro-y-oscuro">2.8 Tema claro y oscuro<a class="ancla" href="#2-8-tema-claro-y-oscuro" aria-label="Enlace a esta seccion">#</a></h2>
-<p>El menú <strong>Ver &gt; Tema oscuro</strong> cambia los colores del editor, la consola, la tabla de variables y el diagrama a una paleta oscura, que cansa menos la vista de noche. El menú, la barra de botones y la barra de título conservan el aspecto claro de Windows. Al exportar el diagrama como PNG se usa siempre la paleta clara con fondo blanco, para que se vea bien en un documento.</p>
+<p>El menú <strong>Ver &gt; Tema oscuro</strong> cambia <strong>toda la ventana</strong> a una paleta oscura que cansa menos la vista de noche, y el cambio es inmediato, sin reiniciar y sin parpadeos. Cubre:</p>
+<ul>
+<li>la <strong>barra de título</strong> de Windows, la <strong>barra de menús</strong> y todos los <strong>menús desplegables y contextuales</strong> (con sus atajos de teclado: <strong>Alt+letra</strong>, las flechas y la letra subrayada de cada opción siguen funcionando igual);</li>
+<li>la <strong>barra de botones</strong> (con resalte al pasar el ratón, al pulsar y para los botones desactivados), la <strong>barra de estado</strong> y los <strong>separadores</strong> entre paneles;</li>
+<li>el <strong>editor</strong>, la <strong>consola</strong>, la <strong>tabla de variables</strong> (con su cabecera oscura y rayas suaves), las <strong>barras de desplazamiento</strong>, la lista de autocompletado y los <strong>globos de ayuda</strong> de las pestañas;</li>
+<li>el <strong>diagrama</strong> (la figura que se está ejecutando se resalta en ámbar);</li>
+<li>los <strong>cuadros de diálogo</strong> de Alglen: <em>Buscar y reemplazar</em> (también si está abierto mientras cambias de tema), <em>Editar frase</em>, <em>Acerca de</em>, <em>Frases disponibles</em>, la ventana del código exportado y las preguntas de "¿Guardar los cambios?" y de aviso.</li>
+</ul>
+<p>Si cambias entre claro y oscuro con alguno de esos cuadros abiertos, se actualiza al instante. Alglen recuerda tu elección entre sesiones (apartado 2.10). <strong>La primera vez</strong> que lo abres, si nunca elegiste un tema, usa el de Windows (Configuración &gt; Personalización &gt; Colores); Alglen solo <em>lee</em> esa opción y nunca la cambia. Desde ese momento tu elección en el menú Ver manda.</p>
+<p>Al exportar el diagrama como PNG o SVG se usa siempre la paleta clara con fondo blanco, para que se vea bien en un documento.</p>
+<p><strong>Lo que Windows no deja pintar.</strong> Los cuadros <strong>Abrir</strong> y <strong>Guardar como</strong> son de Windows y conservan su aspecto del sistema; el menú contextual propio del editor de texto (clic derecho sobre el texto) sigue el modo oscuro de la aplicación en Windows 10 y 11 recientes, pero en versiones antiguas puede verse claro.</p>
 <h2 id="2-9-trabajar-con-varias-pestanas">2.9 Trabajar con varias pestañas<a class="ancla" href="#2-9-trabajar-con-varias-pestanas" aria-label="Enlace a esta seccion">#</a></h2>
 <p>Desde la versión 0.3 puedes tener <strong>varios algoritmos abiertos a la vez</strong>, cada uno en su pestaña. Las pestañas están en una fila justo encima del editor.</p>
 <pre class="bloque text" data-etiqueta="Resultado"><code>+------------------------------------------------+
@@ -514,7 +526,6 @@ Segunda línea</code></pre>
 <li><strong>El cuadro Abrir</strong> elige un archivo cada vez (para abrir varios de golpe, arrástralos a la ventana).</li>
 <li><strong>Los cambios sin guardar de una pestaña con archivo</strong> no se recuerdan si Alglen se cierra de golpe: solo se recuerdan los <code>Sin título</code>, que van a un borrador (apartado 2.10).</li>
 <li><strong>En el diagrama no se arrastran figuras</strong> para reordenarlas, no se pueden seleccionar varias a la vez y no hay portapapeles de sentencias completas (solo se copia la frase). El resto de límites de la edición desde el diagrama está en el apartado 10.8.</li>
-<li><strong>El tema oscuro</strong> no cambia el menú, la barra de botones ni la barra de título.</li>
 <li><strong>Ctrl+rueda en el editor</strong> está desactivado a propósito (cambiar el tamaño de la letra descuadraría la numeración).</li>
 <li>La pantalla se ajusta a la escala de Windows (DPI), pero solo se ha comprobado con la escala del 100 %.</li>
 </ul>
@@ -2585,7 +2596,20 @@ Discos: 5 - movimientos: 31</code></pre>
 <li><strong>Archivos grandes.</strong> Los textos de más de unos 48 000 caracteres ya no se colorean por sintaxis (el coloreado de un archivo de 1 MB tardaba más de un minuto); siguen funcionando el editor, el diagrama y los errores subrayados.</li>
 <li><strong>Por dentro.</strong> La interfaz gana el módulo <code>sesion</code> (formato y archivos) y la autoprueba de la interfaz gana la sección 22, con unas 70 comprobaciones (unas 350 en total), todas con una carpeta temporal para no tocar jamás la sesión real del usuario.</li>
 </ul>
-<p><strong>Lo que sigue sin tener.</strong> Arrastrar figuras para reordenarlas, seleccionar varias figuras a la vez, un portapapeles de sentencias completas, figura propia para los casos de un <code>Según</code> y para <code>Definir función</code>, insertar <code>Si no</code> salvo después de un <code>Si</code> abierto, recordar los cambios sin guardar de las pestañas <strong>con archivo</strong> tras un cierre brusco (solo se recuerdan los <code>Sin título</code>), y elegir varios archivos a la vez en el cuadro Abrir (se pueden arrastrar a la ventana). El tema oscuro sigue sin cambiar el menú ni la barra de título.</p>
+<p><strong>Lo que sigue sin tener.</strong> Arrastrar figuras para reordenarlas, seleccionar varias figuras a la vez, un portapapeles de sentencias completas, figura propia para los casos de un <code>Según</code> y para <code>Definir función</code>, insertar <code>Si no</code> salvo después de un <code>Si</code> abierto, recordar los cambios sin guardar de las pestañas <strong>con archivo</strong> tras un cierre brusco (solo se recuerdan los <code>Sin título</code>), y elegir varios archivos a la vez en el cuadro Abrir (se pueden arrastrar a la ventana). (El tema oscuro cubre toda la ventana desde la 0.6: ver el Apéndice F.)</p>
+<hr>
+<h1 id="apendice-f-novedades-de-la-version-0-6">Apéndice F. Novedades de la versión 0.6<a class="ancla" href="#apendice-f-novedades-de-la-version-0-6" aria-label="Enlace a esta seccion">#</a></h1>
+<p><strong>Versión 0.6: tema oscuro completo.</strong> Hasta la 0.5 el tema oscuro solo cambiaba el editor, la consola, las variables y el diagrama; el menú, la barra de botones, la barra de estado y la barra de título seguían claros y la mezcla se veía mal. Ahora todo cambia a la vez (capítulo 2, apartado 2.8).</p>
+<ul>
+<li><strong>Barra de título, menús y barras oscuros.</strong> La barra de título de Windows, la barra de menús, los desplegables y los menús contextuales, la barra de botones (con resalte al pasar el ratón, al pulsar y desactivados) y la barra de estado usan una paleta coherente con texto legible (contraste mínimo 4,5 : 1).</li>
+<li><strong>Todo lo demás.</strong> Tabla de variables con cabecera oscura, barras de desplazamiento oscuras, lista de autocompletado, globos de ayuda de las pestañas, bordes y separadores.</li>
+<li><strong>Diálogos con el tema.</strong> Buscar y reemplazar, Editar frase, Acerca de, Frases disponibles, la ventana de código exportado y las preguntas de guardar y de aviso se ven oscuros y se actualizan si cambias de tema con ellos abiertos.</li>
+<li><strong>Cambio inmediato y sin parpadeos.</strong> <strong>Ver &gt; Tema oscuro</strong> reaplica todo sin reiniciar; al arrancar con el tema oscuro guardado no aparece nada claro. El teclado de los menús (Alt+letra, flechas, letras subrayadas) sigue igual.</li>
+<li><strong>Seguir el tema de Windows.</strong> La primera vez, si no elegiste nunca un tema, Alglen usa el de Windows (solo lo lee). Después manda tu elección.</li>
+<li><strong>Diagrama.</strong> La figura en ejecución se resalta en ámbar y la exportación a PNG/SVG sigue saliendo con la paleta clara.</li>
+<li><strong>Por dentro.</strong> Módulos nuevos <code>tema_win</code>, <code>tema_menu</code> y <code>tema_cuadro</code> en la interfaz; la autoprueba comprueba colores de píxeles clave, el contraste del texto, el cambio claro-oscuro-claro y los cuadros propios (unas 480 comprobaciones en total) y guarda capturas de todo.</li>
+</ul>
+<p><strong>Lo que sigue sin tener.</strong> Los cuadros Abrir y Guardar como del sistema siguen claros (Windows no permite pintarlos), y el menú contextual nativo del editor depende de la versión de Windows. Con el tema claro, los avisos siguen siendo los cuadros del sistema.</p>
 <hr>
 <h1 id="glosario">Glosario<a class="ancla" href="#glosario" aria-label="Enlace a esta seccion">#</a></h1>
 <p><strong>Acumulador.</strong> Variable que va guardando un total vuelta tras vuelta en un bucle (una suma, un producto...).</p>

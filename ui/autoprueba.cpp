@@ -14,6 +14,10 @@
 #include "dibujo_diagrama.h"
 #include "sesion.h"
 #include "ventana.h"
+#include "dialogos.h"
+#include "tema_win.h"
+#include <cmath>
+#include <commctrl.h>
 
 namespace ui {
 
@@ -99,9 +103,12 @@ HGLOBAL crearDrop(const std::vector<std::wstring>& rutas) {
     return g;
 }
 
+#include "autoprueba_tema.h"
+
 }  // namespace
 
 int ejecutarAutoprueba(const std::wstring& salida) {
+    g_temaSeguirWindows = false;   // la autoprueba parte siempre del tema claro
     g_parcial = salida + L".parcial";
     DeleteFileW(g_parcial.c_str());
     Ventana* pv = Ventana::crear(SW_SHOWNORMAL, {});
@@ -1496,6 +1503,9 @@ int ejecutarAutoprueba(const std::wstring& salida) {
             v.activar(0);
             v.cerrarPestana(1, false);
         }
+
+        // ---- v0.6: tema oscuro completo (barras, menus, listas, dialogos, capturas)
+        probarTemaOscuro(v, salida, foto);
 
         // ---- copiar frase
         {

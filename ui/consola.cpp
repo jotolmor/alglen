@@ -1,4 +1,5 @@
 #include "consola.h"
+#include "tema_win.h"
 
 #include <richedit.h>
 #include <shellapi.h>
@@ -98,6 +99,12 @@ LRESULT Consola::msg(UINT m, WPARAM w, LPARAM l) {
             return 0;
         }
         case WM_ERASEBKGND: return 1;
+        case WM_NCPAINT:
+            if (tema().oscuro) {   // borde del panel con los colores del tema (sin 3D claro)
+                temaBordeNC(cont_, tema().ventana, tema().borde);
+                return 0;
+            }
+            break;
         case WM_CTLCOLOREDIT:
         case WM_CTLCOLORSTATIC: {
             HDC dc = (HDC)w;
@@ -145,6 +152,7 @@ void Consola::aplicarFuente() {
 }
 
 void Consola::aplicarTema() {
+    temaHijos(cont_);   // barras de desplazamiento y borde del campo de entrada segun el tema
     SendMessageW(rich_, EM_SETBKGNDCOLOR, 0, tema().fondo);
     CHARFORMAT2W cf = {};
     cf.cbSize = sizeof cf;

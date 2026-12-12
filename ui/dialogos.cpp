@@ -4,6 +4,7 @@
 
 #include "../motor/catalogo.h"
 #include "archivos.h"
+#include "tema_win.h"
 
 namespace ui {
 
@@ -44,7 +45,12 @@ bool dialogoGuardar(HWND padre, const wchar_t* titulo, const wchar_t* filtro, co
 }
 
 RespuestaGuardar preguntarGuardar(HWND padre, const std::wstring& nombre) {
-    std::wstring texto = L"\u00bfQuieres guardar los cambios de \u201c" + nombre + L"\u201d?";
+    std::wstring texto = L"¿Quieres guardar los cambios de “" + nombre + L"”?";
+    if (tema().oscuro) {   // el TaskDialog del sistema no se puede tematizar: cuadro propio con las mismas respuestas
+        int r = cuadroTema(padre, L"Alglen", texto, L"Si no guardas, los cambios se perderán.", IconoCuadro::Aviso,
+                           {{100, L"Guardar"}, {101, L"No guardar"}, {102, L"Cancelar"}}, 100, 102);
+        return r == 100 ? RespuestaGuardar::Guardar : r == 101 ? RespuestaGuardar::NoGuardar : RespuestaGuardar::Cancelar;
+    }
     TASKDIALOG_BUTTON botones[] = {{100, L"Guardar"}, {101, L"No guardar"}, {102, L"Cancelar"}};
     TASKDIALOGCONFIG cfg = {};
     cfg.cbSize = sizeof cfg;
@@ -67,7 +73,17 @@ RespuestaGuardar preguntarGuardar(HWND padre, const std::wstring& nombre) {
 }
 
 void mensaje(HWND padre, const std::wstring& titulo, const std::wstring& texto, bool error) {
+    if (tema().oscuro) {
+        cuadroTema(padre, titulo, L"", texto, error ? IconoCuadro::Error : IconoCuadro::Info, {{IDOK, L"Aceptar"}}, IDOK, IDOK);
+        return;
+    }
     MessageBoxW(padre, texto.c_str(), titulo.c_str(), MB_OK | (error ? MB_ICONERROR : MB_ICONINFORMATION));
+}
+
+bool preguntarSiNo(HWND padre, const std::wstring& titulo, const std::wstring& texto, bool defectoNo) {
+    if (tema().oscuro)
+        return cuadroTema(padre, titulo, L"", texto, IconoCuadro::Pregunta, {{IDYES, L"Sí"}, {IDNO, L"No"}}, defectoNo ? IDNO : IDYES, IDNO) == IDYES;
+    return MessageBoxW(padre, texto.c_str(), titulo.c_str(), MB_YESNO | MB_ICONQUESTION | (defectoNo ? MB_DEFBUTTON2 : 0)) == IDYES;
 }
 
 bool copiarAlPortapapeles(HWND dueno, const std::wstring& texto) {
@@ -87,9 +103,13 @@ bool copiarAlPortapapeles(HWND dueno, const std::wstring& texto) {
 }
 
 void mostrarAcercaDe(HWND padre) {
-    mensaje(padre, L"Acerca de Alglen",
-            L"Alglen 0.5\n\nIDE para escribir algoritmos en espa\u00f1ol natural, ejecutarlos paso a paso, ver su diagrama de "
-            L"flujo y exportarlos a C++ y Python.\n\nPresiona F1 para abrir el manual.\n\nHecho con C++17, Win32 y GDI+.");
+    const wchar_t* cuerpo = L"IDE para escribir algoritmos en espa\u00f1ol natural, ejecutarlos paso a paso, ver su diagrama de "
+                            L"flujo y exportarlos a C++ y Python.\n\nPresiona F1 para abrir el manual.\n\nHecho con C++17, Win32 y GDI+.";
+    if (tema().oscuro) {
+        cuadroTema(padre, L"Acerca de Alglen", L"Alglen 0.6", cuerpo, IconoCuadro::Info, {{IDOK, L"Aceptar"}}, IDOK, IDOK);
+        return;
+    }
+    mensaje(padre, L"Acerca de Alglen", std::wstring(L"Alglen 0.6\n\n") + cuerpo);
 }
 
 // ---------------------------------------------------------------- ventana de codigo
@@ -149,8 +169,30 @@ LRESULT CALLBACK procCodigo(HWND h, UINT m, WPARAM w, LPARAM l) {
             d->bGuardar = boton(L"Guardar como...", 2);
             d->bCerrar = boton(L"Cerrar", 3);
             distribuirCodigo(h, d);
+            temaRegistrar(h);
             return 0;
         }
+        case WM_ERASEBKGND:
+            if (temaFondoDialogo(h, (HDC)w)) return 1;
+            break;
+        case WM_CTLCOLORSTATIC:
+        case WM_CTLCOLORBTN:
+        case WM_CTLCOLOREDIT:
+        case WM_CTLCOLORLISTBOX: {
+            LRESULT r;
+            if (temaCtlColor(m, w, l, r)) return r;
+            break;
+        }
+        case WM_APP_TEMA:
+            if (d) {   // cambio de tema con la ventana abierta: colores del cuadro de codigo
+                SendMessageW(d->rich, EM_SETBKGNDCOLOR, 0, tema().fondo);
+                CHARFORMAT2W cf = {};
+                cf.cbSize = sizeof cf;
+                cf.dwMask = CFM_COLOR;
+                cf.crTextColor = tema().texto;
+                SendMessageW(d->rich, EM_SETCHARFORMAT, SCF_ALL, (LPARAM)&cf);
+            }
+            return 0;
         case WM_SIZE:
             if (d) distribuirCodigo(h, d);
             return 0;
@@ -287,7 +329,19 @@ LRESULT CALLBACK procFrases(HWND h, UINT m, WPARAM w, LPARAM l) {
             for (HWND c : {d->busca, d->etiqueta, d->lv}) SendMessageW(c, WM_SETFONT, (WPARAM)fuenteUI(), TRUE);
             distribuirFrases(h, d);
             llenarFrases(d);
+            temaRegistrar(h);
             return 0;
+        }
+        case WM_ERASEBKGND:
+            if (temaFondoDialogo(h, (HDC)w)) return 1;
+            break;
+        case WM_CTLCOLORSTATIC:
+        case WM_CTLCOLORBTN:
+        case WM_CTLCOLOREDIT:
+        case WM_CTLCOLORLISTBOX: {
+            LRESULT r;
+            if (temaCtlColor(m, w, l, r)) return r;
+            break;
         }
         case WM_SIZE:
             if (d) distribuirFrases(h, d);

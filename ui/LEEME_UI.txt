@@ -274,3 +274,28 @@ PENDIENTE / LIMITACIONES CONOCIDAS
     proceso nuevo termina. Si no hay ventana, no responde, o esta ocupada con un dialogo (ocupado_), se abre una ventana nueva.
     Sin archivos siempre se abre ventana nueva. Con varias ventanas abiertas gana la primera que da FindWindow (la de mas arriba).
   - Ctrl+rueda en el editor esta desactivado a proposito (el zoom del RichEdit desalinearia la numeracion).
+
+TEMA OSCURO COMPLETO (v0.6)  - ui/tema_win.h/.cpp, tema_menu.cpp, tema_cuadro.cpp
+  Principio: toda ruta oscura comprueba tema().oscuro y, en claro, delega en el sistema (DefSubclassProc/DefWindowProc);
+  el tema claro no cambia. Ventana::aplicarTemaCompleto() reaplica todo al alternar (Ver > Tema oscuro) y al restaurar la sesion
+  (antes de mostrar la ventana: sin parpadeo claro).
+  Tecnicas:
+  - Barra de titulo: DwmSetWindowAttribute (DWMWA_USE_IMMERSIVE_DARK_MODE 20, o 19 en compilaciones antiguas; en Windows 11 ademas
+    colores de titulo/texto/borde 35/36/34), cargado dinamicamente (dwmapi.dll).
+  - Menus: popups convertidos a MFT_OWNERDRAW (ItemMenu en dwItemData; WM_MEASUREITEM/WM_DRAWITEM, WM_MENUCHAR para letras subrayadas);
+    la flecha de submenu la dibuja el sistema. Barra de menu: mensajes UAH sin documentar WM_UAHDRAWMENU (0x91) y WM_UAHDRAWMENUITEM
+    (0x92) + linea de 1 px bajo la barra; los titulos siguen siendo cadenas nativas, asi que Alt+letra y flechas funcionan nativamente.
+  - Barra de herramientas: NM_CUSTOMDRAW (hover/pulsado/desactivado). Barra de estado, cabecera del ListView, botones/casillas y
+    bordes de Edit/RichEdit/ListView: subclases (SetWindowSubclass) con WM_PAINT/WM_PRINTCLIENT/WM_NCPAINT.
+  - Barras de desplazamiento: SetWindowTheme(hwnd, L"DarkMode_Explorer"). uxtheme ordinales 104/133/135/136 (SetPreferredAppMode
+    ForceDark, refrescar politica, vaciar temas de menu) solo si la compilacion es >= 18362 (RtlGetVersion).
+  - Tooltips: SetWindowTheme vacio + TTM_SETTIPBKCOLOR/TEXTCOLOR.
+  - Cuadros propios: clases registradas con temaRegistrar() reciben WM_APP_TEMA y se reaplican; en oscuro MessageBox/TaskDialog se
+    sustituyen por cuadroTema() (mismas respuestas Si/No/Cancelar/Aceptar); g_alMostrarModal permite a la autoprueba capturarlos y cerrarlos.
+  - Diagrama: paletaOscura() (en ejecucion: ambar); las exportaciones usan siempre paletaClara().
+  - "Seguir Windows": solo en el primer arranque sin tema guardado (HKCU\...\Personalize\AppsUseLightTheme, solo lectura);
+    g_temaSeguirWindows lo desactiva en la autoprueba.
+  Limites: cuadros Abrir/Guardar (GetOpenFileName) del sistema; el menu nativo del RichEdit depende de ForceDark; los mensajes UAH y
+  los ordinales de uxtheme no estan documentados (si fallan, la barra de menu se ve clara pero sigue funcionando).
+  Autoprueba: ui/autoprueba_tema.h (colores de pixeles, contraste AA, alternar claro/oscuro/claro, dialogos, menus capturados con
+  Alt+letra); capturas <resultado>.oscuro_*.png.

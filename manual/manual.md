@@ -13,7 +13,7 @@ Cómo está organizado:
 | Las herramientas | 10 al 12 | Diagramas de flujo (también para editar el algoritmo), ejecución paso a paso y exportación a C++ y Python |
 | Consulta | 13 al 15, apéndices y glosario | Catálogo de frases, errores comunes, ejercicios resueltos |
 
-**Contenido:** 1 Instalación y primer algoritmo · 2 Recorrido del IDE · 3 Variables y tipos · 4 Entrada y salida · 5 Operaciones y expresiones · 6 Decisiones · 7 Bucles · 8 Listas · 9 Funciones y recursión · 10 Diagramas de flujo · 11 Ejecución paso a paso y depuración · 12 Exportar a C++ y Python · 13 Catálogo de frases · 14 Errores comunes · 15 Ejercicios resueltos · Apéndice A Novedades de la versión 0.1 · Apéndice B Novedades de la versión 0.2 · Apéndice C Novedades de la versión 0.3 · Apéndice D Novedades de la versión 0.4 · Apéndice E Novedades de la versión 0.5 · Glosario.
+**Contenido:** 1 Instalación y primer algoritmo · 2 Recorrido del IDE · 3 Variables y tipos · 4 Entrada y salida · 5 Operaciones y expresiones · 6 Decisiones · 7 Bucles · 8 Listas · 9 Funciones y recursión · 10 Diagramas de flujo · 11 Ejecución paso a paso y depuración · 12 Exportar a C++ y Python · 13 Catálogo de frases · 14 Errores comunes · 15 Ejercicios resueltos · Apéndice A Novedades de la versión 0.1 · Apéndice B Novedades de la versión 0.2 · Apéndice C Novedades de la versión 0.3 · Apéndice D Novedades de la versión 0.4 · Apéndice E Novedades de la versión 0.5 · Apéndice F Novedades de la versión 0.6 · Glosario.
 
 **Cómo leer los ejemplos.** Los bloques de código con este aspecto son algoritmos de Alglen que puedes copiar y pegar en el editor:
 
@@ -346,7 +346,19 @@ Si prefieres que el programa avance despacio, abre el mismo ejemplo y pulsa **F1
 
 ## 2.8 Tema claro y oscuro
 
-El menú **Ver > Tema oscuro** cambia los colores del editor, la consola, la tabla de variables y el diagrama a una paleta oscura, que cansa menos la vista de noche. El menú, la barra de botones y la barra de título conservan el aspecto claro de Windows. Al exportar el diagrama como PNG se usa siempre la paleta clara con fondo blanco, para que se vea bien en un documento.
+El menú **Ver > Tema oscuro** cambia **toda la ventana** a una paleta oscura que cansa menos la vista de noche, y el cambio es inmediato, sin reiniciar y sin parpadeos. Cubre:
+
+- la **barra de título** de Windows, la **barra de menús** y todos los **menús desplegables y contextuales** (con sus atajos de teclado: **Alt+letra**, las flechas y la letra subrayada de cada opción siguen funcionando igual);
+- la **barra de botones** (con resalte al pasar el ratón, al pulsar y para los botones desactivados), la **barra de estado** y los **separadores** entre paneles;
+- el **editor**, la **consola**, la **tabla de variables** (con su cabecera oscura y rayas suaves), las **barras de desplazamiento**, la lista de autocompletado y los **globos de ayuda** de las pestañas;
+- el **diagrama** (la figura que se está ejecutando se resalta en ámbar);
+- los **cuadros de diálogo** de Alglen: *Buscar y reemplazar* (también si está abierto mientras cambias de tema), *Editar frase*, *Acerca de*, *Frases disponibles*, la ventana del código exportado y las preguntas de "¿Guardar los cambios?" y de aviso.
+
+Si cambias entre claro y oscuro con alguno de esos cuadros abiertos, se actualiza al instante. Alglen recuerda tu elección entre sesiones (apartado 2.10). **La primera vez** que lo abres, si nunca elegiste un tema, usa el de Windows (Configuración > Personalización > Colores); Alglen solo *lee* esa opción y nunca la cambia. Desde ese momento tu elección en el menú Ver manda.
+
+Al exportar el diagrama como PNG o SVG se usa siempre la paleta clara con fondo blanco, para que se vea bien en un documento.
+
+**Lo que Windows no deja pintar.** Los cuadros **Abrir** y **Guardar como** son de Windows y conservan su aspecto del sistema; el menú contextual propio del editor de texto (clic derecho sobre el texto) sigue el modo oscuro de la aplicación en Windows 10 y 11 recientes, pero en versiones antiguas puede verse claro.
 
 ## 2.9 Trabajar con varias pestañas
 
@@ -422,7 +434,6 @@ Para que no busques lo que no existe, estas son las cosas que Alglen **no** hace
 - **El cuadro Abrir** elige un archivo cada vez (para abrir varios de golpe, arrástralos a la ventana).
 - **Los cambios sin guardar de una pestaña con archivo** no se recuerdan si Alglen se cierra de golpe: solo se recuerdan los `Sin título`, que van a un borrador (apartado 2.10).
 - **En el diagrama no se arrastran figuras** para reordenarlas, no se pueden seleccionar varias a la vez y no hay portapapeles de sentencias completas (solo se copia la frase). El resto de límites de la edición desde el diagrama está en el apartado 10.8.
-- **El tema oscuro** no cambia el menú, la barra de botones ni la barra de título.
 - **Ctrl+rueda en el editor** está desactivado a propósito (cambiar el tamaño de la letra descuadraría la numeración).
 - La pantalla se ajusta a la escala de Windows (DPI), pero solo se ha comprobado con la escala del 100 %.
 
@@ -3536,7 +3547,23 @@ clic derecho sobre el rombo del `Mientras` > **Insertar dentro > Decisiones** ab
 - **Archivos grandes.** Los textos de más de unos 48 000 caracteres ya no se colorean por sintaxis (el coloreado de un archivo de 1 MB tardaba más de un minuto); siguen funcionando el editor, el diagrama y los errores subrayados.
 - **Por dentro.** La interfaz gana el módulo `sesion` (formato y archivos) y la autoprueba de la interfaz gana la sección 22, con unas 70 comprobaciones (unas 350 en total), todas con una carpeta temporal para no tocar jamás la sesión real del usuario.
 
-**Lo que sigue sin tener.** Arrastrar figuras para reordenarlas, seleccionar varias figuras a la vez, un portapapeles de sentencias completas, figura propia para los casos de un `Según` y para `Definir función`, insertar `Si no` salvo después de un `Si` abierto, recordar los cambios sin guardar de las pestañas **con archivo** tras un cierre brusco (solo se recuerdan los `Sin título`), y elegir varios archivos a la vez en el cuadro Abrir (se pueden arrastrar a la ventana). El tema oscuro sigue sin cambiar el menú ni la barra de título.
+**Lo que sigue sin tener.** Arrastrar figuras para reordenarlas, seleccionar varias figuras a la vez, un portapapeles de sentencias completas, figura propia para los casos de un `Según` y para `Definir función`, insertar `Si no` salvo después de un `Si` abierto, recordar los cambios sin guardar de las pestañas **con archivo** tras un cierre brusco (solo se recuerdan los `Sin título`), y elegir varios archivos a la vez en el cuadro Abrir (se pueden arrastrar a la ventana). (El tema oscuro cubre toda la ventana desde la 0.6: ver el Apéndice F.)
+
+---
+
+# Apéndice F. Novedades de la versión 0.6
+
+**Versión 0.6: tema oscuro completo.** Hasta la 0.5 el tema oscuro solo cambiaba el editor, la consola, las variables y el diagrama; el menú, la barra de botones, la barra de estado y la barra de título seguían claros y la mezcla se veía mal. Ahora todo cambia a la vez (capítulo 2, apartado 2.8).
+
+- **Barra de título, menús y barras oscuros.** La barra de título de Windows, la barra de menús, los desplegables y los menús contextuales, la barra de botones (con resalte al pasar el ratón, al pulsar y desactivados) y la barra de estado usan una paleta coherente con texto legible (contraste mínimo 4,5 : 1).
+- **Todo lo demás.** Tabla de variables con cabecera oscura, barras de desplazamiento oscuras, lista de autocompletado, globos de ayuda de las pestañas, bordes y separadores.
+- **Diálogos con el tema.** Buscar y reemplazar, Editar frase, Acerca de, Frases disponibles, la ventana de código exportado y las preguntas de guardar y de aviso se ven oscuros y se actualizan si cambias de tema con ellos abiertos.
+- **Cambio inmediato y sin parpadeos.** **Ver > Tema oscuro** reaplica todo sin reiniciar; al arrancar con el tema oscuro guardado no aparece nada claro. El teclado de los menús (Alt+letra, flechas, letras subrayadas) sigue igual.
+- **Seguir el tema de Windows.** La primera vez, si no elegiste nunca un tema, Alglen usa el de Windows (solo lo lee). Después manda tu elección.
+- **Diagrama.** La figura en ejecución se resalta en ámbar y la exportación a PNG/SVG sigue saliendo con la paleta clara.
+- **Por dentro.** Módulos nuevos `tema_win`, `tema_menu` y `tema_cuadro` en la interfaz; la autoprueba comprueba colores de píxeles clave, el contraste del texto, el cambio claro-oscuro-claro y los cuadros propios (unas 480 comprobaciones en total) y guarda capturas de todo.
+
+**Lo que sigue sin tener.** Los cuadros Abrir y Guardar como del sistema siguen claros (Windows no permite pintarlos), y el menú contextual nativo del editor depende de la versión de Windows. Con el tema claro, los avisos siguen siendo los cuadros del sistema.
 
 ---
 

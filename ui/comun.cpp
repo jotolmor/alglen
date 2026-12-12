@@ -11,7 +11,10 @@ Tema g_claro = {false,
                 RGB(200, 30, 30), RGB(176, 110, 0), RGB(30, 80, 190), RGB(110, 110, 110),
                 RGB(255, 243, 176),
                 RGB(250, 250, 252),
-                RGB(228, 232, 240), RGB(50, 60, 80)};
+                RGB(228, 232, 240), RGB(50, 60, 80),
+                RGB(228, 232, 240), RGB(240, 240, 240), RGB(229, 241, 251), RGB(204, 228, 247),
+                RGB(205, 208, 215), RGB(0, 120, 215), RGB(255, 255, 255), RGB(96, 96, 96),
+                RGB(109, 109, 109), RGB(255, 255, 255), RGB(255, 255, 255), RGB(145, 201, 247)};
 Tema g_oscuro = {true,
                  RGB(30, 30, 30), RGB(212, 212, 212),
                  RGB(37, 37, 38), RGB(133, 133, 133),
@@ -20,7 +23,10 @@ Tema g_oscuro = {true,
                  RGB(244, 100, 100), RGB(230, 180, 80), RGB(120, 170, 255), RGB(150, 150, 150),
                  RGB(90, 74, 0),
                  RGB(37, 37, 38),
-                 RGB(51, 51, 55), RGB(210, 210, 210)};
+                 RGB(45, 45, 48), RGB(204, 204, 204),
+                 RGB(37, 37, 38), RGB(45, 45, 48), RGB(62, 62, 66), RGB(9, 71, 113),
+                 RGB(63, 63, 70), RGB(55, 148, 255), RGB(255, 255, 255), RGB(170, 170, 170),
+                 RGB(150, 150, 155), RGB(30, 30, 30), RGB(37, 37, 38), RGB(9, 71, 113)};
 const Tema* g_tema = &g_claro;
 int g_dpi = 96;
 HINSTANCE g_inst = nullptr;
@@ -31,6 +37,11 @@ HFONT g_fMono[32] = {};
 
 const Tema& tema() { return *g_tema; }
 void ponerTemaOscuro(bool oscuro) { g_tema = oscuro ? &g_oscuro : &g_claro; }
+
+COLORREF mezclarColor(COLORREF a, COLORREF b, int pctB) {
+    auto m = [&](int x, int y) { return (x * (100 - pctB) + y * pctB) / 100; };
+    return RGB(m(GetRValue(a), GetRValue(b)), m(GetGValue(a), GetGValue(b)), m(GetBValue(a), GetBValue(b)));
+}
 
 int dpi() { return g_dpi; }
 void ponerDpi(int d) { g_dpi = d > 0 ? d : 96; }
@@ -103,6 +114,12 @@ void dibujarCabecera(HDC dc, const RECT& r, const wchar_t* texto) {
     rt.left += esc(8);
     DrawTextW(dc, texto, -1, &rt, DT_SINGLELINE | DT_VCENTER | DT_LEFT | DT_NOPREFIX);
     SelectObject(dc, vieja);
+    if (t.oscuro) {   // linea fina inferior (separa la franja del contenido)
+        RECT l = {r.left, r.bottom - 1, r.right, r.bottom};
+        HBRUSH bl = CreateSolidBrush(t.borde);
+        FillRect(dc, &l, bl);
+        DeleteObject(bl);
+    }
 }
 
 }  // namespace ui

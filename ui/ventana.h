@@ -172,6 +172,7 @@ private:
     void exportarSVG();
     void abrirManual();
     void cambiarTema();
+    void aplicarTemaCompleto();
     HWND objetivoEdicion();
     // documentos y pestanas
     Documento& doc() { return *docs_[activo_]; }

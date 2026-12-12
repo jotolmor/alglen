@@ -1,4 +1,5 @@
 #include "editor.h"
+#include "tema_win.h"
 
 #include <commctrl.h>
 #include <shellapi.h>
@@ -99,6 +100,12 @@ LRESULT Editor::msgContenedor(UINT m, WPARAM w, LPARAM l) {
             return 0;
         }
         case WM_SIZE: distribuir(); return 0;
+        case WM_NCPAINT:
+            if (tema().oscuro) {   // borde del panel con los colores del tema (sin 3D claro)
+                temaBordeNC(cont_, tema().ventana, tema().borde);
+                return 0;
+            }
+            break;
         case WM_SETFOCUS: SetFocus(ed_); return 0;
         case WM_TIMER:
             if (w == kTimerRepintar) {
@@ -191,6 +198,7 @@ void Editor::aplicarTema() {
     if (!ed_) return;
     const Tema& t = tema();
     SendMessageW(ed_, EM_SETBKGNDCOLOR, 0, t.fondo);
+    temaVisual(ed_);   // barras de desplazamiento oscuras (DarkMode_Explorer) o las del sistema
     repintar();
     InvalidateRect(gutter_, nullptr, TRUE);
 }
@@ -535,7 +543,7 @@ void Editor::pintarGutter(HWND g) {
     HBRUSH fondo = CreateSolidBrush(t.gutterFondo);
     FillRect(mem, &r, fondo);
     DeleteObject(fondo);
-    HPEN borde = CreatePen(PS_SOLID, 1, t.oscuro ? RGB(60, 60, 60) : RGB(215, 215, 215));
+    HPEN borde = CreatePen(PS_SOLID, 1, t.oscuro ? t.borde : RGB(215, 215, 215));
     HGDIOBJ vp = SelectObject(mem, borde);
     MoveToEx(mem, r.right - 1, 0, nullptr);
     LineTo(mem, r.right - 1, r.bottom);

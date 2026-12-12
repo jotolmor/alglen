@@ -2,6 +2,8 @@
 
 #include <windowsx.h>
 
+#include "tema_win.h"
+
 namespace ui {
 
 static const wchar_t* kClasePestanas = L"AlglenPestanas";
@@ -124,6 +126,11 @@ int BarraPestanas::indiceDeId(int id) const {
     for (size_t i = 0; i < items_.size(); ++i)
         if (items_[i].id == id) return (int)i;
     return -1;
+}
+
+void BarraPestanas::aplicarTema() {
+    if (tips_) temaTooltip(tips_);
+    InvalidateRect(h_, nullptr, FALSE);
 }
 
 void BarraPestanas::aplicarFuente() {
@@ -306,7 +313,7 @@ void BarraPestanas::pintar() {
     COLORREF fondoActiva = t.fondo;
     COLORREF fondoInactiva = mezclar(fondoBarra, fondoActiva, t.oscuro ? 25 : 40);
     COLORREF fondoHover = mezclar(fondoBarra, fondoActiva, 70);
-    COLORREF textoActivo = t.texto, textoInactivo = t.cabeceraTexto;
+    COLORREF textoActivo = t.texto, textoInactivo = t.oscuro ? t.tenue : t.cabeceraTexto;
     HBRUSH bf = CreateSolidBrush(fondoBarra);
     FillRect(mem, &c, bf);
     DeleteObject(bf);
@@ -314,7 +321,7 @@ void BarraPestanas::pintar() {
     HGDIOBJ vf = SelectObject(mem, fuenteUI());
 
     // linea inferior (la pestana activa la tapa y se funde con el editor)
-    HPEN lp = CreatePen(PS_SOLID, 1, t.oscuro ? RGB(60, 60, 60) : RGB(205, 208, 215));
+    HPEN lp = CreatePen(PS_SOLID, 1, t.oscuro ? t.borde : RGB(205, 208, 215));
     HGDIOBJ vl = SelectObject(mem, lp);
     MoveToEx(mem, 0, c.bottom - 1, nullptr);
     LineTo(mem, c.right, c.bottom - 1);
@@ -337,7 +344,7 @@ void BarraPestanas::pintar() {
         DeleteObject(b);
         if (activa) {
             RECT ac = {cuerpo.left, cuerpo.top, cuerpo.right, cuerpo.top + esc(2)};
-            HBRUSH ba = CreateSolidBrush(t.verbo);
+            HBRUSH ba = CreateSolidBrush(t.oscuro ? t.acento : t.verbo);
             FillRect(mem, &ac, ba);
             DeleteObject(ba);
             RECT tapa = {cuerpo.left, c.bottom - 1, cuerpo.right, c.bottom};   // cubre la linea inferior
@@ -446,6 +453,7 @@ LRESULT BarraPestanas::msg(UINT m, WPARAM w, LPARAM l) {
             tips_ = CreateWindowExW(WS_EX_TOPMOST, TOOLTIPS_CLASSW, nullptr, WS_POPUP | TTS_ALWAYSTIP | TTS_NOPREFIX, 0, 0, 0, 0,
                                     h_, nullptr, instancia(), nullptr);
             if (tips_) SendMessageW(tips_, TTM_SETMAXTIPWIDTH, 0, esc(600));
+            if (tips_ && tema().oscuro) temaTooltip(tips_);
             return 0;
         case WM_DESTROY:
             // el control de ayuda es hijo de esta ventana y se destruye con ella

@@ -1,4 +1,5 @@
 #include "edicion_diagrama.h"
+#include "tema_win.h"
 
 namespace ui {
 
@@ -93,12 +94,23 @@ LRESULT CALLBACK procFrase(HWND h, UINT m, WPARAM w, LPARAM l) {
             return 0;
         case DM_GETDEFID: return MAKELONG(IDOK, DC_HASDEFID);
         case WM_CTLCOLORSTATIC: {
+            {
+                LRESULT r;
+                if (temaCtlColor(m, w, l, r)) {
+                    if (d && (HWND)l == d->error) SetTextColor((HDC)w, tema().error);
+                    return r;
+                }
+            }
             HDC dc = (HDC)w;
             SetBkColor(dc, tema().panelFondo);
             SetTextColor(dc, d && (HWND)l == d->error ? tema().error : tema().texto);
             return (LRESULT)d->fondo;
         }
         case WM_CTLCOLOREDIT: {
+            {
+                LRESULT r;
+                if (temaCtlColor(m, w, l, r)) return r;
+            }
             HDC dc = (HDC)w;
             SetBkColor(dc, tema().fondo);
             SetTextColor(dc, tema().texto);
@@ -108,6 +120,7 @@ LRESULT CALLBACK procFrase(HWND h, UINT m, WPARAM w, LPARAM l) {
             return (LRESULT)b;
         }
         case WM_ERASEBKGND: {
+            if (temaFondoDialogo(h, (HDC)w)) return 1;
             RECT r;
             GetClientRect(h, &r);
             FillRect((HDC)w, &r, d->fondo);
@@ -162,11 +175,14 @@ bool dialogoEditarFrase(HWND padre, const std::wstring& titulo, const std::strin
     const int w = esc(560), h = esc(230);
     int x = pr.left + ((pr.right - pr.left) - w) / 2, y = pr.top + ((pr.bottom - pr.top) - h) / 3;
     HWND dlg = CreateWindowExW(WS_EX_DLGMODALFRAME | WS_EX_CONTROLPARENT, kClaseFrase, titulo.c_str(),
-                               WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_VISIBLE | WS_CLIPCHILDREN, x, y, w, h, padre, nullptr, instancia(), &d);
+                               WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_CLIPCHILDREN, x, y, w, h, padre, nullptr, instancia(), &d);
     if (!dlg) return false;
     if (padre) EnableWindow(padre, FALSE);
+    temaRegistrar(dlg);   // titulo y controles segun el tema (antes de mostrar: sin parpadeo)
+    ShowWindow(dlg, SW_SHOW);
     SetFocus(d.texto);
     SendMessageW(d.texto, EM_SETSEL, 0, -1);
+    if (g_alMostrarModal) g_alMostrarModal(dlg);
     MSG m;
     while (!d.terminado && GetMessageW(&m, nullptr, 0, 0) > 0) {
         if (IsDialogMessageW(dlg, &m)) continue;

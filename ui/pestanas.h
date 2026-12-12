@@ -37,7 +37,7 @@ public:
     std::wstring titulo(int indice) const { return indice >= 0 && indice < (int)items_.size() ? items_[indice].titulo : L""; }
 
     void aplicarFuente();
-    void aplicarTema() { InvalidateRect(h_, nullptr, FALSE); }
+    void aplicarTema();   // repinta y pone los colores de los globos de ayuda
 
     // --- geometria (coordenadas de cliente; para la autoprueba) ---
     RECT rectPestana(int indice) const;   // visible o no (puede quedar fuera de la zona)
