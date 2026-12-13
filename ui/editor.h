@@ -70,7 +70,7 @@ public:
     static LRESULT CALLBACK procContenedor(HWND, UINT, WPARAM, LPARAM);
     static LRESULT CALLBACK procGutter(HWND, UINT, WPARAM, LPARAM);
     static LRESULT CALLBACK subEdicion(HWND, UINT, WPARAM, LPARAM, UINT_PTR, DWORD_PTR);
-    static LRESULT CALLBACK subLista(HWND, UINT, WPARAM, LPARAM, UINT_PTR, DWORD_PTR);
+    static const UINT kMensajeAceptar = WM_APP + 77;   // doble clic en la lista de sugerencias
 
 private:
     LRESULT msgContenedor(UINT, WPARAM, LPARAM);
@@ -109,6 +109,7 @@ private:
     // popup
     std::vector<std::wstring> itemsInsertar_;
     int popupIniLinea_ = 0;
+    bool popupDebajo_ = false;             // lo elegido va en una linea nueva
 };
 
 }  // namespace ui

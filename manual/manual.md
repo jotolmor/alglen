@@ -277,10 +277,10 @@ El botón **Detener** está apagado (gris) cuando no hay nada ejecutándose.
 
 ### El autocompletado
 
-Escribe el principio de una frase en una línea, por ejemplo `Mos`, y pulsa **Ctrl+Espacio** (o el menú **Editar > Autocompletar**). Se abre una lista con las frases del catálogo que empiezan así, cada una con una breve explicación. Si lo que escribiste no está al principio de ninguna frase, la lista muestra las que lo contienen; y si no coincide ninguna, suena un pitido.
+Escribe el principio de una frase en una línea, por ejemplo `Mos`, y pulsa **Ctrl+Espacio** (o el menú **Editar > Autocompletar**). Se abre una lista con las frases del catálogo que empiezan así: cada fila muestra la frase con los colores del editor y su categoría, y al pie aparece la explicación de la seleccionada. Muévete con las flechas, inserta con Intro, Tab o doble clic y cierra con Esc. Si lo que escribiste no está al principio de ninguna frase, la lista muestra las que lo contienen; y si no coincide ninguna, las muestra todas. En este último caso, si la línea ya se entiende, lo que elijas se escribe **debajo** y tu línea se conserva.
 
 - Con **↑ y ↓** (o **RePág y AvPág**) te mueves por la lista, y la lista se va filtrando mientras sigues escribiendo.
-- **Intro**, **Tab** o un **doble clic** insertan la frase elegida, **sustituyendo lo que habías escrito en esa línea**.
+- **Intro**, **Tab** o un **doble clic** insertan la frase elegida, **sustituyendo lo que habías escrito en esa línea** (salvo en el caso de arriba, en que se escribe debajo).
 - **Esc** cierra la lista sin insertar nada.
 
 La frase insertada es un ejemplo completo (por ejemplo `Poner suma en 0`): cambia los nombres y los valores por los tuyos.

@@ -222,6 +222,50 @@ int ejecutarAutoprueba(const std::wstring& salida) {
     SendMessageW(v.editor().edicion(), WM_KEYDOWN, VK_ESCAPE, 0);
     marca(!v.editor().popupVisible(), "Esc cierra la lista");
 
+    // 8b. escribir en una linea corta no desplaza el texto en horizontal (habia lineas largas mas arriba)
+    {
+        HWND ed = v.editor().edicion();
+        v.editor().ponerTexto("// " + std::string(200, 'x') + "\n");
+        SetFocus(ed);
+        v.editor().ponerCursor(2, 1);
+        for (wchar_t c : std::wstring(L"Mos")) SendMessageW(ed, WM_CHAR, c, 0);
+        v.procesarMensajes(500);   // deja pasar el recoloreado y el marcado de errores
+        POINT despl = {0, 0};
+        SendMessageW(ed, EM_GETSCROLLPOS, 0, (LPARAM)&despl);
+        marca(despl.x == 0, "recolorear no desplaza el editor en horizontal");
+    }
+
+    // 8c. Ctrl+Espacio al final de una frase completa: aceptar anade debajo, no borra la linea
+    {
+        HWND ed = v.editor().edicion();
+        v.editor().ponerTexto("Mostrar \"Hola\".");
+        SetFocus(ed);
+        v.procesarMensajes(500);
+        v.editor().ponerCursor(1, 100);
+        v.editor().autocompletar();
+        SendMessageW(ed, WM_CHAR, L'\r', 0);
+        std::string t = v.editor().texto();
+        marca(t.compare(0, 16, "Mostrar \"Hola\".\n") == 0 && t.size() > 16,
+              "aceptar al final de una frase completa la conserva y escribe debajo");
+
+        v.editor().ponerTexto("xyzzy");
+        v.procesarMensajes(500);
+        v.editor().ponerCursor(1, 100);
+        v.editor().autocompletar();
+        SendMessageW(ed, WM_CHAR, L'\r', 0);
+        t = v.editor().texto();
+        marca(!t.empty() && t.find("xyzzy") == std::string::npos && t.find('\n') == std::string::npos,
+              "aceptar sobre una frase que no se entiende la sustituye");
+
+        v.editor().ponerTexto("Mos");
+        v.editor().ponerCursor(1, 100);
+        v.editor().autocompletar();
+        SendMessageW(v.editor().popup(), WM_LBUTTONDBLCLK, 0, MAKELPARAM(40, 40));   // segunda fila
+        v.procesarMensajes(100);
+        t = v.editor().texto();
+        marca(!v.editor().popupVisible() && t.compare(0, 8, "Mostrar ") == 0, "doble clic en una sugerencia la inserta");
+    }
+
     // 9. exportar PNG
     ponerCodigo(v, "Poner x en 1.\nSi x es mayor que 0, mostrar \"positivo\".\n");
     v.procesarMensajes(300);

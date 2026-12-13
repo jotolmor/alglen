@@ -340,6 +340,8 @@ void Editor::repintar() {
     CHARRANGE sel;
     SendMessageW(ed_, EM_EXGETSEL, 0, (LPARAM)&sel);
     int prim = (int)SendMessageW(ed_, EM_GETFIRSTVISIBLELINE, 0, 0);
+    POINT desplazamiento = {0, 0};   // formatear mueve la seleccion y el RichEdit se desplaza tambien en horizontal
+    SendMessageW(ed_, EM_GETSCROLLPOS, 0, (LPARAM)&desplazamiento);
     LRESULT mascara = SendMessageW(ed_, EM_GETEVENTMASK, 0, 0);
     SendMessageW(ed_, EM_SETEVENTMASK, 0, 0);
     SendMessageW(ed_, WM_SETREDRAW, FALSE, 0);
@@ -387,6 +389,7 @@ void Editor::repintar() {
 
     suspenderUndo(false);
     SendMessageW(ed_, EM_EXSETSEL, 0, (LPARAM)&sel);
+    SendMessageW(ed_, EM_SETSCROLLPOS, 0, (LPARAM)&desplazamiento);
     int ahora = (int)SendMessageW(ed_, EM_GETFIRSTVISIBLELINE, 0, 0);
     if (ahora != prim) SendMessageW(ed_, EM_LINESCROLL, 0, prim - ahora);
     SendMessageW(ed_, EM_HIDESELECTION, FALSE, 0);
@@ -677,6 +680,9 @@ LRESULT CALLBACK Editor::subEdicion(HWND h, UINT m, WPARAM w, LPARAM l, UINT_PTR
 
 LRESULT Editor::msgEdicion(HWND h, UINT m, WPARAM w, LPARAM l) {
     switch (m) {
+        case kMensajeAceptar:
+            aceptarPopup();
+            return 0;
         case WM_KEYDOWN:
             if (popupVisible() && teclaPopup(w)) return 0;
             if (w == VK_SPACE && (GetKeyState(VK_CONTROL) & 0x8000) && !(GetKeyState(VK_MENU) & 0x8000)) {

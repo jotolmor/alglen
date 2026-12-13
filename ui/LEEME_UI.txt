@@ -26,7 +26,8 @@ ARCHIVOS
   busqueda.h/.cpp        logica pura de busqueda en UTF-16: mayusculas con tildes/enie (CharLowerW), palabra completa
   buscar.h/.cpp          dialogo flotante no modal "Buscar y reemplazar" (clase AlglenBuscar): campos, casillas, botones, etiqueta;
                          su teclado (Tab, Intro, Esc, F3, Ctrl+F/H) se trata en Buscador::procesarTecla desde los bucles de mensajes
-  editor_autocompletar.cpp  lista emergente (Ctrl+Espacio) con los ejemplos de catalogo() filtrados
+  editor_autocompletar.cpp  que frases ofrece el autocompletado (Ctrl+Espacio) y como se insertan
+  lista_sugerencias.cpp     ventana emergente de las sugerencias, dibujada a mano (claro y oscuro)
   resaltado.h/.cpp       tokenizador: verbos (sacados de catalogo()), conectores, cadenas, numeros, comentarios
   panel_diagrama.*       panel GDI+: zoom (Ctrl+rueda, botones), desplazar (arrastrar / rueda / Shift+rueda), resaltado
   dibujo_diagrama.*      dibujo de Diagrama (figuras, flechas, etiquetas) y exportacion PNG (encoder GDI+)
