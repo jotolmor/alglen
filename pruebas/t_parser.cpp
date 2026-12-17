@@ -290,6 +290,9 @@ PRUEBA("parser: Mostrar con varios elementos, 'y' final y sinonimos") {
     ESPERAR_IGUAL(d1("Mostrar \"El promedio es\", promedio."), std::string("Escribir [\"El promedio es\"; promedio]"));
     ESPERAR_IGUAL(d1("Mostrar a, b y c"), std::string("Escribir [a; b; c]"));
     ESPERAR_IGUAL(d1("Mostrar \"x\" y x"), std::string("Escribir [\"x\"; x]"));
+    ESPERAR_IGUAL(d1("Mostrar la suma de 3 y 4"), std::string("Escribir [(+ 3 4)]"));
+    ESPERAR_IGUAL(d1("Mostrar \"Total:\", la suma de a y b"), std::string("Escribir [\"Total:\"; (+ a b)]"));
+    ESPERAR_IGUAL(d1("Calcular c como cociente de 20 entre 4"), std::string("Asignar c [(/ 20 4)]"));
     ESPERAR_IGUAL(d1("Escribir 1, 2"), std::string("Escribir [1; 2]"));
     ESPERAR_IGUAL(d1("Imprimir 1, 2"), std::string("Escribir [1; 2]"));
     ESPERAR_IGUAL(d1("Decir 1, 2"), std::string("Escribir [1; 2]"));
@@ -362,6 +365,15 @@ PRUEBA("parser: operadores en palabras") {
     ESPERAR_IGUAL(e1("a multiplicado por b"), std::string("(* a b)"));
     ESPERAR_IGUAL(e1("resto de a entre b"), std::string("(% a b)"));
     ESPERAR_IGUAL(e1("resto de 17 entre 5 más 1"), std::string("(+ (% 17 5) 1)"));
+    // operaciones basicas en palabras
+    ESPERAR_IGUAL(e1("la suma de 3 y 4"), std::string("(+ 3 4)"));
+    ESPERAR_IGUAL(e1("suma de a, b y 2 * 3"), std::string("(+ (+ a b) (* 2 3))"));
+    ESPERAR_IGUAL(e1("la resta de 10 y 4"), std::string("(- 10 4)"));
+    ESPERAR_IGUAL(e1("el producto de a y b"), std::string("(* a b)"));
+    ESPERAR_IGUAL(e1("el cociente de 20 entre 4"), std::string("(/ 20 4)"));
+    ESPERAR_IGUAL(e1("la división de a entre b"), std::string("(/ a b)"));
+    ESPERAR_IGUAL(e1("suma + 1"), std::string("(+ suma 1)"));   // «suma» sigue valiendo como nombre de variable
+    ESPERAR_IGUAL(e1("(la suma de 1 y 2) * 3"), std::string("(* (+ 1 2) 3)"));
     ESPERAR_IGUAL(e1("2 elevado a 10"), std::string("(^ 2 10)"));
     ESPERAR_IGUAL(e1("x elevado al cuadrado"), std::string("(^ x 2)"));
     ESPERAR_IGUAL(e1("raíz de 144"), std::string("raiz(144)"));

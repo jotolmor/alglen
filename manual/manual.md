@@ -13,7 +13,7 @@ Cómo está organizado:
 | Las herramientas | 10 al 12 | Diagramas de flujo (también para editar el algoritmo), ejecución paso a paso y exportación a C++ y Python |
 | Consulta | 13 al 15, apéndices y glosario | Catálogo de frases, errores comunes, ejercicios resueltos |
 
-**Contenido:** 1 Instalación y primer algoritmo · 2 Recorrido del IDE · 3 Variables y tipos · 4 Entrada y salida · 5 Operaciones y expresiones · 6 Decisiones · 7 Bucles · 8 Listas · 9 Funciones y recursión · 10 Diagramas de flujo · 11 Ejecución paso a paso y depuración · 12 Exportar a C++ y Python · 13 Catálogo de frases · 14 Errores comunes · 15 Ejercicios resueltos · Apéndice A Novedades de la versión 0.1 · Apéndice B Novedades de la versión 0.2 · Apéndice C Novedades de la versión 0.3 · Apéndice D Novedades de la versión 0.4 · Apéndice E Novedades de la versión 0.5 · Apéndice F Novedades de la versión 0.6 · Apéndice G Novedades de la versión 0.7 · Apéndice H Novedades de la versión 0.8 · Glosario.
+**Contenido:** 1 Instalación y primer algoritmo · 2 Recorrido del IDE · 3 Variables y tipos · 4 Entrada y salida · 5 Operaciones y expresiones · 6 Decisiones · 7 Bucles · 8 Listas · 9 Funciones y recursión · 10 Diagramas de flujo · 11 Ejecución paso a paso y depuración · 12 Exportar a C++ y Python · 13 Catálogo de frases · 14 Errores comunes · 15 Ejercicios resueltos · Apéndice A Novedades de la versión 0.1 · Apéndice B Novedades de la versión 0.2 · Apéndice C Novedades de la versión 0.3 · Apéndice D Novedades de la versión 0.4 · Apéndice E Novedades de la versión 0.5 · Apéndice F Novedades de la versión 0.6 · Apéndice G Novedades de la versión 0.7 · Apéndice H Novedades de la versión 0.8 · Apéndice I Novedades de la versión 0.9 · Glosario.
 
 **Cómo leer los ejemplos.** Los bloques de código con este aspecto son algoritmos de Alglen que puedes copiar y pegar en el editor:
 
@@ -714,6 +714,17 @@ Puedes escribir los símbolos o las palabras:
 | Potencia | | `A elevado a B` |
 | Raíz cuadrada | | `raíz de A` |
 | Valor absoluto | | `valor absoluto de A` |
+
+Desde la versión 0.9 también puedes decir la operación **como un nombre**, que se lee casi como una frase:
+
+| Operación | Forma | Equivale a |
+|---|---|---|
+| Suma | `suma de 3 y 4` (admite más: `suma de a, b y c`) | `3 + 4` |
+| Resta | `resta de 10 y 4` | `10 - 4` |
+| Multiplicación | `producto de 6 y 7` (admite más) | `6 * 7` |
+| División | `cociente de 20 entre 4` (o `división de 20 entre 4`) | `20 / 4` |
+
+Se pueden usar en cualquier sitio donde va un valor, con o sin artículo: `Mostrar la suma de 3 y 4.`, `Calcular total como producto de precio y cantidad.` Si el valor es una cuenta, se calcula antes: `suma de 2 * 3 y 4` da `10`. Tampoco te quita el nombre de variable `suma`: `Inicializar suma en 0` y `suma + 1` siguen funcionando.
 
 ```alg
 Poner x en 17.
@@ -3594,6 +3605,16 @@ clic derecho sobre el rombo del `Mientras` > **Insertar dentro > Decisiones** ab
 - **Por dentro.** La sesión gana la clave `modificada=` y los borradores `archivo_<código>.alg` (el código es una huella de la ruta del archivo); la autoprueba de la interfaz añade unas 55 comprobaciones nuevas (sección 22), siempre con una carpeta temporal para no tocar jamás la sesión real.
 
 **Lo que sigue sin tener.** Una ventana secundaria (no la primera) no guarda borradores; Alglen no compara versiones ni mezcla tu texto con el del disco: al guardar, la tuya reemplaza a la del disco.
+
+---
+
+# Apéndice I. Novedades de la versión 0.9
+
+**Versión 0.9: operaciones en palabras y una lista de sugerencias nueva.**
+
+- **Aritmética básica en palabras** (apartado 5.1). `suma de A y B`, `resta de A y B`, `producto de A y B` y `cociente de A entre B` valen como cualquier expresión (`Mostrar la suma de 3 y 4`, `Calcular c como cociente de 20 entre 4`). `+ - * /`, `más`, `menos`, `por`, `entre` y los verbos `Sumar`, `Restar`, `Multiplicar` y `Dividir` siguen igual. Se exportan a C++ y Python como la operación normal.
+- **Lista de sugerencias rediseñada** (**Ctrl+Espacio**). Cada fila muestra la frase con los colores del editor y su categoría; la explicación de la elegida aparece al pie, con las teclas. Funciona en tema claro y oscuro.
+- **Dos arreglos del editor.** Al recolorear, el texto ya no se desplaza hacia un lado escondiendo lo que acabas de escribir; y si pulsas Ctrl+Espacio al final de una línea que ya se entiende, lo que elijas se escribe **debajo** en vez de sustituirla.
 
 ---
 

@@ -684,6 +684,21 @@ private:
             ExprPtr b = parseUnario();
             return eBin("%", a, b);
         }
+        // "suma de A y B", "producto de A, B y C", "resta de A y B", "cociente de A entre B"
+        if (enConjunto(k, {"suma", "producto", "resta", "cociente", "division"}) && pal("de", 1)) {
+            p_ += 2;
+            const bool div = k == "cociente" || k == "division";
+            const char* op = k == "suma" ? "+" : k == "producto" ? "*" : k == "resta" ? "-" : "/";
+            auto operando = [&] { return div ? parseUnario() : parseMul(); };   // «entre» no se come el divisor
+            ExprPtr r = operando();
+            bool hay = false;
+            while (tomaSim(",") || tomaPal("y") || (div && tomaPal("entre"))) {
+                hay = true;
+                r = eBin(op, r, operando());
+            }
+            if (!hay) falla("En «" + tok.texto + " de A y B» falta el segundo valor.");
+            return r;
+        }
         if (enConjunto(k, {"longitud", "largo", "tamano"}) && (pal("de", 1) || pal("del", 1))) {
             p_ += 2;
             return eLongitud(parseOperandoLista());

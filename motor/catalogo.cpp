@@ -86,6 +86,13 @@ std::vector<Plantilla> construir() {
 
     // Expresiones (se usan dentro de Poner, Calcular, Mostrar, Si...)
     a("expr_resto", "resto de {valor} entre {valor}", OP, "Resto de una división entera.", "Calcular r como resto de 17 entre 5");
+    a("expr_suma", "suma de {valor} y {valor}", OP, "Suma varios valores (también con +).", "Calcular s como suma de 3 y 4");
+    a("expr_resta", "resta de {valor} y {valor}", OP, "Resta el segundo valor al primero (también con -).", "Calcular r como resta de 10 y 4");
+    a("expr_producto", "producto de {valor} y {valor}", OP, "Multiplica varios valores (también con *).", "Calcular p como producto de 6 y 7");
+    a("expr_cociente", "cociente de {valor} entre {valor}", OP, "Divide el primer valor entre el segundo (también con /).",
+      "Calcular c como cociente de 20 entre 4");
+    a("mostrar_suma", "mostrar la suma de {valor} y {valor}", OP, "Muestra el resultado de una operación sin guardarlo.",
+      "Mostrar la suma de 3 y 4");
     a("expr_potencia", "{valor} elevado a {valor}", OP, "Potencia.", "Calcular p como 2 elevado a 10");
     a("expr_cuadrado", "{valor} elevado al cuadrado", OP, "Cuadrado de un valor.", "Calcular c como x elevado al cuadrado");
     a("expr_raiz", "raíz de {valor}", OP, "Raíz cuadrada.", "Calcular r como raíz de 144");

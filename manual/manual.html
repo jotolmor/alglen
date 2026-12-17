@@ -209,6 +209,8 @@ blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid #e0a030;backgroun
 </ul></details></li>
 <li class="cap"><details><summary><a href="#apendice-h-novedades-de-la-version-0-8">Apéndice H. Novedades de la versión 0.8</a></summary><ul class="sub">
 </ul></details></li>
+<li class="cap"><details><summary><a href="#apendice-i-novedades-de-la-version-0-9">Apéndice I. Novedades de la versión 0.9</a></summary><ul class="sub">
+</ul></details></li>
 <li class="cap"><details><summary><a href="#glosario">Glosario</a></summary><ul class="sub">
 </ul></details></li>
 </ul>
@@ -226,7 +228,7 @@ blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid #e0a030;backgroun
 <tr><td>Las herramientas</td><td>10 al 12</td><td>Diagramas de flujo (también para editar el algoritmo), ejecución paso a paso y exportación a C++ y Python</td></tr>
 <tr><td>Consulta</td><td>13 al 15, apéndices y glosario</td><td>Catálogo de frases, errores comunes, ejercicios resueltos</td></tr>
 </tbody></table></div>
-<p><strong>Contenido:</strong> 1 Instalación y primer algoritmo · 2 Recorrido del IDE · 3 Variables y tipos · 4 Entrada y salida · 5 Operaciones y expresiones · 6 Decisiones · 7 Bucles · 8 Listas · 9 Funciones y recursión · 10 Diagramas de flujo · 11 Ejecución paso a paso y depuración · 12 Exportar a C++ y Python · 13 Catálogo de frases · 14 Errores comunes · 15 Ejercicios resueltos · Apéndice A Novedades de la versión 0.1 · Apéndice B Novedades de la versión 0.2 · Apéndice C Novedades de la versión 0.3 · Apéndice D Novedades de la versión 0.4 · Apéndice E Novedades de la versión 0.5 · Apéndice F Novedades de la versión 0.6 · Apéndice G Novedades de la versión 0.7 · Apéndice H Novedades de la versión 0.8 · Glosario.</p>
+<p><strong>Contenido:</strong> 1 Instalación y primer algoritmo · 2 Recorrido del IDE · 3 Variables y tipos · 4 Entrada y salida · 5 Operaciones y expresiones · 6 Decisiones · 7 Bucles · 8 Listas · 9 Funciones y recursión · 10 Diagramas de flujo · 11 Ejecución paso a paso y depuración · 12 Exportar a C++ y Python · 13 Catálogo de frases · 14 Errores comunes · 15 Ejercicios resueltos · Apéndice A Novedades de la versión 0.1 · Apéndice B Novedades de la versión 0.2 · Apéndice C Novedades de la versión 0.3 · Apéndice D Novedades de la versión 0.4 · Apéndice E Novedades de la versión 0.5 · Apéndice F Novedades de la versión 0.6 · Apéndice G Novedades de la versión 0.7 · Apéndice H Novedades de la versión 0.8 · Apéndice I Novedades de la versión 0.9 · Glosario.</p>
 <p><strong>Cómo leer los ejemplos.</strong> Los bloques de código con este aspecto son algoritmos de Alglen que puedes copiar y pegar en el editor:</p>
 <pre class="bloque alg" data-etiqueta="Alglen"><code><span class="k">Mostrar</span> <span class="s">"Esto es un algoritmo"</span>.</code></pre>
 <p>Y los bloques de "Resultado" muestran lo que aparecería en la consola:</p>
@@ -690,6 +692,15 @@ Adiós</code></pre>
 <tr><td>Raíz cuadrada</td><td></td><td><code>raíz de A</code></td></tr>
 <tr><td>Valor absoluto</td><td></td><td><code>valor absoluto de A</code></td></tr>
 </tbody></table></div>
+<p>Desde la versión 0.9 también puedes decir la operación <strong>como un nombre</strong>, que se lee casi como una frase:</p>
+<div class="tabla"><table>
+<thead><tr><th>Operación</th><th>Forma</th><th>Equivale a</th></tr></thead><tbody>
+<tr><td>Suma</td><td><code>suma de 3 y 4</code> (admite más: <code>suma de a, b y c</code>)</td><td><code>3 + 4</code></td></tr>
+<tr><td>Resta</td><td><code>resta de 10 y 4</code></td><td><code>10 - 4</code></td></tr>
+<tr><td>Multiplicación</td><td><code>producto de 6 y 7</code> (admite más)</td><td><code>6 * 7</code></td></tr>
+<tr><td>División</td><td><code>cociente de 20 entre 4</code> (o <code>división de 20 entre 4</code>)</td><td><code>20 / 4</code></td></tr>
+</tbody></table></div>
+<p>Se pueden usar en cualquier sitio donde va un valor, con o sin artículo: <code>Mostrar la suma de 3 y 4.</code>, <code>Calcular total como producto de precio y cantidad.</code> Si el valor es una cuenta, se calcula antes: <code>suma de 2 * 3 y 4</code> da <code>10</code>. Tampoco te quita el nombre de variable <code>suma</code>: <code>Inicializar suma en 0</code> y <code>suma + 1</code> siguen funcionando.</p>
 <pre class="bloque alg" data-etiqueta="Alglen"><code><span class="k">Poner</span> x en 17.
 <span class="k">Poner</span> z en 5.
 <span class="k">Mostrar</span> x + z, x - z, x * z, x / z.
@@ -2638,6 +2649,14 @@ Discos: 5 - movimientos: 31</code></pre>
 <li><strong>Por dentro.</strong> La sesión gana la clave <code>modificada=</code> y los borradores <code>archivo_&lt;código&gt;.alg</code> (el código es una huella de la ruta del archivo); la autoprueba de la interfaz añade unas 55 comprobaciones nuevas (sección 22), siempre con una carpeta temporal para no tocar jamás la sesión real.</li>
 </ul>
 <p><strong>Lo que sigue sin tener.</strong> Una ventana secundaria (no la primera) no guarda borradores; Alglen no compara versiones ni mezcla tu texto con el del disco: al guardar, la tuya reemplaza a la del disco.</p>
+<hr>
+<h1 id="apendice-i-novedades-de-la-version-0-9">Apéndice I. Novedades de la versión 0.9<a class="ancla" href="#apendice-i-novedades-de-la-version-0-9" aria-label="Enlace a esta seccion">#</a></h1>
+<p><strong>Versión 0.9: operaciones en palabras y una lista de sugerencias nueva.</strong></p>
+<ul>
+<li><strong>Aritmética básica en palabras</strong> (apartado 5.1). <code>suma de A y B</code>, <code>resta de A y B</code>, <code>producto de A y B</code> y <code>cociente de A entre B</code> valen como cualquier expresión (<code>Mostrar la suma de 3 y 4</code>, <code>Calcular c como cociente de 20 entre 4</code>). <code>+ - * /</code>, <code>más</code>, <code>menos</code>, <code>por</code>, <code>entre</code> y los verbos <code>Sumar</code>, <code>Restar</code>, <code>Multiplicar</code> y <code>Dividir</code> siguen igual. Se exportan a C++ y Python como la operación normal.</li>
+<li><strong>Lista de sugerencias rediseñada</strong> (<strong>Ctrl+Espacio</strong>). Cada fila muestra la frase con los colores del editor y su categoría; la explicación de la elegida aparece al pie, con las teclas. Funciona en tema claro y oscuro.</li>
+<li><strong>Dos arreglos del editor.</strong> Al recolorear, el texto ya no se desplaza hacia un lado escondiendo lo que acabas de escribir; y si pulsas Ctrl+Espacio al final de una línea que ya se entiende, lo que elijas se escribe <strong>debajo</strong> en vez de sustituirla.</li>
+</ul>
 <hr>
 <h1 id="glosario">Glosario<a class="ancla" href="#glosario" aria-label="Enlace a esta seccion">#</a></h1>
 <p><strong>Acumulador.</strong> Variable que va guardando un total vuelta tras vuelta en un bucle (una suma, un producto...).</p>
